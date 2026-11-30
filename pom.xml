@@ -25,7 +25,7 @@
         <sonar.language>java</sonar.language>
         <velocity.version>2.4.1</velocity.version>
         <lucene.version>10.6.0</lucene.version>
-        <bucket4j.version>8.22.0</bucket4j.version>
+        <bucket4j.version>8.23.0</bucket4j.version>
 
         <!-- The admin panel, which is bundled into this server's static resources -->
         <frontend-maven-plugin.version>2.0.2</frontend-maven-plugin.version>
@@ -220,7 +220,7 @@
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>versions-maven-plugin</artifactId>
-                    <version>2.25.2</version>
+                    <version>2.25.3</version>
                 </plugin>
             </plugins>
         </pluginManagement>
