@@ -45,7 +45,7 @@ package-docker-qa:
   needs: ["maven-build"]
   resource_group: qa
   image:
-    name: gcr.io/kaniko-project/executor:debug
+    name: ghcr.io/osscontainertools/kaniko:debug
     entrypoint: [""]
   variables:
     REGISTRY_TAG: qa
