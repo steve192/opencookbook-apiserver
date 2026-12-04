@@ -23,7 +23,7 @@
         <!-- JaCoCo Properties -->
         <jacoco.version>0.8.16</jacoco.version>
         <sonar.language>java</sonar.language>
-        <velocity.version>2.4.1</velocity.version>
+        <velocity.version>2.5</velocity.version>
         <lucene.version>10.6.0</lucene.version>
         <bucket4j.version>8.23.0</bucket4j.version>
 
