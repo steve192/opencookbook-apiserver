@@ -8,7 +8,7 @@ inputs:
     description: Newline separated image tags to build.
     required: true
   push:
-    description: Whether to push the image, or only build it to prove that it builds.
+    description: Whether to push the image, or only build it into the local Docker to test it.
     required: false
     default: "true"
   token:
@@ -37,6 +37,7 @@ runs:
       with:
         context: .
         push: ${{ inputs.push == 'true' }}
+        load: ${{ inputs.push != 'true' }}
         tags: ${{ inputs.tags }}
         cache-from: type=gha,scope=app
         cache-to: type=gha,scope=app,mode=max

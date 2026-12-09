@@ -29,7 +29,9 @@ A refusal is `429 RATE_LIMITED` with `Retry-After`.
 
 **Who counts as one caller.** A signed-in user by their account, anybody else by their address: an IPv4 address, or
 an IPv6 /64, as one subscriber usually holds a whole /64 (`ClientAddress`). The address comes from `X-Forwarded-For`,
-which the reverse proxy overwrites with the real one; the backend is not published.
+which the CookPal proxy overwrites with the real one (it counts `PROXY_HOPS` reverse proxies in front of it). Tomcat
+believes that header only from a private address, so a published backend ignores it from callers on the internet, and
+it never reads `Forwarded` (`ClientAddressIntegrationTest`).
 
 **How a budget fills.** `RequestBudget` keeps a token bucket per key (Bucket4j) in a bounded cache (Caffeine): it
 holds a period's permits and refills them evenly, so a caller who used them all gets the next one after the period
