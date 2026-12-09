@@ -3,7 +3,10 @@ package com.sterul.opencookbookapiserver.entities.shopping;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+import java.util.regex.Pattern;
 
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -41,6 +44,16 @@ public class ShoppingItem extends AuditableEntity {
 
     /** Undone within this long, a change was a slip and leaves no trace in the list's history. */
     private static final Duration SLIP = Duration.ofMinutes(2);
+
+    private static final Pattern SPEC_PARTS = Pattern.compile(Pattern.quote(SPEC_SEPARATOR));
+
+    /** What an item still is for once a meal is taken back. */
+    public record Remainder(String spec, List<ItemSource> sources) {
+
+        public boolean isNothingLeft() {
+            return spec == null && sources.isEmpty();
+        }
+    }
 
     @Id
     @EqualsAndHashCode.Include
@@ -111,13 +124,52 @@ public class ShoppingItem extends AuditableEntity {
 
     /** Adding a recently bought name puts it back with only what is asked for now. */
     public void reactivate(String newSpec, List<ItemSource> newSources, Instant at) {
-        activate(newSpec, newSources, at);
+        unbuy();
+        spec = blankToNull(newSpec);
+        addedAt = at;
+        sources.clear();
+        sources.addAll(newSources);
         listedAt = at;
     }
 
-    /** Brought back right after the tick: it has been on the list all along. */
-    public void takeBack(String newSpec, List<ItemSource> newSources, Instant at) {
-        activate(newSpec, newSources, at);
+    /** Brought back right after the tick: it has been on the list all along, so what is asked now comes on top. */
+    public void takeBack(String moreSpec, List<ItemSource> moreSources, Instant at) {
+        unbuy();
+        addMore(moreSpec, moreSources, at);
+    }
+
+    private void unbuy() {
+        status = ItemStatus.ACTIVE;
+        boughtAt = null;
+    }
+
+    /**
+     * What is left once a meal's sources and their parts of the spec are taken back. Empty when the item is not
+     * for that meal, or when one of its parts is no longer in the spec: summed with another meal's in one import,
+     * or edited by hand.
+     */
+    public Optional<Remainder> without(String mealId) {
+        var taken = sources.stream().filter(source -> mealId.equals(source.getMealId())).toList();
+        if (taken.isEmpty()) {
+            return Optional.empty();
+        }
+        var parts = new ArrayList<>(specParts(spec));
+        for (var source : taken) {
+            var part = specParts(source.getSpec());
+            var at = Collections.indexOfSubList(parts, part);
+            if (at < 0) {
+                return Optional.empty();
+            }
+            parts.subList(at, at + part.size()).clear();
+        }
+        return Optional.of(new Remainder(parts.isEmpty() ? null : String.join(SPEC_SEPARATOR, parts),
+                sources.stream().filter(source -> !mealId.equals(source.getMealId())).toList()));
+    }
+
+    public void keep(Remainder rest) {
+        spec = rest.spec();
+        sources.clear();
+        sources.addAll(rest.sources());
     }
 
     public boolean wasJustListed(Instant at) {
@@ -158,13 +210,9 @@ public class ShoppingItem extends AuditableEntity {
         deleted = true;
     }
 
-    private void activate(String newSpec, List<ItemSource> newSources, Instant at) {
-        status = ItemStatus.ACTIVE;
-        boughtAt = null;
-        spec = blankToNull(newSpec);
-        sources.clear();
-        sources.addAll(newSources);
-        addedAt = at;
+    private static List<String> specParts(String spec) {
+        return isBlank(spec) ? List.of()
+                : SPEC_PARTS.splitAsStream(spec).map(String::strip).filter(part -> !part.isEmpty()).toList();
     }
 
     /** An offline device may date a change before {@code from}; that is no slip. */

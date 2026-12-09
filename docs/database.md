@@ -377,6 +377,18 @@ list and name; cascades with its list.
 The catalogue foods a shopping list offers to tap, and the word each shows per language (often not the
 food's display name: "Reis" rather than "Reis poliert"). Filled by the dataset import, cascades with the food.
 
+## Meals taken back from shopping lists (`V45`)
+
+Removing a meal from the weekplan can take back what was put on a shopping list for it, so each source
+says which meal it is and what that meal asked for. A meal keeps its `weekplan_day_recipe.id` while its
+day is edited. Both columns are on `shopping_item_source` and on `shopping_list_event_source`; sources
+written before `V45` have neither and are never taken back.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `meal_id` | varchar(36) | The `weekplan_day_recipe` the item was imported for; no foreign key, since the meal may be gone. Null for a recipe imported from the recipe screen |
+| `spec` | varchar(255) | That meal's part of the item's spec, one or more consecutive " + " parts; null when the meal asked for no amount |
+
 ## Kitchen tool facts (`V41`)
 
 `V41` adds `catalogue_food.water_g_per_100g`, the water content both sources state, and two feature facts

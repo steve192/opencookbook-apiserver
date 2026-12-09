@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.util.List;
 
@@ -87,11 +88,16 @@ class WeekplanApiIntegrationTest extends IntegrationTestBase {
     }
 
     private String leftoverOf(String cookedOn) {
-        return "{ \"type\": \"NORMAL_RECIPE\", \"id\": %d, \"leftoverOf\": \"%s\" }".formatted(recipeId, cookedOn);
+        return "{ \"type\": \"NORMAL_RECIPE\", \"recipeId\": %d, \"leftoverOf\": \"%s\" }".formatted(recipeId, cookedOn);
     }
 
     private String normalRecipe(Long id) {
-        return "{ \"type\": \"NORMAL_RECIPE\", \"id\": %d }".formatted(id);
+        return "{ \"type\": \"NORMAL_RECIPE\", \"recipeId\": %d }".formatted(id);
+    }
+
+    /** A planned recipe as the app sends it back: with the id the server gave the meal. */
+    private String normalRecipe(String mealId, Long recipeId) {
+        return "{ \"type\": \"NORMAL_RECIPE\", \"id\": \"%s\", \"recipeId\": %d }".formatted(mealId, recipeId);
     }
 
     private String simpleRecipe(String title) {
@@ -114,7 +120,7 @@ class WeekplanApiIntegrationTest extends IntegrationTestBase {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         { "recipes": [
-                            { "type": "NORMAL_RECIPE", "id": %d },
+                            { "type": "NORMAL_RECIPE", "recipeId": %d },
                             { "type": "SIMPLE_RECIPE", "id": "", "title": "Leftovers" }
                         ] }
                         """.formatted(recipeId)))
@@ -215,6 +221,48 @@ class WeekplanApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$[?(@.day=='2026-04-06')].recipes[3].title").value("Weekplan recipe"));
     }
 
+    /** Shopping items are linked to the meal they were bought for, so a meal keeps its id while its day changes. */
+    @Test
+    @WithMockUser(username = USER)
+    void aMealKeepsItsIdWhileItsDayChanges() throws Exception {
+        var stored = putDay("2026-07-06", String.join(",", normalRecipe(recipeId), simpleRecipe("Soup")));
+        var lasagne = storedIdOf(stored, 0);
+        var soup = storedIdOf(stored, 1);
+
+        var changed = putDay("2026-07-06", String.join(",",
+                simpleRecipe(soup, "Soup"), normalRecipe(lasagne, recipeId), normalRecipe(secondRecipeId)));
+
+        assertEquals(soup, storedIdOf(changed, 0));
+        assertEquals(lasagne, storedIdOf(changed, 1));
+        assertEquals(recipeId, ((Number) JsonPath.read(changed, "$.recipes[1].recipeId")).longValue());
+        assertNotEquals(lasagne, storedIdOf(changed, 2));
+        assertNotEquals(soup, storedIdOf(changed, 2));
+    }
+
+    @Test
+    @WithMockUser(username = USER)
+    void anIdTheDayDoesNotHoldGivesANewMeal() throws Exception {
+        var elsewhere = storedIdOf(putDay("2026-07-13", simpleRecipe("Elsewhere")), 0);
+
+        var day = putDay("2026-07-14", simpleRecipe(elsewhere, "Mine"));
+
+        assertNotEquals(elsewhere, storedIdOf(day, 0));
+        mockMvc.perform(get("/api/v1/weekplan/2026-07-13/to/2026-07-13"))
+                .andExpect(jsonPath("$[0].recipes[0].id").value(elsewhere))
+                .andExpect(jsonPath("$[0].recipes[0].title").value("Elsewhere"));
+    }
+
+    @Test
+    @WithMockUser(username = USER)
+    void anIdSentTwiceKeepsOnlyOneMeal() throws Exception {
+        var soup = storedIdOf(putDay("2026-07-20", simpleRecipe("Soup")), 0);
+
+        var day = putDay("2026-07-20", String.join(",", simpleRecipe(soup, "Soup"), simpleRecipe(soup, "Soup")));
+
+        assertEquals(soup, storedIdOf(day, 0));
+        assertNotEquals(soup, storedIdOf(day, 1));
+    }
+
     /**
      * The order coming back from the api can be right by accident: a small, freshly written
      * table tends to be returned in insertion order even without an ORDER BY. This asserts
@@ -241,7 +289,7 @@ class WeekplanApiIntegrationTest extends IntegrationTestBase {
     @Test
     @WithMockUser(username = USER)
     void plannedServingsAndLeftoversAreKept() throws Exception {
-        var cooked = putDay("2026-06-01", "{ \"type\": \"NORMAL_RECIPE\", \"id\": %d, \"servings\": 6 }"
+        var cooked = putDay("2026-06-01", "{ \"type\": \"NORMAL_RECIPE\", \"recipeId\": %d, \"servings\": 6 }"
                 .formatted(recipeId));
         var leftover = putDay("2026-06-02", leftoverOf("2026-06-01"));
 
@@ -260,8 +308,14 @@ class WeekplanApiIntegrationTest extends IntegrationTestBase {
     @Test
     @WithMockUser(username = USER)
     void aMealIsCookedForAtLeastOneServing() throws Exception {
-        expectRejected("2026-06-08", "{ \"type\": \"NORMAL_RECIPE\", \"id\": %d, \"servings\": 0 }"
+        expectRejected("2026-06-08", "{ \"type\": \"NORMAL_RECIPE\", \"recipeId\": %d, \"servings\": 0 }"
                 .formatted(recipeId));
+    }
+
+    @Test
+    @WithMockUser(username = USER)
+    void aRecipeMealNamesItsRecipe() throws Exception {
+        expectRejected("2026-06-08", "{ \"type\": \"NORMAL_RECIPE\", \"servings\": 2 }");
     }
 
     @Test
@@ -274,7 +328,7 @@ class WeekplanApiIntegrationTest extends IntegrationTestBase {
     @WithMockUser(username = USER)
     void leftoversAreNotCookedForServings() throws Exception {
         expectRejected("2026-06-10", """
-                { "type": "NORMAL_RECIPE", "id": %d, "servings": 2, "leftoverOf": "2026-06-09" }"""
+                { "type": "NORMAL_RECIPE", "recipeId": %d, "servings": 2, "leftoverOf": "2026-06-09" }"""
                 .formatted(recipeId));
     }
 

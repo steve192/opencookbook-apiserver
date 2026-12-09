@@ -76,8 +76,8 @@ class ShoppingImportPreviewIntegrationTest extends IntegrationTestBase {
                 .andReturn().getResponse().getContentAsString();
         recipeId = ((Number) JsonPath.read(body, "$.id")).longValue();
         mockMvc.perform(put("/api/v1/weekplan/" + MONDAY).with(user(COOK)).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"id\":" + recipeId + "},"
-                                + "{\"type\":\"NORMAL_RECIPE\",\"id\":" + recipeId + "},"
+                        .content("{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + recipeId + "},"
+                                + "{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + recipeId + "},"
                                 + "{\"type\":\"SIMPLE_RECIPE\",\"title\":\"Pizzaabend\"}]}"))
                 .andExpect(status().isOk());
     }
@@ -92,14 +92,14 @@ class ShoppingImportPreviewIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aPlannedMealIsShoppedForItsServings() throws Exception {
-        plan(TUESDAY, "{\"type\":\"NORMAL_RECIPE\",\"id\":" + recipeId + ",\"servings\":6}");
+        plan(TUESDAY, "{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + recipeId + ",\"servings\":6}");
 
         week().andExpect(jsonPath("$.meals[3].defaultServings").value(6));
     }
 
     @Test
     void leftoversNeverNeedAnything() throws Exception {
-        plan(TUESDAY, "{\"type\":\"NORMAL_RECIPE\",\"id\":" + recipeId + ",\"leftoverOf\":\"2026-10-03\"}");
+        plan(TUESDAY, "{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + recipeId + ",\"leftoverOf\":\"2026-10-03\"}");
 
         week().andExpect(jsonPath("$.meals[3].leftoverOf").value("2026-10-03"))
                 .andExpect(jsonPath("$.meals[3].defaultServings").value(0))

@@ -49,7 +49,7 @@ public class ImportPreviewService {
 
     public PreviewMeal forRecipe(Long recipeId, CookpalUser viewer) {
         var recipe = recipeService.getRecipeFor(recipeId, viewer);
-        return PreviewMeal.cooked(String.valueOf(recipe.getId()), null, recipe, recipe.writtenServings(),
+        return PreviewMeal.cooked(null, null, recipe, recipe.writtenServings(),
                 previewLines.of(recipe, viewer, stapleService.stapleKeysOf(viewer)));
     }
 
