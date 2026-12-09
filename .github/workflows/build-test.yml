@@ -1,8 +1,8 @@
 name: Build & Test
 
 # Reusable validation suite: the Maven build (which also bundles the admin panel) with its
-# tests, followed by a no-push Docker build. Called by ci.yml for pushes and pull requests,
-# so the validation logic lives in one place.
+# tests, followed by a no-push Docker build that is smoke tested against postgres. Called by
+# ci.yml for pushes and pull requests, so the validation logic lives in one place.
 
 on:
   workflow_call:
@@ -36,3 +36,6 @@ jobs:
         with:
           push: "false"
           tags: opencookbook-apiserver-ci:${{ github.sha }}
+
+      - name: Smoke test Docker image
+        run: bash scripts/smoke-test-image.sh opencookbook-apiserver-ci:${{ github.sha }}

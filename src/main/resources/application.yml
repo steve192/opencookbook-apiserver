@@ -60,9 +60,12 @@ opencookbook:
       jobsPerUserPerDay: 20
       maxPages: 6
 server:
-    # Safe only because our reverse proxy overwrites X-Forwarded-For rather than appending to
-    # it; appending lets a caller pick the address their rate limit is counted against.
-  forward-headers-strategy: framework
+  request:
+    header:
+      forwarded:
+        # Tomcat reads X-Forwarded-For and -Proto only from a private address, the CookPal proxy that sets them,
+        # and never reads Forwarded: a caller cannot pick the address their rate limit counts.
+        strategy: web-server
   error:
     # Disable trace in rest api
     include-stacktrace: never
