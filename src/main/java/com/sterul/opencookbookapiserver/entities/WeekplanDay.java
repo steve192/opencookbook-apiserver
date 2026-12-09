@@ -1,7 +1,10 @@
 package com.sterul.opencookbookapiserver.entities;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -50,4 +53,22 @@ public class WeekplanDay extends AuditableEntity implements ScopedEntity {
     @JoinColumn(name = "weekplan_day_id")
     @OrderColumn(name = "recipe_order")
     private List<WeekplanDayRecipe> recipes;
+
+    /**
+     * The day's meals become the planned ones, in order. A planned meal whose requested id is one of the day's
+     * meals takes that meal over, so it keeps its id and the shopping items linked to it. Any other id gets a new
+     * meal, so no client chooses an id.
+     *
+     * @param requestedIds the id sent for each planned meal, at the same index; null for a meal planned now
+     */
+    public void replaceMeals(List<WeekplanDayRecipe> planned, List<String> requestedIds) {
+        var stored = recipes.stream().collect(Collectors.toMap(WeekplanDayRecipe::getId, Function.identity()));
+        var meals = new ArrayList<WeekplanDayRecipe>();
+        for (var index = 0; index < planned.size(); index++) {
+            var kept = stored.remove(requestedIds.get(index));
+            meals.add(kept == null ? planned.get(index) : kept.takeOver(planned.get(index)));
+        }
+        recipes.clear();
+        recipes.addAll(meals);
+    }
 }

@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -177,13 +178,26 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
     void whatWasBoughtComesBackWhenAddedAgain() throws Exception {
         var list = ownList(ANNA);
         var eggs = UUID.randomUUID().toString();
-        ops(ANNA, list, 0, add(eggs, "Eier", "6"), op("BUY", eggs))
+        var earlier = Instant.now().minus(Duration.ofMinutes(10));
+        ops(ANNA, list, 0, new Op(UUID.randomUUID().toString(), "ADD", eggs, "Eier", "6", null, null, null, earlier),
+                new Op(UUID.randomUUID().toString(), "BUY", eggs, null, null, null, null, null, earlier))
                 .andExpect(jsonPath("$.items[0].status").value("BOUGHT"));
 
         ops(ANNA, list, 0, add("Eier", "10"))
                 .andExpect(jsonPath("$.items[0].id").value(eggs))
                 .andExpect(jsonPath("$.items[0].status").value("ACTIVE"))
                 .andExpect(jsonPath("$.items[0].spec").value("10"));
+    }
+
+    @Test
+    void whatWasJustBoughtAndAddedAgainKeepsWhatItWasFor() throws Exception {
+        var list = ownList(ANNA);
+        var eggs = UUID.randomUUID().toString();
+        ops(ANNA, list, 0, add(eggs, "Eier", "6"), op("BUY", eggs));
+
+        ops(ANNA, list, 0, add("Eier", "10"))
+                .andExpect(jsonPath("$.items[0].status").value("ACTIVE"))
+                .andExpect(jsonPath("$.items[0].spec").value("6 + 10"));
     }
 
     @Test
@@ -211,8 +225,8 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
         var list = ownList(ANNA);
         var item = UUID.randomUUID().toString();
         ops(ANNA, list, 0, add(item, "Weizenmehl", null),
-                new Op(UUID.randomUUID().toString(), "UPDATE", item, null, null, "DRUGSTORE", null),
-                new Op(UUID.randomUUID().toString(), "UPDATE", item, "Dinkelmehl", null, null, null))
+                new Op(UUID.randomUUID().toString(), "UPDATE", item, null, null, "DRUGSTORE", null, null),
+                new Op(UUID.randomUUID().toString(), "UPDATE", item, "Dinkelmehl", null, null, null, null))
                 .andExpect(jsonPath("$.items[0].name").value("Dinkelmehl"))
                 .andExpect(jsonPath("$.items[0].aisle").value("DRUGSTORE"))
                 .andExpect(jsonPath("$.items[0].aisleManual").value(true));
@@ -236,7 +250,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
         ops(ANNA, list, 0, add("Milch", "1 l"));
 
         ops(ANNA, list, 0, new Op(UUID.randomUUID().toString(), "ADD", UUID.randomUUID().toString(), "Milch", "1 l",
-                null, true))
+                null, true, null))
                 .andExpect(jsonPath("$.items", hasSize(1)))
                 .andExpect(jsonPath("$.items[0].spec").value("1 l + 1 l"))
                 .andExpect(jsonPath("$.items[0].prioritized").value(true));
@@ -295,14 +309,91 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.unitWords", hasItems("kg", "netz", "dosen", "cans")));
     }
 
+    @Test
+    void removingAMealTakesBackOnlyWhatItAskedFor() throws Exception {
+        var list = ownList(ANNA);
+        var lasagne = UUID.randomUUID().toString();
+        var pizza = UUID.randomUUID().toString();
+        importLines(list, line("Hackfleisch", "500 g", source("Lasagne", lasagne, "500 g")),
+                line("Mehl", "200 g", source("Lasagne", lasagne, "200 g")),
+                line("Tomaten", "700 g", source("Lasagne", lasagne, "300 g"), source("Pizza", pizza, "400 g")),
+                line("Parmesan", "100 g", source("Lasagne", lasagne, "100 g")));
+        importLines(list, line("Mehl", "500 g", source("Pizza", pizza, "500 g")));
+        var listed = changes(ANNA, list, 0).andReturn().getResponse().getContentAsString();
+        var parmesan = idOf(listed, "Parmesan");
+
+        ops(ANNA, list, 0, op("BUY", parmesan), removeMeal(idOf(listed, "Hackfleisch"), lasagne),
+                removeMeal(idOf(listed, "Mehl"), lasagne), removeMeal(idOf(listed, "Tomaten"), lasagne),
+                removeMeal(parmesan, lasagne));
+
+        changes(ANNA, list, 0)
+                .andExpect(jsonPath("$.items[*].name", containsInAnyOrder("Mehl", "Tomaten", "Parmesan")))
+                .andExpect(jsonPath("$.items[?(@.name == 'Mehl')].spec").value("500 g"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Mehl')].sources[*].mealId").value(pizza))
+                .andExpect(jsonPath("$.items[?(@.name == 'Tomaten')].spec").value("700 g"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Tomaten')].sources.length()").value(2))
+                .andExpect(jsonPath("$.items[?(@.name == 'Parmesan')].status").value("BOUGHT"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Parmesan')].sources[*].mealId").value(lasagne));
+    }
+
+    @Test
+    void aTickUndoneAtOnceKeepsItsAmountAndMeal() throws Exception {
+        var list = ownList(ANNA);
+        var lasagne = UUID.randomUUID().toString();
+        importLines(list, line("Milch", "500 ml", source("Lasagne", lasagne, "500 ml")));
+        var milch = idOf(changes(ANNA, list, 0).andReturn().getResponse().getContentAsString(), "Milch");
+
+        ops(ANNA, list, 0, op("BUY", milch),
+                new Op(UUID.randomUUID().toString(), "RESTORE", milch, null, "500 ml", null, null, null));
+
+        changes(ANNA, list, 0)
+                .andExpect(jsonPath("$.items[0].status").value("ACTIVE"))
+                .andExpect(jsonPath("$.items[0].spec").value("500 ml"))
+                .andExpect(jsonPath("$.items[0].sources[*].mealId").value(lasagne));
+    }
+
+    @Test
+    void aMealRemovalNamesItsMeal() throws Exception {
+        var body = "{\"ops\":[" + op("REMOVE_MEAL", UUID.randomUUID().toString()).json() + "]}";
+        mockMvc.perform(post("/api/v1/shopping/lists/" + ownList(ANNA) + "/ops").param("since", "0").with(user(ANNA))
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isBadRequest());
+    }
+
+    private static String source(String title, String mealId, String spec) {
+        return "{\"title\":\"%s\",\"planDate\":\"2026-12-01\",\"mealId\":\"%s\",\"spec\":\"%s\"}"
+                .formatted(title, mealId, spec);
+    }
+
+    private static String line(String name, String spec, String... sources) {
+        return "{\"name\":\"%s\",\"spec\":\"%s\",\"sources\":[%s]}".formatted(name, spec, String.join(",", sources));
+    }
+
+    private void importLines(long list, String... lines) throws Exception {
+        mockMvc.perform(post("/api/v1/shopping/lists/" + list + "/import").with(user(ANNA))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"lines\":[" + String.join(",", lines) + "],\"shown\":[]}"))
+                .andExpect(status().isOk());
+    }
+
+    private static String idOf(String changes, String name) {
+        List<String> ids = JsonPath.read(changes, "$.items[?(@.name == '" + name + "')].id");
+        return ids.get(0);
+    }
+
     private record Op(String opId, String type, String itemId, String name, String spec, String aisle,
-            Boolean prioritized) {
+            Boolean prioritized, String mealId, Instant at) {
+
+        Op(String opId, String type, String itemId, String name, String spec, String aisle, Boolean prioritized,
+                String mealId) {
+            this(opId, type, itemId, name, spec, aisle, prioritized, mealId, Instant.now());
+        }
 
         String json() {
-            return "{\"opId\":\"%s\",\"type\":\"%s\",\"itemId\":\"%s\",\"at\":\"%s\"%s%s%s%s}".formatted(opId, type, itemId,
-                    Instant.now(),
+            return "{\"opId\":\"%s\",\"type\":\"%s\",\"itemId\":\"%s\",\"at\":\"%s\"%s%s%s%s%s}".formatted(opId, type,
+                    itemId, at,
                     field("name", name), field("spec", spec), field("aisle", aisle),
-                    prioritized == null ? "" : ",\"prioritized\":" + prioritized);
+                    prioritized == null ? "" : ",\"prioritized\":" + prioritized, field("mealId", mealId));
         }
 
         private static String field(String key, String value) {
@@ -315,15 +406,19 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
     }
 
     private static Op add(String itemId, String name, String spec) {
-        return new Op(UUID.randomUUID().toString(), "ADD", itemId, name, spec, null, null);
+        return new Op(UUID.randomUUID().toString(), "ADD", itemId, name, spec, null, null, null);
     }
 
     private static Op prioritize(String itemId, boolean prioritized) {
-        return new Op(UUID.randomUUID().toString(), "UPDATE", itemId, null, null, null, prioritized);
+        return new Op(UUID.randomUUID().toString(), "UPDATE", itemId, null, null, null, prioritized, null);
     }
 
     private static Op op(String type, String itemId) {
-        return new Op(UUID.randomUUID().toString(), type, itemId, null, null, null, null);
+        return new Op(UUID.randomUUID().toString(), type, itemId, null, null, null, null, null);
+    }
+
+    private static Op removeMeal(String itemId, String mealId) {
+        return new Op(UUID.randomUUID().toString(), "REMOVE_MEAL", itemId, null, null, null, null, mealId);
     }
 
     private ResultActions ops(String who, long list, long since, Op... ops) throws Exception {

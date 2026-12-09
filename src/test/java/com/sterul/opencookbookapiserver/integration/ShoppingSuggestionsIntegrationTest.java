@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -33,6 +34,7 @@ import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.Aisle;
 import com.sterul.opencookbookapiserver.entities.shopping.ItemChange;
+import com.sterul.opencookbookapiserver.entities.shopping.ItemSource;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingItem;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingList;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingListEvent;
@@ -175,6 +177,21 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
                 .sorted().toList();
         assertEquals(List.of("AISLE_CHANGED Gouda null null", "PRIORITIZED Gouda null null",
                 "RENAMED Gouda null Käse", "SPEC_CHANGED Gouda 200 g null", "UNPRIORITIZED Gouda null null"), edits);
+    }
+
+    @Test
+    void takingAMealBackIsRecordedAsARemovalOrAChangedAmount() {
+        var lasagne = UUID.randomUUID().toString();
+        add("Milch", "500 ml", new ItemSource("Lasagne", LocalDate.of(2026, 9, 7), lasagne, "500 ml"));
+        add("Sahne", "200 ml", new ItemSource("Lasagne", LocalDate.of(2026, 9, 7), lasagne, "200 ml"));
+        add("Sahne", "1 l");
+        clock.advanceBy(A_WHILE);
+        apply(new ShoppingOp.RemoveMeal(opId(), item("Milch").getId(), clock.instant(), lasagne));
+        apply(new ShoppingOp.RemoveMeal(opId(), item("Sahne").getId(), clock.instant(), lasagne));
+
+        assertEquals(List.of("ADDED Milch " + START, "ADDED Sahne " + START, "ADDED Sahne " + START,
+                "REMOVED Milch " + START.plus(A_WHILE), "SPEC_CHANGED Sahne " + START.plus(A_WHILE)), events());
+        assertEquals("1 l", item("Sahne").getSpec());
     }
 
     @Test
@@ -368,8 +385,12 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
     }
 
     private void add(String name) {
-        apply(new ShoppingOp.Add(opId(), UUID.randomUUID().toString(), clock.instant(), name, null, Aisle.DAIRY_EGGS,
-                null, List.of(), false));
+        add(name, null);
+    }
+
+    private void add(String name, String spec, ItemSource... sources) {
+        apply(new ShoppingOp.Add(opId(), UUID.randomUUID().toString(), clock.instant(), name, spec, Aisle.DAIRY_EGGS,
+                null, List.of(sources), false));
     }
 
     private void apply(ShoppingOp op) {

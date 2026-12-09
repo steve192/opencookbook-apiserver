@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,6 +29,10 @@ public class WeekplanDayPut {
     public abstract static class Recipe {
         private final RecipeType type;
 
+        /** The meal's id as the day has it; null for a meal planned now. */
+        @Size(max = 36)
+        private String id;
+
         protected Recipe(RecipeType type) {
             this.type = type;
         }
@@ -41,7 +47,6 @@ public class WeekplanDayPut {
     @Getter
     public static class SimpleRecipe extends Recipe {
 
-        private String id;
         private String title;
 
         SimpleRecipe() {
@@ -53,7 +58,8 @@ public class WeekplanDayPut {
     @Getter
     public static class NormalRecipe extends Recipe {
 
-        private Long id;
+        @NotNull
+        private Long recipeId;
         @Positive
         @Max(100)
         private Integer servings;
@@ -64,5 +70,3 @@ public class WeekplanDayPut {
         }
     }
 }
-
-

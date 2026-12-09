@@ -44,4 +44,8 @@ public sealed interface ShoppingOp {
 
     record Delete(String opId, String itemId, Instant at) implements ShoppingOp {
     }
+
+    /** The meal is off the plan: what it asked for goes, what else the item is for stays. */
+    record RemoveMeal(String opId, String itemId, Instant at, String mealId) implements ShoppingOp {
+    }
 }

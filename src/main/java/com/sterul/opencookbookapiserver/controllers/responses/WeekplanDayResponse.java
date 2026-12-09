@@ -26,6 +26,8 @@ public class WeekplanDayResponse {
     public abstract static class MinimalRecipe {
         private final RecipeType type;
 
+        /** The meal's id, kept across edits of the day. */
+        private String id;
         private String title;
         private String titleImageUuid;
 
@@ -43,8 +45,6 @@ public class WeekplanDayResponse {
     @Getter
     public static class SimpleRecipe extends MinimalRecipe {
 
-        private String id;
-
         public SimpleRecipe() {
             super(RecipeType.SIMPLE_RECIPE);
         }
@@ -54,7 +54,7 @@ public class WeekplanDayResponse {
     @Getter
     public static class NormalRecipe extends MinimalRecipe {
 
-        private Long id;
+        private Long recipeId;
         private Integer servings;
         private LocalDate leftoverOf;
 

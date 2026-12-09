@@ -63,6 +63,8 @@ class ItemEditor {
             case ShoppingOp.Restore restore -> itemOf(list, restore.itemId()).stream().filter(item -> !item.isActive())
                     .forEach(item -> restore(edit, item, restore.spec()));
             case ShoppingOp.Delete delete -> itemOf(list, delete.itemId()).forEach(item -> delete(edit, item));
+            case ShoppingOp.RemoveMeal remove -> itemOf(list, remove.itemId()).stream().filter(ShoppingItem::isActive)
+                    .forEach(item -> removeMeal(edit, item, remove.mealId()));
         }
     }
 
@@ -119,7 +121,8 @@ class ItemEditor {
     /** Recorded unless it takes back a slip of a tick. */
     private void restore(Edit edit, ShoppingItem item, String spec) {
         var takesBack = item.wasJustBought(edit.at());
-        stamp(edit.list(), item, () -> bringBack(edit, item, spec, List.of()));
+        // A slip still has its spec; the one sent is for an item bought again.
+        stamp(edit.list(), item, () -> bringBack(edit, item, takesBack ? null : spec, List.of()));
         if (!takesBack) {
             recordChange(edit, item, ItemChange.RESTORED);
         }
@@ -141,6 +144,18 @@ class ItemEditor {
         } else {
             stamp(edit.list(), item, item::delete);
         }
+    }
+
+    private void removeMeal(Edit edit, ShoppingItem item, String mealId) {
+        item.without(mealId).ifPresent(rest -> {
+            if (rest.isNothingLeft()) {
+                delete(edit, item);
+            } else {
+                var spec = item.getSpec();
+                stamp(edit.list(), item, () -> item.keep(rest));
+                recordSpecChange(edit, item, spec);
+            }
+        });
     }
 
     /** Off the list within a slip of going on it, nothing about it happened. */
@@ -176,9 +191,7 @@ class ItemEditor {
         if (!item.getName().equals(name)) {
             recordChange(edit, item, ItemChange.RENAMED, null, List.of(), name);
         }
-        if (!Objects.equals(item.getSpec(), spec)) {
-            recordChange(edit, item, ItemChange.SPEC_CHANGED, item.getSpec(), List.of(), null);
-        }
+        recordSpecChange(edit, item, spec);
         if (item.getAisle() != aisle) {
             recordChange(edit, item, ItemChange.AISLE_CHANGED);
         }
@@ -198,6 +211,12 @@ class ItemEditor {
         if (!item.isAisleManual()) {
             var placement = placeTyped(name, edit.actor());
             item.place(placement.aisle(), placement.icon());
+        }
+    }
+
+    private void recordSpecChange(Edit edit, ShoppingItem item, String specBefore) {
+        if (!Objects.equals(item.getSpec(), specBefore)) {
+            recordChange(edit, item, ItemChange.SPEC_CHANGED, item.getSpec(), List.of(), null);
         }
     }
 

@@ -6,7 +6,9 @@ import java.util.List;
 import com.sterul.opencookbookapiserver.entities.catalogue.Aisle;
 import com.sterul.opencookbookapiserver.services.shopping.sync.ShoppingOp;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -26,13 +28,20 @@ public record ShoppingOpRequest(
         Aisle aisle,
         @Pattern(regexp = ICON_PATTERN) String icon,
         @Size(max = 20) List<@Valid ItemSourceRequest> sources,
-        Boolean prioritized) {
+        Boolean prioritized,
+        @Pattern(regexp = UUID_PATTERN) String mealId) {
 
     static final String UUID_PATTERN = "[0-9a-fA-F-]{36}";
     static final String ICON_PATTERN = "[a-z0-9_-]{1,64}";
 
     public enum Type {
-        ADD, UPDATE, BUY, RESTORE, DELETE
+        ADD, UPDATE, BUY, RESTORE, DELETE, REMOVE_MEAL
+    }
+
+    @AssertTrue(message = "a meal removal names its meal")
+    @Schema(hidden = true)
+    public boolean isMealNamed() {
+        return type != Type.REMOVE_MEAL || mealId != null;
     }
 
     public ShoppingOp toOp() {
@@ -43,6 +52,7 @@ public record ShoppingOpRequest(
             case BUY -> new ShoppingOp.Buy(opId, itemId, at);
             case RESTORE -> new ShoppingOp.Restore(opId, itemId, at, spec);
             case DELETE -> new ShoppingOp.Delete(opId, itemId, at);
+            case REMOVE_MEAL -> new ShoppingOp.RemoveMeal(opId, itemId, at, mealId);
         };
     }
 }

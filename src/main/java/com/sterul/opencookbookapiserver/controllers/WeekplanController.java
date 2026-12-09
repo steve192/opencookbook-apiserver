@@ -97,7 +97,8 @@ public class WeekplanController extends BaseController {
                 response.getRecipes().add(simpleRecipe);
             } else {
                 var normalRecipe = new WeekplanDayResponse.NormalRecipe();
-                normalRecipe.setId(recipe.getRecipe().getId());
+                normalRecipe.setId(recipe.getId());
+                normalRecipe.setRecipeId(recipe.getRecipe().getId());
                 normalRecipe.setTitle(recipe.getRecipe().getTitle());
                 normalRecipe.setServings(recipe.getServings());
                 normalRecipe.setLeftoverOf(recipe.getLeftoverOf());
@@ -117,24 +118,20 @@ public class WeekplanController extends BaseController {
         // so every lookup below commits a transaction of its own and flushes the session that
         // open-session-in-view keeps around. Rebuilding the day's collection in place exposed
         // a half finished collection to that flush.
-        var meals = new ArrayList<WeekplanDayRecipe>();
-
-        // Always new entries: reusing the id the client sends hands JPA a detached entity.
-        for (var recipe : weekplanDayPut.getRecipes()) {
-            switch (recipe.getType()) {
-                case NORMAL_RECIPE -> meals.add(
-                        plannedMealOf((WeekplanDayPut.NormalRecipe) recipe, newWeekplanDay.getPlanDate(), scope));
-                case SIMPLE_RECIPE -> meals.add(
-                        WeekplanDayRecipe.simple(((WeekplanDayPut.SimpleRecipe) recipe).getTitle()));
-            }
-        }
-
-        newWeekplanDay.getRecipes().clear();
-        newWeekplanDay.getRecipes().addAll(meals);
+        var planned = weekplanDayPut.getRecipes().stream()
+                .map(meal -> plannedMealOf(meal, newWeekplanDay.getPlanDate(), scope)).toList();
+        newWeekplanDay.replaceMeals(planned,
+                weekplanDayPut.getRecipes().stream().map(WeekplanDayPut.Recipe::getId).toList());
     }
 
-    private WeekplanDayRecipe plannedMealOf(WeekplanDayPut.NormalRecipe meal, LocalDate day, PlanScope scope) {
-        var recipe = recipeService.getPlannableRecipe(meal.getId(), scope);
-        return weekplanService.plannedMeal(recipe, meal.getServings(), meal.getLeftoverOf(), day);
+    private WeekplanDayRecipe plannedMealOf(WeekplanDayPut.Recipe meal, LocalDate day, PlanScope scope) {
+        return switch (meal.getType()) {
+            case NORMAL_RECIPE -> {
+                var normal = (WeekplanDayPut.NormalRecipe) meal;
+                var recipe = recipeService.getPlannableRecipe(normal.getRecipeId(), scope);
+                yield weekplanService.plannedMeal(recipe, normal.getServings(), normal.getLeftoverOf(), day);
+            }
+            case SIMPLE_RECIPE -> WeekplanDayRecipe.simple(((WeekplanDayPut.SimpleRecipe) meal).getTitle());
+        };
     }
 }

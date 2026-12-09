@@ -14,7 +14,8 @@ public record ShoppingItemResponse(String id, String name, String spec, Aisle ai
         boolean prioritized, ItemStatus status, Instant boughtAt, Instant addedAt, String addedBy, List<Source> sources,
         boolean deleted, long version) {
 
-    public record Source(String title, LocalDate planDate) {
+    /** @param spec this meal's part of the item's spec */
+    public record Source(String title, LocalDate planDate, String mealId, String spec) {
     }
 
     public static ShoppingItemResponse of(ShoppingItem item) {
@@ -22,7 +23,8 @@ public record ShoppingItemResponse(String id, String name, String spec, Aisle ai
                 item.isAisleManual(), item.getIcon(), item.isPrioritized(), item.getStatus(), item.getBoughtAt(),
                 item.getAddedAt(),
                 item.getAddedBy() == null ? null : DisplayNames.of(item.getAddedBy()),
-                item.getSources().stream().map(source -> new Source(source.getTitle(), source.getPlanDate())).toList(),
+                item.getSources().stream().map(source -> new Source(source.getTitle(), source.getPlanDate(),
+                        source.getMealId(), source.getSpec())).toList(),
                 item.isDeleted(), item.getVersion());
     }
 }

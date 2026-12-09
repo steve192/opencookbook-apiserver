@@ -54,4 +54,14 @@ public class WeekplanDayRecipe {
         return builder().isSimpleRecipe(true).simpleRecipeText(text).build();
     }
 
+    /** Becomes what was planned in its place, keeping its id. */
+    WeekplanDayRecipe takeOver(WeekplanDayRecipe planned) {
+        recipe = planned.recipe;
+        isSimpleRecipe = planned.isSimpleRecipe;
+        simpleRecipeText = planned.simpleRecipeText;
+        servings = planned.servings;
+        leftoverOf = planned.leftoverOf;
+        return this;
+    }
+
 }

@@ -219,7 +219,7 @@ class HouseholdWeekplanApiIntegrationTest extends IntegrationTestBase {
     @Test
     void aRecipeTheHouseholdCannotReadCannotBePlannedIntoIt() throws Exception {
         var bertsRecipe = recipeOf(BERT, "Berts Suppe");
-        var meal = "{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"id\":" + bertsRecipe + "}]}";
+        var meal = "{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + bertsRecipe + "}]}";
 
         mockMvc.perform(put("/api/v1/weekplan/" + DAY)
                         .param("household", householdId)
@@ -334,7 +334,7 @@ class HouseholdWeekplanApiIntegrationTest extends IntegrationTestBase {
         mockMvc.perform(put("/api/v1/weekplan/" + DAY)
                         .with(asUser(emailAddress))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"id\":" + recipeId + "}]}"))
+                        .content("{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + recipeId + "}]}"))
                 .andExpect(status().isOk());
     }
 
@@ -417,7 +417,7 @@ class HouseholdWeekplanApiIntegrationTest extends IntegrationTestBase {
                         .param("household", householdId)
                         .with(asUser(BERT))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"id\":" + annasRecipeId + "}]}"))
+                        .content("{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + annasRecipeId + "}]}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.recipes[0].title").value("Annas Lasagne"));
     }

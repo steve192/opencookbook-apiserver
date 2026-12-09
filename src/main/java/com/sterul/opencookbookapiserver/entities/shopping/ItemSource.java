@@ -20,4 +20,11 @@ public class ItemSource {
 
     /** Null for a recipe imported from the recipe screen. */
     private LocalDate planDate;
+
+    /** The weekplan meal; null for a recipe imported from the recipe screen. */
+    @Column(length = 36)
+    private String mealId;
+
+    /** This meal's part of the item's spec; null when it asked for no amount. */
+    private String spec;
 }
