@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
+import com.sterul.opencookbookapiserver.services.insights.Count;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutritionCalculator;
@@ -31,9 +32,6 @@ public class CoverageReport {
     public CoverageReport(RecipeRepository recipeRepository, NutritionCalculator calculator) {
         this.recipeRepository = recipeRepository;
         this.calculator = calculator;
-    }
-
-    public record Count(String key, long count) {
     }
 
     /** @param warningCauses line statuses, or the flags of resolved lines; most common first */

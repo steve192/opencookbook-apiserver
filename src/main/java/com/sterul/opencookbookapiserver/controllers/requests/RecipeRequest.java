@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.entities.recipe.DishRole;
+import com.sterul.opencookbookapiserver.entities.recipe.IngredientEntry;
 import com.sterul.opencookbookapiserver.entities.recipe.MealType;
 
 import jakarta.validation.Valid;
@@ -49,4 +50,7 @@ public class RecipeRequest {
 
     @Builder.Default
     private List<@Valid RecipeGroupRequest> recipeGroups = new ArrayList<>();
+
+    /** How the editor's ingredients were typed; null where no editor saved the recipe. Only the audit log keeps it. */
+    private IngredientEntry ingredientEntry;
 }

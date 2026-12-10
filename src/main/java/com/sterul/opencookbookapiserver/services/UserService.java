@@ -22,6 +22,7 @@ import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.repositories.ActivationLinkRepository;
 import com.sterul.opencookbookapiserver.repositories.PasswordResetLinkRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.exceptions.InvalidActivationLinkException;
 import com.sterul.opencookbookapiserver.services.exceptions.PasswordResetLinkNotExistingException;
@@ -59,6 +60,7 @@ public class UserService {
     private final Administrators administrators;
     private final MailAllowance mailAllowance;
     private final ApplicationEventPublisher events;
+    private final AuditContext audit;
 
     public UserService(UserRepository userRepository, IngredientService ingredientService,
             PasswordEncoder passwordEncoder, RecipeService recipeService, RecipeGroupService recipeGroupService,
@@ -66,7 +68,9 @@ public class UserService {
             SignInService signInService, ActivationLinkRepository activationLinkRepository,
             PasswordResetLinkRepository passwordResetLinkRepository, EmailService emailService,
             MailAvailability mail, AccountLinkFactory accountLinks, MailLanguages mailLanguages,
-            Administrators administrators, MailAllowance mailAllowance, ApplicationEventPublisher events) {
+            Administrators administrators, MailAllowance mailAllowance, ApplicationEventPublisher events,
+            AuditContext audit) {
+        this.audit = audit;
         this.userRepository = userRepository;
         this.ingredientService = ingredientService;
         this.passwordEncoder = passwordEncoder;
@@ -112,7 +116,9 @@ public class UserService {
         createdUser.setActivated(activated);
         createdUser.setRoles(role);
         createdUser.setLanguage(mailLanguages.fromCurrentRequest().map(Locale::getLanguage).orElse(null));
-        return userRepository.save(createdUser);
+        var created = userRepository.save(createdUser);
+        audit.actorOnceCommitted(created);
+        return created;
     }
 
     /**

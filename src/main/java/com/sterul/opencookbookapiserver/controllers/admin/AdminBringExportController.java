@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminBringExportResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.BringExportService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -43,6 +45,7 @@ public class AdminBringExportController {
     }
 
     @Operation(summary = "Delete an export before it lapses on its own")
+    @Audited(AuditAction.ADMIN_BRING_EXPORT_DELETED)
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteExport(@PathVariable String id) {

@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.shopping.responses.StapleResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.shopping.StapleService;
 
@@ -38,6 +40,7 @@ public class ShoppingStapleController extends BaseController {
     }
 
     @Operation(summary = "Stop treating a line as a staple")
+    @Audited(AuditAction.SHOPPING_STAPLE_FORGOTTEN)
     @DeleteMapping("/{stapleId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void forget(@PathVariable Long stapleId) {

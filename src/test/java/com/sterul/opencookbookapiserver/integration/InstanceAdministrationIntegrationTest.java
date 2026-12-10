@@ -33,7 +33,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
+import com.sterul.opencookbookapiserver.entities.audit.AuditOutcome;
 import com.sterul.opencookbookapiserver.entities.instance.SignupMode;
+import com.sterul.opencookbookapiserver.repositories.AuditLogRepository;
 import com.sterul.opencookbookapiserver.repositories.InvitationRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
@@ -75,6 +78,8 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
     private UserRepository userRepository;
     @Autowired
     private InvitationRepository invitationRepository;
+    @Autowired
+    private AuditLogRepository auditLog;
     @Autowired
     private InstanceSettingsService settings;
 
@@ -169,6 +174,10 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.code").value("MAIL_DELIVERY_FAILED"))
                 .andExpect(jsonPath("$.message").value(containsString("Connection refused")));
+
+        assertTrue(auditLog.findAll().stream().anyMatch(entry -> entry.getAction() == AuditAction.ADMIN_TEST_MAIL_SENT
+                && entry.getOutcome() == AuditOutcome.FAILED && entry.getStatus() == 502
+                && "MAIL_DELIVERY_FAILED".equals(entry.getReason())), "the failure is not in the audit log");
     }
 
     @Test

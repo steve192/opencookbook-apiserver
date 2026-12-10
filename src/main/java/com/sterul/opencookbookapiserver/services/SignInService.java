@@ -15,6 +15,7 @@ import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.repositories.RefreshTokenRepository;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.retention.AccountActivityService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -41,9 +42,11 @@ public class SignInService {
     private final AccountActivityService activity;
     private final OpencookbookConfiguration configuration;
     private final Clock clock;
+    private final AuditContext audit;
 
     public SignInService(RefreshTokenRepository tokens, AccessTokenService accessTokens,
-            AccountActivityService activity, OpencookbookConfiguration configuration, Clock clock) {
+            AccountActivityService activity, OpencookbookConfiguration configuration, Clock clock, AuditContext audit) {
+        this.audit = audit;
         this.tokens = tokens;
         this.accessTokens = accessTokens;
         this.activity = activity;
@@ -75,8 +78,9 @@ public class SignInService {
 
     /** Signing out: the sign in the token belongs to ends. Unknown tokens are ignored. */
     public void end(String refreshToken) {
-        tokens.findByTokenHash(SecretTokens.hash(refreshToken))
-                .map(RefreshToken::getSessionId)
+        var token = tokens.findByTokenHash(SecretTokens.hash(refreshToken));
+        token.map(RefreshToken::getOwner).ifPresent(audit::actor);
+        token.map(RefreshToken::getSessionId)
                 .or(() -> sessionIdIn(refreshToken))
                 .ifPresent(tokens::deleteSession);
     }
@@ -131,7 +135,9 @@ public class SignInService {
         return issue(user, UUID.randomUUID().toString(), passwordAt);
     }
 
+    /** Every sign in and renewal ends here, before which the request has nobody signed in. */
     private IssuedTokens issue(CookpalUser owner, String sessionId, Instant passwordAt) {
+        audit.actor(owner);
         var refreshToken = sessionId + SESSION_ID_END + SecretTokens.generate();
         tokens.save(RefreshToken.builder()
                 .owner(owner)

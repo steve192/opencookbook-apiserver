@@ -1,7 +1,9 @@
 package com.sterul.opencookbookapiserver.controllers.admin.responses;
 
 import java.util.List;
+import java.util.Optional;
 
+import com.sterul.opencookbookapiserver.controllers.shopping.live.LiveListeners;
 import com.sterul.opencookbookapiserver.entities.instance.SignupMode;
 import com.sterul.opencookbookapiserver.services.google.GoogleClients;
 import com.sterul.opencookbookapiserver.services.instance.InstanceOverview;
@@ -17,7 +19,8 @@ public record AdminInstanceResponse(
         Legal legal,
         Limits limits,
         GoogleClients googleSignIn,
-        Retention retention) {
+        Retention retention,
+        LiveUpdates liveUpdates) {
 
     public record InstanceUrl(String configured, String effective) {
     }
@@ -54,7 +57,21 @@ public record AdminInstanceResponse(
     public record Retention(int inactiveAccountMonths) {
     }
 
-    public static AdminInstanceResponse of(InstanceOverview overview) {
+    /**
+     * Open shopping list connections at this moment; null counts when live updates are off.
+     *
+     * @param maxConnections what the server accepts at once, ordinary requests included; a proxy may stop earlier
+     */
+    public record LiveUpdates(boolean enabled, Long connections, Long people, Long lists, int maxConnections) {
+
+        public static LiveUpdates of(Optional<LiveListeners.Use> use, int maxConnections) {
+            return use
+                    .map(open -> new LiveUpdates(true, open.connections(), open.people(), open.lists(), maxConnections))
+                    .orElse(new LiveUpdates(false, null, null, null, maxConnections));
+        }
+    }
+
+    public static AdminInstanceResponse of(InstanceOverview overview, LiveUpdates liveUpdates) {
         var mail = overview.mail();
         var features = overview.features();
         return new AdminInstanceResponse(
@@ -72,6 +89,7 @@ public record AdminInstanceResponse(
                         .toList()),
                 new Limits(overview.limits().maxUploadMb(), overview.limits().maxImageMb()),
                 overview.googleSignIn(),
-                new Retention(overview.retention().inactiveAccountMonths()));
+                new Retention(overview.retention().inactiveAccountMonths()),
+                liveUpdates);
     }
 }

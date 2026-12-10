@@ -12,9 +12,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.admin.requests.AdminInvitationRequest;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminInvitationResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.AccountLinkFactory;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.invitations.InvitationService;
@@ -49,6 +51,7 @@ public class AdminInvitationController extends BaseController {
     @Operation(summary = "Create an invitation link",
             description = "Whoever opens it picks their own address and password. With sendTo the link is "
                     + "mailed there as well, which needs SMTP, MAIL_FROM and INSTANCE_URL to be configured.")
+    @Audited(AuditAction.ADMIN_INVITATION_CREATED)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AdminInvitationResponse createInvitation(@Valid @RequestBody AdminInvitationRequest request) {
@@ -57,6 +60,7 @@ public class AdminInvitationController extends BaseController {
     }
 
     @Operation(summary = "Revoke an invitation", description = "The link stops working immediately.")
+    @Audited(AuditAction.ADMIN_INVITATION_REVOKED)
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void revokeInvitation(@PathVariable String id) {

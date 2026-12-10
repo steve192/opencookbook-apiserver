@@ -27,4 +27,15 @@ public interface ShoppingRegularRepository extends JpaRepository<ShoppingRegular
     @Query("delete from ShoppingRegular regular where regular.muted = false "
             + "and (regular.lastBoughtAt is null or regular.lastBoughtAt < :before)")
     int deleteUnmutedBoughtBefore(@Param("before") Instant before);
+
+    long countByRhythmSecondsNotNull();
+
+    long countByMutedTrue();
+
+    @Query("select count(distinct regular.list) from ShoppingRegular regular where regular.rhythmSeconds is not null")
+    long countListsWithARhythm();
+
+    @Query("select regular from ShoppingRegular regular join fetch regular.list list left join fetch list.owner "
+            + "left join fetch list.household")
+    List<ShoppingRegular> findAllWithList();
 }

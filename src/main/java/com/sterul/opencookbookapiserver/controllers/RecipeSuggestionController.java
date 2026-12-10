@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeSuggestionRequest;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeSuggestionResponse;
 import com.sterul.opencookbookapiserver.controllers.support.RecipeResponses;
@@ -38,6 +39,7 @@ public class RecipeSuggestionController extends BaseController {
                     + "either qualify a recipe on their own (ANY_RANKED) or must all be in it (MUST_CONTAIN); "
                     + "for MUST_CONTAIN, recipes one ingredient short are returned separately as near misses. "
                     + "A POST because the request is structured, not because it changes anything.")
+    @NotAudited
     @PostMapping("")
     public RecipeSuggestionResponse suggest(@Valid @RequestBody RecipeSuggestionRequest request) {
         var result = suggestionService.suggest(request.toCriteria(), getLoggedInUser());

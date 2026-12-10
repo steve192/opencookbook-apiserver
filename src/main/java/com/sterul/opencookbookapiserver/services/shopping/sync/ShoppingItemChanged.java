@@ -15,7 +15,8 @@ import com.sterul.opencookbookapiserver.entities.shopping.ShoppingList;
  * @param spec         what was asked for when added, or the new amount
  * @param sources      the meals an addition was imported for
  * @param previousName before a rename
+ * @param fromSuggestion an addition taken from the list's suggestions
  */
 public record ShoppingItemChanged(ShoppingList list, ShoppingItem item, ItemChange kind, Instant at, CookpalUser actor,
-        String spec, List<ItemSource> sources, String previousName) {
+        String spec, List<ItemSource> sources, String previousName, boolean fromSuggestion) {
 }

@@ -1,47 +1,43 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import {Box, Button, Card, CardActions, CardContent, Checkbox, IconButton, Stack, Tooltip, Typography} from '@mui/material';
-import {useEffect, useState} from 'react';
 import {formatValue, importanceOf} from './fieldValues';
-import {FieldDefinition, RowAction, RowId} from './types';
-
-const PAGE_SIZE = 50;
+import {FieldDefinition, RowAction, RowId, Selection} from './types';
 
 // The collection on a phone: one card per entity, carrying the always-visible fields.
 export function CollectionCards<T>(props: {
   rows: T[],
+  /** How many more match than are shown; thousands of cards at once is what makes a phone feel broken. */
+  left: number,
+  onShowMore: () => void,
   fields: FieldDefinition<T>[],
   getRowId: (row: T) => RowId,
   rowActions: RowAction<T>[],
   onShowDetails: (row: T) => void,
-  selection: RowId[],
-  onSelectionChange: (selection: RowId[]) => void,
+  selection?: Selection,
 }) {
   const [headline, ...rest] = props.fields.filter((field) => importanceOf(field) === 'primary');
 
-  // Thousands of cards at once is what makes a phone feel broken.
-  const [shown, setShown] = useState(PAGE_SIZE);
-  useEffect(() => setShown(PAGE_SIZE), [props.rows]);
-
-  const toggle = (id: RowId) => props.onSelectionChange(
-      props.selection.includes(id) ?
-        props.selection.filter((selected) => selected !== id) :
-        [...props.selection, id],
+  const {selection} = props;
+  const toggle = (selected: Selection, id: RowId) => selected.onChange(
+      selected.ids.includes(id) ? selected.ids.filter((other) => other !== id) : [...selected.ids, id],
   );
 
   return (
     <Stack spacing={1.5} sx={{pb: 2}}>
-      {props.rows.slice(0, shown).map((row) => {
+      {props.rows.map((row) => {
         const id = props.getRowId(row);
         return (
           <Card key={String(id)} variant="outlined">
             <CardContent sx={{pb: 0}}>
               <Box sx={{display: 'flex', alignItems: 'flex-start', gap: 1}}>
-                <Checkbox
-                  sx={{mt: -1, ml: -1.5}}
-                  checked={props.selection.includes(id)}
-                  onChange={() => toggle(id)}
-                  slotProps={{input: {'aria-label': 'Select'}}}
-                />
+                {selection && (
+                  <Checkbox
+                    sx={{mt: -1, ml: -1.5}}
+                    checked={selection.ids.includes(id)}
+                    onChange={() => toggle(selection, id)}
+                    slotProps={{input: {'aria-label': 'Select'}}}
+                  />
+                )}
                 <Box sx={{minWidth: 0, flexGrow: 1}}>
                   <Typography variant="subtitle1" sx={{wordBreak: 'break-word'}}>
                     {headline && (headline.render ? headline.render(row) : formatValue(headline, row))}
@@ -86,11 +82,7 @@ export function CollectionCards<T>(props: {
           </Card>
         );
       })}
-      {props.rows.length > shown && (
-        <Button onClick={() => setShown(shown + PAGE_SIZE)}>
-          Show more ({props.rows.length - shown} left)
-        </Button>
-      )}
+      {props.left > 0 && <Button onClick={props.onShowMore}>Show more ({props.left} left)</Button>}
     </Stack>
   );
 }

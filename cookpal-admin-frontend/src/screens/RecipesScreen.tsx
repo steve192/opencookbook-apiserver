@@ -3,6 +3,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import {Chip} from '@mui/material';
 import {useMemo, useState} from 'react';
 import {Recipe, RecipeType, RecipesApi} from '../api';
+import {DIET_COLORS, DIET_LABELS} from '../components/diets';
 import {CollectionScreen} from '../components/collection/CollectionScreen';
 import {BulkAction, FieldDefinition, RowAction} from '../components/collection/types';
 import {EntityFormDialog} from '../components/form/EntityFormDialog';
@@ -20,17 +21,24 @@ interface RecipeForm {
   preparationSteps: string[];
 }
 
+const ENTRY_LABELS: Record<NonNullable<Recipe['ingredientEntry']>, string> = {TEXT: 'Text', FIELDS: 'Fields'};
+
+const enteredAs = (recipe: Recipe) => recipe.ingredientEntry ? ENTRY_LABELS[recipe.ingredientEntry] : 'Unknown';
+
 const fields: FieldDefinition<Recipe>[] = [
   {key: 'title', label: 'Title', width: 240},
-  {key: 'ownerEmailAddress', label: 'Owner', width: 220},
+  {key: 'ownerEmailAddress', label: 'Owner', width: 220, filter: 'options'},
   {
     key: 'recipeType',
     label: 'Kind',
     width: 130,
+    filter: 'options',
+    value: (recipe) => recipe.recipeType ? DIET_LABELS[recipe.recipeType] : null,
     render: (recipe) => recipe.recipeType ?
-      <Chip size="small" label={recipe.recipeType.toLowerCase()} /> :
+      <Chip size="small" color={DIET_COLORS[recipe.recipeType]} label={DIET_LABELS[recipe.recipeType]} /> :
       <span>-</span>,
   },
+  {key: 'ingredientEntry', label: 'Entered as', width: 120, value: enteredAs, filter: 'options'},
   {key: 'id', label: 'Id', kind: 'number', width: 80, importance: 'secondary'},
   {key: 'servings', label: 'Servings', kind: 'number', width: 100, importance: 'secondary'},
   {key: 'ingredientCount', label: 'Ingredients', kind: 'number', width: 110, importance: 'secondary'},
@@ -43,14 +51,14 @@ const fields: FieldDefinition<Recipe>[] = [
     importance: 'secondary',
     value: (recipe) => recipe.imageUuids.length,
   },
-  {key: 'createdOn', label: 'Created', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdOn', label: 'Created', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
   {key: 'preparationTime', label: 'Preparation (min)', kind: 'number', importance: 'reference'},
   {key: 'totalTime', label: 'Total (min)', kind: 'number', importance: 'reference'},
   {key: 'recipeSource', label: 'Source', importance: 'reference'},
   {key: 'recipeGroups', label: 'Groups', kind: 'list', importance: 'reference'},
   {key: 'ingredients', label: 'Needed ingredients', kind: 'list', importance: 'reference'},
   {key: 'preparationSteps', label: 'Preparation steps', kind: 'list', importance: 'reference'},
-  {key: 'lastChange', label: 'Last change', kind: 'datetime', importance: 'reference'},
+  {key: 'lastChange', label: 'Last change', kind: 'datetime', importance: 'reference', filter: 'recency'},
 ];
 
 const formFields: FormFieldDefinition<RecipeForm>[] = [
@@ -81,6 +89,13 @@ export const RecipesScreen = () => {
     {label: 'Recipes', value: recipes.data.length},
     {label: 'With images', value: recipes.data.filter((recipe) => recipe.imageUuids.length > 0).length},
     {label: 'Owners', value: new Set(recipes.data.map((recipe) => recipe.ownerUserId)).size},
+    {label: 'Ingredients as text', value: recipes.data.filter((recipe) => recipe.ingredientEntry === 'TEXT').length,
+      hint: 'As last saved in the editor'},
+    {label: 'Ingredients as fields',
+      value: recipes.data.filter((recipe) => recipe.ingredientEntry === 'FIELDS').length,
+      hint: 'As last saved in the editor'},
+    {label: 'Entry unknown', value: recipes.data.filter((recipe) => !recipe.ingredientEntry).length,
+      hint: 'Imported, or not saved since the audit log began'},
   ], [recipes.data]);
 
   // Memoised: the table rebuilds every column when these change identity.

@@ -12,11 +12,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.HtmlUtils;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.shopping.requests.ShownLineRequest;
 import com.sterul.opencookbookapiserver.entities.BringExport;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.BringExportService;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
 import com.sterul.opencookbookapiserver.services.shopping.ShoppingImportService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -42,13 +46,15 @@ public class BringExportController extends BaseController {
     private final BringExportService bringExportService;
     private final RecipeService recipeService;
     private final ShoppingImportService shoppingImports;
+    private final AuditContext audit;
 
     public BringExportController(BringExportService bringExportService, RecipeService recipeService,
-            ShoppingImportService shoppingImports, SignedInUserService signedInUser) {
+            ShoppingImportService shoppingImports, SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.bringExportService = bringExportService;
         this.recipeService = recipeService;
         this.shoppingImports = shoppingImports;
+        this.audit = audit;
     }
 
     @Operation(summary = "Get the bring export data for a given export id")
@@ -64,11 +70,13 @@ public class BringExportController extends BaseController {
     @Operation(summary = "Create a bring export", description = "Creates a bring export for a recipe "
             + "the caller may read - their own, or one a household makes readable. Exports are valid "
             + "for 5 minutes and are fetched without authentication, so they carry ingredient lines only.")
+    @Audited(AuditAction.BRING_EXPORT_CREATED)
     @PostMapping
     public ResponseEntity<ExportCreationResponse> createBringExport(
             @RequestBody ExportCreationRequest request) {
         var user = this.getLoggedInUser();
         var recipe = recipeService.getRecipeFor(request.recipeId(), user);
+        audit.target(recipe.getId());
         var createdExport = bringExportService.createBringExport(recipe, user);
         return ResponseEntity.ok(new ExportCreationResponse(createdExport.getId()));
     }
@@ -76,8 +84,10 @@ public class BringExportController extends BaseController {
     @Operation(summary = "Create a bring export from finished shopping lines",
             description = "For a week or a recipe put together in the app's import sheet. Also records "
                     + "which offered lines were left out, which is how staples are learned.")
+    @Audited(AuditAction.BRING_LINES_EXPORT_CREATED)
     @PostMapping("/lines")
     public ExportCreationResponse createBringExportOfLines(@Valid @RequestBody LinesExportRequest request) {
+        audit.put(AuditDetail.LINES, request.lines().size());
         var export = shoppingImports.toBring(request.title(), request.servings(), request.lines(),
                 request.shown().stream().map(ShownLineRequest::toObservation).toList(), getLoggedInUser());
         return new ExportCreationResponse(export.getId());

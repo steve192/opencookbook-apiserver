@@ -26,7 +26,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.jayway.jsonpath.JsonPath;
 import com.sterul.opencookbookapiserver.entities.account.Role;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
+import com.sterul.opencookbookapiserver.entities.audit.AuditCredential;
 import com.sterul.opencookbookapiserver.repositories.ApiKeyRepository;
+import com.sterul.opencookbookapiserver.repositories.AuditLogRepository;
 import com.sterul.opencookbookapiserver.repositories.ShoppingListRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 
@@ -43,6 +46,8 @@ class ApiKeyApiIntegrationTest extends IntegrationTestBase {
     private MockMvc mockMvc;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private AuditLogRepository auditLog;
     @Autowired
     private ApiKeyRepository keyRepository;
     @Autowired
@@ -98,6 +103,8 @@ class ApiKeyApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.items[0].name").value("Milch"));
         mockMvc.perform(get("/api/v1/shopping/vocabulary").with(TestAccounts.bearer(key)))
                 .andExpect(status().isOk());
+        assertThat(auditLog.findAll()).anyMatch(entry -> entry.getAction() == AuditAction.SHOPPING_OPS_APPLIED
+                && entry.getCredential() == AuditCredential.API_KEY);
     }
 
     @Test

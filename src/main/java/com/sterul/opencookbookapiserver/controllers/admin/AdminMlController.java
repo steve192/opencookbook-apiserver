@@ -13,10 +13,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.configurations.ml.ConditionalOnMlConfigured;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminMlJobResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminMlQuotaResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminMlStatisticsResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.services.UserService;
 import com.sterul.opencookbookapiserver.services.ml.MlAvailabilityService;
@@ -81,12 +83,14 @@ public class AdminMlController {
     @Operation(summary = "Let somebody try a scan again",
             description = "A scan still running is stopped, and it stops counting against its "
                     + "owner's daily allowance.")
+    @Audited(AuditAction.ADMIN_SCAN_RESET)
     @PostMapping("/jobs/{id}/reset")
     public AdminMlJobResponse resetJob(@PathVariable String id) {
         return AdminMlJobResponse.fromEntity(mlJobService.resetJob(id));
     }
 
     @Operation(summary = "Delete a scan", description = "Stops it first if it is still running.")
+    @Audited(AuditAction.ADMIN_SCAN_DELETED)
     @DeleteMapping("/jobs/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteJob(@PathVariable String id) {
@@ -117,6 +121,7 @@ public class AdminMlController {
     @Operation(summary = "Give somebody their scan allowance back for the rest of today",
             description = "The scans themselves are kept and stop counting, so the record of "
                     + "what was run survives the exception being granted.")
+    @Audited(AuditAction.ADMIN_SCAN_ALLOWANCE_RESET)
     @PostMapping("/quota/{userId}/reset")
     public AdminMlQuotaResponse resetQuota(@PathVariable Long userId) {
         mlJobService.resetQuota(userService.getUserById(userId));

@@ -27,16 +27,17 @@ const STATUS_COLOURS: Record<MlJobStatus, 'default' | 'info' | 'success' | 'erro
 };
 
 const fields: FieldDefinition<MlJob>[] = [
-  {key: 'ownerEmailAddress', label: 'Scanned by', width: 220},
+  {key: 'ownerEmailAddress', label: 'Scanned by', width: 220, filter: 'options'},
   {
     key: 'status',
+    filter: 'options',
     label: 'State',
     width: 130,
     render: (job) => <Chip size="small" color={STATUS_COLOURS[job.status]} label={job.status} />,
   },
-  {key: 'createdOn', label: 'Started', kind: 'datetime', width: 180},
+  {key: 'createdOn', label: 'Started', kind: 'datetime', width: 180, filter: 'recency'},
   {key: 'errorMessage', label: 'Problem', width: 240, importance: 'secondary'},
-  {key: 'jobType', label: 'Kind', width: 140, importance: 'secondary'},
+  {key: 'jobType', label: 'Kind', width: 140, importance: 'secondary', filter: 'options'},
   {key: 'queuePosition', label: 'In queue', kind: 'number', width: 110, importance: 'secondary'},
   {
     key: 'countsTowardsQuota',

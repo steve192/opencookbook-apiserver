@@ -12,12 +12,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.shopping.requests.ShoppingRegularRequest;
 import com.sterul.opencookbookapiserver.controllers.shopping.responses.ShoppingRegularResponse;
 import com.sterul.opencookbookapiserver.controllers.support.PlanScopes;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
 import com.sterul.opencookbookapiserver.services.shopping.history.ShoppingRegulars;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,12 +36,14 @@ public class ShoppingRegularController extends BaseController {
 
     private final ShoppingRegulars regulars;
     private final PlanScopes planScopes;
+    private final AuditContext audit;
 
     public ShoppingRegularController(ShoppingRegulars regulars, PlanScopes planScopes,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.regulars = regulars;
         this.planScopes = planScopes;
+        this.audit = audit;
     }
 
     @Operation(summary = "What the list buys regularly",
@@ -50,6 +56,7 @@ public class ShoppingRegularController extends BaseController {
     }
 
     @Operation(summary = "Not now: suggest a regular item again later", description = "Half a rhythm later.")
+    @Audited(AuditAction.SHOPPING_SUGGESTION_POSTPONED)
     @PostMapping("/{regularId}/not-now")
     public ShoppingRegularResponse notNow(@PathVariable Long listId, @PathVariable Long regularId,
             @RequestParam(required = false) String household) {
@@ -57,9 +64,11 @@ public class ShoppingRegularController extends BaseController {
     }
 
     @Operation(summary = "Stop or resume suggesting a regular item")
+    @Audited(AuditAction.SHOPPING_SUGGESTION_MUTE_SET)
     @PutMapping("/{regularId}")
     public ShoppingRegularResponse mute(@PathVariable Long listId, @PathVariable Long regularId,
             @RequestParam(required = false) String household, @Valid @RequestBody ShoppingRegularRequest request) {
+        audit.put(AuditDetail.MUTED, request.muted());
         return ShoppingRegularResponse.of(regulars.mute(listId, scope(household), regularId, request.muted()));
     }
 

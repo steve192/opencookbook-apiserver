@@ -2,14 +2,17 @@ import BlockIcon from '@mui/icons-material/Block';
 import DownloadIcon from '@mui/icons-material/Download';
 import LinkIcon from '@mui/icons-material/Link';
 import TranslateIcon from '@mui/icons-material/Translate';
-import {Box, Button, Paper, Stack, Typography} from '@mui/material';
+import {Button, Paper, Stack, Typography} from '@mui/material';
 import {useMemo, useState} from 'react';
 import {toast} from 'react-toastify';
 import {CatalogueApi, Coverage, errorMessage, IngredientsApi, NameRulesApi, NutritionReportsApi,
   UnmatchedName} from '../api';
 import {CollectionScreen} from '../components/collection/CollectionScreen';
 import {FieldDefinition, RowAction} from '../components/collection/types';
+import {CountList} from '../components/CountList';
 import {describeFood, formatConfidence} from '../components/foodLabels';
+import {PanelGrid} from '../components/PanelGrid';
+import {percentOf} from '../components/percent';
 import {EntityFormDialog} from '../components/form/EntityFormDialog';
 import {FormFieldDefinition} from '../components/form/types';
 import {StatTiles} from '../components/StatTiles';
@@ -30,7 +33,7 @@ const fields: FieldDefinition<UnmatchedName>[] = [
         .map((candidate) => describeFood(candidate.food) + ' ' + formatConfidence(candidate.confidence))
         .join(', '),
   },
-  {key: 'language', label: 'Language', width: 100, importance: 'secondary'},
+  {key: 'language', label: 'Language', width: 100, importance: 'secondary', filter: 'options'},
   {key: 'ingredientIds', label: 'Ingredient ids', kind: 'list', importance: 'reference'},
 ];
 
@@ -187,9 +190,6 @@ const CoveragePanel = () => {
     }
   };
 
-  const share = (count: number) => coverage && coverage.recipeCount > 0 ?
-    Math.round(100 * count / coverage.recipeCount) + ' %' : '-';
-
   return (
     <Paper variant="outlined" sx={{p: 2, mb: 2}}>
       <Stack direction="row" spacing={2} sx={{alignItems: 'center', mb: coverage ? 2 : 0}}>
@@ -200,29 +200,17 @@ const CoveragePanel = () => {
         <>
           <StatTiles stats={[
             {label: 'Recipes', value: coverage.recipeCount},
-            {label: 'Complete', value: share(coverage.recipesByStatus.COMPLETE), color: 'success.main'},
-            {label: 'Incomplete', value: share(coverage.recipesByStatus.INCOMPLETE), color: 'warning.main'},
-            {label: 'Unavailable', value: share(coverage.recipesByStatus.UNAVAILABLE), color: 'error.main'},
+            {label: 'Complete', value: percentOf(coverage.recipesByStatus.COMPLETE, coverage.recipeCount), color: 'success.main'},
+            {label: 'Incomplete', value: percentOf(coverage.recipesByStatus.INCOMPLETE, coverage.recipeCount), color: 'warning.main'},
+            {label: 'Unavailable', value: percentOf(coverage.recipesByStatus.UNAVAILABLE, coverage.recipeCount), color: 'error.main'},
             {label: 'Warning lines', value: coverage.warningLineCount + ' of ' + coverage.lineCount},
           ]} />
-          <Box sx={{display: 'grid', gridTemplateColumns: {xs: '1fr', sm: '1fr 1fr'}, gap: 2}}>
+          <PanelGrid>
             <CountList title="Why lines warn" counts={coverage.warningCauses} />
             <CountList title="Names warning most" counts={coverage.namesCausingWarnings} />
-          </Box>
+          </PanelGrid>
         </>
       )}
     </Paper>
   );
 };
-
-const CountList = (props: {title: string, counts: {key: string, count: number}[]}) => (
-  <Box>
-    <Typography variant="body2" gutterBottom sx={{fontWeight: 'bold'}}>{props.title}</Typography>
-    {props.counts.map((entry) => (
-      <Stack key={entry.key} direction="row" sx={{justifyContent: 'space-between'}}>
-        <Typography variant="body2" noWrap>{entry.key}</Typography>
-        <Typography variant="body2" color="text.secondary">{entry.count}</Typography>
-      </Stack>
-    ))}
-  </Box>
-);

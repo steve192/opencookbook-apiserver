@@ -25,9 +25,14 @@ import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.entities.ml.MlJob;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
 import com.sterul.opencookbookapiserver.services.ml.RecipeOcrPayload;
 import com.sterul.opencookbookapiserver.services.ml.recipeocr.RecipeOcrImportService;
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -45,13 +50,15 @@ public class MlController extends BaseController {
 
     private final MlJobService mlJobService;
     private final RecipeOcrImportService recipeOcrImportService;
+    private final AuditContext audit;
 
     public MlController(MlJobService mlJobService,
             RecipeOcrImportService recipeOcrImportService,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.mlJobService = mlJobService;
         this.recipeOcrImportService = recipeOcrImportService;
+        this.audit = audit;
     }
 
     @Operation(summary = "Scan a recipe",
@@ -59,6 +66,7 @@ public class MlController extends BaseController {
                     + "The payload is optional json: "
                     + "{\"pages\":[{\"crop\":[[x,y],[x,y],[x,y],[x,y]]}],\"language\":\"de\"}, "
                     + "where corners are fractions of the page.")
+    @Audited(AuditAction.RECIPE_SCAN_STARTED)
     @PostMapping(value = "/recipe-ocr", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public MlJobResponse scanRecipe(
             @RequestParam("images") List<MultipartFile> images,
@@ -69,7 +77,9 @@ public class MlController extends BaseController {
         requirePlausiblePageCount(images);
         var parsed = parse(payload, images.size());
 
+        audit.put(AuditDetail.PAGES, images.size());
         var job = mlJobService.submitRecipeOcr(getLoggedInUser(), images, parsed, trainingConsent);
+        audit.target(job.getId());
         return toResponse(job);
     }
 
@@ -78,6 +88,7 @@ public class MlController extends BaseController {
                     + "for the app to offer as a crop. Answered immediately and costs no "
                     + "allowance. When nothing is found the whole frame comes back with "
                     + "detected=false.")
+    @NotAudited
     @PostMapping(value = "/page-edges", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public PageEdgesResponse detectPageEdges(
             @RequestParam("image") MultipartFile image) {
@@ -98,6 +109,7 @@ public class MlController extends BaseController {
                     + "list of areas, or a single area on its own, or null to say there is "
                     + "none of that in the picture; an absent key means it was not asked "
                     + "about. Corners are fractions of the page.")
+    @Audited(AuditAction.RECIPE_SCAN_REFINED)
     @PostMapping("/jobs/{id}/refine")
     public MlJobResponse refineJob(@PathVariable String id,
             @RequestBody(required = false) Map<String, Object> corrections) {
@@ -107,6 +119,7 @@ public class MlController extends BaseController {
     }
 
     @Operation(summary = "Abandon a scan")
+    @Audited(AuditAction.RECIPE_SCAN_CANCELLED)
     @DeleteMapping("/jobs/{id}")
     public void cancelJob(@PathVariable String id) {
         mlJobService.cancel(getLoggedInUser(), id);
@@ -115,6 +128,7 @@ public class MlController extends BaseController {
     @Operation(summary = "Delete the photographs you donated for improving recognition",
             description = "Withdraws consent. The scans themselves stay in your cookbook; the "
                     + "photographs held by the subsystem are deleted.")
+    @Audited(AuditAction.SCAN_TRAINING_DATA_DELETED)
     @DeleteMapping("/training-data")
     public void deleteTrainingData() {
         var deleted = mlJobService.deleteTrainingData(getLoggedInUser());

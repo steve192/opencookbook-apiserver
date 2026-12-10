@@ -1,23 +1,34 @@
 import {Box, IconButton, Tooltip, useMediaQuery, useTheme} from '@mui/material';
-import {DataGrid, GridColDef, GridRowSelectionModel, GridToolbar, GridValidRowModel} from '@mui/x-data-grid';
+import {DataGrid, GridColDef, GridRowSelectionModel, GridValidRowModel} from '@mui/x-data-grid';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import {useEffect, useMemo, useState} from 'react';
 import {formatFieldValue, importanceOf, valueOf} from './fieldValues';
-import {FieldDefinition, RowAction, RowId} from './types';
+import {FieldDefinition, RowAction, RowId, Selection, SortOrder} from './types';
 
+interface Page {
+  page: number;
+  pageSize: number;
+}
+
+// The rows come narrowed and sorted; the grid shows them and reports what the reader asks for.
 export function CollectionTable<T extends GridValidRowModel>(props: {
   rows: T[],
   fields: FieldDefinition<T>[],
   getRowId: (row: T) => RowId,
   rowActions: RowAction<T>[],
   onShowDetails: (row: T) => void,
-  selection: RowId[],
-  onSelectionChange: (selection: RowId[]) => void,
+  selection?: Selection,
   loading: boolean,
+  sort: SortOrder,
+  onSortChange: (sort: SortOrder) => void,
+  page: Page,
+  onPageChange: (page: Page) => void,
+  /** Set for a list paged on the server: how many rows match in all. */
+  serverRowCount?: number,
 }) {
   const theme = useTheme();
   const roomForEverything = useMediaQuery(theme.breakpoints.up('lg'));
-  const {fields, rowActions, onShowDetails, getRowId} = props;
+  const {fields, rowActions, onShowDetails, getRowId, selection} = props;
 
   const columns = useMemo<GridColDef<T>[]>(() => {
     const fieldColumns = fields
@@ -28,11 +39,17 @@ export function CollectionTable<T extends GridValidRowModel>(props: {
           minWidth: field.width ?? 140,
           flex: 1,
           type: columnTypeOf(field),
+          sortable: field.sortable !== false,
           valueGetter: (_value, row) => valueOf(field, row),
+          // A rendered cell is a block of its own; centered like the plain text beside it.
           renderCell: field.render ?
-            (params) => field.render?.(params.row) :
+            (params) => (
+              <Box sx={{height: '100%', display: 'flex', alignItems: 'center', minWidth: 0}}>
+                {field.render?.(params.row)}
+              </Box>
+            ) :
             undefined,
-          valueFormatter: field.kind === 'datetime' ?
+          valueFormatter: field.kind === 'date' || field.kind === 'datetime' ?
             (value) => formatFieldValue(field.kind, value) :
             undefined,
         }));
@@ -100,13 +117,22 @@ export function CollectionTable<T extends GridValidRowModel>(props: {
       loading={props.loading}
       columnVisibilityModel={columnVisibility}
       onColumnVisibilityModelChange={setColumnVisibility}
-      slots={{toolbar: GridToolbar}}
-      slotProps={{toolbar: {printOptions: {disableToolbarButton: true}}}}
-      initialState={{pagination: {paginationModel: {page: 0, pageSize: 50}}}}
+      showToolbar
+      slotProps={{toolbar: {showQuickFilter: false, printOptions: {disableToolbarButton: true}}}}
+      disableColumnFilter
+      sortingMode="server"
+      sortingOrder={['asc', 'desc']}
+      sortModel={[{field: props.sort.key, sort: props.sort.descending ? 'desc' : 'asc'}]}
+      onSortModelChange={(model) => model[0] &&
+        props.onSortChange({key: model[0].field, descending: model[0].sort === 'desc'})}
+      paginationMode={props.serverRowCount === undefined ? 'client' : 'server'}
+      rowCount={props.serverRowCount}
+      paginationModel={props.page}
+      onPaginationModelChange={props.onPageChange}
       pageSizeOptions={[25, 50, 100, 500]}
-      rowSelectionModel={{type: 'include', ids: new Set(props.selection)}}
-      onRowSelectionModelChange={(model) => props.onSelectionChange(selectedIds(model))}
-      checkboxSelection
+      checkboxSelection={!!selection}
+      rowSelectionModel={selection && {type: 'include', ids: new Set(selection.ids)}}
+      onRowSelectionModelChange={(model) => selection?.onChange(selectedIds(model))}
       disableRowSelectionOnClick
       onRowDoubleClick={(params) => onShowDetails(params.row)}
       sx={{'minHeight': 300, '& .MuiDataGrid-cell:focus': {outline: 'none'}}}

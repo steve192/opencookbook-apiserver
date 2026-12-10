@@ -1,7 +1,11 @@
 package com.sterul.opencookbookapiserver.repositories;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
+
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.household.Household;
@@ -28,4 +32,21 @@ public interface PlanDraftRepository extends ScopedRepository<PlanDraft> {
             PlanDraft.Status status);
 
     List<PlanDraft> findAllByProfileAndStatus(PlanningProfile profile, PlanDraft.Status status);
+
+    /** Per plan: drafts generated since then, and how many of them were accepted. */
+    @Query(value = "select owner_user_id as userId, household_id as householdId, count(*) as generated, "
+            + "count(*) filter (where status = 'ACCEPTED') as accepted from plan_draft where created_on >= :since "
+            + "group by owner_user_id, household_id", nativeQuery = true)
+    List<DraftFigures> findDraftFigures(@Param("since") Instant since);
+
+    interface DraftFigures {
+
+        Long getUserId();
+
+        String getHouseholdId();
+
+        long getGenerated();
+
+        long getAccepted();
+    }
 }

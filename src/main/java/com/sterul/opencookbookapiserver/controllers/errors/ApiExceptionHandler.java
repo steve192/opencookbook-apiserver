@@ -13,6 +13,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
@@ -38,11 +39,14 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
+    /** The request attribute holding the code a failed request was answered with, for the audit log. */
+    public static final String ERROR_CODE_ATTRIBUTE = ApiExceptionHandler.class.getName() + ".errorCode";
+
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiErrorResponse> handleApiException(ApiException e) {
         var status = e.getErrorCode().getStatus();
         logAtSeverityOf(status, e);
-        return ResponseEntity.status(status).body(ApiErrorResponse.of(e));
+        return ResponseEntity.status(status).body(withCodeRecorded(ApiErrorResponse.of(e)));
     }
 
     /**
@@ -135,11 +139,17 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 prepared :
                 ApiErrorResponse.of(ApiErrorCode.ofStatus(status), statusCode.value());
 
-        return ResponseEntity.status(statusCode).headers(headers).body(ours);
+        return ResponseEntity.status(statusCode).headers(headers).body(withCodeRecorded(ours));
     }
 
     private static ResponseEntity<ApiErrorResponse> respond(ApiErrorCode code) {
-        return ResponseEntity.status(code.getStatus()).body(ApiErrorResponse.of(code));
+        return ResponseEntity.status(code.getStatus()).body(withCodeRecorded(ApiErrorResponse.of(code)));
+    }
+
+    private static ApiErrorResponse withCodeRecorded(ApiErrorResponse body) {
+        RequestContextHolder.currentRequestAttributes()
+                .setAttribute(ERROR_CODE_ATTRIBUTE, body.code(), RequestAttributes.SCOPE_REQUEST);
+        return body;
     }
 
     /** A caller's mistake is not worth a stack trace; ours always is. */

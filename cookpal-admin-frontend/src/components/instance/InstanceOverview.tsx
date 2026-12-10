@@ -100,6 +100,22 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
             </Stack>
           </Section>
 
+          <Section title="Live updates">
+            {overview.liveUpdates.enabled ? (
+              <>
+                <Row label="Open connections">{overview.liveUpdates.connections}</Row>
+                <Row label="People connected">{overview.liveUpdates.people}</Row>
+                <Row label="Lists listened to">{overview.liveUpdates.lists}</Row>
+              </>
+            ) : (
+              <Row label="Status">Off. Apps see list changes when they next sync.</Row>
+            )}
+            <Row label="Limit">
+              {overview.liveUpdates.maxConnections.toLocaleString()} connections at once, shared with ordinary
+              requests; a reverse proxy in front may stop earlier
+            </Row>
+          </Section>
+
           <Section title="Sign in with Google">
             {overview.googleSignIn ? (
               <>

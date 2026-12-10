@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.controllers.shopping.live;
 import java.io.IOException;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -62,6 +63,18 @@ public class LiveListeners {
 
     LiveListener of(WebSocketSession session) {
         return bySession.get(session.getId());
+    }
+
+    /** What is open at this moment: connections, the people behind them, and the lists they listen to. */
+    public record Use(long connections, long people, long lists) {
+    }
+
+    public Use use() {
+        var listeners = List.copyOf(bySession.values());
+        return new Use(listeners.size(),
+                listeners.stream().map(listener -> listener.user().getUserId()).distinct().count(),
+                listeners.stream().flatMap(listener -> listener.subscriptions().stream())
+                        .map(ClientMessage.ListReference::listId).distinct().count());
     }
 
     long devicesOf(Long userId) {

@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.integration;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -23,6 +24,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
+import com.sterul.opencookbookapiserver.repositories.AuditLogRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.EmailService;
 
@@ -52,6 +55,9 @@ class AuthRateLimitIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private AuditLogRepository auditLog;
 
     @MockitoBean
     private EmailService emailService;
@@ -87,6 +93,8 @@ class AuthRateLimitIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isTooManyRequests())
                 .andExpect(jsonPath("$.code").value("RATE_LIMITED"))
                 .andExpect(header().exists("Retry-After"));
+        assertThat(auditLog.findAll()).anyMatch(entry -> entry.getAction() == AuditAction.SIGNED_IN
+                && entry.getStatus() == 429 && "RATE_LIMITED".equals(entry.getReason()));
     }
 
     @Test

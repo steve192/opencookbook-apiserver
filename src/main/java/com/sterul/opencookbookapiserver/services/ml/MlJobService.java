@@ -252,19 +252,27 @@ public class MlJobService {
     }
 
     public Statistics statistics() {
-        var counted = mlJobRepository.countGroupedByStatus().stream()
-                .collect(Collectors.toMap(MlJobRepository.StatusCount::getStatus,
-                        MlJobRepository.StatusCount::getCount));
-
-        // Every state is listed: an absent key would read as "unknown" rather than "none".
-        var jobsByStatus = new LinkedHashMap<MlJobStatus, Long>();
-        Arrays.stream(MlJobStatus.values())
-                .forEach(status -> jobsByStatus.put(status, counted.getOrDefault(status, 0L)));
-
+        var jobsByStatus = everyStatus(mlJobRepository.countGroupedByStatus());
         return new Statistics(
                 jobsByStatus.values().stream().mapToLong(Long::longValue).sum(),
                 jobsByStatus,
                 mlJobRepository.findTop50ByStatusOrderByCreatedOnDesc(MlJobStatus.FAILED));
+    }
+
+    /** Jobs started since then, by the state they are in now. */
+    public Map<MlJobStatus, Long> jobsByStatusSince(Instant since) {
+        return everyStatus(mlJobRepository.countGroupedByStatusSince(since));
+    }
+
+    /** Every state is listed: an absent key would read as "unknown" rather than "none". */
+    private static Map<MlJobStatus, Long> everyStatus(List<MlJobRepository.StatusCount> counts) {
+        var counted = counts.stream()
+                .collect(Collectors.toMap(MlJobRepository.StatusCount::getStatus,
+                        MlJobRepository.StatusCount::getCount));
+        var jobsByStatus = new LinkedHashMap<MlJobStatus, Long>();
+        Arrays.stream(MlJobStatus.values())
+                .forEach(status -> jobsByStatus.put(status, counted.getOrDefault(status, 0L)));
+        return jobsByStatus;
     }
 
     /** What each person has used today. */

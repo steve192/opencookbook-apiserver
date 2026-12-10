@@ -48,6 +48,8 @@ export interface Recipe {
   recipeGroups: string[];
   createdOn: string;
   lastChange: string;
+  /** How the editor last typed its ingredients; null where no editor saved it since the audit log began. */
+  ingredientEntry: 'TEXT' | 'FIELDS' | null;
 }
 
 export interface RecipeUpdate {
@@ -344,8 +346,8 @@ export interface Coverage {
   lineCount: number;
   warningLineCount: number;
   /** A line status, or a flag of a resolved line. */
-  warningCauses: {key: string, count: number}[];
-  namesCausingWarnings: {key: string, count: number}[];
+  warningCauses: Count[];
+  namesCausingWarnings: Count[];
 }
 
 export interface Share {
@@ -484,6 +486,17 @@ export interface InstanceOverview {
   googleSignIn: {clientId: string, androidClientId: string | null} | null;
   /** 0 when accounts are never deleted for disuse. */
   retention: {inactiveAccountMonths: number};
+  liveUpdates: LiveUpdates;
+}
+
+/** Open shopping list connections at this moment; null counts when live updates are off. */
+export interface LiveUpdates {
+  enabled: boolean;
+  connections: number | null;
+  people: number | null;
+  lists: number | null;
+  /** What the server accepts at once, ordinary requests included. */
+  maxConnections: number;
 }
 
 export type InstanceCheckKind = 'MAIL' | 'RECIPE_IMPORT' | 'RECIPE_SCAN';
@@ -511,4 +524,206 @@ export interface InvitationDraft {
 export interface PasswordResetLink {
   link: string;
   mailed: boolean;
+}
+
+/** One group of a grouped count: an action, a host, a reason, a day. */
+export interface Count {
+  key: string;
+  count: number;
+}
+
+/** Every action the audit log knows, as the server's AuditAction enum spells them. */
+export const AUDIT_ACTIONS = [
+  'INSTANCE_SET_UP', 'SIGNED_UP', 'SIGNED_IN', 'SIGNED_IN_WITH_GOOGLE', 'SIGNED_OUT',
+  'PASSWORD_RESET_REQUESTED', 'PASSWORD_RESET', 'PASSWORD_CHANGED', 'ACTIVATION_LINK_RESENT', 'DISPLAY_NAME_CHANGED',
+  'SHOPPING_SETTINGS_CHANGED', 'ONBOARDING_COMPLETED', 'ACCOUNT_DELETED', 'API_KEY_CREATED', 'API_KEY_REVOKED',
+  'RECIPE_CREATED', 'RECIPE_UPDATED', 'RECIPE_DELETED', 'RECIPE_IMPORTED', 'RECIPE_COPIED', 'RECIPE_SHARED',
+  'RECIPE_SHARE_REVOKED', 'SHARED_RECIPE_IMPORTED', 'RECIPE_GROUP_CREATED', 'RECIPE_GROUP_UPDATED',
+  'RECIPE_GROUP_DELETED', 'RECIPE_IMAGE_UPLOADED', 'RECIPE_IMAGE_DELETED', 'INGREDIENT_CREATED', 'INGREDIENT_LINKED',
+  'INGREDIENT_PORTION_SET', 'INGREDIENT_PORTION_REMOVED', 'RECIPE_SCAN_STARTED', 'RECIPE_SCAN_REFINED',
+  'RECIPE_SCAN_CANCELLED', 'SCAN_TRAINING_DATA_DELETED', 'WEEKPLAN_DAY_SAVED', 'PLANNING_PROFILE_CREATED',
+  'PLANNING_PROFILE_UPDATED', 'PLANNING_PROFILE_DELETED', 'PLAN_DRAFT_GENERATED', 'PLAN_DRAFT_SLOT_REROLLED',
+  'PLAN_DRAFT_SLOT_LOCKED', 'PLAN_DRAFT_GAP_TOGGLED', 'PLAN_DRAFT_REROLLED', 'PLAN_DRAFT_ACCEPTED',
+  'PLAN_DRAFT_DISCARDED', 'SHOPPING_LIST_CREATED', 'SHOPPING_LIST_RENAMED', 'SHOPPING_LIST_DELETED',
+  'SHOPPING_OPS_APPLIED', 'SHOPPING_LINES_IMPORTED', 'SHOPPING_SUGGESTION_POSTPONED', 'SHOPPING_SUGGESTION_MUTE_SET',
+  'SHOPPING_STAPLE_FORGOTTEN', 'BRING_EXPORT_CREATED', 'BRING_LINES_EXPORT_CREATED', 'HOUSEHOLD_CREATED',
+  'HOUSEHOLD_RENAMED', 'HOUSEHOLD_SHARING_SET', 'HOUSEHOLD_MEMBER_REMOVED', 'HOUSEHOLD_INVITE_CREATED',
+  'HOUSEHOLD_INVITE_REVOKED', 'HOUSEHOLD_INVITE_ACCEPTED', 'ADMIN_SETTINGS_CHANGED', 'ADMIN_TEST_MAIL_SENT',
+  'ADMIN_INVITATION_CREATED', 'ADMIN_INVITATION_REVOKED', 'ADMIN_USER_UPDATED', 'ADMIN_USER_DELETED',
+  'ADMIN_USER_ACTIVATED', 'ADMIN_USER_DEACTIVATED', 'ADMIN_PASSWORD_RESET_CREATED', 'ADMIN_RECIPE_UPDATED',
+  'ADMIN_RECIPE_DELETED', 'ADMIN_SHARE_REVOKED', 'ADMIN_HOUSEHOLD_DISSOLVED', 'ADMIN_BRING_EXPORT_DELETED',
+  'ADMIN_SCAN_RESET', 'ADMIN_SCAN_DELETED', 'ADMIN_SCAN_ALLOWANCE_RESET', 'ADMIN_INGREDIENT_DELETED',
+  'ADMIN_INGREDIENT_LINKED', 'ADMIN_INGREDIENT_CLEANUP_APPLIED', 'ADMIN_NAME_RULE_ADDED', 'ADMIN_NAME_RULE_DELETED',
+  'ADMIN_FOOD_CREATED', 'ADMIN_FOOD_UPDATED', 'ADMIN_FOOD_DELETED', 'ADMIN_FOOD_NAME_ADDED',
+  'ADMIN_FOOD_NAME_REMOVED', 'ADMIN_FOOD_DIET_CLASS_SET', 'ADMIN_FOOD_MERGED', 'ADMIN_CLASSIFICATION_RUN_STARTED',
+  'ADMIN_CLASSIFICATION_DECIDED', 'ADMIN_CLASSIFICATION_RUN_APPLIED', 'ADMIN_CLASSIFICATION_RUN_REVERTED',
+  'ADMIN_CLASSIFICATION_RUN_DISCARDED', 'ADMIN_RELINK_RUN_STARTED', 'ADMIN_RELINK_DECIDED',
+  'ADMIN_RELINK_RUN_APPLIED', 'ADMIN_RELINK_RUN_REVERTED', 'ADMIN_RELINK_RUN_DISCARDED',
+] as const;
+
+export type AuditAction = typeof AUDIT_ACTIONS[number];
+export const AUDIT_OUTCOMES = ['SUCCEEDED', 'REFUSED', 'FAILED'] as const;
+export type AuditOutcome = typeof AUDIT_OUTCOMES[number];
+export type AuditCredential = 'SESSION' | 'API_KEY' | 'NONE';
+
+export interface AuditEntry {
+  id: number;
+  at: string;
+  userId: number | null;
+  emailAddress: string | null;
+  householdId: string | null;
+  householdName: string | null;
+  action: AuditAction;
+  outcome: AuditOutcome;
+  status: number;
+  reason: string | null;
+  credential: AuditCredential;
+  targetType: string | null;
+  targetId: string | null;
+  details: Record<string, string | number | boolean>;
+}
+
+/** A type, not an interface, so it passes as query parameters. Several values are comma separated. */
+export type AuditSearch = {
+  action?: string;
+  outcome?: string;
+  credential?: string;
+  userId?: string;
+  from?: string;
+  to?: string;
+  q?: string;
+  /** "property,asc" or "property,desc". */
+  sort: string;
+  page: number;
+  size: number;
+};
+
+/** One page of a list paged on the server, as Spring Data's PagedModel. */
+export interface PagedModel<T> {
+  content: T[];
+  page: {size: number, number: number, totalElements: number, totalPages: number};
+}
+
+/** People and counts over the last 30 days unless named otherwise. */
+export interface AuditStatistics {
+  peopleToday: number;
+  peopleLast7Days: number;
+  peopleLast30Days: number;
+  changes: number;
+  refused: number;
+  failed: number;
+  changesPerDay: Count[];
+  byCredential: Count[];
+  actions: Count[];
+  reasons: Count[];
+  failingActions: Count[];
+}
+
+/** Whose a list or a plan is: one person's or one household's; the other half is null. */
+export interface Scope {
+  userId: number | null;
+  emailAddress: string | null;
+  householdId: string | null;
+  householdName: string | null;
+}
+
+export interface AdminShoppingList {
+  id: number;
+  /** Null for a default list nobody renamed. */
+  name: string | null;
+  scope: Scope;
+  itemsOnList: number;
+  boughtRecently: number;
+  regularItems: number;
+  peopleChanging: number;
+  createdOn: string | null;
+  lastChange: string | null;
+}
+
+export interface ShoppingRegular {
+  id: number;
+  name: string;
+  listName: string | null;
+  scope: Scope;
+  /** Null until enough purchases show a rhythm. */
+  everyDays: number | null;
+  lastBoughtAt: string | null;
+  suggestAt: string | null;
+  state: 'SUGGESTING' | 'MUTED' | 'NO_RHYTHM';
+}
+
+/** Behavior over the last 30 days, state now. */
+export interface ShoppingStatistics {
+  lists: number;
+  householdLists: number;
+  peopleWithAList: number;
+  itemsOnLists: number;
+  regularsWithARhythm: number;
+  listsWithARhythm: number;
+  mutedRegulars: number;
+  staples: number;
+  medianSecondsListedToBought: number | null;
+  listsChanged: number;
+  peopleChangingLists: number;
+  addedTyped: number;
+  addedFromSuggestion: number;
+  addedForMeal: number;
+  addedForRecipe: number;
+  itemsBought: number;
+  itemsRemoved: number;
+  bringExports: number;
+  householdListsInJointUse: number;
+  suggestionsPostponed: number;
+  suggestionsMuted: number;
+}
+
+export interface Weekplan {
+  scope: Scope;
+  plannedDays: number;
+  recipeMeals: number;
+  quickMeals: number;
+  leftoverMeals: number;
+  firstDate: string;
+  lastDate: string;
+  lastChange: string | null;
+  draftsGenerated: number;
+  draftsAccepted: number;
+}
+
+/** Behavior over the last 30 days, state over all planned days. */
+export interface WeekplanStatistics {
+  personalPlans: number;
+  householdPlans: number;
+  plannedDays: number;
+  recipeMeals: number;
+  quickMeals: number;
+  leftoverMeals: number;
+  medianDaysPlannedAhead: number | null;
+  peoplePlanning: number;
+  daySaves: number;
+  draftsGenerated: number;
+  draftsRerolled: number;
+  slotsRerolled: number;
+  draftsAccepted: number;
+  draftsDiscarded: number;
+  itemsListedForMeals: number;
+}
+
+/** Attempts over the last 30 days; recipes with a source link over all recipes. */
+export interface ImportStatistics {
+  attemptsByOutcome: Record<AuditOutcome, number>;
+  /** Succeeded attempts that saved a recipe; the drafts were only shown. */
+  saved: number;
+  drafts: number;
+  reasons: Count[];
+  inputs: Count[];
+  importers: Count[];
+  peopleImporting: number;
+  hosts: Count[];
+  unsuccessfulHosts: Count[];
+  recipes: number;
+  recipesWithSourceLink: number;
+  sourceHosts: Count[];
+  /** Null when recipe scanning is not set up. */
+  scansByStatus: Record<MlJobStatus, number> | null;
 }

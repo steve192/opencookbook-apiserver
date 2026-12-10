@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimited;
 import com.sterul.opencookbookapiserver.services.instance.SetupService;
@@ -30,6 +32,7 @@ public class SetupController {
             description = "Whoever comes first while no activated administrator exists. The account is "
                     + "active at once; signing in is a separate call.")
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.INSTANCE_SET_UP)
     @PostMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void setUp(@Valid @RequestBody SetupRequest request) {

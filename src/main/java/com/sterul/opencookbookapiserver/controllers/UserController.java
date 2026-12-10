@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
 import com.sterul.opencookbookapiserver.configurations.security.CurrentSignIn;
 import com.sterul.opencookbookapiserver.configurations.security.NotForDemoAccounts;
 import com.sterul.opencookbookapiserver.controllers.exceptions.UnauthorizedException;
@@ -36,6 +38,7 @@ import com.sterul.opencookbookapiserver.controllers.responses.SignupResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.UserInfoResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.UserLoginResponse;
 import com.sterul.opencookbookapiserver.entities.account.Role;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimited;
@@ -73,6 +76,7 @@ public class UserController extends BaseController {
             description = "With an invitation the account is active at once. Without one it waits for "
                     + "the mailed confirmation link, or for an administrator on an instance without mail.")
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.SIGNED_UP)
     @PostMapping("/signup")
     public SignupResponse signup(@Valid @RequestBody UserCreationRequest request) {
         return new SignupResponse(signupService.signup(request.emailAddress(), request.password(),
@@ -81,6 +85,7 @@ public class UserController extends BaseController {
 
     @Operation(summary = "Logs a user in", description = "Logs in and generates tokens for authentication")
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.SIGNED_IN)
     @PostMapping("/login")
     public ResponseEntity<UserLoginResponse> login(@Valid @RequestBody UserLoginRequest authenticationRequest) {
         authenticate(authenticationRequest.emailAddress(), authenticationRequest.password());
@@ -98,6 +103,7 @@ public class UserController extends BaseController {
                     + "exceptions are an instance without mail and a mail server that will not "
                     + "accept the message, which are reported rather than silently swallowed.")
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.PASSWORD_RESET_REQUESTED)
     @PostMapping("/requestPasswordReset")
     public ResponseEntity<Void> requestPasswordReset(
             @Valid @RequestBody PasswordResetRequest passwordResetRequest)
@@ -108,6 +114,7 @@ public class UserController extends BaseController {
 
     @Operation(summary = "Executes a password reset")
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.PASSWORD_RESET)
     @PostMapping("/resetPassword")
     public ResponseEntity<Void> resetPassword(@Valid @RequestBody PasswordResetExecutionRequest request) {
         userService.resetPassword(request.getNewPassword(), request.getPasswordResetId());
@@ -117,6 +124,7 @@ public class UserController extends BaseController {
     @Operation(summary = "Sets a new password", description = "Every other sign in of the account ends.")
     @NotForDemoAccounts
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.PASSWORD_CHANGED)
     @PostMapping("/changePassword")
     public ResponseEntity<Void> changePassword(@Valid @RequestBody PasswordChangeRequest request,
             @CurrentSignIn String sessionId) {
@@ -139,6 +147,7 @@ public class UserController extends BaseController {
 
     @Operation(summary = "Resends an activation link to the users email address. Ignores requests for accounts that do not wait for the confirmation, addresses without an account and instances without mail")
     @RateLimited(RateLimitTier.GUESSABLE)
+    @Audited(AuditAction.ACTIVATION_LINK_RESENT)
     @PostMapping("/resendActivationLink")
     public ResponseEntity<Void> resendActivationLink(
             @Valid @RequestBody ResendActivationLinkRequest request) throws MessagingException {
@@ -163,6 +172,7 @@ public class UserController extends BaseController {
 
     @Operation(summary = "Set the name fellow household members see",
             description = "A blank name clears it; the account then falls back to a masked address.")
+    @Audited(AuditAction.DISPLAY_NAME_CHANGED)
     @PutMapping("/self/displayName")
     public UserInfoResponse setDisplayName(@Valid @RequestBody DisplayNameRequest request) {
         userService.setDisplayName(getLoggedInUser(), request.displayName());
@@ -173,6 +183,7 @@ public class UserController extends BaseController {
             description = "Where shopping imports go (the app asks on the first import and shows only the chosen "
                     + "provider afterwards) and whether the app suggests regularly bought items. A missing field "
                     + "stays as it is.")
+    @Audited(AuditAction.SHOPPING_SETTINGS_CHANGED)
     @PutMapping("/self/shoppingSettings")
     public UserInfoResponse setShoppingSettings(@Valid @RequestBody ShoppingSettingsRequest request) {
         userService.setShoppingSettings(getLoggedInUser(), request.provider(), request.suggestions());
@@ -182,6 +193,7 @@ public class UserController extends BaseController {
     @Operation(summary = "Finish the first-run setup",
             description = "Takes the display name the setup screen asked for and marks the account "
                     + "as set up, so it is only ever asked once.")
+    @Audited(AuditAction.ONBOARDING_COMPLETED)
     @PostMapping("/self/onboarding")
     public UserInfoResponse completeOnboarding(@Valid @RequestBody DisplayNameRequest request) {
         userService.completeOnboarding(getLoggedInUser(), request.displayName());
@@ -192,6 +204,7 @@ public class UserController extends BaseController {
             description = "The last administrator who can sign in cannot delete themselves; the "
                     + "instance would be left with nobody able to administer it.")
     @NotForDemoAccounts
+    @Audited(AuditAction.ACCOUNT_DELETED)
     @DeleteMapping("/self")
     public ResponseEntity<Void> deleteOwnUser() {
         userService.deleteUser(getLoggedInUser());
@@ -202,6 +215,7 @@ public class UserController extends BaseController {
             description = "The JWT token is used to authenticate against all apis using the \"Authorization: Bearer "
                     + "<token>\" header field. The answer also carries the refresh token to use from now on; "
                     + "presenting a replaced one again ends the sign in.")
+    @NotAudited
     @PostMapping("/refreshToken")
     public RefreshTokenResponse renewToken(@Valid @RequestBody RefreshTokenRequest refreshTokenRequest) {
         var tokens = signIns.rotate(refreshTokenRequest.getRefreshToken());
@@ -218,6 +232,7 @@ public class UserController extends BaseController {
 
     @Operation(summary = "Sign out", description = "Ends the sign in the refresh token belongs to, on this device. "
             + "Answers the same for a token that is unknown or already spent.")
+    @Audited(AuditAction.SIGNED_OUT)
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@Valid @RequestBody LogoutRequest request) {

@@ -390,7 +390,7 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
 
     private void add(String name, String spec, ItemSource... sources) {
         apply(new ShoppingOp.Add(opId(), UUID.randomUUID().toString(), clock.instant(), name, spec, Aisle.DAIRY_EGGS,
-                null, List.of(sources), false));
+                null, List.of(sources), false, false));
     }
 
     private void apply(ShoppingOp op) {

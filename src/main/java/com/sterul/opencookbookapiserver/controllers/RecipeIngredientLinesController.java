@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse.IngredientNeedResponse;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.ingredients.IngredientLineReader;
@@ -43,6 +44,7 @@ public class RecipeIngredientLinesController extends BaseController {
 
     @Operation(summary = "Ingredient lines as a recipe would have them",
             description = "Each line is read into amount, unit, name and note as an import reads it; nothing is stored.")
+    @NotAudited
     @PostMapping
     public IngredientLinesResponse read(@Valid @RequestBody IngredientLinesRequest request) {
         var language = getLoggedInUser().getLanguage();

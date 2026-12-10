@@ -19,6 +19,7 @@ const fields: FieldDefinition<Ingredient>[] = [
   {key: 'catalogueFoodName', label: 'Linked to', width: 220},
   {
     key: 'linkSource',
+    filter: 'options',
     label: 'Link',
     width: 140,
     value: (ingredient) => ingredient.linkSource && LINK_SOURCE_LABELS[ingredient.linkSource],
@@ -28,7 +29,7 @@ const fields: FieldDefinition<Ingredient>[] = [
         <Chip size="small" color="primary" label={LINK_SOURCE_LABELS[ingredient.linkSource]} /> :
         <Chip size="small" color="warning" label="Unlinked" />,
   },
-  {key: 'ownerEmailAddress', label: 'Owner', width: 220, importance: 'secondary'},
+  {key: 'ownerEmailAddress', label: 'Owner', width: 220, importance: 'secondary', filter: 'options'},
   {key: 'linkConfidence', label: 'Confidence', kind: 'number', width: 120, importance: 'secondary'},
   {key: 'id', label: 'Id', kind: 'number', width: 80, importance: 'secondary'},
   {key: 'catalogueFoodKey', label: 'Catalogue key', importance: 'reference'},

@@ -59,6 +59,7 @@ const fields: FieldDefinition<CatalogueFoodSummary>[] = [
   {key: 'displayNameEn', label: 'Name (en)', width: 240, importance: 'secondary'},
   {
     key: 'origin',
+    filter: 'options',
     label: 'Origin',
     width: 150,
     // Searching for "legacy", "custom" or "retired" filters the list by origin.
@@ -68,6 +69,7 @@ const fields: FieldDefinition<CatalogueFoodSummary>[] = [
   {key: 'energyKcal', label: 'Energy (kcal)', kind: 'number', width: 130},
   {
     key: 'dietClass',
+    filter: 'options',
     label: 'Diet',
     width: 150,
     // Outlined where an administrator corrected it

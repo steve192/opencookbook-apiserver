@@ -10,13 +10,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.entities.ReviewedRun;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.recipe.ClassificationKind;
 import com.sterul.opencookbookapiserver.entities.recipe.ClassificationSource;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeClassificationProposal;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeClassificationRun;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.classification.RecipeClassificationService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -31,11 +34,13 @@ import jakarta.validation.constraints.NotNull;
 public class AdminRecipeClassificationController extends BaseController {
 
     private final RecipeClassificationService classificationService;
+    private final AuditContext audit;
 
     public AdminRecipeClassificationController(RecipeClassificationService classificationService,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.classificationService = classificationService;
+        this.audit = audit;
     }
 
     public record PreviewRequest(@NotNull ClassificationKind kind,
@@ -83,10 +88,12 @@ public class AdminRecipeClassificationController extends BaseController {
             description = "Reads every recipe in scope and records what it would make of it; changes no recipe. "
                     + "A value a person set is never in scope, and a recipe that cannot be read is recorded as "
                     + "skipped with a reason rather than guessed at. A kind no classifier exists for is not found.")
+    @Audited(AuditAction.ADMIN_CLASSIFICATION_RUN_STARTED)
     @PostMapping
     public RunResponse preview(@Valid @RequestBody PreviewRequest request) {
-        return RunResponse.fromEntity(
-                classificationService.preview(request.kind(), request.scope(), getLoggedInUser()));
+        var run = classificationService.preview(request.kind(), request.scope(), getLoggedInUser());
+        audit.target(run.getId());
+        return RunResponse.fromEntity(run);
     }
 
     @Operation(summary = "One classification run")
@@ -102,6 +109,7 @@ public class AdminRecipeClassificationController extends BaseController {
     }
 
     @Operation(summary = "Decide proposals of a previewed run")
+    @Audited(AuditAction.ADMIN_CLASSIFICATION_DECIDED)
     @PostMapping("/{id}/decisions")
     public List<ProposalResponse> decide(@PathVariable Long id, @Valid @RequestBody DecisionRequest request) {
         return classificationService.decide(id, request.proposalIds(), request.decision()).stream()
@@ -110,6 +118,7 @@ public class AdminRecipeClassificationController extends BaseController {
 
     @Operation(summary = "Apply the accepted proposals",
             description = "Recipes whose value changed since the preview are skipped.")
+    @Audited(AuditAction.ADMIN_CLASSIFICATION_RUN_APPLIED)
     @PostMapping("/{id}/apply")
     public RunResponse apply(@PathVariable Long id) {
         return RunResponse.fromEntity(classificationService.apply(id));
@@ -117,12 +126,14 @@ public class AdminRecipeClassificationController extends BaseController {
 
     @Operation(summary = "Revert an applied run",
             description = "Only recipes this run was the last to classify are restored.")
+    @Audited(AuditAction.ADMIN_CLASSIFICATION_RUN_REVERTED)
     @PostMapping("/{id}/revert")
     public RunResponse revert(@PathVariable Long id) {
         return RunResponse.fromEntity(classificationService.revert(id));
     }
 
     @Operation(summary = "Discard a previewed run")
+    @Audited(AuditAction.ADMIN_CLASSIFICATION_RUN_DISCARDED)
     @PostMapping("/{id}/discard")
     public RunResponse discard(@PathVariable Long id) {
         return RunResponse.fromEntity(classificationService.discard(id));

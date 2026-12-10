@@ -9,13 +9,17 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminRecipeResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminRelinkProposalResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminRelinkRunResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.catalogue.IngredientRelinkProposal;
 import com.sterul.opencookbookapiserver.entities.catalogue.IngredientRelinkRun;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.controllers.support.AdminRecipeResponses;
 import com.sterul.opencookbookapiserver.services.catalogue.relinking.RelinkService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,11 +36,15 @@ import jakarta.validation.constraints.NotNull;
 public class AdminRelinkController extends BaseController {
 
     private final RelinkService relinkService;
+    private final AuditContext audit;
+    private final AdminRecipeResponses recipeResponses;
 
     public AdminRelinkController(RelinkService relinkService,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit, AdminRecipeResponses recipeResponses) {
         super(signedInUser);
         this.relinkService = relinkService;
+        this.audit = audit;
+        this.recipeResponses = recipeResponses;
     }
 
     /** @param belowConfidence for AUTOMATIC_BELOW_CONFIDENCE only */
@@ -56,10 +64,13 @@ public class AdminRelinkController extends BaseController {
 
     @Operation(summary = "Preview a relink run",
             description = "Proposes links for every name in scope, or other names and notes for recipe lines; changes nothing.")
+    @Audited(AuditAction.ADMIN_RELINK_RUN_STARTED)
     @PostMapping
     public AdminRelinkRunResponse preview(@Valid @RequestBody PreviewRequest request) {
-        return AdminRelinkRunResponse.fromEntity(relinkService.preview(
-                new RelinkService.Scope(request.scope(), request.belowConfidence()), getLoggedInUser()));
+        var run = relinkService.preview(new RelinkService.Scope(request.scope(), request.belowConfidence()),
+                getLoggedInUser());
+        audit.target(run.getId());
+        return AdminRelinkRunResponse.fromEntity(run);
     }
 
     @Operation(summary = "One relink run")
@@ -75,6 +86,7 @@ public class AdminRelinkController extends BaseController {
     }
 
     @Operation(summary = "Decide proposals of a previewed run", description = "A remembered rejection becomes a name rule.")
+    @Audited(AuditAction.ADMIN_RELINK_DECIDED)
     @PostMapping("/{id}/decisions")
     public List<AdminRelinkProposalResponse> decide(@PathVariable Long id, @Valid @RequestBody DecisionRequest request) {
         return relinkService.decide(id, request.proposalIds(), request.decision(), request.remember(), getLoggedInUser()).stream()
@@ -84,10 +96,11 @@ public class AdminRelinkController extends BaseController {
     @Operation(summary = "Some recipes a proposal affects")
     @GetMapping("/{id}/proposals/{proposalId}/recipes")
     public List<AdminRecipeResponse> getSampleRecipes(@PathVariable Long id, @PathVariable Long proposalId) {
-        return relinkService.sampleRecipes(id, proposalId).stream().map(AdminRecipeResponse::fromEntity).toList();
+        return recipeResponses.of(relinkService.sampleRecipes(id, proposalId));
     }
 
     @Operation(summary = "Apply the accepted proposals", description = "Ingredients and lines changed since the preview are skipped.")
+    @Audited(AuditAction.ADMIN_RELINK_RUN_APPLIED)
     @PostMapping("/{id}/apply")
     public AdminRelinkRunResponse apply(@PathVariable Long id) {
         return AdminRelinkRunResponse.fromEntity(relinkService.apply(id));
@@ -95,12 +108,14 @@ public class AdminRelinkController extends BaseController {
 
     @Operation(summary = "Revert an applied run",
             description = "Only ingredients the run was the last to link are restored, and lines still as the run left them.")
+    @Audited(AuditAction.ADMIN_RELINK_RUN_REVERTED)
     @PostMapping("/{id}/revert")
     public AdminRelinkRunResponse revert(@PathVariable Long id) {
         return AdminRelinkRunResponse.fromEntity(relinkService.revert(id));
     }
 
     @Operation(summary = "Discard a previewed run")
+    @Audited(AuditAction.ADMIN_RELINK_RUN_DISCARDED)
     @PostMapping("/{id}/discard")
     public AdminRelinkRunResponse discard(@PathVariable Long id) {
         return AdminRelinkRunResponse.fromEntity(relinkService.discard(id));

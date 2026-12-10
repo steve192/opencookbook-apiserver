@@ -29,6 +29,7 @@ public record ShoppingOpRequest(
         @Pattern(regexp = ICON_PATTERN) String icon,
         @Size(max = 20) List<@Valid ItemSourceRequest> sources,
         Boolean prioritized,
+        Boolean fromSuggestion,
         @Pattern(regexp = UUID_PATTERN) String mealId) {
 
     static final String UUID_PATTERN = "[0-9a-fA-F-]{36}";
@@ -47,7 +48,8 @@ public record ShoppingOpRequest(
     public ShoppingOp toOp() {
         return switch (type) {
             case ADD -> new ShoppingOp.Add(opId, itemId, at, name == null ? "" : name, spec, aisle, icon,
-                    ItemSourceRequest.toSources(sources), Boolean.TRUE.equals(prioritized));
+                    ItemSourceRequest.toSources(sources), Boolean.TRUE.equals(prioritized),
+                    Boolean.TRUE.equals(fromSuggestion));
             case UPDATE -> new ShoppingOp.Update(opId, itemId, at, name, spec, aisle, prioritized);
             case BUY -> new ShoppingOp.Buy(opId, itemId, at);
             case RESTORE -> new ShoppingOp.Restore(opId, itemId, at, spec);

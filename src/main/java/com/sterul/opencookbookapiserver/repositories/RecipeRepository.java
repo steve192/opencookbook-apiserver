@@ -13,6 +13,7 @@ import org.springframework.data.repository.query.Param;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
+import com.sterul.opencookbookapiserver.repositories.projections.KeyCount;
 import com.sterul.opencookbookapiserver.repositories.projections.OwnerCount;
 import com.sterul.opencookbookapiserver.repositories.projections.RecipeLine;
 
@@ -60,4 +61,13 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
     @Query("select recipe.owner.userId as userId, count(recipe) as count from Recipe recipe "
             + "where recipe.owner is not null group by recipe.owner.userId")
     List<OwnerCount> countGroupedByOwner();
+
+    @Query(value = "select count(*) from recipe where recipe_source ~* '^https?://'", nativeQuery = true)
+    long countWithSourceLink();
+
+    /** Hosts of the recipes' source links, lowercased as the import log keeps them, most frequent first. */
+    @Query(value = "select substring(lower(recipe_source) from '^https?://(?:[^@/?#]*@)?([^/?#:]+)') as key, "
+            + "count(*) as count from recipe where recipe_source ~* '^https?://' group by 1 order by 2 desc "
+            + "limit :limit", nativeQuery = true)
+    List<KeyCount> countBySourceHost(@Param("limit") int limit);
 }

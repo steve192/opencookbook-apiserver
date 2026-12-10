@@ -8,6 +8,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.net.URI;
@@ -124,6 +125,19 @@ class ShoppingLiveIntegrationTest extends IntegrationTestBase {
         add(ANNA, shared, household);
 
         assertNull(listener.messages.poll(1, TimeUnit.SECONDS));
+    }
+
+    @Test
+    void theInstanceOverviewCountsWhatIsOpen() throws Exception {
+        var list = listOf(ANNA, null);
+        connect(ANNA);
+        subscribe("{\"listId\":" + list + "}");
+
+        mockMvc.perform(get("/api/v1/admin/instance").with(TestAccounts.operator("live-operator@example.invalid")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.liveUpdates.connections").value(1))
+                .andExpect(jsonPath("$.liveUpdates.people").value(1))
+                .andExpect(jsonPath("$.liveUpdates.lists").value(1));
     }
 
     @Test

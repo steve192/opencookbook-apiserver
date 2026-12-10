@@ -6,8 +6,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.requests.AdminSettingsRequest;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminSettingsResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,6 +34,7 @@ public class AdminSettingsController {
     }
 
     @Operation(summary = "Change the instance's settings")
+    @Audited(AuditAction.ADMIN_SETTINGS_CHANGED)
     @PutMapping
     public AdminSettingsResponse updateSettings(@Valid @RequestBody AdminSettingsRequest request) {
         return new AdminSettingsResponse(settings.setSignupMode(request.signupMode()));

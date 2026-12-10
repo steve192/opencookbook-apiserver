@@ -8,18 +8,19 @@ import {useActionRunner} from '../hooks/useActionRunner';
 import {useCollection} from '../hooks/useAsyncData';
 
 const fields: FieldDefinition<BringExport>[] = [
-  {key: 'ownerEmailAddress', label: 'Exported by', width: 240},
+  {key: 'ownerEmailAddress', label: 'Exported by', width: 240, filter: 'options'},
   {key: 'ingredientCount', label: 'Items', kind: 'number', width: 90},
   {
     key: 'expired',
+    filter: 'options',
     label: 'State',
-    kind: 'boolean',
     width: 110,
+    value: (bringExport) => bringExport.expired ? 'Lapsed' : 'Fetchable',
     render: (bringExport) => bringExport.expired ?
       <Chip size="small" label="Lapsed" /> :
       <Chip size="small" color="success" label="Fetchable" />,
   },
-  {key: 'createdOn', label: 'Exported', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdOn', label: 'Exported', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
   {key: 'expiresAt', label: 'Lapses', kind: 'datetime', width: 180, importance: 'secondary'},
   {key: 'baseAmount', label: 'Servings', kind: 'number', width: 100, importance: 'secondary'},
   {key: 'id', label: 'Id', importance: 'reference'},

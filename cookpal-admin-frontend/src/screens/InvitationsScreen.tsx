@@ -35,12 +35,13 @@ const fields: FieldDefinition<Invitation>[] = [
   {key: 'link', label: 'Link', width: 420},
   {
     key: 'createdBy',
+    filter: 'options',
     label: 'Created by',
     width: 220,
     value: (invitation) => invitation.createdBy ?? DELETED_ADMINISTRATOR,
   },
   {key: 'expiresAt', label: 'Expires', kind: 'datetime', width: 180},
-  {key: 'createdOn', label: 'Created', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdOn', label: 'Created', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
 ];
 
 export const InvitationsScreen = () => {
