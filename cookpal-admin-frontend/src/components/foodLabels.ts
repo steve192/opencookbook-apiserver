@@ -1,3 +1,4 @@
+import {percentOf} from './percent';
 import {FoodReference} from '../api';
 
 // "Zucker (400 kcal)"
@@ -10,4 +11,4 @@ export const describeFood = (food: FoodReference | null): string => {
 };
 
 export const formatConfidence = (confidence: number | null): string =>
-  confidence === null ? '-' : Math.round(confidence * 100) + ' %';
+  confidence === null ? '-' : percentOf(confidence, 1);

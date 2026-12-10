@@ -13,6 +13,8 @@ import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.IngredientLinkService;
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -37,6 +39,7 @@ public class IngredientLinkController extends BaseController {
 
     @Operation(summary = "Say what one of your ingredients is",
             description = "Applies to every recipe using the ingredient. Automatic matching never overrides it.")
+    @Audited(AuditAction.INGREDIENT_LINKED)
     @PutMapping("/api/v1/ingredients/{id}/link")
     public IngredientLinkResponse link(@PathVariable Long id, @Valid @RequestBody IngredientLinkRequest request) {
         var owner = getLoggedInUser();
@@ -53,6 +56,7 @@ public class IngredientLinkController extends BaseController {
     @Operation(summary = "Say what a piece of one of your ingredients weighs",
             description = "For a unit that counts pieces, e.g. {\"unit\": \"Stück\", \"grams\": 200}. Applies to every recipe using "
                     + "the ingredient with that unit, and counts before the catalogue's weights.")
+    @Audited(AuditAction.INGREDIENT_PORTION_SET)
     @PutMapping("/api/v1/ingredients/{id}/portion")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void setOwnPortion(@PathVariable Long id, @Valid @RequestBody OwnPortionRequest request) {
@@ -60,6 +64,7 @@ public class IngredientLinkController extends BaseController {
     }
 
     @Operation(summary = "Take back what you said a piece of an ingredient weighs")
+    @Audited(AuditAction.INGREDIENT_PORTION_REMOVED)
     @DeleteMapping("/api/v1/ingredients/{id}/portion")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeOwnPortion(@PathVariable Long id, @RequestParam(defaultValue = "") String unit) {

@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.requests.IngredientNeedRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeImportRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeRequest;
@@ -27,6 +28,7 @@ import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.controllers.support.RecipeResponses;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.RecipeImage;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
@@ -35,6 +37,8 @@ import com.sterul.opencookbookapiserver.services.RecipeCopier;
 import com.sterul.opencookbookapiserver.services.RecipeImportService;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -50,15 +54,17 @@ public class RecipeController extends BaseController {
     private final RecipeService recipeService;
     private final RecipeCopier recipeCopier;
     private final RecipeResponses recipeResponses;
+    private final AuditContext audit;
 
     public RecipeController(RecipeImportService recipeImportService, RecipeService recipeService,
-            RecipeCopier recipeCopier, RecipeResponses recipeResponses,
+            RecipeCopier recipeCopier, RecipeResponses recipeResponses, AuditContext audit,
             SignedInUserService signedInUser) {
         super(signedInUser);
         this.recipeImportService = recipeImportService;
         this.recipeService = recipeService;
         this.recipeCopier = recipeCopier;
         this.recipeResponses = recipeResponses;
+        this.audit = audit;
     }
 
     @Operation(summary = "Every recipe you can read",
@@ -73,6 +79,7 @@ public class RecipeController extends BaseController {
     }
 
     @Operation(summary = "Create a new recipe", description = "Not existing ingredients and recipe groups will be created when no id is supplied.")
+    @Audited(AuditAction.RECIPE_CREATED)
     @PostMapping("")
     public RecipeResponse newRecipe(@RequestBody @Valid RecipeRequest recipeRequest) {
         var newRecipe = requestToEntity(null, recipeRequest);
@@ -80,7 +87,10 @@ public class RecipeController extends BaseController {
         if (newRecipe.getServings() <= 0) {
             newRecipe.setServings(1);
         }
-        return recipeResponses.of(recipeService.createNewRecipe(newRecipe));
+        audit.put(AuditDetail.INGREDIENT_ENTRY, recipeRequest.getIngredientEntry());
+        var created = recipeService.createNewRecipe(newRecipe);
+        audit.target(created.getId());
+        return recipeResponses.of(created);
     }
 
     @Operation(summary = "Get a single recipe",
@@ -94,17 +104,22 @@ public class RecipeController extends BaseController {
     @Operation(summary = "Save a copy of a recipe into your own cookbook",
             description = "For a recipe a household makes readable. The copy is yours outright and "
                     + "survives the original being unshared or deleted.")
+    @Audited(AuditAction.RECIPE_COPIED)
     @PostMapping("/{id}/import")
     @ResponseStatus(HttpStatus.CREATED)
     public RecipeResponse importRecipe(@PathVariable Long id) throws IOException {
         var importer = getLoggedInUser();
         var recipe = recipeService.getRecipeFor(id, importer);
-        return recipeResponses.of(recipeCopier.copyTo(recipe, importer, recipe.getRecipeSource()));
+        var copy = recipeCopier.copyTo(recipe, importer, recipe.getRecipeSource());
+        audit.target(copy.getId());
+        return recipeResponses.of(copy);
     }
 
     @Operation(summary = "Update an existing recipe")
+    @Audited(AuditAction.RECIPE_UPDATED)
     @PutMapping("/{id}")
     public RecipeResponse updateRecipe(@PathVariable Long id, @RequestBody @Valid RecipeRequest recipeUpdate) {
+        audit.put(AuditDetail.INGREDIENT_ENTRY, recipeUpdate.getIngredientEntry());
         return recipeResponses.of(recipeService.updateSingleRecipe(requestToEntity(id, recipeUpdate), getLoggedInUser()));
     }
 
@@ -117,6 +132,7 @@ public class RecipeController extends BaseController {
     }
 
     @Operation(summary = "Delete a recipe", description = "Deleted recipes will automatically deleted from weekplan days. Also linked images will be automatically deleted")
+    @Audited(AuditAction.RECIPE_DELETED)
     @DeleteMapping("/{id}")
     public void deleteRecipe(@PathVariable Long id) {
         recipeService.deleteRecipe(recipeService.getOwnRecipe(id, getLoggedInUser()));
@@ -126,9 +142,13 @@ public class RecipeController extends BaseController {
             description = "A recipe website is imported and saved. A text, or the caption of an Instagram post, "
                     + "is read into a draft that is not saved; its images may hold the post's photo.")
     @RateLimited(RateLimitTier.EXPENSIVE)
+    @Audited(AuditAction.RECIPE_IMPORTED)
     @PostMapping("/import")
     public RecipeImportResponse importFromLinkOrText(@RequestBody @Valid RecipeImportRequest request) {
         var imported = recipeImportService.importRecipe(request.input(), getLoggedInUser());
+        if (imported.saved()) {
+            audit.target(imported.recipe().getId());
+        }
         return new RecipeImportResponse(recipeResponses.of(imported.recipe()), imported.saved());
     }
 

@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminHouseholdResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipService;
 import com.sterul.opencookbookapiserver.services.households.HouseholdService;
 
@@ -48,6 +50,7 @@ public class AdminHouseholdController {
     @Operation(summary = "Dissolve a household",
             description = "Removes every membership and the household itself. No recipe is deleted: "
                     + "a household owns none, so every member keeps their own cookbook.")
+    @Audited(AuditAction.ADMIN_HOUSEHOLD_DISSOLVED)
     @DeleteMapping("/{householdId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void dissolve(@Valid @NotBlank @PathVariable String householdId) {

@@ -37,7 +37,7 @@ const fields: FieldDefinition<Household>[] = [
       </Stack>
     ),
   },
-  {key: 'createdOn', label: 'Started', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdOn', label: 'Started', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
   {key: 'id', label: 'Household id', importance: 'reference'},
 ];
 

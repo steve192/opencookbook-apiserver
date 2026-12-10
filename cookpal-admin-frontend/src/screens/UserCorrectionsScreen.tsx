@@ -17,7 +17,7 @@ const fields: FieldDefinition<UserCorrection>[] = [
   {key: 'matcherFood', label: 'Matcher suggests', width: 260,
     value: (correction) => correction.matcherFood ?
       describeFood(correction.matcherFood) + ', ' + formatConfidence(correction.matcherConfidence) : 'Nothing'},
-  {key: 'language', label: 'Language', width: 100, importance: 'secondary'},
+  {key: 'language', label: 'Language', width: 100, importance: 'secondary', filter: 'options'},
 ];
 
 // Adopting a correction teaches this instance's catalogue; existing ingredients follow in a relink run.

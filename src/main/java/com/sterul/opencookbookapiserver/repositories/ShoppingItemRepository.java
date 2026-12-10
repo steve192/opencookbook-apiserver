@@ -36,6 +36,13 @@ public interface ShoppingItemRepository extends JpaRepository<ShoppingItem, Stri
             + "where item.deleted = true and item.lastChange < :before group by item.list.id")
     List<TombstoneHorizon> findTombstoneHorizons(@Param("before") Instant before);
 
+    long countByStatusAndDeletedFalse(ItemStatus status);
+
+    /** In seconds; null when nothing was bought since. */
+    @Query(value = "select percentile_cont(0.5) within group (order by extract(epoch from bought_at - listed_at)) "
+            + "from shopping_item where status = 'BOUGHT' and not deleted and bought_at >= :since", nativeQuery = true)
+    Double findMedianSecondsListedToBought(@Param("since") Instant since);
+
     @Modifying
     @Query("delete from ShoppingItem item where item.list.id = :listId and item.deleted = true "
             + "and item.version <= :version")

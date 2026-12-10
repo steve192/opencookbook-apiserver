@@ -12,10 +12,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminNameRuleResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueNameRule;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.catalogue.CatalogueService;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.NameRuleService;
 
@@ -34,12 +37,14 @@ public class AdminNameRuleController extends BaseController {
 
     private final NameRuleService nameRules;
     private final CatalogueService catalogueService;
+    private final AuditContext audit;
 
     public AdminNameRuleController(NameRuleService nameRules, CatalogueService catalogueService,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.nameRules = nameRules;
         this.catalogueService = catalogueService;
+        this.audit = audit;
     }
 
     /** @param catalogueFoodId for NEVER_LINK_TO only */
@@ -59,6 +64,7 @@ public class AdminNameRuleController extends BaseController {
     }
 
     @Operation(summary = "Add a name rule")
+    @Audited(AuditAction.ADMIN_NAME_RULE_ADDED)
     @PostMapping
     public AdminNameRuleResponse addRule(@Valid @RequestBody NameRuleRequest request) {
         var admin = getLoggedInUser();
@@ -67,10 +73,12 @@ public class AdminNameRuleController extends BaseController {
             case NEVER_LINK_TO -> nameRules.neverLinkTo(request.name(), catalogueService.getFood(request.catalogueFoodId()), admin);
             case KEEP_AS_WRITTEN -> nameRules.keepAsWritten(request.name(), admin);
         };
+        audit.target(rule.getId());
         return AdminNameRuleResponse.fromEntity(rule);
     }
 
     @Operation(summary = "Delete a name rule", description = "Links made while it held stay as they are.")
+    @Audited(AuditAction.ADMIN_NAME_RULE_DELETED)
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteRule(@PathVariable Long id) {

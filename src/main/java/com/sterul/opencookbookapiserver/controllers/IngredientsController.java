@@ -17,8 +17,11 @@ import com.sterul.opencookbookapiserver.controllers.responses.IngredientResponse
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.services.IngredientService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.CatalogueSearchService;
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,13 +34,15 @@ public class IngredientsController extends BaseController {
     private final IngredientService ingredientService;
     private final CatalogueSearchService catalogueSearch;
     private final MailLanguages languages;
+    private final AuditContext audit;
 
     public IngredientsController(IngredientService ingredientService, CatalogueSearchService catalogueSearch,
-            MailLanguages languages, SignedInUserService signedInUser) {
+            MailLanguages languages, SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.ingredientService = ingredientService;
         this.catalogueSearch = catalogueSearch;
         this.languages = languages;
+        this.audit = audit;
     }
 
     @Operation(summary = "The logged in user's ingredients, and names to suggest",
@@ -61,10 +66,12 @@ public class IngredientsController extends BaseController {
     }
 
     @Operation(summary = "Create an ingredient", description = "If an ingredient with the same name exists, the existing ingredient will be returned")
+    @Audited(AuditAction.INGREDIENT_CREATED)
     @PostMapping("")
     public IngredientResponse create(@RequestBody IngredientRequest newIngredient) {
-        return entityToResponse(
-                ingredientService.createOrGetIngredient(requestToEntity(newIngredient), getLoggedInUser()));
+        var ingredient = ingredientService.createOrGetIngredient(requestToEntity(newIngredient), getLoggedInUser());
+        audit.target(ingredient.getId());
+        return entityToResponse(ingredient);
     }
 
     private Ingredient requestToEntity(IngredientRequest ingredientRequest) {

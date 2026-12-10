@@ -37,6 +37,7 @@ const fields: FieldDefinition<User>[] = [
   {key: 'emailAddress', label: 'Email address', width: 260},
   {
     key: 'activated',
+    filter: 'options',
     label: 'Activated',
     kind: 'boolean',
     width: 110,
@@ -52,7 +53,7 @@ const fields: FieldDefinition<User>[] = [
       <Chip size="small" label={user.roles} color={user.roles === 'ADMIN' ? 'primary' : 'default'} /> :
       <span>-</span>,
   },
-  {key: 'lastActiveAt', label: 'Last active', kind: 'datetime', width: 180},
+  {key: 'lastActiveAt', label: 'Last active', kind: 'datetime', width: 180, filter: 'recency'},
   {
     key: 'signInMethods',
     label: 'Sign in',
@@ -69,7 +70,7 @@ const fields: FieldDefinition<User>[] = [
   {key: 'userId', label: 'Id', kind: 'number', width: 80, importance: 'secondary'},
   {key: 'recipeCount', label: 'Recipes', kind: 'number', width: 100, importance: 'secondary'},
   {key: 'ingredientCount', label: 'Ingredients', kind: 'number', width: 110, importance: 'secondary'},
-  {key: 'createdOn', label: 'Signed up', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdOn', label: 'Signed up', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
   {key: 'lastChange', label: 'Last change', kind: 'datetime', importance: 'reference'},
 ];
 

@@ -1,6 +1,10 @@
 package com.sterul.opencookbookapiserver.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static com.sterul.opencookbookapiserver.integration.ShoppingOps.add;
+import static com.sterul.opencookbookapiserver.integration.ShoppingOps.op;
+import static com.sterul.opencookbookapiserver.integration.ShoppingOps.prioritize;
+import static com.sterul.opencookbookapiserver.integration.ShoppingOps.removeMeal;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
@@ -32,6 +36,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import com.jayway.jsonpath.JsonPath;
 import com.sterul.opencookbookapiserver.entities.catalogue.Aisle;
+import com.sterul.opencookbookapiserver.integration.ShoppingOps.Op;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodName;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingTile;
@@ -109,7 +114,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void householdMembersShareTheirList() throws Exception {
-        var list = householdList(ANNA);
+        var list = ShoppingOps.householdList(mockMvc, ANNA);
         ops(ANNA, list, 0, add("Brot", "1")).andExpect(status().isOk());
 
         changes(BERT, list, 0)
@@ -119,18 +124,18 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void somebodyElsesListIsNotFound() throws Exception {
-        var annasOwn = ownList(ANNA);
+        var annasOwn = ShoppingOps.ownList(mockMvc, ANNA);
 
         mockMvc.perform(get("/api/v1/shopping/lists/" + annasOwn + "/changes").with(user(BERT)))
                 .andExpect(status().isNotFound());
-        mockMvc.perform(get("/api/v1/shopping/lists/" + householdList(ANNA) + "/changes")
+        mockMvc.perform(get("/api/v1/shopping/lists/" + ShoppingOps.householdList(mockMvc, ANNA) + "/changes")
                         .param("household", householdId).with(user(STRANGER)))
                 .andExpect(status().isNotFound());
     }
 
     @Test
     void addingANameAlreadyOnTheListAsksForMoreOfIt() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
 
         ops(ANNA, list, 0, add("Milch", "1 l"), add("milch", "500 ml"))
                 .andExpect(jsonPath("$.items", hasSize(1)))
@@ -139,7 +144,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void askingForMoreCountsAsAddingItNow() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         ops(ANNA, list, 0, add("Milch", "1 l"));
         ops(ANNA, list, 0, add("Brot", null));
 
@@ -149,7 +154,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aRetriedBatchIsAppliedOnce() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var batch = List.of(add("Milch", "1 l"));
 
         ops(ANNA, list, 0, batch);
@@ -158,7 +163,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aDeviceHearsOnlyWhatChangedSinceItsVersionIncludingDeletes() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var bread = UUID.randomUUID().toString();
         var body = ops(ANNA, list, 0, add(bread, "Brot", null), add("Butter", null))
                 .andReturn().getResponse().getContentAsString();
@@ -176,7 +181,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void whatWasBoughtComesBackWhenAddedAgain() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var eggs = UUID.randomUUID().toString();
         var earlier = Instant.now().minus(Duration.ofMinutes(10));
         ops(ANNA, list, 0, new Op(UUID.randomUUID().toString(), "ADD", eggs, "Eier", "6", null, null, null, earlier),
@@ -191,7 +196,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void whatWasJustBoughtAndAddedAgainKeepsWhatItWasFor() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var eggs = UUID.randomUUID().toString();
         ops(ANNA, list, 0, add(eggs, "Eier", "6"), op("BUY", eggs));
 
@@ -202,7 +207,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void typedNamesArePlacedInTheirAisle() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
 
         ops(ANNA, list, 0, add("Klopapier", null), add("Weizenmehl", "1 kg"), add("Zauberpulver", null))
                 .andExpect(jsonPath("$.items[?(@.name == 'Klopapier')].aisle").value("HOUSEHOLD"))
@@ -213,7 +218,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aNameAnAdministratorSaidIsNoFoodIsNotPlacedAsOne() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         nameRules.notAFood("Weizenmehl", userRepository.findByEmailAddress(ANNA));
 
         ops(ANNA, list, 0, add("Weizenmehl", null))
@@ -222,7 +227,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void anAislePickedByHandSurvivesARename() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var item = UUID.randomUUID().toString();
         ops(ANNA, list, 0, add(item, "Weizenmehl", null),
                 new Op(UUID.randomUUID().toString(), "UPDATE", item, null, null, "DRUGSTORE", null, null),
@@ -234,7 +239,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aPrioritizedItemStaysSoUntilBought() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var milk = UUID.randomUUID().toString();
         ops(ANNA, list, 0, add(milk, "Milch", null), prioritize(milk, true))
                 .andExpect(jsonPath("$.items[0].prioritized").value(true));
@@ -246,7 +251,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void addingAPrioritizedNameAlreadyOnTheListPrioritizesIt() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         ops(ANNA, list, 0, add("Milch", "1 l"));
 
         ops(ANNA, list, 0, new Op(UUID.randomUUID().toString(), "ADD", UUID.randomUUID().toString(), "Milch", "1 l",
@@ -258,7 +263,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void importedLinesRememberTheirMealsAndTeachStaples() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var request = """
                 { "lines": [ { "name": "Mehl", "spec": "500 g", "aisle": "BAKING",
                                "sources": [ { "title": "Pfannkuchen", "planDate": "2026-10-05" } ] } ],
@@ -279,7 +284,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void theDefaultListStaysAndOthersComeAndGo() throws Exception {
-        mockMvc.perform(delete("/api/v1/shopping/lists/" + ownList(ANNA)).with(user(ANNA)))
+        mockMvc.perform(delete("/api/v1/shopping/lists/" + ShoppingOps.ownList(mockMvc, ANNA)).with(user(ANNA)))
                 .andExpect(status().isConflict());
 
         var body = mockMvc.perform(post("/api/v1/shopping/lists").param("household", householdId).with(user(BERT))
@@ -311,7 +316,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void removingAMealTakesBackOnlyWhatItAskedFor() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var lasagne = UUID.randomUUID().toString();
         var pizza = UUID.randomUUID().toString();
         importLines(list, line("Hackfleisch", "500 g", source("Lasagne", lasagne, "500 g")),
@@ -338,7 +343,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aTickUndoneAtOnceKeepsItsAmountAndMeal() throws Exception {
-        var list = ownList(ANNA);
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
         var lasagne = UUID.randomUUID().toString();
         importLines(list, line("Milch", "500 ml", source("Lasagne", lasagne, "500 ml")));
         var milch = idOf(changes(ANNA, list, 0).andReturn().getResponse().getContentAsString(), "Milch");
@@ -354,9 +359,9 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aMealRemovalNamesItsMeal() throws Exception {
-        var body = "{\"ops\":[" + op("REMOVE_MEAL", UUID.randomUUID().toString()).json() + "]}";
-        mockMvc.perform(post("/api/v1/shopping/lists/" + ownList(ANNA) + "/ops").param("since", "0").with(user(ANNA))
-                        .contentType(MediaType.APPLICATION_JSON).content(body))
+        var body = ShoppingOps.body(List.of(op("REMOVE_MEAL", UUID.randomUUID().toString())));
+        mockMvc.perform(post("/api/v1/shopping/lists/" + ShoppingOps.ownList(mockMvc, ANNA) + "/ops").param("since", "0")
+                        .with(user(ANNA)).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isBadRequest());
     }
 
@@ -381,55 +386,14 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
         return ids.get(0);
     }
 
-    private record Op(String opId, String type, String itemId, String name, String spec, String aisle,
-            Boolean prioritized, String mealId, Instant at) {
-
-        Op(String opId, String type, String itemId, String name, String spec, String aisle, Boolean prioritized,
-                String mealId) {
-            this(opId, type, itemId, name, spec, aisle, prioritized, mealId, Instant.now());
-        }
-
-        String json() {
-            return "{\"opId\":\"%s\",\"type\":\"%s\",\"itemId\":\"%s\",\"at\":\"%s\"%s%s%s%s%s}".formatted(opId, type,
-                    itemId, at,
-                    field("name", name), field("spec", spec), field("aisle", aisle),
-                    prioritized == null ? "" : ",\"prioritized\":" + prioritized, field("mealId", mealId));
-        }
-
-        private static String field(String key, String value) {
-            return value == null ? "" : ",\"" + key + "\":\"" + value + "\"";
-        }
-    }
-
-    private static Op add(String name, String spec) {
-        return add(UUID.randomUUID().toString(), name, spec);
-    }
-
-    private static Op add(String itemId, String name, String spec) {
-        return new Op(UUID.randomUUID().toString(), "ADD", itemId, name, spec, null, null, null);
-    }
-
-    private static Op prioritize(String itemId, boolean prioritized) {
-        return new Op(UUID.randomUUID().toString(), "UPDATE", itemId, null, null, null, prioritized, null);
-    }
-
-    private static Op op(String type, String itemId) {
-        return new Op(UUID.randomUUID().toString(), type, itemId, null, null, null, null, null);
-    }
-
-    private static Op removeMeal(String itemId, String mealId) {
-        return new Op(UUID.randomUUID().toString(), "REMOVE_MEAL", itemId, null, null, null, null, mealId);
-    }
-
     private ResultActions ops(String who, long list, long since, Op... ops) throws Exception {
         return ops(who, list, since, List.of(ops));
     }
 
     private ResultActions ops(String who, long list, long since, List<Op> ops) throws Exception {
-        var body = "{\"ops\":[" + String.join(",", ops.stream().map(Op::json).toList()) + "]}";
         return mockMvc.perform(post("/api/v1/shopping/lists/" + list + "/ops").param("since", String.valueOf(since))
                         .param("household", householdOf(list)).with(user(who))
-                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                        .contentType(MediaType.APPLICATION_JSON).content(ShoppingOps.body(ops)))
                 .andExpect(status().isOk());
     }
 
@@ -442,21 +406,6 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
     private String householdOf(long list) {
         var household = listRepository.findById(list).orElseThrow().getHousehold();
         return household == null ? null : household.getId();
-    }
-
-    private long ownList(String who) throws Exception {
-        return listOf(who, "$[?(@.householdId == null)].id");
-    }
-
-    private long householdList(String who) throws Exception {
-        return listOf(who, "$[?(@.householdId != null)].id");
-    }
-
-    private long listOf(String who, String path) throws Exception {
-        var body = mockMvc.perform(get("/api/v1/shopping/lists").with(user(who)))
-                .andReturn().getResponse().getContentAsString();
-        List<Number> ids = JsonPath.read(body, path);
-        return ids.get(0).longValue();
     }
 
     private static Instant addedAt(String changes, String name) {

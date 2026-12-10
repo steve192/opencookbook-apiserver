@@ -11,11 +11,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeGroupRequest;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeGroupResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.services.RecipeGroupService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,11 +31,13 @@ import jakarta.validation.Valid;
 public class RecipeGroupController extends BaseController {
 
     private final RecipeGroupService recipeGroupService;
+    private final AuditContext audit;
 
     public RecipeGroupController(RecipeGroupService recipeGroupService,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.recipeGroupService = recipeGroupService;
+        this.audit = audit;
     }
 
     @Operation(summary = "Get all recipe groups")
@@ -44,15 +49,19 @@ public class RecipeGroupController extends BaseController {
     }
 
     @Operation(summary = "Create a recipe group")
+    @Audited(AuditAction.RECIPE_GROUP_CREATED)
     @PostMapping("")
     public RecipeGroupResponse create(@Valid @RequestBody RecipeGroupRequest recipeGroup) {
         var recipeGroupEntity = requestToEntity(recipeGroup);
         recipeGroupEntity.setOwner(getLoggedInUser());
         recipeGroupEntity.setId(null);
-        return entityToResponse(recipeGroupService.createRecipeGroup(recipeGroupEntity));
+        var created = recipeGroupService.createRecipeGroup(recipeGroupEntity);
+        audit.target(created.getId());
+        return entityToResponse(created);
     }
 
     @Operation(summary = "Change a recipe group")
+    @Audited(AuditAction.RECIPE_GROUP_UPDATED)
     @PutMapping("/{id}")
     public RecipeGroupResponse change(@PathVariable Long id, @Valid @RequestBody RecipeGroupRequest updatedRecipeGroup) {
 
@@ -64,6 +73,7 @@ public class RecipeGroupController extends BaseController {
     }
 
     @Operation(summary = "Delete a recipe group", description = "Assigned recipes will not be deleted, but the recipe group will be removed from them")
+    @Audited(AuditAction.RECIPE_GROUP_DELETED)
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         requireOwnRecipeGroup(id);

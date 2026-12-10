@@ -20,6 +20,7 @@ const fields: FieldDefinition<NameRule>[] = [
   {key: 'name', label: 'Name', width: 220},
   {
     key: 'kind',
+    filter: 'options',
     label: 'Rule',
     width: 140,
     value: (rule) => KIND_LABELS[rule.kind],
@@ -27,8 +28,8 @@ const fields: FieldDefinition<NameRule>[] = [
       label={KIND_LABELS[rule.kind]} />,
   },
   {key: 'food', label: 'Food', width: 260, value: (rule) => describeFood(rule.food)},
-  {key: 'createdByEmailAddress', label: 'Decided by', width: 220, importance: 'secondary'},
-  {key: 'createdOn', label: 'Decided on', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdByEmailAddress', label: 'Decided by', width: 220, importance: 'secondary', filter: 'options'},
+  {key: 'createdOn', label: 'Decided on', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
   {key: 'id', label: 'Id', kind: 'number', importance: 'reference'},
 ];
 

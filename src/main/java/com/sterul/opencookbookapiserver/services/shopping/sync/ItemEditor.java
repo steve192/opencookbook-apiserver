@@ -96,7 +96,7 @@ class ItemEditor {
                 }
             });
             if (!takesBack) {
-                recordChange(edit, item, ItemChange.ADDED, add.spec(), add.sources(), null);
+                recordAdded(edit, item, add);
             }
             return;
         }
@@ -115,7 +115,7 @@ class ItemEditor {
                 .sources(new ArrayList<>(add.sources()))
                 .build();
         stamp(edit.list(), item, () -> item.replaceSpec(add.spec()));
-        recordChange(edit, item, ItemChange.ADDED, add.spec(), add.sources(), null);
+        recordAdded(edit, item, add);
     }
 
     /** Recorded unless it takes back a slip of a tick. */
@@ -189,7 +189,7 @@ class ItemEditor {
             }
         });
         if (!item.getName().equals(name)) {
-            recordChange(edit, item, ItemChange.RENAMED, null, List.of(), name);
+            recordChange(edit, item, ItemChange.RENAMED, null, name);
         }
         recordSpecChange(edit, item, spec);
         if (item.getAisle() != aisle) {
@@ -216,19 +216,27 @@ class ItemEditor {
 
     private void recordSpecChange(Edit edit, ShoppingItem item, String specBefore) {
         if (!Objects.equals(item.getSpec(), specBefore)) {
-            recordChange(edit, item, ItemChange.SPEC_CHANGED, item.getSpec(), List.of(), null);
+            recordChange(edit, item, ItemChange.SPEC_CHANGED, item.getSpec(), null);
         }
     }
 
-    private void recordChange(Edit edit, ShoppingItem item, ItemChange kind) {
-        recordChange(edit, item, kind, null, List.of(), null);
+    private void recordAdded(Edit edit, ShoppingItem item, ShoppingOp.Add add) {
+        record(edit, new ShoppingItemChanged(edit.list(), item, ItemChange.ADDED, edit.at(), edit.actor(), add.spec(),
+                List.copyOf(add.sources()), null, add.fromSuggestion()));
     }
 
-    private void recordChange(Edit edit, ShoppingItem item, ItemChange kind, String spec, List<ItemSource> sources,
-            String previousName) {
+    private void recordChange(Edit edit, ShoppingItem item, ItemChange kind) {
+        recordChange(edit, item, kind, null, null);
+    }
+
+    private void recordChange(Edit edit, ShoppingItem item, ItemChange kind, String spec, String previousName) {
+        record(edit, new ShoppingItemChanged(edit.list(), item, kind, edit.at(), edit.actor(), spec, List.of(),
+                previousName, false));
+    }
+
+    private void record(Edit edit, ShoppingItemChanged changed) {
         if (edit.actor() != null) {
-            events.publishEvent(new ShoppingItemChanged(edit.list(), item, kind, edit.at(), edit.actor(), spec,
-                    List.copyOf(sources), previousName));
+            events.publishEvent(changed);
         }
     }
 

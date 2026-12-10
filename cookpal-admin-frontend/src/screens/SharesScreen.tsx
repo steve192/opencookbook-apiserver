@@ -15,18 +15,19 @@ const NO_STATISTICS: ShareStatistics = {totalShares: 0, totalAccesses: 0, expiri
 
 const fields: FieldDefinition<Share>[] = [
   {key: 'recipeTitle', label: 'Recipe', width: 220},
-  {key: 'ownerEmailAddress', label: 'Shared by', width: 220},
+  {key: 'ownerEmailAddress', label: 'Shared by', width: 220, filter: 'options'},
   {key: 'accessCount', label: 'Views', kind: 'number', width: 90},
   {
     key: 'expired',
+    filter: 'options',
     label: 'State',
-    kind: 'boolean',
     width: 110,
+    value: (share) => share.expired ? 'Lapsed' : 'Live',
     render: (share) => share.expired ?
       <Chip size="small" label="Lapsed" /> :
       <Chip size="small" color="success" label="Live" />,
   },
-  {key: 'createdOn', label: 'Shared on', kind: 'datetime', width: 180, importance: 'secondary'},
+  {key: 'createdOn', label: 'Shared on', kind: 'datetime', width: 180, importance: 'secondary', filter: 'recency'},
   {key: 'expiresAt', label: 'Valid until', kind: 'datetime', width: 180, importance: 'secondary'},
   {
     key: 'shareUrl',

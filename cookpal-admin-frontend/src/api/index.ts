@@ -1,5 +1,9 @@
 import {http} from './HttpClient';
 import {
+  AdminShoppingList,
+  AuditEntry,
+  AuditSearch,
+  AuditStatistics,
   BringExport,
   CatalogueFood,
   CatalogueFoodSummary,
@@ -15,6 +19,7 @@ import {
   NameRule,
   NameRuleKind,
   NutritionDataset,
+  PagedModel,
   Recipe,
   RecipeUpdate,
   ClassificationDecision,
@@ -29,6 +34,7 @@ import {
   RelinkScope,
   SelfInfo,
   Household,
+  ImportStatistics,
   InstanceCheck,
   InstanceInfo,
   InstanceOverview,
@@ -38,11 +44,15 @@ import {
   PasswordResetLink,
   Share,
   ShareStatistics,
+  ShoppingRegular,
+  ShoppingStatistics,
   User,
   UserAccount,
   UnmatchedName,
   UserCorrection,
   UserUpdate,
+  Weekplan,
+  WeekplanStatistics,
 } from './types';
 
 export const UsersApi = {
@@ -170,6 +180,26 @@ export const InstanceApi = {
   sendTestMail: () => http.post<void>('/admin/instance/test-mail'),
   settings: () => http.get<InstanceSettings>('/admin/settings'),
   updateSettings: (settings: InstanceSettings) => http.put<InstanceSettings>('/admin/settings', settings),
+};
+
+export const AuditLogApi = {
+  search: (search: AuditSearch) => http.get<PagedModel<AuditEntry>>('/admin/audit-log', search),
+  statistics: () => http.get<AuditStatistics>('/admin/audit-log/statistics'),
+};
+
+export const ShoppingApi = {
+  lists: () => http.get<AdminShoppingList[]>('/admin/shopping/lists'),
+  regulars: () => http.get<ShoppingRegular[]>('/admin/shopping/regulars'),
+  statistics: () => http.get<ShoppingStatistics>('/admin/shopping/statistics'),
+};
+
+export const WeekplansApi = {
+  getAll: () => http.get<Weekplan[]>('/admin/weekplans'),
+  statistics: () => http.get<WeekplanStatistics>('/admin/weekplans/statistics'),
+};
+
+export const ImportsApi = {
+  statistics: () => http.get<ImportStatistics>('/admin/imports/statistics'),
 };
 
 export const InvitationsApi = {

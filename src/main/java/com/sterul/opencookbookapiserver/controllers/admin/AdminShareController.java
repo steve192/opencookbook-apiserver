@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminShareResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminShareStatisticsResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.sharing.ShareLinkFactory;
 import com.sterul.opencookbookapiserver.services.sharing.ShareService;
 
@@ -66,6 +68,7 @@ public class AdminShareController {
     }
 
     @Operation(summary = "Take a share down", description = "Revokes any share regardless of who owns it. The link stops working immediately.")
+    @Audited(AuditAction.ADMIN_SHARE_REVOKED)
     @DeleteMapping("/{shareId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void revokeShare(@Valid @NotBlank @PathVariable String shareId) {

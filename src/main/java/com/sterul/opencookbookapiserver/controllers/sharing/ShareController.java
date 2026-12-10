@@ -15,13 +15,16 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.controllers.sharing.requests.ShareRecipeRequest;
 import com.sterul.opencookbookapiserver.controllers.sharing.responses.ShareResponse;
 import com.sterul.opencookbookapiserver.controllers.support.RecipeResponses;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.sharing.ShareLinkFactory;
 import com.sterul.opencookbookapiserver.services.sharing.ShareService;
 import com.sterul.opencookbookapiserver.services.sharing.SharedRecipeImportService;
@@ -43,16 +46,18 @@ public class ShareController extends BaseController {
     private final RecipeService recipeService;
     private final ShareLinkFactory shareLinkFactory;
     private final RecipeResponses recipeResponses;
+    private final AuditContext audit;
 
     public ShareController(ShareService shareService, SharedRecipeImportService sharedRecipeImportService,
             RecipeService recipeService, ShareLinkFactory shareLinkFactory, RecipeResponses recipeResponses,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.shareService = shareService;
         this.sharedRecipeImportService = sharedRecipeImportService;
         this.recipeService = recipeService;
         this.shareLinkFactory = shareLinkFactory;
         this.recipeResponses = recipeResponses;
+        this.audit = audit;
     }
 
     @Operation(summary = "The shares of one of your recipes", description = "Empty while the recipe is not shared.")
@@ -65,14 +70,17 @@ public class ShareController extends BaseController {
     }
 
     @Operation(summary = "Share a recipe publicly", description = "Returns the existing link if the recipe already has one.")
+    @Audited(AuditAction.RECIPE_SHARED)
     @PostMapping
     public ShareResponse shareRecipe(@Valid @RequestBody ShareRecipeRequest request) {
         requireOwnershipOfRecipe(request.recipeId());
+        audit.target(request.recipeId());
         return ShareResponse.fromEntity(shareService.shareRecipePublicly(request.recipeId()),
                 shareLinkFactory);
     }
 
     @Operation(summary = "Stop sharing", description = "The link stops working immediately and permanently.")
+    @Audited(AuditAction.RECIPE_SHARE_REVOKED)
     @DeleteMapping("/{" + SharePaths.SHARE_ID_VARIABLE + "}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void revokeShare(@Valid @NotBlank @PathVariable String shareId) {
@@ -80,10 +88,13 @@ public class ShareController extends BaseController {
     }
 
     @Operation(summary = "Import a shared recipe", description = "Copies the shared recipe, its ingredients and its images into your own cookbook.")
+    @Audited(AuditAction.SHARED_RECIPE_IMPORTED)
     @PostMapping("/{" + SharePaths.SHARE_ID_VARIABLE + "}/import")
     public RecipeResponse importSharedRecipe(@Valid @NotBlank @PathVariable String shareId)
             throws IOException {
-        return recipeResponses.of(sharedRecipeImportService.importSharedRecipe(shareId, getLoggedInUser()));
+        var copy = sharedRecipeImportService.importSharedRecipe(shareId, getLoggedInUser());
+        audit.target(copy.getId());
+        return recipeResponses.of(copy);
     }
 
     /**

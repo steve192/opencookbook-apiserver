@@ -20,8 +20,11 @@ import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminCatalog
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminCatalogueDatasetResponse;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.catalogue.CatalogueService;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDatasetReader;
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -36,8 +39,11 @@ public class AdminCatalogueController {
 
     private final CatalogueService catalogueService;
     private final CatalogueDatasetReader datasetReader;
+    private final AuditContext audit;
 
-    public AdminCatalogueController(CatalogueService catalogueService, CatalogueDatasetReader datasetReader) {
+    public AdminCatalogueController(CatalogueService catalogueService, CatalogueDatasetReader datasetReader,
+            AuditContext audit) {
+        this.audit = audit;
         this.catalogueService = catalogueService;
         this.datasetReader = datasetReader;
     }
@@ -65,18 +71,23 @@ public class AdminCatalogueController {
     }
 
     @Operation(summary = "Add a custom food")
+    @Audited(AuditAction.ADMIN_FOOD_CREATED)
     @PostMapping("/foods")
     public AdminCatalogueFoodResponse createFood(@Valid @RequestBody AdminCustomFoodRequest request) {
-        return response(catalogueService.createCustomFood(request.toCustomFood()));
+        var created = catalogueService.createCustomFood(request.toCustomFood());
+        audit.target(created.getId());
+        return response(created);
     }
 
     @Operation(summary = "Correct a custom food", description = "Foods shipped with the dataset are read-only.")
+    @Audited(AuditAction.ADMIN_FOOD_UPDATED)
     @PutMapping("/foods/{id}")
     public AdminCatalogueFoodResponse updateFood(@PathVariable Long id, @Valid @RequestBody AdminCustomFoodRequest request) {
         return response(catalogueService.updateCustomFood(id, request.toCustomFood()));
     }
 
     @Operation(summary = "Delete a custom food", description = "Only while no ingredient links to it and no food is its variant.")
+    @Audited(AuditAction.ADMIN_FOOD_DELETED)
     @DeleteMapping("/foods/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteFood(@PathVariable Long id) {
@@ -84,12 +95,14 @@ public class AdminCatalogueController {
     }
 
     @Operation(summary = "Add a name to a food", description = "Also for dataset foods; the name must not belong to another food.")
+    @Audited(AuditAction.ADMIN_FOOD_NAME_ADDED)
     @PostMapping("/foods/{id}/names")
     public AdminCatalogueFoodResponse addName(@PathVariable Long id, @Valid @RequestBody NameRequest request) {
         return response(catalogueService.addName(id, request.languageIsoCode(), request.name()));
     }
 
     @Operation(summary = "Remove a name an administrator added")
+    @Audited(AuditAction.ADMIN_FOOD_NAME_REMOVED)
     @DeleteMapping("/foods/{id}/names")
     public AdminCatalogueFoodResponse removeName(@PathVariable Long id, @RequestParam String languageIsoCode,
             @RequestParam String name) {
@@ -99,6 +112,7 @@ public class AdminCatalogueController {
     @Operation(summary = "Correct what a food counts as for a diet",
             description = "Allowed for dataset foods too: the shipped class is read from a description, and the "
                     + "correction is marked as an administrator's so later dataset releases keep it.")
+    @Audited(AuditAction.ADMIN_FOOD_DIET_CLASS_SET)
     @PutMapping("/foods/{id}/diet-class")
     public AdminCatalogueFoodResponse classify(@PathVariable Long id, @Valid @RequestBody DietClassRequest request) {
         return response(catalogueService.classifyByAdmin(id, request.dietClass()));
@@ -106,6 +120,7 @@ public class AdminCatalogueController {
 
     @Operation(summary = "Merge a custom food into another food",
             description = "Ingredients linked to the custom food move to the target, its names too; the custom food is deleted.")
+    @Audited(AuditAction.ADMIN_FOOD_MERGED)
     @PostMapping("/foods/{id}/merge")
     public AdminCatalogueFoodResponse merge(@PathVariable Long id, @Valid @RequestBody MergeRequest request) {
         return response(catalogueService.mergeCustomFood(id, request.targetId()));

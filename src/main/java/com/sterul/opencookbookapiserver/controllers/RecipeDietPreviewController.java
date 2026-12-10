@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.nutrition.classification.DietPreview;
@@ -42,6 +43,7 @@ public class RecipeDietPreviewController extends BaseController {
 
     @Operation(summary = "The diet a recipe with these ingredients would have",
             description = "Read from the catalogue as saving would link the ingredients; nothing is stored.")
+    @NotAudited
     @PostMapping
     public DietPreviewResponse preview(@Valid @RequestBody DietPreviewRequest request) {
         return new DietPreviewResponse(dietPreview.of(request.ingredientNames(), getLoggedInUser()).orElse(null));

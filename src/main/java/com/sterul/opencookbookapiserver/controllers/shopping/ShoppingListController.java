@@ -29,9 +29,12 @@ import com.sterul.opencookbookapiserver.controllers.support.PlanScopes;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.ApiScope;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.shopping.ShoppingListService;
 import com.sterul.opencookbookapiserver.services.shopping.ShoppingImportService;
 import com.sterul.opencookbookapiserver.services.shopping.sync.ShoppingSyncService;
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -47,14 +50,16 @@ public class ShoppingListController extends BaseController {
     private final ShoppingSyncService sync;
     private final ShoppingImportService imports;
     private final PlanScopes planScopes;
+    private final AuditContext audit;
 
     public ShoppingListController(ShoppingListService lists, ShoppingSyncService sync, ShoppingImportService imports,
-            PlanScopes planScopes, SignedInUserService signedInUser) {
+            PlanScopes planScopes, SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.lists = lists;
         this.sync = sync;
         this.imports = imports;
         this.planScopes = planScopes;
+        this.audit = audit;
     }
 
     @Operation(summary = "Every list you can use", description = "Your own and your households', default lists "
@@ -67,14 +72,18 @@ public class ShoppingListController extends BaseController {
     }
 
     @Operation(summary = "Start another list", description = "Yours, or the household's given.")
+    @Audited(AuditAction.SHOPPING_LIST_CREATED)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ShoppingListResponse create(@RequestParam(required = false) String household,
             @Valid @RequestBody ShoppingListRequest request) {
-        return ShoppingListResponse.of(lists.create(scope(household), request.name()));
+        var created = lists.create(scope(household), request.name());
+        audit.target(created.getId());
+        return ShoppingListResponse.of(created);
     }
 
     @Operation(summary = "Rename a list")
+    @Audited(AuditAction.SHOPPING_LIST_RENAMED)
     @PutMapping("/{listId}")
     public ShoppingListResponse rename(@PathVariable Long listId, @RequestParam(required = false) String household,
             @Valid @RequestBody ShoppingListRequest request) {
@@ -82,6 +91,7 @@ public class ShoppingListController extends BaseController {
     }
 
     @Operation(summary = "Delete a list", description = "Not a default list; every scope keeps one.")
+    @Audited(AuditAction.SHOPPING_LIST_DELETED)
     @DeleteMapping("/{listId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long listId, @RequestParam(required = false) String household) {
@@ -101,6 +111,7 @@ public class ShoppingListController extends BaseController {
             description = "In the order given; an op id applied before is skipped, so a batch may be retried. "
                     + "Answers what changed since the given version, including other devices' changes.")
     @ApiKeyAccess(ApiScope.SHOPPING_WRITE)
+    @Audited(AuditAction.SHOPPING_OPS_APPLIED)
     @PostMapping("/{listId}/ops")
     public ItemChangesResponse applyOps(@PathVariable Long listId, @RequestParam(required = false) String household,
             @RequestParam(defaultValue = "0") long since, @Valid @RequestBody ShoppingOpsRequest request) {
@@ -111,6 +122,7 @@ public class ShoppingListController extends BaseController {
     @Operation(summary = "Add what an import sheet put together",
             description = "Names already on the list ask for more of them. Which offered lines were left out is "
                     + "how staples are learned.")
+    @Audited(AuditAction.SHOPPING_LINES_IMPORTED)
     @PostMapping("/{listId}/import")
     public ShoppingListResponse importLines(@PathVariable Long listId,
             @RequestParam(required = false) String household, @Valid @RequestBody ImportRequest request) {

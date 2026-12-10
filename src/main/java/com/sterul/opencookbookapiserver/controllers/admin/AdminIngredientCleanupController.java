@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminCleanupOutcomeResponse;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.ingredients.IngredientNameCleanupService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -58,6 +60,7 @@ public class AdminIngredientCleanupController {
     @Operation(summary = "Clean the names of these ingredients",
             description = "Moves amount and unit into the recipe lines, renames or merges the ingredient. Not revertible. "
                     + "Ingredients changed since the preview are skipped.")
+    @Audited(AuditAction.ADMIN_INGREDIENT_CLEANUP_APPLIED)
     @PostMapping("/apply")
     public AdminCleanupOutcomeResponse apply(@Valid @RequestBody ApplyRequest request) {
         return AdminCleanupOutcomeResponse.fromResult(cleanupService.apply(request.decisions().stream()

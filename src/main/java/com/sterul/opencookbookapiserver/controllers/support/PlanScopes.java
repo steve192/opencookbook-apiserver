@@ -9,6 +9,7 @@ import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration
 import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipService;
 
 import jakarta.annotation.Nullable;
@@ -19,10 +20,13 @@ public class PlanScopes {
 
     private final HouseholdMembershipService householdMemberships;
     private final OpencookbookConfiguration configuration;
+    private final AuditContext audit;
 
-    public PlanScopes(HouseholdMembershipService householdMemberships, OpencookbookConfiguration configuration) {
+    public PlanScopes(HouseholdMembershipService householdMemberships, OpencookbookConfiguration configuration,
+            AuditContext audit) {
         this.householdMemberships = householdMemberships;
         this.configuration = configuration;
+        this.audit = audit;
     }
 
     /** No household means the user's own plan; one they are not a member of is "not found". */
@@ -33,7 +37,9 @@ public class PlanScopes {
         if (!householdsEnabled()) {
             throw new ElementNotFound();
         }
-        return PlanScope.of(householdMemberships.requireMembership(householdId, user).getHousehold());
+        var household = householdMemberships.requireMembership(householdId, user).getHousehold();
+        audit.household(household);
+        return PlanScope.of(household);
     }
 
     /** Every plan the user can see, their own first. */

@@ -10,15 +10,19 @@ import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.requests.WeekplanDayPut;
 import com.sterul.opencookbookapiserver.controllers.responses.WeekplanDayResponse;
 import com.sterul.opencookbookapiserver.controllers.support.PlanScopes;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
 import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.WeekplanService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -32,13 +36,15 @@ public class WeekplanController extends BaseController {
     private final WeekplanService weekplanService;
     private final RecipeService recipeService;
     private final PlanScopes planScopes;
+    private final AuditContext audit;
 
     public WeekplanController(WeekplanService weekplanService, RecipeService recipeService, PlanScopes planScopes,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.weekplanService = weekplanService;
         this.recipeService = recipeService;
         this.planScopes = planScopes;
+        this.audit = audit;
     }
 
     @Operation(summary = "Fetch weekplan days in timerange",
@@ -61,6 +67,7 @@ public class WeekplanController extends BaseController {
 
     @Operation(summary = "Change a single weekplan day",
             description = "Always one plan at a time: reading merges, writing does not.")
+    @Audited(AuditAction.WEEKPLAN_DAY_SAVED)
     @PutMapping("/{date}")
     public WeekplanDayResponse createAndUpdate(@PathVariable @DateTimeFormat(iso = ISO.DATE) LocalDate date,
                                                @RequestParam(required = false) String household,
@@ -70,8 +77,16 @@ public class WeekplanController extends BaseController {
         var weekplanDayEntity = weekplanService.dayOf(date, scope);
         populateWeekplanDayWithRecipes(weekplanDayPut, weekplanDayEntity, scope);
         weekplanDayEntity = weekplanService.updateWeekplanDay(weekplanDayEntity);
+        weekplanDayEntity.getRecipes().forEach(meal -> audit.count(mealCount(meal)));
 
         return entityToResponse(weekplanDayEntity, weekplanService.shownIn(scope));
+    }
+
+    private static AuditDetail mealCount(WeekplanDayRecipe meal) {
+        if (meal.isSimpleRecipe()) {
+            return AuditDetail.MEALS_QUICK;
+        }
+        return meal.getLeftoverOf() != null ? AuditDetail.MEALS_LEFTOVER : AuditDetail.MEALS_RECIPE;
     }
 
     private List<WeekplanDayResponse> daysOf(PlanScope scope, LocalDate from, LocalDate to) {

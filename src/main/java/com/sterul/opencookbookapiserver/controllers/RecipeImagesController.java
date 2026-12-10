@@ -13,10 +13,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeImageResponse;
 import com.sterul.opencookbookapiserver.controllers.support.RecipeImageResponses;
+import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.RecipeImageService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,11 +35,13 @@ import lombok.extern.slf4j.Slf4j;
 public class RecipeImagesController extends BaseController {
 
     private final RecipeImageService recipeImageService;
+    private final AuditContext audit;
 
     public RecipeImagesController(RecipeImageService recipeImageService,
-            SignedInUserService signedInUser) {
+            SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.recipeImageService = recipeImageService;
+        this.audit = audit;
     }
 
     @Operation(summary = "Fetch single recipe image")
@@ -56,14 +61,18 @@ public class RecipeImagesController extends BaseController {
     }
 
     @Operation(summary = "Upload a new image", description = "Upload an image as multipart file. The images uuid can later on be assigned to a recipe. If they are not assigned they will be deleted after a while")
+    @Audited(AuditAction.RECIPE_IMAGE_UPLOADED)
     @PostMapping(value = "", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public RecipeImageResponse uploadRecipeImage(@Valid @RequestParam("image") MultipartFile multipartFile)
             throws IOException {
-        return RecipeImageResponse.fromEntity(recipeImageService.saveNewImage(multipartFile.getInputStream(),
-                multipartFile.getSize(), getLoggedInUser()));
+        var image = recipeImageService.saveNewImage(multipartFile.getInputStream(), multipartFile.getSize(),
+                getLoggedInUser());
+        audit.target(image.getUuid());
+        return RecipeImageResponse.fromEntity(image);
     }
 
     @Operation(summary = "Delete an image")
+    @Audited(AuditAction.RECIPE_IMAGE_DELETED)
     @DeleteMapping("/{uuid}")
     public void deleteImage(@Valid @NotBlank @PathVariable String uuid) {
         requireOwnershipOf(uuid);

@@ -8,6 +8,7 @@ import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 import java.util.Arrays;
 import java.util.Collection;
 
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -146,7 +147,8 @@ class AccessRuleArchitectureTest {
         if (raw.isEquivalentTo(void.class)) {
             return true;
         }
-        var isWrapper = raw.isEquivalentTo(ResponseEntity.class) || raw.isAssignableTo(Collection.class);
+        var isWrapper = raw.isEquivalentTo(ResponseEntity.class) || raw.isEquivalentTo(PagedModel.class)
+                || raw.isAssignableTo(Collection.class);
         if (!isWrapper) {
             return raw.getPackageName().startsWith(WEB_LAYER);
         }

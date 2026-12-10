@@ -16,4 +16,6 @@ public interface ShoppingStapleRepository extends JpaRepository<ShoppingStaple, 
     List<ShoppingStaple> findAllByUserAndStapleTrueOrderByName(CookpalUser user);
 
     Optional<ShoppingStaple> findByIdAndUser(Long id, CookpalUser user);
+
+    long countByStapleTrue();
 }
