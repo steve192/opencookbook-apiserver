@@ -146,9 +146,9 @@ function describe(response: AxiosResponse): string {
   switch (response.status) {
     case 400: return 'The server refused the request as invalid';
     case 403: return 'You are not allowed to do that';
-    case 404: return 'That does not exist (any more)';
+    case 404: return 'That doesn\'t exist (anymore)';
     case 409: return 'That conflicts with something that already exists';
-    default: return 'The server answered with http ' + response.status;
+    default: return 'The server answered with HTTP ' + response.status;
   }
 }
 

@@ -81,6 +81,6 @@ export const AppContextProvider = (props: {children: ReactNode}) => {
 // Refused at the door rather than by every screen in turn.
 function requireAdministrator(self: SelfInfo) {
   if (!self.roles?.includes('ADMIN')) {
-    throw new ApiError('That account is not an administrator', 403);
+    throw new ApiError('That account isn\'t an administrator', 403);
   }
 }

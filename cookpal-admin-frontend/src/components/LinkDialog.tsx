@@ -13,7 +13,7 @@ export interface LinkContent {
 const copyToClipboard = (text: string) =>
   Promise.resolve().then(() => navigator.clipboard.writeText(text))
       .then(() => toast.success('Copied to the clipboard'))
-      .catch(() => toast.error('Copying failed, select the link and copy it by hand'));
+      .catch(() => toast.error('Couldn\'t copy. Select the link and copy it by hand.'));
 
 // Invitation and password reset links are handed over by the admin, so they are shown in full.
 export const LinkDialog = (props: {content?: LinkContent, onClose: () => void}) => {

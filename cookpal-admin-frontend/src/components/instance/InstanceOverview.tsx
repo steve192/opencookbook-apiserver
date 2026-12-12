@@ -82,7 +82,7 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
             )}
             <Row label="Open signups">
               {overview.registration.confirmation === 'MAIL' ?
-                'Confirmed by the link in a mail' : 'Wait until an administrator activates them'}
+                'Confirmed through the link in an email' : 'Wait until an administrator activates them'}
             </Row>
           </Section>
 
@@ -121,7 +121,7 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
               <>
                 <Row label="Web app">{overview.googleSignIn.clientId}</Row>
                 <Row label="Android app">
-                  {overview.googleSignIn.androidClientId ?? 'Not set. The Android app does not offer Google.'}
+                  {overview.googleSignIn.androidClientId ?? 'Not set. The Android app doesn\'t offer Google.'}
                 </Row>
               </>
             ) : (
@@ -138,8 +138,8 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
                 <Row label="Kept">Administrators and demo accounts</Row>
                 <Row label="Notices">
                   {overview.mail.enabled ?
-                    'Mailed 14 and 7 days before; locked and unconfirmed accounts get none' :
-                    'None without mail, so only locked and unconfirmed accounts are deleted'}
+                    'Emailed 14 and 7 days before; locked and unconfirmed accounts get none' :
+                    'None, as this instance can\'t send email, so only locked and unconfirmed accounts are deleted'}
                 </Row>
               </>
             ) : (

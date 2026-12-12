@@ -94,7 +94,7 @@ export const IngredientCleanupScreen = () => {
         emptyMessage="No ingredient name holds an amount or unit"
         header={
           <Alert severity="info" sx={{mb: 2}}>
-            Check the proposed names, correct the odd one, then clean what is right. What a name holds replaces the
+            Check the proposed names, correct any that are wrong, then clean the right ones. What a name holds replaces the
             amount and unit of its recipe lines. Food links stay; preview a relink run afterwards.
           </Alert>
         }

@@ -61,8 +61,8 @@ import jakarta.mail.internet.MimeMessage;
 class AccountRetentionIntegrationTest extends IntegrationTestBase {
 
     private static final String PASSWORD = "a-password";
-    private static final String NOTICE = "Dein CookPal Account wird bald gelöscht";
-    private static final String DELETED = "Dein CookPal Account wurde gelöscht";
+    private static final String NOTICE = "Dein CookPal-Konto wird bald gelöscht";
+    private static final String DELETED = "Dein CookPal-Konto wurde gelöscht";
     // The database keeps microseconds; whole seconds compare equal after a round trip.
     private static final Instant START = Instant.now().truncatedTo(ChronoUnit.SECONDS);
     private static final MovableClock CLOCK = new MovableClock(START);

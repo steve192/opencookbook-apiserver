@@ -69,7 +69,7 @@ class MailLanguageIntegrationTest extends IntegrationTestBase {
         var address = signUp(GERMAN_BROWSER);
 
         assertEquals("de", userRepository.findByEmailAddress(address).getLanguage());
-        assertEquals("Bestätige deinen CookPal Account", subjectOfSentMail());
+        assertEquals("Bestätige dein CookPal-Konto", subjectOfSentMail());
     }
 
     @Test
@@ -104,7 +104,7 @@ class MailLanguageIntegrationTest extends IntegrationTestBase {
                 .content("{\"emailAddress\":\"" + address + "\"}"))
                 .andExpect(status().isOk());
 
-        assertEquals("Setze dein CookPal Passwort zurück", subjectOfSentMail());
+        assertEquals("Neues Passwort für CookPal", subjectOfSentMail());
     }
 
     @Test

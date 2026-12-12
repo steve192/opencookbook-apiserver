@@ -41,8 +41,8 @@ interface RuleForm {
 
 const ruleFormFields: FormFieldDefinition<RuleForm>[] = [
   {name: 'name', label: 'Ingredient name', type: 'text', required: true,
-    helperText: 'Compared as matching compares names: ignoring case and extra spaces. For "Keep as written", the ' +
-      'name and note as a line writes them: "Salz, Pfeffer"'},
+    helperText: 'Compared the way matching compares names, ignoring case and extra spaces. For "Keep as written", ' +
+      'the name and note as a recipe line writes them: "Salz, Pfeffer"'},
   {name: 'kind', label: 'Rule', type: 'select', required: true,
     options: Object.entries(KIND_LABELS).map(([value, label]) => ({value, label}))},
   {name: 'catalogueFoodId', label: 'Id of the food never to link to', type: 'number',
@@ -78,7 +78,7 @@ export const NameRulesScreen = () => {
         data={rules}
         getRowId={(rule) => rule.id}
         detailsTitle={(rule) => rule.name}
-        emptyMessage="No rule yet. Rejecting a proposal with 'remember' adds one."
+        emptyMessage='No rules yet. Rejecting a proposal with "Reject and remember" adds one.'
         onCreate={() => setAdding(true)}
         createLabel="Add rule"
         rowActions={rowActions}

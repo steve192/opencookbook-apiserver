@@ -117,7 +117,7 @@ interface CustomFoodForm extends Record<keyof Nutrients, number | null> {
 const foodFormFields: FormFieldDefinition<CustomFoodForm>[] = [
   {
     name: 'names',
-    label: 'Names - the first per language is shown',
+    label: 'Names (the first per language is shown)',
     type: 'pairList',
     pairKeys: ['languageIsoCode', 'name'],
     pairLabels: ['Language', 'Name'],

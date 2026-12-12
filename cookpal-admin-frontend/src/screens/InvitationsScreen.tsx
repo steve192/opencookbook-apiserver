@@ -27,7 +27,7 @@ const invitationLink = (link: string, mailedTo: string | null = null): LinkConte
   title: 'Invitation link',
   link,
   note: mailedTo ?
-    'The link was mailed to ' + mailedTo + '. It works once.' :
+    'The link was emailed to ' + mailedTo + '. It works once.' :
     'Hand this link to the person you invite. It works once.',
 });
 
@@ -55,7 +55,7 @@ export const InvitationsScreen = () => {
     {name: 'validForDays', label: 'Valid for', type: 'select', options: VALIDITY_OPTIONS},
     ...(mailEnabled ? [{
       name: 'sendTo',
-      label: 'Send by mail to',
+      label: 'Email it to',
       type: 'text',
       helperText: 'Optional. Leave empty to hand over the link yourself.',
     } satisfies FormFieldDefinition<InvitationForm>] : []),
