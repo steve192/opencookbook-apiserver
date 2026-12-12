@@ -180,8 +180,8 @@ export function RunReviewHeader<Run extends ReviewedRun, Proposal>(props: {
   // An applied run can't be decided on anymore, so applying is confirmed first.
   const confirmApply = () => setConfirmation({
     title: 'Apply run ' + runId,
-    message: props.applyMessage + ' Proposals not accepted can no longer be applied from this run. The run can be ' +
-      'reverted afterwards.',
+    message: props.applyMessage + ' Proposals you haven\'t accepted can\'t be applied from this run later. You can revert the ' +
+      'run afterwards.',
     confirmLabel: 'Apply',
     onConfirm: () => review.runner.run('Applied run ' + runId, () => api.apply(runId)),
   });

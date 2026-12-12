@@ -124,8 +124,8 @@ const preview: RunPreview<RelinkRun, PreviewForm> = {
 };
 
 const revertMessage = (run: RelinkRun) => readsLines(run) ?
-  'Move the lines run ' + run.id + ' moved back? Lines changed since stay as they are.' :
-  'Put back the links run ' + run.id + ' changed? Ingredients linked since stay as they are.';
+  'Move back the lines run ' + run.id + ' moved? Lines changed since then stay as they are.' :
+  'Undo the links run ' + run.id + ' changed? Ingredients linked since then stay as they are.';
 
 export const RelinkScreen = () => (
   <ReviewedRunScreen

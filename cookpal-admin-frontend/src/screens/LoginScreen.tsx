@@ -20,7 +20,7 @@ export const LoginScreen = () => {
       await signIn(emailAddress, password);
     } catch (cause) {
       setError(cause instanceof ApiError && cause.status === 401 ?
-        'That email address and password do not match' :
+        'Wrong email address or password' :
         (cause as Error).message);
     } finally {
       setSigningIn(false);

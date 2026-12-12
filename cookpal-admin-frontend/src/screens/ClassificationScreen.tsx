@@ -58,7 +58,7 @@ const previewFormFields: FormFieldDefinition<PreviewForm>[] = [
     type: 'select',
     required: true,
     options: Object.entries(SCOPE_LABELS).map(([value, label]) => ({value, label})),
-    helperText: 'A value its owner set is never included',
+    helperText: 'Diets set by the recipe\'s owner are never included',
   },
 ];
 
@@ -70,7 +70,7 @@ const preview: RunPreview<ClassificationRun, PreviewForm> = {
 };
 
 const revertMessage = (run: ClassificationRun) =>
-  'Put back what run ' + run.id + ' changed? Recipes classified since stay as they are.';
+  'Undo what run ' + run.id + ' changed? Recipes classified since then stay as they are.';
 
 // A skipped proposal has nothing to decide: the run could not read the recipe
 const isDecidable = (proposal: ClassificationProposal) => proposal.decision !== 'SKIPPED';

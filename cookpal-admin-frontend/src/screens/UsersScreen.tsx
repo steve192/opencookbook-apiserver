@@ -95,8 +95,8 @@ export const UsersScreen = () => {
     title: 'Password reset for ' + resetLink.user.emailAddress,
     link: resetLink.reset.link,
     note: resetLink.reset.mailed ?
-      'The link was mailed to the user. It works for one hour.' :
-      'No mail was sent. Hand this link to the user. It works for one hour.',
+      'The link was emailed to the user. It works for one hour.' :
+      'No email was sent. Hand this link to the user. It works for one hour.',
   }, [resetLink]);
 
   const stats = useMemo(() => [

@@ -83,7 +83,7 @@ class MailBundlesTest {
 
     @Test
     void aRegionalVariantIsAnsweredByItsLanguage() {
-        assertEquals("Bestätige deinen CookPal Account",
+        assertEquals("Bestätige dein CookPal-Konto",
                 messageSource.getMessage("mail.activation.subject", null, Locale.forLanguageTag("de-AT")));
     }
 

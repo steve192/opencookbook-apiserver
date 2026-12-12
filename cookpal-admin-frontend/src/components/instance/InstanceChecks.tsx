@@ -38,9 +38,9 @@ export const InstanceChecks = (props: {mailConfigured: boolean}) => {
             size="small"
             startIcon={<SendIcon />}
             disabled={!props.mailConfigured}
-            onClick={() => runner.run('Sent a test mail to you', InstanceApi.sendTestMail)}
+            onClick={() => runner.run('Sent you a test email', InstanceApi.sendTestMail)}
           >
-            Send test mail
+            Send test email
           </Button>
         </Stack>
       </Stack>

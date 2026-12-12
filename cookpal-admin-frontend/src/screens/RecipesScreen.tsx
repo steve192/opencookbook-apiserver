@@ -105,7 +105,7 @@ export const RecipesScreen = () => {
       label: 'Delete',
       icon: <DeleteIcon fontSize="small" />,
       color: 'error',
-      confirm: (recipe) => 'Delete "' + recipe.title + '"? Its images and any share of it go with it.',
+      confirm: (recipe) => 'Delete "' + recipe.title + '"? Its images and share links are deleted with it.',
       onRun: (recipe) => runner.run('Deleted "' + recipe.title + '"',
           () => RecipesApi.delete(recipe.id)),
     },

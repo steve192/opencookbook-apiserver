@@ -82,7 +82,7 @@ class EmailServiceTest {
 
         // Read back through the api rather than off the wire, so that this passes only if the
         // header was encoded in a way a client can decode again.
-        assertEquals("Bestätige deinen CookPal Account", captureSentMessage().getSubject());
+        assertEquals("Bestätige dein CookPal-Konto", captureSentMessage().getSubject());
     }
 
     @Test
@@ -110,7 +110,7 @@ class EmailServiceTest {
     void anAccountDeletedMailNeedsNoLinkAtAll() throws Exception {
         cut.sendAccountDeletedMail("someone@cookpal.invalid", Locale.GERMAN, false);
 
-        assertEquals("Dein CookPal Account wurde gelöscht", captureSentMessage().getSubject());
+        assertEquals("Dein CookPal-Konto wurde gelöscht", captureSentMessage().getSubject());
     }
 
     @Test
@@ -145,7 +145,7 @@ class EmailServiceTest {
 
         var sent = captureSentMessage();
         assertEquals("admin@cookpal.invalid", sent.getAllRecipients()[0].toString());
-        assertEquals("CookPal test mail", sent.getSubject());
+        assertEquals("CookPal test email", sent.getSubject());
     }
 
     private MimeMessage captureSentMessage() {

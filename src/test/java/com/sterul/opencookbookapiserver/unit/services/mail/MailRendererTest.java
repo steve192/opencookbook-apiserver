@@ -113,9 +113,9 @@ class MailRendererTest {
         var requested = cut.render(MailKind.ACCOUNT_DELETED, Locale.ENGLISH, RECIPIENT, Map.of("forInactivity", false));
         var inactive = cut.render(MailKind.ACCOUNT_DELETED, Locale.ENGLISH, RECIPIENT, Map.of("forInactivity", true));
 
-        assertFalse(requested.text().contains("not used for a long time"));
-        assertTrue(inactive.text().contains("not used for a long time"));
-        assertTrue(inactive.html().contains("not used for a long time"));
+        assertFalse(requested.text().contains("been used for a long time"));
+        assertTrue(inactive.text().contains("been used for a long time"));
+        assertTrue(inactive.html().contains("been used for a long time"));
     }
 
     @Test
@@ -124,7 +124,7 @@ class MailRendererTest {
         var german = cut.render(MailKind.ACTIVATION, Locale.GERMAN, RECIPIENT, model(MailKind.ACTIVATION));
 
         assertEquals("Confirm your CookPal account", english.subject());
-        assertEquals("Bestätige deinen CookPal Account", german.subject());
+        assertEquals("Bestätige dein CookPal-Konto", german.subject());
         assertTrue(german.html().contains("Willkommen bei CookPal"));
         // The bundles are read as UTF-8, which is the difference between "Bestätige" and the
         // mojibake a default-encoded properties file would produce.

@@ -69,7 +69,7 @@ const AdministratorForm = (props: {onFailure: () => void}) => {
             required
             fullWidth
             error={mismatch}
-            helperText={mismatch ? 'The passwords do not match' : undefined}
+            helperText={mismatch ? 'The passwords don\'t match' : undefined}
             value={repeated}
             onChange={(event) => setRepeated(event.target.value)}
           />
@@ -95,7 +95,7 @@ const ConfigurationStep = (props: {onFinish: () => void}) => (
       <Box>
         <Typography variant="h5" component="h1">Your instance</Typography>
         <Typography variant="body2" color="text.secondary">
-          Check what works and choose who may sign up. All of this can be changed later on the
+          Check what works and choose who can sign up. All of this can be changed later on the
           Instance screen.
         </Typography>
       </Box>

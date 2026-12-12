@@ -67,7 +67,7 @@ export const SharesScreen = () => {
   const stats = useMemo(() => [
     {label: 'Shared recipes', value: statistics.data.totalShares},
     {label: 'Times opened', value: statistics.data.totalAccesses},
-    {label: 'Lapsing within 7 days', value: statistics.data.expiringSoon},
+    {label: 'Expiring within 7 days', value: statistics.data.expiringSoon},
   ], [statistics.data]);
 
   // Memoised: the table rebuilds every column when these change identity.

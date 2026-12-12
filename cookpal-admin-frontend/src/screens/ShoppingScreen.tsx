@@ -72,7 +72,7 @@ const ShoppingOverview = (props: {statistics: AsyncData<ShoppingStatistics | und
           {label: 'People with a list', value: stats.peopleWithAList, hint: 'Owners and household members'},
           {label: 'Items on lists', value: stats.itemsOnLists},
           {label: 'Regular items', value: stats.regularsWithARhythm, hint: 'With a rhythm'},
-          {label: 'Import staples', value: stats.staples},
+          {label: 'Usually at home', value: stats.staples},
           {
             label: 'Listed until bought',
             value: durationOf(stats.medianSecondsListedToBought),
@@ -142,7 +142,7 @@ const RegularItems = (props: {statistics: AsyncData<ShoppingStatistics | undefin
             {label: 'Taken', value: stats && taken},
             {label: 'Not now', value: stats?.suggestionsPostponed},
             {label: 'Muted', value: stats?.suggestionsMuted},
-            {label: 'Taken share', value: stats && percentOf(taken, answered), hint: 'Of all answered'},
+            {label: 'Taken rate', value: stats && percentOf(taken, answered), hint: 'Of all answered suggestions'},
           ]} />
         </>
       }
