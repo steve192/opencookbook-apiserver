@@ -2,6 +2,8 @@ package com.sterul.opencookbookapiserver.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -9,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -19,12 +22,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import com.jayway.jsonpath.JsonPath;
+import com.sterul.opencookbookapiserver.entities.RefreshToken;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.account.PasswordResetLink;
 import com.sterul.opencookbookapiserver.entities.account.Role;
@@ -35,6 +41,7 @@ import com.sterul.opencookbookapiserver.services.AccessTokenService;
 import com.sterul.opencookbookapiserver.services.SignInService;
 import com.sterul.opencookbookapiserver.services.SecretTokens;
 import com.sterul.opencookbookapiserver.services.UserService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 /** Signing in, renewing and signing out, and everything that has to end a sign in. */
 @SpringBootTest
@@ -61,6 +68,8 @@ class SignInIntegrationTest extends IntegrationTestBase {
     private SignInService signInService;
     @Autowired
     private AccessTokenService accessTokenService;
+    @Autowired
+    private JdbcTemplate jdbc;
 
     private CookpalUser anna;
 
@@ -296,19 +305,77 @@ class SignInIntegrationTest extends IntegrationTestBase {
                 .andExpect(header().doesNotExist("Content-Security-Policy"));
     }
 
+    @Test
+    void aSignInKeepsTheApiLevelItsAppSentLast() throws Exception {
+        var tokens = login();
+        assertThat(currentToken().getApiLevel()).isNull();
+
+        renew(tokens.refresh(), "1").andExpect(status().isOk());
+
+        assertThat(currentToken().getApiLevel()).isEqualTo(1);
+    }
+
+    @Test
+    void signingInKeepsTheApiLevelSent() throws Exception {
+        mockMvc.perform(loginRequest().header(ApiLevel.HEADER, "1")).andExpect(status().isOk());
+
+        assertThat(currentToken().getApiLevel()).isEqualTo(1);
+    }
+
+    @Test
+    void theAdminSeesTheSignInsUsedWithinTheWindowByApiLevel() throws Exception {
+        renew(login().refresh(), "1").andExpect(status().isOk());
+        usedDaysAgo(login().refresh(), 40);
+
+        mockMvc.perform(get("/api/v1/admin/api-levels").param("days", "30").with(TestAccounts.operator(ANNA)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.server.level").value(ApiLevel.newest().number()))
+                .andExpect(jsonPath("$.server.minClientLevel").value(ApiLevel.oldest().number()))
+                .andExpect(jsonPath("$.inUse", hasSize(1)))
+                .andExpect(jsonPath("$.inUse[0].level").value(1))
+                .andExpect(jsonPath("$.inUse[0].signIns").value(1));
+        mockMvc.perform(get("/api/v1/admin/api-levels").param("days", "60").with(TestAccounts.operator(ANNA)))
+                .andExpect(jsonPath("$.inUse", hasSize(2)))
+                .andExpect(jsonPath("$.inUse[1].level").value(nullValue()))
+                .andExpect(jsonPath("$.inUse[1].signIns").value(1));
+        mockMvc.perform(get("/api/v1/admin/api-levels").param("days", "0").with(TestAccounts.operator(ANNA)))
+                .andExpect(status().isBadRequest());
+    }
+
+    private RefreshToken currentToken() {
+        return refreshTokenRepository.findAll().stream().filter(token -> token.getReplacedAt() == null)
+                .findFirst().orElseThrow();
+    }
+
+    private void usedDaysAgo(String refreshToken, int days) {
+        jdbc.update("UPDATE refresh_token SET created_on = ? WHERE token_hash = ?",
+                Timestamp.from(Instant.now().minus(Duration.ofDays(days))), SecretTokens.hash(refreshToken));
+    }
+
     private record Tokens(String access, String refresh) {
     }
 
     private Tokens login() throws Exception {
-        var answer = body(mockMvc.perform(post("/api/v1/users/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"emailAddress\":\"" + ANNA + "\",\"password\":\"" + PASSWORD + "\"}"))
-                .andExpect(status().isOk()));
+        var answer = body(mockMvc.perform(loginRequest()).andExpect(status().isOk()));
         return new Tokens(JsonPath.read(answer, "$.token"), JsonPath.read(answer, "$.refreshToken"));
     }
 
+    private static MockHttpServletRequestBuilder loginRequest() {
+        return post("/api/v1/users/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"emailAddress\":\"" + ANNA + "\",\"password\":\"" + PASSWORD + "\"}");
+    }
+
     private ResultActions renew(String refreshToken) throws Exception {
-        return mockMvc.perform(post("/api/v1/users/refreshToken").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"refreshToken\":\"" + refreshToken + "\"}"));
+        return mockMvc.perform(renewal(refreshToken));
+    }
+
+    private ResultActions renew(String refreshToken, String apiLevel) throws Exception {
+        return mockMvc.perform(renewal(refreshToken).header(ApiLevel.HEADER, apiLevel));
+    }
+
+    private static MockHttpServletRequestBuilder renewal(String refreshToken) {
+        return post("/api/v1/users/refreshToken").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"refreshToken\":\"" + refreshToken + "\"}");
     }
 
     private void replacedAWhileAgo(String refreshToken) {

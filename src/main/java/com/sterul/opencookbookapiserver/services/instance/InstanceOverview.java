@@ -13,6 +13,7 @@ import com.sterul.opencookbookapiserver.services.legal.LegalDocument;
  */
 public record InstanceOverview(
         String version,
+        int apiLevel,
         InstanceUrl instanceUrl,
         Registration registration,
         Mail mail,

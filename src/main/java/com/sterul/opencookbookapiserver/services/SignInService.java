@@ -16,6 +16,7 @@ import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.repositories.RefreshTokenRepository;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.instance.SentApiLevel;
 import com.sterul.opencookbookapiserver.services.retention.AccountActivityService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -43,10 +44,13 @@ public class SignInService {
     private final OpencookbookConfiguration configuration;
     private final Clock clock;
     private final AuditContext audit;
+    private final SentApiLevel sentApiLevel;
 
     public SignInService(RefreshTokenRepository tokens, AccessTokenService accessTokens,
-            AccountActivityService activity, OpencookbookConfiguration configuration, Clock clock, AuditContext audit) {
+            AccountActivityService activity, OpencookbookConfiguration configuration, Clock clock, AuditContext audit,
+            SentApiLevel sentApiLevel) {
         this.audit = audit;
+        this.sentApiLevel = sentApiLevel;
         this.tokens = tokens;
         this.accessTokens = accessTokens;
         this.activity = activity;
@@ -145,6 +149,7 @@ public class SignInService {
                 .sessionId(sessionId)
                 .passwordAt(passwordAt)
                 .validUntil(clock.instant().plus(configuration.getRefreshTokenDuration()))
+                .apiLevel(sentApiLevel.ofCurrentRequest().orElse(null))
                 .build());
         return new IssuedTokens(accessTokens.issue(owner, sessionId, passwordAt), refreshToken, owner);
     }

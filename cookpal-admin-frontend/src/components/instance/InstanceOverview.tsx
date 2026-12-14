@@ -52,6 +52,7 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
         <>
           <Section title="Instance">
             <Row label="Version">{orNotSet(overview.version)}</Row>
+            <Row label="API level">{overview.apiLevel}</Row>
             <Row label="Address">{overview.instanceUrl.effective}</Row>
             {!overview.instanceUrl.configured && (
               <Alert severity="warning">

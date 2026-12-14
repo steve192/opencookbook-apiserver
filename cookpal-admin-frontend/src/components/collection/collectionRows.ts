@@ -5,7 +5,6 @@ import {useDebounced} from '../../hooks/useDebounced';
 import {applyView} from './fieldValues';
 import {CollectionView, FieldDefinition, ServerLoader} from './types';
 
-const SEARCH_DELAY_MILLIS = 300;
 const NO_PAGE: PagedModel<never> = {content: [], page: {size: 0, number: 0, totalElements: 0, totalPages: 0}};
 
 /** What a collection shows for the reader's view, wherever it is narrowed. */
@@ -29,7 +28,7 @@ export function useClientRows<T>(data: AsyncData<T[]>, fields: FieldDefinition<T
 
 export function useServerRows<T>(server: ServerLoader<T>, view: CollectionView, page: number,
     pageSize: number): CollectionRows<T> {
-  const query = useDebounced(view.query, SEARCH_DELAY_MILLIS);
+  const query = useDebounced(view.query);
   const {filters, sort} = view;
   const load = useCallback(
       (): Promise<PagedModel<T>> => server({query, filters, sort, page, pageSize}),

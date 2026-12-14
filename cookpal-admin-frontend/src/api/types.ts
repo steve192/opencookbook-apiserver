@@ -459,6 +459,7 @@ export interface InstanceSettings {
 /** What the instance is configured with. The server never includes a secret. */
 export interface InstanceOverview {
   version: string | null;
+  apiLevel: number;
   instanceUrl: {configured: string | null, effective: string};
   registration: {signupMode: SignupMode, confirmation: 'MAIL' | 'ADMIN_APPROVAL'};
   mail: {
@@ -726,4 +727,12 @@ export interface ImportStatistics {
   sourceHosts: Count[];
   /** Null when recipe scanning is not set up. */
   scansByStatus: Record<MlJobStatus, number> | null;
+}
+
+/** Sign ins used within the chosen days, by the API level their app sent last. */
+export interface ApiLevels {
+  /** The server's own level and the oldest app level it still serves. */
+  server: {level: number, minClientLevel: number};
+  /** Newest level first; a null level is sign ins that sent none: apps from before API levels, the admin panel. */
+  inUse: {level: number | null, signIns: number}[];
 }

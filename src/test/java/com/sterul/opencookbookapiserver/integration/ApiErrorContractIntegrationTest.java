@@ -73,6 +73,7 @@ class ApiErrorContractIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    @WithMockUser
     void anUnknownPathIsNotFoundRatherThanAServerError() throws Exception {
         mockMvc.perform(get("/api/v1/instance/there-is-no-such-thing"))
                 .andExpect(status().isNotFound())

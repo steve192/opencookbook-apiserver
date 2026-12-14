@@ -11,6 +11,7 @@ import com.sterul.opencookbookapiserver.services.instance.InstanceOverview;
 /** The configuration overview. Never carries a secret: no SMTP credentials, no ML token, no JWT data. */
 public record AdminInstanceResponse(
         String version,
+        int apiLevel,
         InstanceUrl instanceUrl,
         Registration registration,
         Mail mail,
@@ -76,6 +77,7 @@ public record AdminInstanceResponse(
         var features = overview.features();
         return new AdminInstanceResponse(
                 overview.version(),
+                overview.apiLevel(),
                 new InstanceUrl(overview.instanceUrl().configured(), overview.instanceUrl().effective()),
                 new Registration(overview.registration().signupMode(), overview.registration().confirmation()),
                 new Mail(mail.configured(), mail.enabled(), mail.host(), mail.port(), mail.protocol(), mail.startTls(),

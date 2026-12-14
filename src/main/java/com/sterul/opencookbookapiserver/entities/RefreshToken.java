@@ -54,4 +54,7 @@ public class RefreshToken extends AuditableEntity {
 
     /** When it was exchanged for a successor; presenting it again after that ends the sign in. */
     private Instant replacedAt;
+
+    /** The level the app sent when this token was handed out; null when it sent none. */
+    private Integer apiLevel;
 }
