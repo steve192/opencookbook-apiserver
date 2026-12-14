@@ -89,7 +89,7 @@ public class WebSecurityConfiguration {
                                         LOGOUT_PATH,
                                         "/swagger-ui/**",
                                         "/api-docs/**",
-                                        "/api/v1/instance/**",
+                                        "/api/v1/instance",
                                         SharePaths.PUBLIC_PATTERN,
                                         LegalPaths.PUBLIC_PATTERN,
                                         "/error",

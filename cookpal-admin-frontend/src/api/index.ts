@@ -1,6 +1,7 @@
 import {http} from './HttpClient';
 import {
   AdminShoppingList,
+  ApiLevels,
   AuditEntry,
   AuditSearch,
   AuditStatistics,
@@ -206,6 +207,10 @@ export const InvitationsApi = {
   getAll: () => http.get<Invitation[]>('/admin/invitations'),
   create: (draft: InvitationDraft) => http.post<Invitation>('/admin/invitations', draft),
   revoke: (id: string) => http.delete<void>(`/admin/invitations/${id}`),
+};
+
+export const ApiLevelsApi = {
+  inUse: (days: number) => http.get<ApiLevels>(`/admin/api-levels?days=${days}`),
 };
 
 export const AccountApi = {

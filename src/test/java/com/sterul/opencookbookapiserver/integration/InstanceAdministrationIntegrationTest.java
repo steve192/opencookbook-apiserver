@@ -39,6 +39,7 @@ import com.sterul.opencookbookapiserver.entities.instance.SignupMode;
 import com.sterul.opencookbookapiserver.repositories.AuditLogRepository;
 import com.sterul.opencookbookapiserver.repositories.InvitationRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
 import com.sterul.opencookbookapiserver.unit.MailText;
 
@@ -103,6 +104,7 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
     void theOverviewSaysWhatIsConfigured() throws Exception {
         mockMvc.perform(get("/api/v1/admin/instance").with(admin()))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.apiLevel").value(ApiLevel.newest().number()))
                 .andExpect(jsonPath("$.instanceUrl.configured").value("https://cookbook.example.com"))
                 .andExpect(jsonPath("$.instanceUrl.effective").value("https://cookbook.example.com"))
                 .andExpect(jsonPath("$.registration.signupMode").value("OPEN"))

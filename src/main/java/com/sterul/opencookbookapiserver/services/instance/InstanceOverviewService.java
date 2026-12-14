@@ -44,6 +44,7 @@ public class InstanceOverviewService {
         var ml = configuration.getMl();
         return new InstanceOverview(
                 buildProperties.map(BuildProperties::getVersion).orElse(null),
+                ApiLevel.newest().number(),
                 new InstanceOverview.InstanceUrl(appLinks.configuredInstanceUrl().orElse(null), appLinks.instanceUrl()),
                 new InstanceOverview.Registration(settings.getSignupMode(), mail.isEnabled()
                         ? InstanceOverview.Confirmation.MAIL

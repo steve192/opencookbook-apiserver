@@ -1,0 +1,49 @@
+package com.sterul.opencookbookapiserver.services.instance;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
+
+/**
+ * The API levels this server serves. Raised by hand, see docs/api-compatibility.md. Strings, so a
+ * mapping can name one in its {@code version}.
+ */
+public final class ApiLevel {
+
+    /** Carries the app's level; without it a request gets the newest. */
+    public static final String HEADER = "CookPal-Api-Level";
+
+    public static final String L1 = "1";
+
+    /** Oldest first: the first is the oldest app level served, the last is this server's own. */
+    public static final List<Release> SUPPORTED = List.of(
+            new Release(L1, LocalDate.of(2026, 12, 14)));
+
+    private ApiLevel() {
+    }
+
+    public static Release newest() {
+        return SUPPORTED.getLast();
+    }
+
+    public static Release oldest() {
+        return SUPPORTED.getFirst();
+    }
+
+    /**
+     * For a branch serving old apps: name the newest level it serves, so deleting that level breaks the build there.
+     *
+     * @param client the requesting app's level, as Spring passes it to a controller
+     */
+    public static boolean atMost(Version client, String level) {
+        return client.getMajor() <= Integer.parseInt(level);
+    }
+
+    public record Release(String level, LocalDate added) {
+
+        public int number() {
+            return Integer.parseInt(level);
+        }
+    }
+}

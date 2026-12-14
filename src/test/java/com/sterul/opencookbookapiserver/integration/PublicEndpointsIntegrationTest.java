@@ -33,8 +33,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Guards the {@code AUTH_WHITELIST}. The entries use a "/**" suffix, which also has to match the
- * bare path - {@code /api/v1/instance} is a real endpoint, {@code /api/v1/instance/} is not.
+ * Guards the {@code AUTH_WHITELIST}. A "/**" entry also has to match its bare path.
  * Expected statuses are asserted exactly so that a silently introduced 401 cannot pass.
  */
 @SpringBootTest
@@ -102,6 +101,8 @@ class PublicEndpointsIntegrationTest extends IntegrationTestBase {
             "/api/v1/weekplan/2026-01-01/to/2026-01-31",
             "/api/v1/ingredients",
             "/actuator/mappings",
+            // Only the instance info is public; the API level would tell how old the server is.
+            "/api/v1/instance/api-level",
             // Managing shares is not reading them. The whitelist matches on path alone, so this
             // is what stops a wider pattern from publishing revoking and importing as well.
             "/api/v1/shares",
