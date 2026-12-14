@@ -19,7 +19,8 @@ public record SuggestionResult(long seed, List<RankedSuggestion> results, List<R
      *
      * @param afterFilters left by diet, time and meal
      * @param matched      of those, the ones the wanted ingredients fit
+     * @param seen         of those and the near misses, the ones left out because they were already shown
      */
-    public record PoolStats(int owned, int afterFilters, int matched, int returned) {
+    public record PoolStats(int owned, int afterFilters, int matched, int returned, int seen) {
     }
 }

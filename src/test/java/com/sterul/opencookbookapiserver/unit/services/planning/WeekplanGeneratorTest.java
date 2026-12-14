@@ -2,6 +2,8 @@ package com.sterul.opencookbookapiserver.unit.services.planning;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.DayOfWeek;
@@ -28,6 +30,9 @@ import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.entities.recipe.MealType;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
+import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
+import com.sterul.opencookbookapiserver.errors.ApiException;
+import com.sterul.opencookbookapiserver.services.planning.Novelty;
 import com.sterul.opencookbookapiserver.services.planning.PantryBudget;
 import com.sterul.opencookbookapiserver.services.planning.PlanCandidate;
 import com.sterul.opencookbookapiserver.services.planning.PlanningPool;
@@ -85,8 +90,13 @@ class WeekplanGeneratorTest {
                 .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
     }
 
+    /** The slot has seen these recipes, and seen ones may not come back. */
+    private static Novelty seen(PlanDraftSlot slot, Long... recipeIds) {
+        return new Novelty(Map.of(slot, Set.of(recipeIds)), false);
+    }
+
     private List<PlanDraftSlot> fill(List<PlanDraftSlot> board, PlanningProfile profile, PlanningPool.Pool pool) {
-        cut.fill(board, new HashSet<>(board), profile, pool, Set.of(), Map.of(), 42L);
+        cut.fill(board, new HashSet<>(board), profile, pool, Set.of(), Map.of(), 42L, Novelty.ANY);
         return board;
     }
 
@@ -166,7 +176,7 @@ class WeekplanGeneratorTest {
 
         var board = week(MealType.DINNER, SlotKind.COOKED);
         cut.fill(board, new HashSet<>(board), profile(dinner()), new PlanningPool.Pool(candidates, pantry),
-                Set.of(), Map.of(), 42L);
+                Set.of(), Map.of(), 42L, Novelty.ANY);
 
         var courgetteDishes = board.stream().filter(slot -> slot.getRecipe().getId() <= 3).count();
         assertEquals(1, courgetteDishes);
@@ -191,6 +201,24 @@ class WeekplanGeneratorTest {
         assertEquals(monday, tuesday.getLeftoverOf());
     }
 
+    /** A dish passed over does not come back the next day as leftovers. */
+    @Test
+    void noMealGetsLeftoversOfARecipeItHasSeen() {
+        var profile = profile(dinner());
+        profile.setLeftoversAllowed(true);
+        var bigPot = IntStream.rangeClosed(1, 10).mapToObj(id -> candidate(recipe(id, null, 60, 6))).toList();
+        var board = fill(week(MealType.DINNER, SlotKind.COOKED), profile, pool(bigPot));
+        var monday = board.get(0);
+        var tuesday = board.get(1);
+        var cooked = monday.getRecipe().getId();
+
+        cut.fill(board, new HashSet<>(board), profile, pool(bigPot), Set.of(), Map.of(), 42L, seen(tuesday, cooked));
+
+        assertEquals(cooked, monday.getRecipe().getId(), "the same draw cooks it again");
+        assertEquals(SlotKind.COOKED, tuesday.getKind());
+        assertNotEquals(cooked, tuesday.getRecipe().getId());
+    }
+
     @Test
     void aRecipeForTheHouseholdOnlyLeavesNoLeftovers() {
         var profile = profile(dinner());
@@ -207,11 +235,63 @@ class WeekplanGeneratorTest {
         var wednesday = board.get(2);
         var before = wednesday.getRecipe().getId();
 
-        cut.fill(board, Set.of(wednesday), profile(dinner()), pool(recipes(10)), Set.of(),
-                Map.of(wednesday, new Reroll(before, null)), 43L);
+        cut.fill(board, Set.of(wednesday), profile(dinner()), pool(recipes(10)), Set.of(), Map.of(), 43L,
+                seen(wednesday, before));
 
         assertNotEquals(before, wednesday.getRecipe().getId());
         assertEquals(7, recipeIds(board).stream().distinct().count(), "the reroll takes the rest of the week into account");
+    }
+
+    @Test
+    void aMealNeverGetsARecipeItHad() {
+        var board = fill(week(MealType.DINNER, SlotKind.COOKED), profile(dinner()), pool(recipes(3)));
+        var wednesday = board.get(2);
+
+        cut.fill(board, Set.of(wednesday), profile(dinner()), pool(recipes(3)), Set.of(), Map.of(), 43L,
+                seen(wednesday, 1L, 2L));
+
+        assertEquals(3L, wednesday.getRecipe().getId());
+    }
+
+    @Test
+    void aMealThatHadEveryRecipeChangesNothingUnlessSeenOnesAreAllowed() {
+        var board = fill(week(MealType.DINNER, SlotKind.COOKED), profile(dinner()), pool(recipes(3)));
+        var wednesday = board.get(2);
+        var before = recipeIds(board);
+
+        var refused = assertThrows(ApiException.class, () -> cut.fill(board, new HashSet<>(board), profile(dinner()),
+                pool(recipes(3)), Set.of(), Map.of(), 43L, seen(wednesday, 1L, 2L, 3L)));
+
+        assertEquals(ApiErrorCode.NOTHING_NEW, refused.getErrorCode());
+        assertEquals(before, recipeIds(board), "no meal changes before the cook agrees");
+
+        cut.fill(board, new HashSet<>(board), profile(dinner()), pool(recipes(3)), Set.of(), Map.of(), 43L,
+                new Novelty(Map.of(wednesday, Set.of(1L, 2L, 3L)), true));
+
+        assertNotNull(wednesday.getRecipe());
+    }
+
+    @Test
+    void seenRecipesComeBackOnlyWhereNothingNewFits() {
+        var board = fill(week(MealType.DINNER, SlotKind.COOKED), profile(dinner()), pool(recipes(3)));
+        var wednesday = board.get(2);
+        var thursday = board.get(3);
+
+        cut.fill(board, Set.of(wednesday, thursday), profile(dinner()), pool(recipes(3)), Set.of(), Map.of(), 43L,
+                new Novelty(Map.of(wednesday, Set.of(1L, 2L, 3L), thursday, Set.of(1L)), true));
+
+        assertNotNull(wednesday.getRecipe());
+        assertNotEquals(1L, thursday.getRecipe().getId());
+    }
+
+    @Test
+    void aMealNothingFitsIsNotNothingNew() {
+        var board = week(MealType.DINNER, SlotKind.COOKED);
+
+        cut.fill(board, new HashSet<>(board), profile(dinner()), pool(List.of()), Set.of(), Map.of(), 42L,
+                new Novelty(Map.of(), false));
+
+        assertTrue(board.stream().allMatch(slot -> slot.getRecipe() == null));
     }
 
     /** "Too much work" gets a replacement that is less work, not merely a different one. */
@@ -227,7 +307,8 @@ class WeekplanGeneratorTest {
         wednesday.setRecipe(passedOver);
 
         cut.fill(board, Set.of(wednesday), profile(dinner()), pool(candidates), Set.of(),
-                Map.of(wednesday, new Reroll(passedOver.getId(), RerollReason.TOO_MUCH_WORK)), 43L);
+                Map.of(wednesday, new Reroll(passedOver.getId(), RerollReason.TOO_MUCH_WORK)), 43L,
+                seen(wednesday, passedOver.getId()));
 
         assertEquals(candidates.get(0).recipe(), wednesday.getRecipe());
     }
@@ -248,7 +329,8 @@ class WeekplanGeneratorTest {
         wednesday.setRecipe(sauce);
 
         cut.fill(board, Set.of(wednesday), profile(dinner()), pool(candidates), Set.of(),
-                Map.of(wednesday, new Reroll(sauce.getId(), RerollReason.NOT_A_FULL_MEAL)), 43L);
+                Map.of(wednesday, new Reroll(sauce.getId(), RerollReason.NOT_A_FULL_MEAL)), 43L,
+                seen(wednesday, sauce.getId()));
 
         assertEquals(candidates.get(9).recipe(), wednesday.getRecipe());
     }

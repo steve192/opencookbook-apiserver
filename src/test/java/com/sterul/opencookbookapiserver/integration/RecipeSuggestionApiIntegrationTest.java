@@ -118,13 +118,35 @@ class RecipeSuggestionApiIntegrationTest extends IntegrationTestBase {
         assertThat(suggestedFor(EVE, WITH_HOUSEHOLDS)).containsExactly(recipeTitle(EVE));
     }
 
+    @Test
+    void recipesAlreadyShownAreLeftOutAndCounted() throws Exception {
+        int shown = JsonPath.read(suggest(ANNA, UNANSWERED), "$.results[0].recipe.id");
+
+        var again = suggest(ANNA, "{\"seenRecipeIds\": [" + shown + "]}");
+
+        assertThat(JsonPath.<List<Object>>read(again, "$.results")).isEmpty();
+        assertThat(JsonPath.<Integer>read(again, "$.poolStats.matched")).isEqualTo(1);
+        assertThat(JsonPath.<Integer>read(again, "$.poolStats.seen")).isEqualTo(1);
+    }
+
+    @Test
+    void aSeenRecipeIdMustBeAnId() throws Exception {
+        mockMvc.perform(post("/api/v1/recipes/suggestions").with(user(ANNA))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"seenRecipeIds\": [null]}"))
+                .andExpect(status().isBadRequest());
+    }
+
     private List<String> suggestedFor(String cook, String request) throws Exception {
-        var body = mockMvc.perform(post("/api/v1/recipes/suggestions").with(user(cook))
+        return JsonPath.read(suggest(cook, request), "$.results[*].recipe.title");
+    }
+
+    private String suggest(String cook, String request) throws Exception {
+        return mockMvc.perform(post("/api/v1/recipes/suggestions").with(user(cook))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(request))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        return JsonPath.read(body, "$.results[*].recipe.title");
     }
 
     private void recipeOf(String cook) {

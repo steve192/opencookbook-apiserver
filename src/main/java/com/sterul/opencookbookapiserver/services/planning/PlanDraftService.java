@@ -66,7 +66,7 @@ public class PlanDraftService {
             draft.getSlots().add(PlanDraftSlot.builder().draft(draft).planDate(slot.date())
                     .mealType(slot.meal().getMealType()).kind(slot.kind()).build());
         }
-        fill(draft, draft.getSlots(), Map.of());
+        fill(draft, draft.getSlots(), Map.of(), Novelty.ANY);
         log.info("Generated draft of {} meals from {}", draft.getSlots().size(), start);
         return draftRepository.save(draft);
     }
@@ -76,18 +76,23 @@ public class PlanDraftService {
     }
 
     /**
-     * Something else for one meal: never the recipe it had, and chosen against the rest of the week.
+     * Something else for one meal: one it has not had yet, chosen against the rest of the week.
      *
-     * @param reason why the recipe was passed over, steering the replacement; null for just something else
+     * @param reason    why the recipe was passed over, steering the replacement; null for just something else
+     * @param seen      per slot id, the recipes the app showed there; the meal and its leftovers leave them out
+     * @param allowSeen whether a seen recipe may come back where nothing new fits
      */
-    public PlanDraft reroll(PlanScope scope, Long draftId, Long slotId, RerollReason reason) {
+    public PlanDraft reroll(PlanScope scope, Long draftId, Long slotId, RerollReason reason,
+            Map<Long, Set<Long>> seen, boolean allowSeen) {
         var draft = requireOpen(draftId, scope);
         var slot = slotOf(draft, slotId);
-        Map<PlanDraftSlot, Reroll> rerolls = slot.getRecipe() == null ? Map.of() :
+        var affected = withLeftoversOf(draft, slot);
+        var novelty = Novelty.of(affected, seen, allowSeen);
+        Map<PlanDraftSlot, Reroll> rerolls = slot.getRecipe() == null || reason == null ? Map.of() :
                 Map.of(slot, new Reroll(slot.getRecipe().getId(), reason));
         detachFromCooking(slot);
         slot.setKind(SlotKind.COOKED);
-        fill(draft, withLeftoversOf(draft, slot), rerolls);
+        fill(draft, affected, rerolls, novelty);
         return draft;
     }
 
@@ -110,20 +115,27 @@ public class PlanDraftService {
         slot.setKind(slot.getKind() == SlotKind.GAP ? SlotKind.COOKED : SlotKind.GAP);
         slot.setLocked(false);
         affected.stream().filter(other -> other != slot).forEach(leftover -> leftover.setKind(SlotKind.COOKED));
-        fill(draft, affected, Map.of());
+        fill(draft, affected, Map.of(), Novelty.ANY);
         return draft;
     }
 
-    /** A new draw for every meal not locked, keeping locked meals and what they left over. */
-    public PlanDraft rerollAll(PlanScope scope, Long draftId) {
+    /**
+     * A new draw for every meal not locked, keeping locked meals and what they left over. No meal gets a
+     * recipe the app showed there, nor one the open meals hold now.
+     *
+     * @param seen      per slot id, the recipes the app showed there
+     * @param allowSeen whether a seen recipe may come back where nothing new fits
+     */
+    public PlanDraft rerollAll(PlanScope scope, Long draftId, Map<Long, Set<Long>> seen, boolean allowSeen) {
         var draft = requireOpen(draftId, scope);
         draft.setSeed(Jitter.newSeed());
         var open = draft.getSlots().stream()
                 .filter(slot -> !slot.isLocked())
                 .filter(slot -> slot.getLeftoverOf() == null || !slot.getLeftoverOf().isLocked())
                 .toList();
+        var novelty = Novelty.of(open, seen, allowSeen);
         open.stream().filter(slot -> slot.getKind() == SlotKind.LEFTOVER).forEach(slot -> slot.setKind(SlotKind.COOKED));
-        fill(draft, open, Map.of());
+        fill(draft, open, Map.of(), novelty);
         return draft;
     }
 
@@ -179,17 +191,18 @@ public class PlanDraftService {
                 slot.setLocked(false);
                 slot.setKind(SlotKind.COOKED);
             });
-            fill(draft, affected, Map.of());
+            fill(draft, affected, Map.of(), Novelty.ANY);
         }
     }
 
-    private void fill(PlanDraft draft, Collection<PlanDraftSlot> toFill, Map<PlanDraftSlot, Reroll> rerolls) {
+    private void fill(PlanDraft draft, Collection<PlanDraftSlot> toFill, Map<PlanDraftSlot, Reroll> rerolls,
+            Novelty novelty) {
         var profile = draft.getProfile();
         var scope = PlanScope.of(draft);
         var pool = planningPool.of(scope, profile);
         // A household's cooldown reads its own plan only: nobody's private week steers a shared one.
         var recent = recentlyPlanned(scope, draft.getStartDate(), draft.getDays(), profile.getCooldownWeeks());
-        generator.fill(draft.getSlots(), toFill, profile, pool, recent, rerolls, draft.getSeed());
+        generator.fill(draft.getSlots(), toFill, profile, pool, recent, rerolls, draft.getSeed(), novelty);
     }
 
     /**

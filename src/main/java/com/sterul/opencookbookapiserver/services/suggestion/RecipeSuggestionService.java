@@ -37,12 +37,21 @@ public class RecipeSuggestionService {
     public SuggestionResult suggest(SuggestionCriteria criteria, CookpalUser owner) {
         var targets = targets(criteria, owner);
         var pool = candidatePool.of(owner, targets, criteria);
+        var hits = unseen(pool.hits(), criteria);
+        var nearMissCandidates = unseen(pool.nearMisses(), criteria);
+        var seen = pool.hits().size() - hits.size() + pool.nearMisses().size() - nearMissCandidates.size();
 
-        var results = firstOf(ranker.rank(pool.hits(), criteria), criteria.limit());
-        var nearMisses = firstOf(ranker.rank(pool.nearMisses(), criteria), NEAR_MISS_LIMIT);
+        var results = firstOf(ranker.rank(hits, criteria), criteria.limit());
+        var nearMisses = firstOf(ranker.rank(nearMissCandidates, criteria), NEAR_MISS_LIMIT);
 
-        return new SuggestionResult(criteria.seed(), results, nearMisses,
-                new SuggestionResult.PoolStats(pool.owned(), pool.afterFilters(), pool.hits().size(), results.size()));
+        return new SuggestionResult(criteria.seed(), results, nearMisses, new SuggestionResult.PoolStats(
+                pool.owned(), pool.afterFilters(), pool.hits().size(), results.size(), seen));
+    }
+
+    private static List<SuggestionCandidate> unseen(List<SuggestionCandidate> candidates, SuggestionCriteria criteria) {
+        return candidates.stream()
+                .filter(candidate -> !criteria.seenRecipeIds().contains(candidate.recipe().getId()))
+                .toList();
     }
 
     private List<MatchTarget> targets(SuggestionCriteria criteria, CookpalUser owner) {

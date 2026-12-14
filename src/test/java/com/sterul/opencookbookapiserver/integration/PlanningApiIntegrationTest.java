@@ -10,7 +10,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,6 +24,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import com.jayway.jsonpath.JsonPath;
@@ -114,20 +119,73 @@ class PlanningApiIntegrationTest extends IntegrationTestBase {
                 .doesNotContain("Gulasch");
     }
 
+    /** The cookbook holds six vegetarian recipes, so a meal can be drawn again five times before it asks. */
     @Test
-    void oneMealIsDrawnAgainWithoutTheRecipeItHad() throws Exception {
+    void oneMealGetsEveryRecipeOnceBeforeItAsks() throws Exception {
         var draft = generate(createProfile());
         var draftId = JsonPath.<Integer>read(draft, "$.id");
-        var slotId = JsonPath.<List<Integer>>read(draft, "$.slots[?(@.kind == 'COOKED')].id").get(0);
-        var before = JsonPath.<List<Integer>>read(draft, "$.slots[?(@.id == " + slotId + ")].recipe.id").get(0);
+        var slotId = cookedSlots(draft).get(0);
+        var had = new ArrayList<>(List.of(recipeIn(draft, slotId)));
+        for (var draw = 1; draw < 6; draw++) {
+            had.add(recipeIn(reroll(draftId, slotId, seenPerMeal(Map.of(slotId, had))), slotId));
+        }
+        assertThat(had).doesNotHaveDuplicates();
+        var seenAll = seenPerMeal(Map.of(slotId, had));
 
-        var after = mockMvc.perform(post("/api/v1/planning/drafts/" + draftId + "/slots/" + slotId + "/reroll")
-                        .with(user(COOK)))
+        changing(draftId, "/slots/" + slotId + "/reroll", seenAll)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("NOTHING_NEW"));
+        assertThat(recipeIn(draft(draftId), slotId)).isEqualTo(had.getLast());
+
+        var allowed = changing(draftId, "/slots/" + slotId + "/reroll?allowSeen=true", seenAll)
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
+        assertThat(had).contains(recipeIn(allowed, slotId));
+    }
 
-        assertThat(JsonPath.<List<Integer>>read(after, "$.slots[?(@.id == " + slotId + ")].recipe.id").get(0))
-                .isNotEqualTo(before);
+    /** Moving this week's recipes to other days would make the same week again. */
+    @Test
+    void aReshuffleLeavesOutTheWeekItReplacesAndWhatEachMealHad() throws Exception {
+        var first = generate(createProfile());
+        var draftId = JsonPath.<Integer>read(first, "$.id");
+        var slots = cookedSlots(first);
+
+        var second = reshuffle(draftId, "{}");
+        assertThat(cookedRecipes(second)).doesNotContainAnyElementsOf(cookedRecipes(first));
+
+        var firstRecipes = slots.stream()
+                .collect(Collectors.toMap(slot -> slot, slot -> List.of(recipeIn(first, slot))));
+        var third = reshuffle(draftId, seenPerMeal(firstRecipes));
+        for (var slot : slots) {
+            assertThat(recipeIn(third, slot))
+                    .isNotEqualTo(recipeIn(first, slot))
+                    .isNotIn(cookedRecipes(second));
+        }
+    }
+
+    @Test
+    void aSeenRecipeIdMustBeAnId() throws Exception {
+        var draft = generate(createProfile());
+        var draftId = JsonPath.<Integer>read(draft, "$.id");
+
+        changing(draftId, "/reroll", seenPerMeal(Map.of(cookedSlots(draft).get(0), Arrays.asList((Integer) null))))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void aReshuffleAsksWhereOnlyRecipesAMealHadFit() throws Exception {
+        var draft = generate(createProfile());
+        var draftId = JsonPath.<Integer>read(draft, "$.id");
+        var everything = recipeRepository.findAll().stream().map(recipe -> recipe.getId().intValue()).toList();
+        var hadEverything = seenPerMeal(cookedSlots(draft).stream()
+                .collect(Collectors.toMap(slot -> slot, slot -> everything)));
+
+        changing(draftId, "/reroll", hadEverything)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("NOTHING_NEW"));
+        assertThat(cookedRecipes(draft(draftId))).isEqualTo(cookedRecipes(draft));
+
+        changing(draftId, "/reroll?allowSeen=true", hadEverything).andExpect(status().isOk());
     }
 
     /** "This Friday is takeaway" is one tap, and so is the opposite. */
@@ -251,12 +309,11 @@ class PlanningApiIntegrationTest extends IntegrationTestBase {
         var draft = generate(createProfile());
         var draftId = JsonPath.<Integer>read(draft, "$.id");
         var slotId = JsonPath.<List<Integer>>read(draft, "$.slots[?(@.kind == 'COOKED')].id").get(0);
-        var before = JsonPath.<List<Integer>>read(draft, "$.slots[?(@.id == " + slotId + ")].recipe.id").get(0);
+        var before = recipeIn(draft, slotId);
 
         var after = reroll(draftId, slotId, "{\"reason\": \"TOO_MUCH_WORK\"}");
 
-        assertThat(JsonPath.<List<Integer>>read(after, "$.slots[?(@.id == " + slotId + ")].recipe.id").get(0))
-                .isNotEqualTo(before);
+        assertThat(recipeIn(after, slotId)).isNotEqualTo(before);
     }
 
     /** Deleting an account takes its profiles and drafts with it, and nobody else's. */
@@ -280,6 +337,41 @@ class PlanningApiIntegrationTest extends IntegrationTestBase {
                         .with(user(COOK)).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
+    }
+
+    private String reshuffle(int draftId, String body) throws Exception {
+        return changing(draftId, "/reroll", body)
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+    }
+
+    private ResultActions changing(int draftId, String action, String body) throws Exception {
+        return mockMvc.perform(post("/api/v1/planning/drafts/" + draftId + action)
+                .with(user(COOK)).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    private static String seenPerMeal(Map<Integer, List<Integer>> seen) {
+        return seen.entrySet().stream()
+                .map(meal -> "\"" + meal.getKey() + "\": " + meal.getValue())
+                .collect(Collectors.joining(", ", "{\"seenRecipeIds\": {", "}}"));
+    }
+
+    private String draft(int draftId) throws Exception {
+        return mockMvc.perform(get("/api/v1/planning/drafts/" + draftId).with(user(COOK)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+    }
+
+    private static Integer recipeIn(String draft, int slotId) {
+        return JsonPath.<List<Integer>>read(draft, "$.slots[?(@.id == " + slotId + ")].recipe.id").get(0);
+    }
+
+    private static List<Integer> cookedSlots(String draft) {
+        return JsonPath.read(draft, "$.slots[?(@.kind == 'COOKED')].id");
+    }
+
+    private static List<Integer> cookedRecipes(String draft) {
+        return JsonPath.read(draft, "$.slots[?(@.kind == 'COOKED')].recipe.id");
     }
 
     private int createProfile() throws Exception {

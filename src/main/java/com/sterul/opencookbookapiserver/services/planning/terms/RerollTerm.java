@@ -24,10 +24,10 @@ public class RerollTerm implements PlanTerm {
     @Override
     public Optional<ScoreTerm> score(PlanCandidate candidate, PlanSlot slot, PlanState state) {
         var reroll = slot.reroll();
-        if (reroll == null || reroll.reason() == null) {
+        if (reroll == null) {
             return Optional.empty();
         }
-        // A recipe no longer in the pool cannot be compared with; it is only excluded
+        // A recipe no longer in the pool cannot be compared with
         return state.candidate(reroll.rejectedRecipeId())
                 .map(rejected -> likeness(candidate, rejected, reroll.reason()))
                 .filter(likeness -> likeness > 0)

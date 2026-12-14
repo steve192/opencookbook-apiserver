@@ -1,6 +1,8 @@
 package com.sterul.opencookbookapiserver.controllers;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -35,11 +37,16 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @RestController
 @RequestMapping("/api/v1/planning")
 @Tag(name = "Weekplan generation", description = "Planning profiles, and proposed weeks generated from them")
 public class PlanningController extends BaseController {
+
+    private static final int MAX_SEEN_PER_MEAL = 500;
+    /** More than the longest draft has meals. */
+    private static final int MAX_MEALS = 100;
 
     private final PlanningProfileService profileService;
     private final PlanDraftService draftService;
@@ -61,8 +68,23 @@ public class PlanningController extends BaseController {
     public record LockRequest(@NotNull Boolean locked) {
     }
 
-    /** @param reason why the recipe was passed over; null for simply something else */
-    public record RerollRequest(RerollReason reason) {
+    /**
+     * @param reason        why the recipe was passed over; null for simply something else
+     * @param seenRecipeIds per meal id, the recipes the app showed there
+     */
+    public record RerollRequest(RerollReason reason, @Size(max = MAX_MEALS)
+            Map<Long, @NotNull @Size(max = MAX_SEEN_PER_MEAL) Set<@NotNull Long>> seenRecipeIds) {
+        public RerollRequest {
+            seenRecipeIds = seenRecipeIds == null ? Map.of() : seenRecipeIds;
+        }
+    }
+
+    /** @param seenRecipeIds per meal id, the recipes the app showed there */
+    public record RerollAllRequest(@Size(max = MAX_MEALS)
+            Map<Long, @NotNull @Size(max = MAX_SEEN_PER_MEAL) Set<@NotNull Long>> seenRecipeIds) {
+        public RerollAllRequest {
+            seenRecipeIds = seenRecipeIds == null ? Map.of() : seenRecipeIds;
+        }
     }
 
     @Operation(summary = "The caller's planning profiles")
@@ -126,15 +148,18 @@ public class PlanningController extends BaseController {
     }
 
     @Operation(summary = "Something else for one meal",
-            description = "Never the recipe the meal had. A reason steers the replacement away from what put the "
-                    + "cook off: a different main food, less work, or fewer of the same ingredients.")
+            description = "Neither the meal nor its leftovers get the recipe they hold or one in their "
+                    + "seenRecipeIds: where only those fit, the answer is NOTHING_NEW unless allowSeen. A reason "
+                    + "steers the replacement away from what put the cook off: a different main food, less work, "
+                    + "or fewer of the same ingredients.")
     @Audited(AuditAction.PLAN_DRAFT_SLOT_REROLLED)
     @PostMapping("/drafts/{id}/slots/{slotId}/reroll")
     public PlanDraftResponse reroll(@PathVariable Long id, @PathVariable Long slotId,
-            @RequestParam(required = false) String household,
-            @RequestBody(required = false) RerollRequest request) {
-        var reason = request == null ? null : request.reason();
-        return draft(draftService.reroll(planScope(household), id, slotId, reason));
+            @RequestParam(required = false) String household, @RequestParam(defaultValue = "false") boolean allowSeen,
+            @Valid @RequestBody(required = false) RerollRequest request) {
+        var asked = request == null ? new RerollRequest(null, null) : request;
+        return draft(draftService.reroll(planScope(household), id, slotId, asked.reason(), asked.seenRecipeIds(),
+                allowSeen));
     }
 
     @Operation(summary = "Keep or release a meal", description = "A locked meal stays as it is when the week is drawn again.")
@@ -154,12 +179,16 @@ public class PlanningController extends BaseController {
         return draft(draftService.toggleGap(planScope(household), id, slotId));
     }
 
-    @Operation(summary = "Draw every meal that is not locked again")
+    @Operation(summary = "Draw every meal that is not locked again",
+            description = "No meal gets a recipe the open meals hold now nor one in its seenRecipeIds: where only "
+                    + "those fit, the answer is NOTHING_NEW unless allowSeen.")
     @Audited(AuditAction.PLAN_DRAFT_REROLLED)
     @PostMapping("/drafts/{id}/reroll")
     public PlanDraftResponse rerollAll(@PathVariable Long id,
-            @RequestParam(required = false) String household) {
-        return draft(draftService.rerollAll(planScope(household), id));
+            @RequestParam(required = false) String household, @RequestParam(defaultValue = "false") boolean allowSeen,
+            @Valid @RequestBody(required = false) RerollAllRequest request) {
+        var asked = request == null ? new RerollAllRequest(null) : request;
+        return draft(draftService.rerollAll(planScope(household), id, asked.seenRecipeIds(), allowSeen));
     }
 
     @Operation(summary = "Write the week into the weekplan",

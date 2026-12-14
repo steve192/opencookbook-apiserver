@@ -65,6 +65,9 @@ public enum ApiErrorCode {
 
     TOO_MANY_API_KEYS(HttpStatus.CONFLICT, "You have as many api keys as this server allows"),
 
+    /** Asked again without {@code allowSeen}: only recipes the meal already had would fit. */
+    NOTHING_NEW(HttpStatus.CONFLICT, "No recipe that was not already shown fits"),
+
     IMPORT_URL_INVALID(HttpStatus.BAD_REQUEST, "That is not a link this server can read"),
     IMPORT_NOT_SUPPORTED(HttpStatus.NOT_IMPLEMENTED,
             "Recipes cannot be imported from that website"),
