@@ -23,10 +23,10 @@ public record RecipeSuggestionResponse(long seed, List<Suggestion> results, List
         }
     }
 
-    public record PoolStats(int owned, int afterFilters, int matched, int returned) {
+    public record PoolStats(int owned, int afterFilters, int matched, int returned, int seen) {
 
         static PoolStats fromStats(SuggestionResult.PoolStats stats) {
-            return new PoolStats(stats.owned(), stats.afterFilters(), stats.matched(), stats.returned());
+            return new PoolStats(stats.owned(), stats.afterFilters(), stats.matched(), stats.returned(), stats.seen());
         }
     }
 

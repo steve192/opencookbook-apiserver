@@ -14,6 +14,7 @@ import com.sterul.opencookbookapiserver.entities.recipe.MealType;
  * @param seed makes a result set reproducible, so asking again is a deliberate new draw
  * @param includeHouseholdRecipes also draw on the household cookbooks the cook may read
  * @param inSeasonMonth also want every food in season in Germany that month, 1 to 12
+ * @param seenRecipeIds recipes already shown for these answers, left out so asking again brings new ones
  */
 public record SuggestionCriteria(
         MatchMode mode,
@@ -26,12 +27,14 @@ public record SuggestionCriteria(
         boolean includeHouseholdRecipes,
         Integer inSeasonMonth,
         int limit,
-        long seed) {
+        long seed,
+        Set<Long> seenRecipeIds) {
 
     public SuggestionCriteria {
         mode = mode == null ? MatchMode.ANY_RANKED : mode;
         ingredientIds = ingredientIds == null ? List.of() : List.copyOf(ingredientIds);
         mealTypes = mealTypes == null ? Set.of() : Set.copyOf(mealTypes);
+        seenRecipeIds = seenRecipeIds == null ? Set.of() : Set.copyOf(seenRecipeIds);
     }
 
     /** Picked ingredients or a season: then a recipe has to use some of them, even when none resolve. */

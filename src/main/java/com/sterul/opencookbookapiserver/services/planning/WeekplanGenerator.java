@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
@@ -20,6 +21,8 @@ import com.sterul.opencookbookapiserver.entities.planning.PlanSlotTerm;
 import com.sterul.opencookbookapiserver.entities.planning.PlanningProfile;
 import com.sterul.opencookbookapiserver.entities.planning.SlotKind;
 import com.sterul.opencookbookapiserver.entities.recipe.MealType;
+import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
+import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.services.selection.RecipeSuitability;
 import com.sterul.opencookbookapiserver.services.selection.ScoreTerm;
 
@@ -41,11 +44,14 @@ public class WeekplanGenerator {
     }
 
     /**
-     * @param toFill   the slots to choose for; a gap among them stays a gap, a leftover is decided again
-     * @param rerolls  per slot, the recipe it must not get again and why it was passed over
+     * @param toFill  the slots to choose for; a gap among them stays a gap, a leftover is decided again
+     * @param rerolls per slot, the recipe passed over there and why
+     * @param novelty what counts as new; where nothing new fits and that is not allowed, the fill fails
+     *                with {@link ApiErrorCode#NOTHING_NEW} before any slot changes
      */
     public void fill(List<PlanDraftSlot> board, Collection<PlanDraftSlot> toFill, PlanningProfile profile,
-            PlanningPool.Pool pool, Set<Long> recentlyPlanned, Map<PlanDraftSlot, Reroll> rerolls, long seed) {
+            PlanningPool.Pool pool, Set<Long> recentlyPlanned, Map<PlanDraftSlot, Reroll> rerolls, long seed,
+            Novelty novelty) {
         // By identity: slots of a draft not yet saved all have a null id, and slot equality is by id.
         var fill = identitySet(toFill);
         var ordered = board.stream().sorted(PlanDraftSlot.DAY_ORDER).toList();
@@ -56,7 +62,7 @@ public class WeekplanGenerator {
                 .filter(slot -> !fill.contains(slot) && slot.getKind() == SlotKind.COOKED && slot.getRecipe() != null)
                 .forEach(slot -> Optional.ofNullable(byId.get(slot.getRecipe().getId()))
                         .ifPresent(candidate -> state.cooked(slot.getPlanDate(), candidate)));
-        assign(ordered, fill, pool, state, rerolls).forEach(WeekplanGenerator::apply);
+        assign(ordered, fill, pool, state, rerolls, novelty).forEach(WeekplanGenerator::apply);
     }
 
     /** What one slot gets. */
@@ -72,13 +78,13 @@ public class WeekplanGenerator {
     }
 
     private Map<PlanDraftSlot, Assignment> assign(List<PlanDraftSlot> ordered, Set<PlanDraftSlot> toFill,
-            PlanningPool.Pool pool, PlanState state, Map<PlanDraftSlot, Reroll> rerolls) {
+            PlanningPool.Pool pool, PlanState state, Map<PlanDraftSlot, Reroll> rerolls, Novelty novelty) {
         var assignments = new IdentityHashMap<PlanDraftSlot, Assignment>();
         for (var slot : ordered) {
             if (!toFill.contains(slot) || assignments.containsKey(slot)) {
                 continue;
             }
-            fill(slot, ordered, toFill, assignments, pool, state, rerolls);
+            fill(slot, ordered, toFill, assignments, pool, state, rerolls, novelty);
         }
         return assignments;
     }
@@ -86,15 +92,14 @@ public class WeekplanGenerator {
     /** Fills one slot, and the later slot its leftovers go to where it has any. */
     private void fill(PlanDraftSlot slot, List<PlanDraftSlot> ordered, Set<PlanDraftSlot> toFill,
             Map<PlanDraftSlot, Assignment> assignments, PlanningPool.Pool pool, PlanState state,
-            Map<PlanDraftSlot, Reroll> rerolls) {
+            Map<PlanDraftSlot, Reroll> rerolls, Novelty novelty) {
         if (slot.getKind() == SlotKind.GAP) {
             assignments.put(slot, Assignment.GAP);
             return;
         }
-        var reroll = rerolls.get(slot);
         var planSlot = new PlanSlot(slot.getPlanDate(), state.profile().mealSetting(slot.getMealType()), SlotKind.COOKED,
-                reroll);
-        var best = best(planSlot, pool, state, reroll == null ? null : reroll.rejectedRecipeId());
+                rerolls.get(slot));
+        var best = choose(slot, planSlot, pool, state, novelty);
         if (best.isEmpty()) {
             assignments.put(slot, Assignment.NOTHING_FITS);
             return;
@@ -103,7 +108,7 @@ public class WeekplanGenerator {
         var chosen = best.get();
         state.cooked(slot.getPlanDate(), chosen.candidate());
         var leftover = state.profile().isLeftoversAllowed() ?
-                leftoverSlot(ordered, toFill, assignments, slot, chosen.candidate(), household) :
+                leftoverSlot(ordered, toFill, assignments, slot, chosen.candidate(), household, novelty) :
                 Optional.<PlanDraftSlot>empty();
         var cookedServings = leftover.isPresent() ? 2 * household : household;
         assignments.put(slot, new Assignment(SlotKind.COOKED, chosen.candidate(), cookedServings, null, chosen.terms()));
@@ -111,10 +116,25 @@ public class WeekplanGenerator {
                 new Assignment(SlotKind.LEFTOVER, chosen.candidate(), household, slot, List.of())));
     }
 
-    private Optional<Scored> best(PlanSlot slot, PlanningPool.Pool pool, PlanState state, Long excludedRecipeId) {
+    /** Something new for the slot; anything else only where nothing new fits and that is allowed. */
+    private Optional<Scored> choose(PlanDraftSlot slot, PlanSlot planSlot, PlanningPool.Pool pool, PlanState state,
+            Novelty novelty) {
+        var fresh = best(planSlot, pool, state, candidate -> novelty.isNew(slot, candidate));
+        if (fresh.isPresent()) {
+            return fresh;
+        }
+        var any = best(planSlot, pool, state, candidate -> true);
+        if (any.isPresent() && !novelty.allowSeen()) {
+            throw new ApiException(ApiErrorCode.NOTHING_NEW, "Only recipes it already had fit slot " + slot.getId());
+        }
+        return any;
+    }
+
+    private Optional<Scored> best(PlanSlot slot, PlanningPool.Pool pool, PlanState state,
+            Predicate<PlanCandidate> eligible) {
         var meal = Set.of(slot.meal().getMealType());
         return pool.candidates().stream()
-                .filter(candidate -> !candidate.id().equals(excludedRecipeId))
+                .filter(eligible)
                 .filter(candidate -> RecipeSuitability.suitsMeals(candidate.recipe(), meal))
                 .map(candidate -> scored(candidate, slot, state))
                 .max(Comparator.comparingDouble(Scored::score).thenComparing(scored -> -scored.candidate().id()));
@@ -131,10 +151,11 @@ public class WeekplanGenerator {
     /**
      * Where a recipe cooked for enough people can be eaten again: the next day's first lunch or
      * dinner still open. Only when the recipe really makes that much, so leftovers are what the
-     * recipe yields rather than an excuse to cook less.
+     * recipe yields rather than an excuse to cook less. Never to a meal the recipe is not new for.
      */
     private static Optional<PlanDraftSlot> leftoverSlot(List<PlanDraftSlot> ordered, Set<PlanDraftSlot> toFill,
-            Map<PlanDraftSlot, Assignment> assignments, PlanDraftSlot cooked, PlanCandidate candidate, int household) {
+            Map<PlanDraftSlot, Assignment> assignments, PlanDraftSlot cooked, PlanCandidate candidate, int household,
+            Novelty novelty) {
         if (candidate.recipe().getServings() < 2 * household) {
             return Optional.empty();
         }
@@ -144,7 +165,8 @@ public class WeekplanGenerator {
                 .filter(slot -> TAKES_LEFTOVERS.contains(slot.getMealType()))
                 .filter(slot -> toFill.contains(slot) && slot.getKind() != SlotKind.GAP && !slot.isLocked())
                 .filter(slot -> !assignments.containsKey(slot))
-                .findFirst();
+                .findFirst()
+                .filter(slot -> novelty.isNew(slot, candidate));
     }
 
     private static Set<PlanDraftSlot> identitySet(Collection<PlanDraftSlot> slots) {

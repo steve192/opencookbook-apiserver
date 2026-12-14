@@ -1,9 +1,5 @@
 package com.sterul.opencookbookapiserver.services.planning;
 
-/**
- * Something else asked for one slot.
- *
- * @param reason null where the cook just wants something else
- */
+/** The recipe the cook passed over in one slot, and why: the replacement steers clear of that. */
 public record Reroll(Long rejectedRecipeId, RerollReason reason) {
 }
