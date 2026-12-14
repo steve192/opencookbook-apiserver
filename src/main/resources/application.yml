@@ -55,10 +55,13 @@ opencookbook:
     pollIntervalSeconds: 2
     jobTimeoutSeconds: 300
     jobRetentionHours: 24
+    # Recipe scans and ingredient photos together; 0 means no limit.
+    jobsPerUserPerDay: 20
     recipeOcr:
       enabled: true
-      jobsPerUserPerDay: 20
       maxPages: 6
+    ingredientScan:
+      enabled: true
 server:
   request:
     header:
@@ -102,8 +105,7 @@ opencookbook:
     # Left empty nothing is sent to the subsystem at all, which reads as "not available" and
     # takes recipe scanning out of the app rather than breaking it.
     apiToken: ${ML_API_TOKEN:}
-    recipeOcr:
-      # Generous locally: the limit is there to stop one person spending an
-      # instance's allowance, and on this machine there is only one person.
-      jobsPerUserPerDay: 200
+    # Generous locally: the limit is there to stop one person spending an
+    # instance's allowance, and on this machine there is only one person.
+    jobsPerUserPerDay: 200
 

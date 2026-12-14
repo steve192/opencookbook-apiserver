@@ -121,6 +121,8 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.features.apiKeys").value(true))
                 .andExpect(jsonPath("$.features.recipeScan.configured").value(true))
                 .andExpect(jsonPath("$.features.recipeScan.enabled").value(true))
+                .andExpect(jsonPath("$.features.ingredientScan.configured").value(true))
+                .andExpect(jsonPath("$.features.ingredientScan.enabled").value(true))
                 .andExpect(jsonPath("$.services.recipeImportUrl").value("http://127.0.0.1:1"))
                 .andExpect(jsonPath("$.services.recipeScanUrl").value("http://127.0.0.1:1"))
                 .andExpect(jsonPath("$.legal.directory").value("/opencookbook/legal"))

@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.controllers;
 
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.controllers.responses.ApiLevelResponse;
@@ -54,7 +55,8 @@ public class InstanceInfoController extends BaseController {
                 .sharingEnabled(opencookbookConfiguration.getSharing().isEnabled())
                 .householdsEnabled(opencookbookConfiguration.getHouseholds().isEnabled())
                 .apiKeysEnabled(opencookbookConfiguration.getApiKeys().isEnabled())
-                .ocrImportEnabled(isOcrImportEnabled())
+                .ocrImportEnabled(offers(MlAvailabilityService::isRecipeOcrAvailable))
+                .ingredientScanEnabled(offers(MlAvailabilityService::isIngredientScanAvailable))
                 .setupRequired(!administrators.isSetUp())
                 .signupMode(settings.getSignupMode())
                 .mailEnabled(mail.isEnabled())
@@ -70,7 +72,7 @@ public class InstanceInfoController extends BaseController {
         return ApiLevelResponse.current();
     }
 
-    private boolean isOcrImportEnabled() {
-        return mlAvailabilityService.map(MlAvailabilityService::isRecipeOcrAvailable).orElse(false);
+    private boolean offers(Predicate<MlAvailabilityService> scan) {
+        return mlAvailabilityService.filter(scan).isPresent();
     }
 }

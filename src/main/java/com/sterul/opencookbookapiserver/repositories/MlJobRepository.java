@@ -50,9 +50,9 @@ public interface MlJobRepository extends JpaRepository<MlJob, String> {
     @Query("select job.status as status, count(job) as count from MlJob job group by job.status")
     List<StatusCount> countGroupedByStatus();
 
-    @Query("select job.status as status, count(job) as count from MlJob job where job.createdOn >= :since "
-            + "group by job.status")
-    List<StatusCount> countGroupedByStatusSince(@Param("since") Instant since);
+    @Query("select job.status as status, count(job) as count from MlJob job "
+            + "where job.jobType = :jobType and job.createdOn >= :since group by job.status")
+    List<StatusCount> countGroupedByStatusSince(@Param("jobType") String jobType, @Param("since") Instant since);
 
     interface StatusCount {
         MlJobStatus getStatus();

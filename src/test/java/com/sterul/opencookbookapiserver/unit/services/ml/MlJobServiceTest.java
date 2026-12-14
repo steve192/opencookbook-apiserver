@@ -12,6 +12,7 @@ import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -27,6 +28,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.mock.web.MockMultipartFile;
 
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
@@ -36,6 +38,7 @@ import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.repositories.MlJobRepository;
 import com.sterul.opencookbookapiserver.services.ml.MlAvailabilityService;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
+import com.sterul.opencookbookapiserver.services.ml.MlJobTypes;
 import com.sterul.opencookbookapiserver.services.ml.MlSubmitterIds;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemException;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemProxy;
@@ -69,7 +72,7 @@ class MlJobServiceTest {
     void setUp() throws MlUnavailableException {
         configuration.getMl().setServiceUrl("http://ml:8000");
         configuration.getMl().setJobTimeoutSeconds(300);
-        configuration.getMl().getRecipeOcr().setJobsPerUserPerDay(2);
+        configuration.getMl().setJobsPerUserPerDay(2);
         when(repository.save(any(MlJob.class))).thenAnswer(call -> call.getArgument(0));
         when(submitterIds.of(owner)).thenReturn("submitter-hash");
         cut = new MlJobService(repository, proxy, availability, submitterIds, configuration, clock);
@@ -114,6 +117,21 @@ class MlJobServiceTest {
     }
 
     @Test
+    void anIngredientPhotographSharesTheAllowanceAndIsNeverDonated() {
+        var photograph = new MockMultipartFile("image", new byte[] {1});
+        when(submitted()).thenReturn(REMOTE_ID);
+
+        var job = cut.submitIngredientScan(owner, photograph);
+
+        assertEquals(MlJobTypes.INGREDIENT_SCAN, job.getJobType());
+        verify(proxy).submit(eq(MlJobTypes.INGREDIENT_SCAN), any(), eq(List.of(photograph)), eq(false),
+                eq("submitter-hash"));
+
+        when(repository.countUsageSince(eq(owner), any())).thenReturn(2L);
+        assertThrows(MlSubsystemException.class, () -> cut.submitIngredientScan(owner, photograph));
+    }
+
+    @Test
     void aSubmittedJobRemembersTheSubsystemsIdForIt() {
         when(submitted()).thenReturn(REMOTE_ID);
 
@@ -133,7 +151,7 @@ class MlJobServiceTest {
                 this::submitRecipeOcr);
 
         assertEquals(ApiErrorCode.SCAN_DAILY_LIMIT_REACHED, thrown.getErrorCode());
-        verify(proxy, never()).submitRecipeOcr(anyString(), any(RecipeOcrPayload.class),
+        verify(proxy, never()).submit(anyString(), any(),
                 anyList(), anyBoolean(), anyString());
         verify(repository, never()).save(any(MlJob.class));
     }
@@ -150,7 +168,7 @@ class MlJobServiceTest {
 
     @Test
     void anAllowanceOfZeroMeansUnlimited() {
-        configuration.getMl().getRecipeOcr().setJobsPerUserPerDay(0);
+        configuration.getMl().setJobsPerUserPerDay(0);
         when(repository.countUsageSince(eq(owner), any())).thenReturn(9999L);
         when(submitted()).thenReturn(REMOTE_ID);
 
@@ -300,6 +318,27 @@ class MlJobServiceTest {
     }
 
     @Test
+    void cancellingWhatHasJustFinishedAtTheSubsystemStillClosesTheJob() {
+        var job = queuedJob();
+        when(repository.findByIdAndOwner("job-1", owner)).thenReturn(Optional.of(job));
+        doThrow(new MlSubsystemException(ApiErrorCode.SCAN_FAILED, "already completed")).when(proxy).cancel(REMOTE_ID);
+
+        cut.cancel(owner, "job-1");
+
+        assertEquals(MlJobStatus.CANCELLED, job.getStatus());
+    }
+
+    @Test
+    void cancellingReportsAnUnreachableSubsystem() {
+        var job = queuedJob();
+        when(repository.findByIdAndOwner("job-1", owner)).thenReturn(Optional.of(job));
+        doThrow(new MlUnavailableException("down")).when(proxy).cancel(REMOTE_ID);
+
+        assertThrows(MlUnavailableException.class, () -> cut.cancel(owner, "job-1"));
+        assertEquals(MlJobStatus.QUEUED, job.getStatus());
+    }
+
+    @Test
     void cancellingSomethingAlreadyFinishedDoesNothing() {
         var job = queuedJob();
         job.setStatus(MlJobStatus.COMPLETED);
@@ -323,7 +362,7 @@ class MlJobServiceTest {
                 Map.of("blocks", Collections.singletonMap("steps", null)));
 
         assertEquals("{\"corrected\":true}", refined.getResult());
-        verify(proxy, never()).submitRecipeOcr(anyString(), any(RecipeOcrPayload.class),
+        verify(proxy, never()).submit(anyString(), any(),
                 anyList(), anyBoolean(), anyString());
     }
 
@@ -350,7 +389,7 @@ class MlJobServiceTest {
 
     /** The submission call, which every one of these tests stubs the same way. */
     private String submitted() {
-        return proxy.submitRecipeOcr(anyString(), any(RecipeOcrPayload.class), anyList(),
+        return proxy.submit(anyString(), any(), anyList(),
                 anyBoolean(), anyString());
     }
 
@@ -358,7 +397,7 @@ class MlJobServiceTest {
         var job = MlJob.builder()
                 .id("job-1")
                 .owner(owner)
-                .jobType(MlJobService.RECIPE_OCR_JOB_TYPE)
+                .jobType(MlJobTypes.RECIPE_OCR)
                 .status(MlJobStatus.QUEUED)
                 .remoteJobId(REMOTE_ID)
                 .build();

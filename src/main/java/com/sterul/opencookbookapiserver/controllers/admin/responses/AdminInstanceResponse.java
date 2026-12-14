@@ -34,11 +34,11 @@ public record AdminInstanceResponse(
             Boolean startTls, String from) {
     }
 
-    public record Features(boolean sharing, boolean households, boolean apiKeys, RecipeScan recipeScan,
-            boolean publicTools) {
+    public record Features(boolean sharing, boolean households, boolean apiKeys, Scan recipeScan,
+            Scan ingredientScan, boolean publicTools) {
     }
 
-    public record RecipeScan(boolean configured, boolean enabled) {
+    public record Scan(boolean configured, boolean enabled) {
     }
 
     public record Services(String recipeImportUrl, String recipeScanUrl) {
@@ -83,7 +83,8 @@ public record AdminInstanceResponse(
                 new Mail(mail.configured(), mail.enabled(), mail.host(), mail.port(), mail.protocol(), mail.startTls(),
                         mail.from()),
                 new Features(features.sharing(), features.households(), features.apiKeys(),
-                        new RecipeScan(features.recipeScanConfigured(), features.recipeScanEnabled()),
+                        new Scan(features.scanningConfigured(), features.recipeScanEnabled()),
+                        new Scan(features.scanningConfigured(), features.ingredientScanEnabled()),
                         features.publicTools()),
                 new Services(overview.services().recipeImportUrl(), overview.services().recipeScanUrl()),
                 new Legal(overview.legal().directory(), overview.legal().documents().stream()

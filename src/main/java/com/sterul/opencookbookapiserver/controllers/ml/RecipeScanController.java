@@ -6,7 +6,6 @@ import java.util.Map;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,15 +20,12 @@ import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.controllers.ml.responses.MlJobResponse;
 import com.sterul.opencookbookapiserver.controllers.ml.responses.PageEdgesResponse;
-import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
-import com.sterul.opencookbookapiserver.entities.ml.MlJob;
-import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
+import com.sterul.opencookbookapiserver.controllers.support.MlJobResponses;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
 import com.sterul.opencookbookapiserver.services.ml.RecipeOcrPayload;
-import com.sterul.opencookbookapiserver.services.ml.recipeocr.RecipeOcrImportService;
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
@@ -46,18 +42,18 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api/v1/ml")
 @Tag(name = "Recipe scanning", description = "Reading recipes from photographs")
 @Slf4j
-public class MlController extends BaseController {
+public class RecipeScanController extends BaseController {
 
     private final MlJobService mlJobService;
-    private final RecipeOcrImportService recipeOcrImportService;
+    private final MlJobResponses responses;
     private final AuditContext audit;
 
-    public MlController(MlJobService mlJobService,
-            RecipeOcrImportService recipeOcrImportService,
+    public RecipeScanController(MlJobService mlJobService,
+            MlJobResponses responses,
             SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.mlJobService = mlJobService;
-        this.recipeOcrImportService = recipeOcrImportService;
+        this.responses = responses;
         this.audit = audit;
     }
 
@@ -80,7 +76,7 @@ public class MlController extends BaseController {
         audit.put(AuditDetail.PAGES, images.size());
         var job = mlJobService.submitRecipeOcr(getLoggedInUser(), images, parsed, trainingConsent);
         audit.target(job.getId());
-        return toResponse(job);
+        return responses.of(job);
     }
 
     @Operation(summary = "Find the page in a photograph",
@@ -93,12 +89,6 @@ public class MlController extends BaseController {
     public PageEdgesResponse detectPageEdges(
             @RequestParam("image") MultipartFile image) {
         return PageEdgesResponse.from(mlJobService.detectPageEdges(image));
-    }
-
-    @Operation(summary = "Check on a scan")
-    @GetMapping("/jobs/{id}")
-    public MlJobResponse getJob(@PathVariable String id) {
-        return toResponse(mlJobService.get(getLoggedInUser(), id));
     }
 
     @Operation(summary = "Correct where the ingredients and the steps are",
@@ -114,15 +104,8 @@ public class MlController extends BaseController {
     public MlJobResponse refineJob(@PathVariable String id,
             @RequestBody(required = false) Map<String, Object> corrections) {
 
-        return toResponse(mlJobService.refine(getLoggedInUser(), id,
+        return responses.of(mlJobService.refine(getLoggedInUser(), id,
                 corrections == null ? Map.of() : corrections));
-    }
-
-    @Operation(summary = "Abandon a scan")
-    @Audited(AuditAction.RECIPE_SCAN_CANCELLED)
-    @DeleteMapping("/jobs/{id}")
-    public void cancelJob(@PathVariable String id) {
-        mlJobService.cancel(getLoggedInUser(), id);
     }
 
     @Operation(summary = "Delete the photographs you donated for improving recognition",
@@ -133,16 +116,6 @@ public class MlController extends BaseController {
     public void deleteTrainingData() {
         var deleted = mlJobService.deleteTrainingData(getLoggedInUser());
         log.info("Deleted {} donated image(s) at a user's request", deleted);
-    }
-
-    private MlJobResponse toResponse(MlJob job) {
-        if (job.getStatus() != MlJobStatus.COMPLETED || job.getResult() == null) {
-            return MlJobResponse.of(job, null, null, null);
-        }
-        var result = recipeOcrImportService.read(job.getResult());
-        var recipe = recipeOcrImportService.toRecipe(result, job.getOwner());
-        return MlJobResponse.of(
-                job, RecipeResponse.fromEntity(recipe), result.getBlocks(), result.getPhoto());
     }
 
     private void requirePlausiblePageCount(List<MultipartFile> images) {

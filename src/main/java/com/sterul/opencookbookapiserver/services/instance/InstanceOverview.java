@@ -45,8 +45,8 @@ public record InstanceOverview(
             Boolean startTls, String from) {
     }
 
-    public record Features(boolean sharing, boolean households, boolean apiKeys, boolean recipeScanConfigured,
-            boolean recipeScanEnabled, boolean publicTools) {
+    public record Features(boolean sharing, boolean households, boolean apiKeys, boolean scanningConfigured,
+            boolean recipeScanEnabled, boolean ingredientScanEnabled, boolean publicTools) {
     }
 
     /** @param recipeScanUrl null when no subsystem is configured */

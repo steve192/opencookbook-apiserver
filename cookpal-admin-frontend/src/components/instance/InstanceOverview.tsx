@@ -97,6 +97,11 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
                 on={overview.features.recipeScan.enabled}
                 note={overview.features.recipeScan.configured ? undefined : 'not configured'}
               />
+              <Flag
+                label="Ingredient scan"
+                on={overview.features.ingredientScan.enabled}
+                note={overview.features.ingredientScan.configured ? undefined : 'not configured'}
+              />
               <Flag label="Public kitchen tools" on={overview.features.publicTools} />
             </Stack>
           </Section>
@@ -150,7 +155,7 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
 
           <Section title="Services">
             <Row label="Recipe import">{orNotSet(overview.services.recipeImportUrl)}</Row>
-            <Row label="Recipe scan">{orNotSet(overview.services.recipeScanUrl)}</Row>
+            <Row label="Scans">{orNotSet(overview.services.recipeScanUrl)}</Row>
           </Section>
 
           <Section title="Legal documents">

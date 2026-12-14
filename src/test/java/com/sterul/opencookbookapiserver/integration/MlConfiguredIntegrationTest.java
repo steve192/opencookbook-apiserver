@@ -84,7 +84,8 @@ class MlConfiguredIntegrationTest extends IntegrationTestBase {
     void anUnreachableSubsystemMeansTheFeatureIsReportedUnavailable() throws Exception {
         mockMvc.perform(get("/api/v1/instance"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.ocrImportEnabled").value(false));
+                .andExpect(jsonPath("$.ocrImportEnabled").value(false))
+                .andExpect(jsonPath("$.ingredientScanEnabled").value(false));
     }
 
     @Test

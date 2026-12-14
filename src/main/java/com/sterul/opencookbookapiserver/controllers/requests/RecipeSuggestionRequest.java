@@ -40,7 +40,7 @@ public record RecipeSuggestionRequest(
         Long seed,
         @Size(max = MAX_SEEN) Set<@NotNull Long> seenRecipeIds) {
 
-    public static final int MAX_INGREDIENTS = 20;
+    public static final int MAX_INGREDIENTS = 50;
     public static final int MAX_SEEN = 500;
     public static final int MAX_LIMIT = 50;
     private static final int DEFAULT_LIMIT = 10;

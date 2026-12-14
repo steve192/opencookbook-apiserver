@@ -48,8 +48,8 @@ and are cheap are not limited either.
 - **Mail per recipient** (`MailAllowance`, `opencookbook.auth.mails-per-hour-per-address`, 5): activation and reset
   mails to one inbox, whoever asks. Not an endpoint limit, and spent silently, so an answer never tells whether an
   account exists.
-- **Recipe scans** (`opencookbook.ml.recipe-ocr.jobs-per-user-per-day`, 20): a daily quota counted from the stored
-  jobs, as scans are the most expensive work and must survive a restart.
+- **Scans** (`opencookbook.ml.jobs-per-user-per-day`, 20): recipe scans and ingredient photos share a daily quota,
+  counted from the stored jobs, as scans are the most expensive work and must survive a restart.
 - **Caps on counts**: households per account, open invites per household, shopping lists, API keys. They limit how
   much exists, not how often something is asked.
 
