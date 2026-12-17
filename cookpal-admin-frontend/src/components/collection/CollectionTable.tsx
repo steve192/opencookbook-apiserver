@@ -1,5 +1,5 @@
 import {Box, IconButton, Tooltip, useMediaQuery, useTheme} from '@mui/material';
-import {DataGrid, GridColDef, GridRowSelectionModel, GridValidRowModel} from '@mui/x-data-grid';
+import {DataGrid, GridColDef, GridRowSelectionModel, GridSortModel, GridValidRowModel} from '@mui/x-data-grid';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import {useEffect, useMemo, useState} from 'react';
 import {formatFieldValue, importanceOf, valueOf} from './fieldValues';
@@ -100,6 +100,11 @@ export function CollectionTable<T extends GridValidRowModel>(props: {
   const [columnVisibility, setColumnVisibility] = useState(defaultVisibility);
   useEffect(() => setColumnVisibility(defaultVisibility), [defaultVisibility]);
 
+  // The grid compares the sort model by identity: a new array is a new sort, which resets the page.
+  const {key: sortKey, descending} = props.sort;
+  const sortModel = useMemo<GridSortModel>(
+      () => [{field: sortKey, sort: descending ? 'desc' : 'asc'}], [sortKey, descending]);
+
   // The grid reports a selection either as the ids it holds or, once everything is selected,
   // as the ids it leaves out. Callers of this component only ever see what is selected.
   const selectedIds = (model: GridRowSelectionModel): RowId[] => {
@@ -122,14 +127,14 @@ export function CollectionTable<T extends GridValidRowModel>(props: {
       disableColumnFilter
       sortingMode="server"
       sortingOrder={['asc', 'desc']}
-      sortModel={[{field: props.sort.key, sort: props.sort.descending ? 'desc' : 'asc'}]}
+      sortModel={sortModel}
       onSortModelChange={(model) => model[0] &&
         props.onSortChange({key: model[0].field, descending: model[0].sort === 'desc'})}
       paginationMode={props.serverRowCount === undefined ? 'client' : 'server'}
       rowCount={props.serverRowCount}
       paginationModel={props.page}
       onPaginationModelChange={props.onPageChange}
-      pageSizeOptions={[25, 50, 100, 500]}
+      pageSizeOptions={[25, 50, 100]}
       checkboxSelection={!!selection}
       rowSelectionModel={selection && {type: 'include', ids: new Set(selection.ids)}}
       onRowSelectionModelChange={(model) => selection?.onChange(selectedIds(model))}

@@ -88,6 +88,7 @@ public enum AuditAction {
     // Administration
     ADMIN_SETTINGS_CHANGED(null),
     ADMIN_TEST_MAIL_SENT(null),
+    ADMIN_STORAGE_MEASURED(null),
     ADMIN_INVITATION_CREATED(null),
     ADMIN_INVITATION_REVOKED(null),
     ADMIN_USER_UPDATED(USER, "id"),

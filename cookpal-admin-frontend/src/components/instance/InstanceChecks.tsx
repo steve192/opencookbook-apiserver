@@ -1,9 +1,10 @@
 import RefreshIcon from '@mui/icons-material/Refresh';
 import SendIcon from '@mui/icons-material/Send';
-import {Alert, Box, Button, Chip, LinearProgress, Paper, Stack, Typography} from '@mui/material';
+import {Alert, Box, Button, Chip, LinearProgress, Stack, Typography} from '@mui/material';
 import {InstanceApi, InstanceCheck, InstanceCheckKind} from '../../api';
 import {useActionRunner} from '../../hooks/useActionRunner';
 import {useCollection} from '../../hooks/useAsyncData';
+import {Panel} from './Panel';
 
 const CHECK_LABELS: Record<InstanceCheckKind, string> = {
   MAIL: 'Mail server',
@@ -27,9 +28,9 @@ export const InstanceChecks = (props: {mailConfigured: boolean}) => {
   const runner = useActionRunner(doNothing);
 
   return (
-    <Paper variant="outlined" sx={{p: 2}}>
-      <Stack direction="row" sx={{alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1}}>
-        <Typography variant="overline" color="text.secondary">Live checks</Typography>
+    <Panel
+      title="Live checks"
+      actions={
         <Stack direction="row" spacing={1}>
           <Button size="small" startIcon={<RefreshIcon />} onClick={checks.reload} disabled={checks.loading}>
             Run again
@@ -43,7 +44,8 @@ export const InstanceChecks = (props: {mailConfigured: boolean}) => {
             Send test email
           </Button>
         </Stack>
-      </Stack>
+      }
+    >
       {checks.error && <Alert severity="error" sx={{mt: 1}}>{checks.error}</Alert>}
       {checks.loading && <LinearProgress sx={{mt: 1}} />}
       <Stack spacing={1} sx={{mt: 1}}>
@@ -61,6 +63,6 @@ export const InstanceChecks = (props: {mailConfigured: boolean}) => {
           </Box>
         ))}
       </Stack>
-    </Paper>
+    </Panel>
   );
 };

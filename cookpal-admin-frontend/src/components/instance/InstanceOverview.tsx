@@ -1,14 +1,14 @@
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
-import {Alert, Box, Chip, LinearProgress, Paper, Stack, Typography} from '@mui/material';
+import {Alert, Box, Chip, LinearProgress, Stack, Typography} from '@mui/material';
 import {ReactNode} from 'react';
 import {InstanceOverview as Overview} from '../../api';
+import {Panel} from './Panel';
 
 const Section = (props: {title: string, children: ReactNode}) => (
-  <Paper variant="outlined" sx={{p: 2}}>
-    <Typography variant="overline" color="text.secondary">{props.title}</Typography>
+  <Panel title={props.title}>
     <Stack spacing={0.75} sx={{mt: 0.5}}>{props.children}</Stack>
-  </Paper>
+  </Panel>
 );
 
 const Row = (props: {label: string, children: ReactNode}) => (
