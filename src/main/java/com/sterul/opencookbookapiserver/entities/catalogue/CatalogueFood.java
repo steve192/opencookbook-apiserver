@@ -127,6 +127,11 @@ public class CatalogueFood extends AuditableEntity {
                 .map(CatalogueFoodName::getName);
     }
 
+    /** The food itself for a base: a variant stands for it, so finding one preparation finds the others. */
+    public CatalogueFood base() {
+        return variantOf == null ? this : variantOf;
+    }
+
     /** Variants are shown with their base's icon. */
     public String shoppingIcon() {
         return icon == null && variantOf != null ? variantOf.getIcon() : icon;

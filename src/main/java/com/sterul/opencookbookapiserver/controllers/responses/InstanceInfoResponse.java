@@ -23,6 +23,9 @@ public class InstanceInfoResponse {
      */
     private boolean ocrImportEnabled;
 
+    /** Whether it can recognise ingredients in one, under the same conditions. */
+    private boolean ingredientScanEnabled;
+
     /** No activated administrator yet: the app stays closed until the setup in the admin panel is done. */
     private boolean setupRequired;
 

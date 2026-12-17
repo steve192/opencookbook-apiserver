@@ -34,9 +34,10 @@ class ComposeEnvironmentBindingTest {
                 "OPENCOOKBOOK_ML_REQUESTTIMEOUTSECONDS", "45",
                 "OPENCOOKBOOK_ML_JOBTIMEOUTSECONDS", "600",
                 "OPENCOOKBOOK_ML_JOBRETENTIONHOURS", "48",
+                "OPENCOOKBOOK_ML_JOBSPERUSERPERDAY", "5",
                 "OPENCOOKBOOK_ML_RECIPEOCR_ENABLED", "false",
-                "OPENCOOKBOOK_ML_RECIPEOCR_JOBSPERUSERPERDAY", "5",
-                "OPENCOOKBOOK_ML_RECIPEOCR_MAXPAGES", "3")).getMl();
+                "OPENCOOKBOOK_ML_RECIPEOCR_MAXPAGES", "3",
+                "OPENCOOKBOOK_ML_INGREDIENTSCAN_ENABLED", "false")).getMl();
 
         assertEquals("https://ml.example.com", ml.getServiceUrl());
         assertEquals("cpml_a_token", ml.getApiToken());
@@ -45,8 +46,9 @@ class ComposeEnvironmentBindingTest {
         assertEquals(600, ml.getJobTimeoutSeconds());
         assertEquals(48, ml.getJobRetentionHours());
         assertEquals(false, ml.getRecipeOcr().isEnabled());
-        assertEquals(5, ml.getRecipeOcr().getJobsPerUserPerDay());
+        assertEquals(5, ml.getJobsPerUserPerDay());
         assertEquals(3, ml.getRecipeOcr().getMaxPages());
+        assertFalse(ml.getIngredientScan().isEnabled());
     }
 
     @Test
@@ -83,7 +85,8 @@ class ComposeEnvironmentBindingTest {
 
         assertTrue(ml.getServiceUrl().isEmpty());
         assertTrue(ml.getRecipeOcr().isEnabled());
-        assertEquals(20, ml.getRecipeOcr().getJobsPerUserPerDay());
+        assertEquals(20, ml.getJobsPerUserPerDay());
+        assertTrue(ml.getIngredientScan().isEnabled());
         assertEquals(6, ml.getRecipeOcr().getMaxPages());
         assertFalse(configuration.getAuth().getGoogle().isEnabled());
         assertFalse(configuration.getRetention().isEnabled());

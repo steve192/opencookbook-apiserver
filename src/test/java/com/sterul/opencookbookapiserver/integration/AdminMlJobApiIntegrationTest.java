@@ -24,7 +24,7 @@ import com.sterul.opencookbookapiserver.entities.ml.MlJob;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.repositories.MlJobRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
-import com.sterul.opencookbookapiserver.services.ml.MlJobService;
+import com.sterul.opencookbookapiserver.services.ml.MlJobTypes;
 
 /** The subsystem is configured but unreachable: the situation stuck scans are cleared in. */
 @SpringBootTest(properties = {
@@ -60,7 +60,7 @@ class AdminMlJobApiIntegrationTest extends IntegrationTestBase {
         runningJob = mlJobRepository.save(MlJob.builder()
                 .id(UUID.randomUUID().toString())
                 .owner(scanner)
-                .jobType(MlJobService.RECIPE_OCR_JOB_TYPE)
+                .jobType(MlJobTypes.RECIPE_OCR)
                 .status(MlJobStatus.QUEUED)
                 .remoteJobId("remote-1")
                 .build());
@@ -68,7 +68,7 @@ class AdminMlJobApiIntegrationTest extends IntegrationTestBase {
         failedJob = mlJobRepository.save(MlJob.builder()
                 .id(UUID.randomUUID().toString())
                 .owner(scanner)
-                .jobType(MlJobService.RECIPE_OCR_JOB_TYPE)
+                .jobType(MlJobTypes.RECIPE_OCR)
                 .status(MlJobStatus.FAILED)
                 .errorCode("ML_TIMEOUT")
                 .errorMessage("The subsystem did not finish this job in time")
@@ -134,6 +134,21 @@ class AdminMlJobApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isNoContent());
 
         assertThat(mlJobRepository.findById(failedJob.getId())).isEmpty();
+    }
+
+    @Test
+    void theImportStatisticsCountRecipeScansOnly() throws Exception {
+        mlJobRepository.save(MlJob.builder()
+                .id(UUID.randomUUID().toString())
+                .owner(scanner)
+                .jobType(MlJobTypes.INGREDIENT_SCAN)
+                .status(MlJobStatus.FAILED)
+                .build());
+
+        mockMvc.perform(get("/api/v1/admin/imports/statistics").with(operator()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.scansByStatus.FAILED").value(1))
+                .andExpect(jsonPath("$.scansByStatus.QUEUED").value(1));
     }
 
     @Test

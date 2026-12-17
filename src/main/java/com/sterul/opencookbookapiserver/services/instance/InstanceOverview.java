@@ -45,12 +45,12 @@ public record InstanceOverview(
             Boolean startTls, String from) {
     }
 
-    public record Features(boolean sharing, boolean households, boolean apiKeys, boolean recipeScanConfigured,
-            boolean recipeScanEnabled, boolean publicTools) {
+    public record Features(boolean sharing, boolean households, boolean apiKeys, boolean scanningConfigured,
+            boolean recipeScanEnabled, boolean ingredientScanEnabled, boolean publicTools) {
     }
 
-    /** @param recipeScanUrl null when no subsystem is configured */
-    public record Services(String recipeImportUrl, String recipeScanUrl) {
+    /** @param scanServiceUrl null when no subsystem is configured */
+    public record Services(String recipeImportUrl, String scanServiceUrl) {
     }
 
     public record Legal(String directory, List<PublishedDocument> documents) {

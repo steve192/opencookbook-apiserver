@@ -15,10 +15,13 @@ public final class ApiLevel {
     public static final String HEADER = "CookPal-Api-Level";
 
     public static final String L1 = "1";
+    /** Ingredient scans. */
+    public static final String L2 = "2";
 
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
-            new Release(L1, LocalDate.of(2026, 12, 14)));
+            new Release(L1, LocalDate.of(2026, 12, 14)),
+            new Release(L2, LocalDate.of(2026, 12, 14)));
 
     private ApiLevel() {
     }

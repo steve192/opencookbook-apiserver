@@ -26,6 +26,9 @@ const STATUS_COLOURS: Record<MlJobStatus, 'default' | 'info' | 'success' | 'erro
   CANCELLED: 'warning',
 };
 
+/** The scan service's names for what it was asked to read. */
+const KINDS: Record<string, string> = {recipe_ocr: 'Recipe', ingredient_scan: 'Ingredients'};
+
 const fields: FieldDefinition<MlJob>[] = [
   {key: 'ownerEmailAddress', label: 'Scanned by', width: 220, filter: 'options'},
   {
@@ -37,7 +40,8 @@ const fields: FieldDefinition<MlJob>[] = [
   },
   {key: 'createdOn', label: 'Started', kind: 'datetime', width: 180, filter: 'recency'},
   {key: 'errorMessage', label: 'Problem', width: 240, importance: 'secondary'},
-  {key: 'jobType', label: 'Kind', width: 140, importance: 'secondary', filter: 'options'},
+  {key: 'jobType', label: 'Kind', width: 140, importance: 'secondary', filter: 'options',
+    value: (job) => KINDS[job.jobType] ?? job.jobType},
   {key: 'queuePosition', label: 'In queue', kind: 'number', width: 110, importance: 'secondary'},
   {
     key: 'countsTowardsQuota',
@@ -54,7 +58,7 @@ const fields: FieldDefinition<MlJob>[] = [
   {key: 'hasResult', label: 'Has a result', kind: 'boolean', importance: 'reference'},
 ];
 
-export const OcrJobsScreen = () => {
+export const ScansScreen = () => {
   const jobs = useCollection(MlApi.getJobs);
   const statistics = useAsyncData(MlApi.statistics, NO_STATISTICS);
   const quota = useAsyncData(MlApi.quota, NO_QUOTA);
@@ -121,12 +125,12 @@ export const OcrJobsScreen = () => {
 
   return (
     <CollectionScreen
-      title="Recipe scans"
+      title="Scans"
       fields={fields}
       data={jobs}
       getRowId={(job) => job.id}
       detailsTitle={(job) => 'Scan by ' + (job.ownerEmailAddress ?? 'somebody')}
-      emptyMessage="Nobody has scanned a recipe yet"
+      emptyMessage="Nobody has scanned anything yet"
       header={
         <>
           <StatTiles stats={stats} />

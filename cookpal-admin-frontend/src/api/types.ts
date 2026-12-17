@@ -477,10 +477,11 @@ export interface InstanceOverview {
     households: boolean;
     apiKeys: boolean;
     recipeScan: {configured: boolean, enabled: boolean};
+    ingredientScan: {configured: boolean, enabled: boolean};
     /** Kitchen tools work without an account (TOOLS_PUBLIC). */
     publicTools: boolean;
   };
-  services: {recipeImportUrl: string | null, recipeScanUrl: string | null};
+  services: {recipeImportUrl: string | null, scanServiceUrl: string | null};
   legal: {directory: string, documents: {document: string, published: boolean}[]};
   limits: {maxUploadMb: number, maxImageMb: number};
   /** Null unless GOOGLE_CLIENT_ID is set. */
@@ -500,7 +501,7 @@ export interface LiveUpdates {
   maxConnections: number;
 }
 
-export type InstanceCheckKind = 'MAIL' | 'RECIPE_IMPORT' | 'RECIPE_SCAN';
+export type InstanceCheckKind = 'MAIL' | 'RECIPE_IMPORT' | 'SCAN_SERVICE';
 
 export interface InstanceCheck {
   check: InstanceCheckKind;
@@ -542,7 +543,7 @@ export const AUDIT_ACTIONS = [
   'RECIPE_SHARE_REVOKED', 'SHARED_RECIPE_IMPORTED', 'RECIPE_GROUP_CREATED', 'RECIPE_GROUP_UPDATED',
   'RECIPE_GROUP_DELETED', 'RECIPE_IMAGE_UPLOADED', 'RECIPE_IMAGE_DELETED', 'INGREDIENT_CREATED', 'INGREDIENT_LINKED',
   'INGREDIENT_PORTION_SET', 'INGREDIENT_PORTION_REMOVED', 'RECIPE_SCAN_STARTED', 'RECIPE_SCAN_REFINED',
-  'RECIPE_SCAN_CANCELLED', 'SCAN_TRAINING_DATA_DELETED', 'WEEKPLAN_DAY_SAVED', 'PLANNING_PROFILE_CREATED',
+  'INGREDIENT_SCAN_STARTED', 'SCAN_CANCELLED', 'SCAN_TRAINING_DATA_DELETED', 'WEEKPLAN_DAY_SAVED', 'PLANNING_PROFILE_CREATED',
   'PLANNING_PROFILE_UPDATED', 'PLANNING_PROFILE_DELETED', 'PLAN_DRAFT_GENERATED', 'PLAN_DRAFT_SLOT_REROLLED',
   'PLAN_DRAFT_SLOT_LOCKED', 'PLAN_DRAFT_GAP_TOGGLED', 'PLAN_DRAFT_REROLLED', 'PLAN_DRAFT_ACCEPTED',
   'PLAN_DRAFT_DISCARDED', 'SHOPPING_LIST_CREATED', 'SHOPPING_LIST_RENAMED', 'SHOPPING_LIST_DELETED',

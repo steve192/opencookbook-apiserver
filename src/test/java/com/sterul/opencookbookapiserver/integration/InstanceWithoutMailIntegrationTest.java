@@ -77,8 +77,9 @@ class InstanceWithoutMailIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.mail.startTls").value(nullValue()))
                 .andExpect(jsonPath("$.mail.host").value(nullValue()))
                 .andExpect(jsonPath("$.features.recipeScan.configured").value(false))
+                .andExpect(jsonPath("$.features.ingredientScan.configured").value(false))
                 .andExpect(jsonPath("$.services.recipeImportUrl").value(nullValue()))
-                .andExpect(jsonPath("$.services.recipeScanUrl").value(nullValue()));
+                .andExpect(jsonPath("$.services.scanServiceUrl").value(nullValue()));
     }
 
     @Test

@@ -32,7 +32,7 @@ import {IngredientsScreen} from '../screens/IngredientsScreen';
 import {InstanceScreen} from '../screens/InstanceScreen';
 import {InvitationsScreen} from '../screens/InvitationsScreen';
 import {NameRulesScreen} from '../screens/NameRulesScreen';
-import {OcrJobsScreen} from '../screens/OcrJobsScreen';
+import {ScansScreen} from '../screens/ScansScreen';
 import {RecipesScreen} from '../screens/RecipesScreen';
 import {RelinkScreen} from '../screens/RelinkScreen';
 import {SharesScreen} from '../screens/SharesScreen';
@@ -67,8 +67,8 @@ export const navigationItems: NavigationItem[] = [
   {group: 'Instance', route: 'audit-log', label: 'Audit log', icon: <HistoryIcon />, element: <AuditLogScreen />},
   {group: 'Recipes', route: 'recipes', label: 'Recipes', icon: <LocalDiningIcon />, element: <RecipesScreen />},
   {group: 'Recipes', route: 'imports', label: 'Imports', icon: <LinkIcon />, element: <ImportsScreen />},
-  {group: 'Recipes', route: 'ocr-jobs', label: 'Recipe scans', icon: <DocumentScannerIcon />,
-    element: <OcrJobsScreen />},
+  {group: 'Recipes', route: 'scans', label: 'Scans', icon: <DocumentScannerIcon />,
+    element: <ScansScreen />},
   {group: 'Recipes', route: 'shares', label: 'Shared recipes', icon: <ShareIcon />, element: <SharesScreen />},
   {group: 'Planning & shopping', route: 'weekplans', label: 'Weekplans', icon: <CalendarMonthIcon />,
     element: <WeekplansScreen />},

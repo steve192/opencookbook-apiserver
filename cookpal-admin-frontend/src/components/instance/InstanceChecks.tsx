@@ -8,7 +8,7 @@ import {useCollection} from '../../hooks/useAsyncData';
 const CHECK_LABELS: Record<InstanceCheckKind, string> = {
   MAIL: 'Mail server',
   RECIPE_IMPORT: 'Recipe import service',
-  RECIPE_SCAN: 'Recipe scan service',
+  SCAN_SERVICE: 'Scan service',
 };
 
 const STATUS_CHIPS: Record<InstanceCheck['status'], {label: string, color: 'success' | 'error' | 'default'}> = {

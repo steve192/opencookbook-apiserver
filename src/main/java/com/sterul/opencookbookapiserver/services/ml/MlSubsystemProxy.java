@@ -6,7 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import org.apache.hc.client5.http.classic.methods.HttpDelete;
 import org.apache.hc.client5.http.classic.methods.HttpGet;
@@ -91,9 +93,14 @@ public class MlSubsystemProxy {
     public record DetectedPage(List<double[]> corners, double confidence, boolean detected) {
     }
 
-    /** Hand over a photographed recipe. */
-    public String submitRecipeOcr(String jobType, RecipeOcrPayload payload,
-            List<MultipartFile> images, boolean trainingConsent, String submitter) {
+    /**
+     * Hand over photographs to be read.
+     *
+     * @param payload what the job type wants to know besides them, sent as json
+     * @return the subsystem's id for the job
+     */
+    public String submit(String jobType, Object payload, List<MultipartFile> images, boolean trainingConsent,
+            String submitter) {
 
         var body = MultipartEntityBuilder.create()
                 .addTextBody("job_type", jobType)
@@ -143,8 +150,7 @@ public class MlSubsystemProxy {
         } catch (RuntimeException e) {
             // Gson throws whatever it likes at an unexpected shape; the caller wants to hear
             // that the subsystem answered oddly.
-            throw new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
-                    "The machine learning subsystem answered with something unreadable", e);
+            throw unreadable(e);
         }
     }
 
@@ -182,25 +188,35 @@ public class MlSubsystemProxy {
     }
 
     /**
-     * Ask whether the subsystem is up. The endpoint also reports queue depth and the job types
-     * it knows; nothing here needs either, so this only cares that the answer arrived at all.
+     * Ask whether the subsystem is up.
      *
+     * @return the job types it can run
      * @throws MlSubsystemException when the subsystem cannot be reached or refuses
      */
-    public void health() {
+    public Set<String> health() {
         var ml = configuration.getMl();
-        health(Timeout.of(ml.getConnectTimeoutSeconds(), TimeUnit.SECONDS),
+        return health(Timeout.of(ml.getConnectTimeoutSeconds(), TimeUnit.SECONDS),
                 Timeout.of(ml.getRequestTimeoutSeconds(), TimeUnit.SECONDS));
     }
 
     /** The same, with the time allowed to connect and, separately, to read; not a limit on the whole call. */
-    public void health(Duration timeout) {
+    public Set<String> health(Duration timeout) {
         var limit = Timeout.of(timeout);
-        health(limit, limit);
+        return health(limit, limit);
     }
 
-    private void health(Timeout connectTimeout, Timeout responseTimeout) {
-        execute(new HttpGet(url(HEALTH_PATH)), connectTimeout, responseTimeout);
+    private Set<String> health(Timeout connectTimeout, Timeout responseTimeout) {
+        var body = parse(execute(new HttpGet(url(HEALTH_PATH)), connectTimeout, responseTimeout).body());
+        if (!has(body, "job_types")) {
+            return Set.of();
+        }
+        try {
+            return body.getAsJsonArray("job_types").asList().stream()
+                    .map(jobType -> stringOrEmpty(jobType.getAsJsonObject(), "job_type"))
+                    .collect(Collectors.toUnmodifiableSet());
+        } catch (RuntimeException e) {
+            throw unreadable(e);
+        }
     }
 
     // -- transport -----------------------------------------------------------
@@ -283,9 +299,13 @@ public class MlSubsystemProxy {
         try {
             return JsonParser.parseString(body).getAsJsonObject();
         } catch (JsonSyntaxException | IllegalStateException e) {
-            throw new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
-                    "The machine learning subsystem answered with something unreadable", e);
+            throw unreadable(e);
         }
+    }
+
+    private static MlSubsystemException unreadable(RuntimeException cause) {
+        return new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
+                "The machine learning subsystem answered with something unreadable", cause);
     }
 
     /** Whether a field is there and carries a value. Missing and null both happen. */

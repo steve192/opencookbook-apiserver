@@ -71,7 +71,7 @@ public class IngredientTargetResolver {
     /** The foods of each family, by the id of the family's base. */
     private Map<Long, Set<Long>> familiesOf(Stream<CatalogueFood> foods) {
         var bases = foods
-                .map(IngredientTargetResolver::baseOf)
+                .map(CatalogueFood::base)
                 .collect(Collectors.toMap(CatalogueFood::getId, Function.identity(), (first, duplicate) -> first));
         if (bases.isEmpty()) {
             return Map.of();
@@ -85,14 +85,9 @@ public class IngredientTargetResolver {
         return families;
     }
 
-    /** A variant stands for its base, so picking one preparation finds the others. */
-    private static CatalogueFood baseOf(CatalogueFood food) {
-        return food.getVariantOf() == null ? food : food.getVariantOf();
-    }
-
     private MatchTarget toTarget(Ingredient ingredient, Map<Long, Set<Long>> families) {
         var food = ingredient.getCatalogueFood();
-        var foodIds = food == null ? Set.<Long>of() : families.getOrDefault(baseOf(food).getId(), Set.of());
+        var foodIds = food == null ? Set.<Long>of() : families.getOrDefault(food.base().getId(), Set.of());
         return new MatchTarget(ingredient.getId(), ingredient.getName(), foodIds);
     }
 }

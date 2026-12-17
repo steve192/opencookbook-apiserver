@@ -32,8 +32,6 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class MlJobService {
 
-    public static final String RECIPE_OCR_JOB_TYPE = "recipe_ocr";
-
     private final MlJobRepository mlJobRepository;
     private final MlSubsystemProxy proxy;
     private final MlAvailabilityService availability;
@@ -54,13 +52,22 @@ public class MlJobService {
 
     public MlJob submitRecipeOcr(CookpalUser owner, List<MultipartFile> images,
             RecipeOcrPayload payload, boolean trainingConsent) {
+        return submit(MlJobTypes.RECIPE_OCR, owner, images, payload, trainingConsent);
+    }
+
+    /** Never donated for training: a photograph of a fridge shows somebody's home. */
+    public MlJob submitIngredientScan(CookpalUser owner, MultipartFile image) {
+        return submit(MlJobTypes.INGREDIENT_SCAN, owner, List.of(image), Map.of(), false);
+    }
+
+    private MlJob submit(String jobType, CookpalUser owner, List<MultipartFile> images, Object payload,
+            boolean trainingConsent) {
 
         requireRemainingQuota(owner);
-        var job = createQueuedJob(owner, RECIPE_OCR_JOB_TYPE);
+        var job = createQueuedJob(owner, jobType);
 
         try {
-            var remoteJobId = proxy.submitRecipeOcr(RECIPE_OCR_JOB_TYPE, payload, images,
-                    trainingConsent, submitterIds.of(owner));
+            var remoteJobId = proxy.submit(jobType, payload, images, trainingConsent, submitterIds.of(owner));
             job.setRemoteJobId(remoteJobId);
             availability.reportReachable();
         } catch (MlUnavailableException e) {
@@ -98,14 +105,21 @@ public class MlJobService {
         return job;
     }
 
-    /** Reports a refusing subsystem back, unlike {@link #resetJob}, which carries on. */
+    /** Reports an unreachable subsystem back, unlike {@link #resetJob}, which carries on: the scan would run on. */
     public void cancel(CookpalUser owner, String id) {
         var job = get(owner, id);
         if (job.isFinished()) {
             return;
         }
         if (job.getRemoteJobId() != null) {
-            proxy.cancel(job.getRemoteJobId());
+            try {
+                proxy.cancel(job.getRemoteJobId());
+            } catch (MlUnavailableException e) {
+                throw e;
+            } catch (MlSubsystemException e) {
+                // Finished or gone since we last asked, so nothing is left to stop.
+                log.debug("The subsystem had nothing to cancel for job {}: {}", job.getId(), e.getMessage());
+            }
         }
         markCancelled(job);
         mlJobRepository.save(job);
@@ -227,11 +241,8 @@ public class MlJobService {
     }
 
     private void requireRemainingQuota(CookpalUser owner) {
-        var limit = configuration.getMl().getRecipeOcr().getJobsPerUserPerDay();
-        if (limit <= 0) {
-            return;
-        }
-        if (usedToday(owner) >= limit) {
+        var limit = dailyQuota();
+        if (limit > 0 && usedToday(owner) >= limit) {
             throw new MlSubsystemException(ApiErrorCode.SCAN_DAILY_LIMIT_REACHED,
                     "The daily allowance of " + limit + " scans is used up");
         }
@@ -259,9 +270,9 @@ public class MlJobService {
                 mlJobRepository.findTop50ByStatusOrderByCreatedOnDesc(MlJobStatus.FAILED));
     }
 
-    /** Jobs started since then, by the state they are in now. */
-    public Map<MlJobStatus, Long> jobsByStatusSince(Instant since) {
-        return everyStatus(mlJobRepository.countGroupedByStatusSince(since));
+    /** Recipe scans started since then, by the state they are in now. */
+    public Map<MlJobStatus, Long> recipeScansByStatusSince(Instant since) {
+        return everyStatus(mlJobRepository.countGroupedByStatusSince(MlJobTypes.RECIPE_OCR, since));
     }
 
     /** Every state is listed: an absent key would read as "unknown" rather than "none". */
@@ -299,7 +310,7 @@ public class MlJobService {
 
     /** The daily allowance, or 0 when there is none. */
     public int dailyQuota() {
-        return Math.max(0, configuration.getMl().getRecipeOcr().getJobsPerUserPerDay());
+        return Math.max(0, configuration.getMl().getJobsPerUserPerDay());
     }
 
     private Instant startOfToday() {
@@ -314,6 +325,7 @@ public class MlJobService {
 
     private void abandon(MlJob job) {
         log.warn("Job {} was never finished and is being abandoned", job.getId());
+        stopRemotely(job);
         // Failing for a reason of our own rather than one the subsystem gave.
         fail(job, new MlSubsystemException(ApiErrorCode.SCAN_TIMED_OUT,
                 "The subsystem did not finish this job in time"));

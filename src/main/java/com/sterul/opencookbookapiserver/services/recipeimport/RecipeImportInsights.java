@@ -45,7 +45,7 @@ public class RecipeImportInsights {
      *
      * @param saved succeeded attempts that saved a recipe; the others were only shown as a draft
      * @param unsuccessfulHosts hosts of refused or failed attempts: what to support next
-     * @param scansByStatus scans started recently; empty when recipe scanning is not set up
+     * @param scansByStatus recipe scans started recently; empty when recipe scanning is not set up
      */
     public record Overview(Map<AuditOutcome, Long> attemptsByOutcome, long saved, long drafts, List<Count> reasons,
             List<Count> inputs, List<Count> importers, long peopleImporting, List<Count> hosts,
@@ -68,6 +68,6 @@ public class RecipeImportInsights {
                 recipes.count(),
                 recipes.countWithSourceLink(),
                 Count.of(recipes.countBySourceHost(Recent.RANKED)),
-                scans.map(service -> service.jobsByStatusSince(recent.start())));
+                scans.map(service -> service.recipeScansByStatusSince(recent.start())));
     }
 }

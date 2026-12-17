@@ -34,12 +34,13 @@ class MlDisabledIntegrationTest extends IntegrationTestBase {
     @ParameterizedTest(name = "{0} {1} is gone")
     @CsvSource({
             "POST,   /api/v1/ml/recipe-ocr",
+            "POST,   /api/v1/ml/ingredient-scan",
             "GET,    /api/v1/ml/jobs/any-job",
             "DELETE, /api/v1/ml/jobs/any-job",
             "DELETE, /api/v1/ml/training-data",
     })
     @WithMockUser("somebody@example.com")
-    void nobodyCanScanARecipe(String method, String path) throws Exception {
+    void nobodyCanScanAnything(String method, String path) throws Exception {
         mockMvc.perform(request(HttpMethod.valueOf(method), path))
                 .andExpect(status().isNotFound());
     }
@@ -54,7 +55,8 @@ class MlDisabledIntegrationTest extends IntegrationTestBase {
     void theInstanceSaysSoUpFrontSoTheAppCanStopOfferingIt() throws Exception {
         mockMvc.perform(get("/api/v1/instance"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.ocrImportEnabled").value(false));
+                .andExpect(jsonPath("$.ocrImportEnabled").value(false))
+                .andExpect(jsonPath("$.ingredientScanEnabled").value(false));
     }
 
     @Test

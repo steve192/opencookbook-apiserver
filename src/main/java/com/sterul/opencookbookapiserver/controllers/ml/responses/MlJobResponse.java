@@ -1,5 +1,8 @@
 package com.sterul.opencookbookapiserver.controllers.ml.responses;
 
+import java.util.List;
+
+import com.sterul.opencookbookapiserver.controllers.responses.IngredientResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.entities.ml.MlJob;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
@@ -26,6 +29,9 @@ public class MlJobResponse {
     /** What is wrong with the photograph, where anything is. */
     private RecipeOcrResult.Photo photo;
 
+    /** The caller's own ingredients that were recognised, once an ingredient scan is done. */
+    private List<IngredientResponse> ingredients;
+
     /** How many scans are ahead of this one, while it is still waiting. */
     private Integer queuePosition;
 
@@ -44,15 +50,12 @@ public class MlJobResponse {
         private boolean retryable;
     }
 
-    public static MlJobResponse of(MlJob job, RecipeResponse recipe,
-            RecipeOcrResult.Blocks blocks, RecipeOcrResult.Photo photo) {
+    /** Without anything that was read; see MlJobResponses. */
+    public static MlJobResponse of(MlJob job) {
         return MlJobResponse.builder()
                 .id(job.getId())
                 .jobType(job.getJobType())
                 .status(job.getStatus())
-                .recipe(recipe)
-                .blocks(blocks)
-                .photo(photo)
                 .queuePosition(job.getQueuePosition())
                 .error(errorOf(job))
                 .build();

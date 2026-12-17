@@ -87,8 +87,8 @@ public enum ApiErrorCode {
             "No readable text was found on the photographs"),
     SCAN_DAILY_LIMIT_REACHED(HttpStatus.TOO_MANY_REQUESTS,
             "The daily allowance of scans is used up", true),
-    SCAN_BUSY(HttpStatus.TOO_MANY_REQUESTS, "Recipe scanning is busy right now", true),
-    SCAN_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Recipe scanning is unavailable", true),
+    SCAN_BUSY(HttpStatus.TOO_MANY_REQUESTS, "Scanning is busy right now", true),
+    SCAN_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Scanning is unavailable", true),
     SCAN_TIMED_OUT(HttpStatus.GATEWAY_TIMEOUT, "Reading the photographs took too long", true),
     SCAN_FAILED(HttpStatus.BAD_GATEWAY, "The photographs could not be read"),
 

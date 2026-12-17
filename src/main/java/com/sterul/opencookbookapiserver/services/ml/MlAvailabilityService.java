@@ -3,8 +3,11 @@ package com.sterul.opencookbookapiserver.services.ml;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
 
 import org.springframework.stereotype.Service;
 
@@ -30,6 +33,8 @@ public class MlAvailabilityService {
 
     private volatile Instant checkedAt = Instant.MIN;
     private volatile boolean available = false;
+    /** What the subsystem last said it can run; null until it has been asked. */
+    private final AtomicReference<Set<String>> jobTypes = new AtomicReference<>();
 
     /**
      * Held by whoever is refreshing the answer. /api/v1/instance is public and asks this on
@@ -47,6 +52,15 @@ public class MlAvailabilityService {
 
     public boolean isRecipeOcrAvailable() {
         return configuration.getMl().getRecipeOcr().isEnabled() && isAvailable();
+    }
+
+    /** An older subsystem is reachable without knowing this kind of scan. */
+    public boolean isIngredientScanAvailable() {
+        if (!configuration.getMl().getIngredientScan().isEnabled() || !isAvailable()) {
+            return false;
+        }
+        var offered = jobTypes.get();
+        return offered != null && offered.contains(MlJobTypes.INGREDIENT_SCAN);
     }
 
     public boolean isAvailable() {
@@ -89,9 +103,9 @@ public class MlAvailabilityService {
         probe(() -> proxy.health(timeout));
     }
 
-    private void probe(Runnable health) {
+    private void probe(Supplier<Set<String>> health) {
         try {
-            health.run();
+            jobTypes.set(health.get());
             recordReachability(true);
         } catch (MlSubsystemException e) {
             recordReachability(false);
@@ -99,8 +113,10 @@ public class MlAvailabilityService {
         }
     }
 
+    /** A request that got through proves the subsystem is up, but not what it can run. */
     private boolean isFresh() {
-        return Duration.between(checkedAt, clock.instant()).compareTo(FRESH_FOR) < 0;
+        return (!available || jobTypes.get() != null)
+                && Duration.between(checkedAt, clock.instant()).compareTo(FRESH_FOR) < 0;
     }
 
     private boolean hasCredential() {
@@ -113,7 +129,7 @@ public class MlAvailabilityService {
     void warnAboutAMissingToken() {
         if (!hasCredential()) {
             log.warn("A machine learning subsystem is configured at {} but no api token is set, "
-                    + "so recipe scanning stays unavailable. Issue one with "
+                    + "so scanning stays unavailable. Issue one with "
                     + "'manage.py issue_token' and set opencookbook.ml.apiToken.",
                     configuration.getMl().getServiceUrl());
         }
