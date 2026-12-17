@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
@@ -33,7 +34,7 @@ public class MlAvailabilityService {
     private volatile Instant checkedAt = Instant.MIN;
     private volatile boolean available = false;
     /** What the subsystem last said it can run; null until it has been asked. */
-    private volatile Set<String> jobTypes;
+    private final AtomicReference<Set<String>> jobTypes = new AtomicReference<>();
 
     /**
      * Held by whoever is refreshing the answer. /api/v1/instance is public and asks this on
@@ -55,8 +56,11 @@ public class MlAvailabilityService {
 
     /** An older subsystem is reachable without knowing this kind of scan. */
     public boolean isIngredientScanAvailable() {
-        return configuration.getMl().getIngredientScan().isEnabled() && isAvailable()
-                && jobTypes != null && jobTypes.contains(MlJobTypes.INGREDIENT_SCAN);
+        if (!configuration.getMl().getIngredientScan().isEnabled() || !isAvailable()) {
+            return false;
+        }
+        var offered = jobTypes.get();
+        return offered != null && offered.contains(MlJobTypes.INGREDIENT_SCAN);
     }
 
     public boolean isAvailable() {
@@ -101,7 +105,7 @@ public class MlAvailabilityService {
 
     private void probe(Supplier<Set<String>> health) {
         try {
-            jobTypes = health.get();
+            jobTypes.set(health.get());
             recordReachability(true);
         } catch (MlSubsystemException e) {
             recordReachability(false);
@@ -111,7 +115,7 @@ public class MlAvailabilityService {
 
     /** A request that got through proves the subsystem is up, but not what it can run. */
     private boolean isFresh() {
-        return (!available || jobTypes != null)
+        return (!available || jobTypes.get() != null)
                 && Duration.between(checkedAt, clock.instant()).compareTo(FRESH_FOR) < 0;
     }
 
