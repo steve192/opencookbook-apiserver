@@ -2,6 +2,7 @@ package com.sterul.opencookbookapiserver.integration;
 
 import static com.sterul.opencookbookapiserver.integration.TestAccounts.operator;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -17,6 +18,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Clock;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +43,7 @@ import com.sterul.opencookbookapiserver.repositories.InvitationRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
+import com.sterul.opencookbookapiserver.services.instance.StorageUsageService;
 import com.sterul.opencookbookapiserver.unit.MailText;
 
 import jakarta.mail.internet.MimeMessage;
@@ -83,6 +86,10 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
     private AuditLogRepository auditLog;
     @Autowired
     private InstanceSettingsService settings;
+    @Autowired
+    private StorageUsageService storageUsage;
+    @Autowired
+    private Clock clock;
 
     @MockitoSpyBean
     private JavaMailSender mailSender;
@@ -260,6 +267,31 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"signupMode\":\"CLOSED\"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void aMeasurementOnRequestIsWhatTheStorageShows() throws Exception {
+        var requested = clock.instant();
+        mockMvc.perform(post("/api/v1/admin/instance/storage/measure").with(admin()))
+                .andExpect(status().isNoContent());
+
+        var measuredAt = storageUsage.lastMeasurement().orElseThrow().measuredAt();
+        assertFalse(measuredAt.isBefore(requested), "the storage still shows an older measurement");
+        mockMvc.perform(get("/api/v1/admin/instance/storage").with(admin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.lastMeasurement.measuredAt").value(measuredAt.toString()))
+                .andExpect(jsonPath("$.lastMeasurement.images.files").isNumber())
+                .andExpect(jsonPath("$.lastMeasurement.databaseBytes").value(greaterThan(0)))
+                .andExpect(jsonPath("$.lastMeasurement.largestTables", hasSize(5)))
+                .andExpect(jsonPath("$.lastMeasurement.disk.usableBytes").isNumber());
+        assertTrue(auditLog.findAll().stream().anyMatch(entry -> entry.getAction() == AuditAction.ADMIN_STORAGE_MEASURED
+                && entry.getOutcome() == AuditOutcome.SUCCEEDED), "the measurement is not in the audit log");
+    }
+
+    @Test
+    void anOrdinaryAccountCannotMeasureTheStorage() throws Exception {
+        mockMvc.perform(post("/api/v1/admin/instance/storage/measure").with(user("someone@example.com")))
+                .andExpect(status().isForbidden());
     }
 
     @Test

@@ -40,6 +40,7 @@ import {
   InstanceInfo,
   InstanceOverview,
   InstanceSettings,
+  StorageReport,
   Invitation,
   InvitationDraft,
   PasswordResetLink,
@@ -179,6 +180,8 @@ export const InstanceApi = {
   overview: () => http.get<InstanceOverview>('/admin/instance'),
   checks: () => http.get<InstanceCheck[]>('/admin/instance/checks'),
   sendTestMail: () => http.post<void>('/admin/instance/test-mail'),
+  storage: () => http.get<StorageReport>('/admin/instance/storage'),
+  measureStorage: () => http.post<void>('/admin/instance/storage/measure'),
   settings: () => http.get<InstanceSettings>('/admin/settings'),
   updateSettings: (settings: InstanceSettings) => http.put<InstanceSettings>('/admin/settings', settings),
 };

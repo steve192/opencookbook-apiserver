@@ -1,7 +1,8 @@
-import {MenuItem, Paper, TextField, Typography} from '@mui/material';
+import {MenuItem, TextField} from '@mui/material';
 import {InstanceApi, InstanceSettings, SignupMode} from '../../api';
 import {useActionRunner} from '../../hooks/useActionRunner';
 import {useAsyncData} from '../../hooks/useAsyncData';
+import {Panel} from './Panel';
 
 const MODE_OPTIONS: {value: SignupMode, label: string}[] = [
   {value: 'OPEN', label: 'Open: anyone can sign up'},
@@ -15,8 +16,7 @@ export const RegistrationSettings = () => {
   const runner = useActionRunner(settings.reload);
 
   return (
-    <Paper variant="outlined" sx={{p: 2}}>
-      <Typography variant="overline" color="text.secondary">Registration</Typography>
+    <Panel title="Registration">
       <TextField
         select
         fullWidth
@@ -34,6 +34,6 @@ export const RegistrationSettings = () => {
           <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
         ))}
       </TextField>
-    </Paper>
+    </Panel>
   );
 };

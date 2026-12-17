@@ -16,32 +16,38 @@ import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminInstanceCheckResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminInstanceResponse;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminInstanceResponse.LiveUpdates;
+import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminStorageResponse;
 import com.sterul.opencookbookapiserver.controllers.shopping.live.LiveListeners;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.instance.InstanceChecks;
 import com.sterul.opencookbookapiserver.services.instance.InstanceOverviewService;
+import com.sterul.opencookbookapiserver.services.instance.StorageUsageService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping(AdminPaths.BASE + "/instance")
-@Tag(name = "Instance", description = "How this instance is configured and whether its services answer")
+@Tag(name = "Instance",
+        description = "How this instance is configured, whether its services answer and how much it stores")
 public class AdminInstanceController extends BaseController {
 
     private final InstanceOverviewService overviewService;
     private final InstanceChecks checks;
     private final Optional<LiveListeners> liveListeners;
     private final TomcatServerProperties tomcat;
+    private final StorageUsageService storageUsage;
 
     public AdminInstanceController(InstanceOverviewService overviewService, InstanceChecks checks,
-            SignedInUserService signedInUser, Optional<LiveListeners> liveListeners, TomcatServerProperties tomcat) {
+            SignedInUserService signedInUser, Optional<LiveListeners> liveListeners, TomcatServerProperties tomcat,
+            StorageUsageService storageUsage) {
         super(signedInUser);
         this.overviewService = overviewService;
         this.checks = checks;
         this.liveListeners = liveListeners;
         this.tomcat = tomcat;
+        this.storageUsage = storageUsage;
     }
 
     @Operation(summary = "What the environment configured, and which features that turns on",
@@ -66,5 +72,22 @@ public class AdminInstanceController extends BaseController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void sendTestMail() {
         checks.sendTestMail(getLoggedInUser());
+    }
+
+    @Operation(summary = "The storage as last measured",
+            description = "Measured when the server starts and when an administrator asks for it.")
+    @GetMapping("/storage")
+    public AdminStorageResponse getStorage() {
+        return new AdminStorageResponse(storageUsage.lastMeasurement().orElse(null));
+    }
+
+    @Operation(summary = "Measure the storage now",
+            description = "Walks every recipe image, so it takes a while on a large instance. "
+                    + "The result is read with GET /storage.")
+    @Audited(AuditAction.ADMIN_STORAGE_MEASURED)
+    @PostMapping("/storage/measure")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void measureStorage() {
+        storageUsage.measure();
     }
 }
