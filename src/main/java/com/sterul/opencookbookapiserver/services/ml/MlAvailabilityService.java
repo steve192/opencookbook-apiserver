@@ -111,7 +111,8 @@ public class MlAvailabilityService {
 
     /** A request that got through proves the subsystem is up, but not what it can run. */
     private boolean isFresh() {
-        return (!available || jobTypes != null) && Duration.between(checkedAt, clock.instant()).compareTo(FRESH_FOR) < 0;
+        return (!available || jobTypes != null)
+                && Duration.between(checkedAt, clock.instant()).compareTo(FRESH_FOR) < 0;
     }
 
     private boolean hasCredential() {

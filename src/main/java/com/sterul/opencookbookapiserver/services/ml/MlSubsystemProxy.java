@@ -150,8 +150,7 @@ public class MlSubsystemProxy {
         } catch (RuntimeException e) {
             // Gson throws whatever it likes at an unexpected shape; the caller wants to hear
             // that the subsystem answered oddly.
-            throw new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
-                    "The machine learning subsystem answered with something unreadable", e);
+            throw unreadable(e);
         }
     }
 
@@ -211,9 +210,13 @@ public class MlSubsystemProxy {
         if (!has(body, "job_types")) {
             return Set.of();
         }
-        return body.getAsJsonArray("job_types").asList().stream()
-                .map(jobType -> stringOrEmpty(jobType.getAsJsonObject(), "job_type"))
-                .collect(Collectors.toUnmodifiableSet());
+        try {
+            return body.getAsJsonArray("job_types").asList().stream()
+                    .map(jobType -> stringOrEmpty(jobType.getAsJsonObject(), "job_type"))
+                    .collect(Collectors.toUnmodifiableSet());
+        } catch (RuntimeException e) {
+            throw unreadable(e);
+        }
     }
 
     // -- transport -----------------------------------------------------------
@@ -296,9 +299,13 @@ public class MlSubsystemProxy {
         try {
             return JsonParser.parseString(body).getAsJsonObject();
         } catch (JsonSyntaxException | IllegalStateException e) {
-            throw new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
-                    "The machine learning subsystem answered with something unreadable", e);
+            throw unreadable(e);
         }
+    }
+
+    private static MlSubsystemException unreadable(RuntimeException cause) {
+        return new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
+                "The machine learning subsystem answered with something unreadable", cause);
     }
 
     /** Whether a field is there and carries a value. Missing and null both happen. */

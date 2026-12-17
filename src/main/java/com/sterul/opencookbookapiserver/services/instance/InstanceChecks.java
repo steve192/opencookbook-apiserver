@@ -37,10 +37,10 @@ public class InstanceChecks {
     /** Only a safety net for a probe that did not keep to {@link #PROBE_TIMEOUT}. */
     static final Duration TIMEOUT = Duration.ofSeconds(5);
 
-    private static final String RECIPE_SCAN_REACHABLE_ONLY = "Reachable; the api token was not checked";
+    private static final String SCAN_SERVICE_REACHABLE_ONLY = "Reachable; the api token was not checked";
 
     public enum Check {
-        MAIL, RECIPE_IMPORT, RECIPE_SCAN
+        MAIL, RECIPE_IMPORT, SCAN_SERVICE
     }
 
     public enum Status {
@@ -60,18 +60,18 @@ public class InstanceChecks {
     private final MailAvailability mail;
     private final EmailService emailService;
     private final RecipeScraperServiceProxy recipeImport;
-    private final Optional<MlAvailabilityService> recipeScan;
+    private final Optional<MlAvailabilityService> scanService;
     private final TaskExecutor executor;
 
     public InstanceChecks(OpencookbookConfiguration configuration, MailAvailability mail,
             EmailService emailService, RecipeScraperServiceProxy recipeImport,
-            Optional<MlAvailabilityService> recipeScan,
+            Optional<MlAvailabilityService> scanService,
             @Qualifier("applicationTaskExecutor") TaskExecutor executor) {
         this.configuration = configuration;
         this.mail = mail;
         this.emailService = emailService;
         this.recipeImport = recipeImport;
-        this.recipeScan = recipeScan;
+        this.scanService = scanService;
         this.executor = executor;
     }
 
@@ -103,8 +103,8 @@ public class InstanceChecks {
             case RECIPE_IMPORT -> isBlank(configuration.getRecipeScaperServiceUrl())
                     ? notConfigured(check)
                     : attempt(check, this::probeRecipeImport);
-            case RECIPE_SCAN -> recipeScan
-                    .map(this::checkRecipeScan)
+            case SCAN_SERVICE -> scanService
+                    .map(this::checkScanService)
                     .orElseGet(() -> notConfigured(check));
         };
     }
@@ -113,10 +113,10 @@ public class InstanceChecks {
         EmailConfiguration.createMailSender(configuration, PROBE_TIMEOUT).testConnection();
     }
 
-    private Result checkRecipeScan(MlAvailabilityService service) {
-        var result = attempt(Check.RECIPE_SCAN, () -> service.check(PROBE_TIMEOUT));
+    private Result checkScanService(MlAvailabilityService service) {
+        var result = attempt(Check.SCAN_SERVICE, () -> service.check(PROBE_TIMEOUT));
         return result.status() == Status.OK
-                ? new Result(Check.RECIPE_SCAN, Status.OK, RECIPE_SCAN_REACHABLE_ONLY)
+                ? new Result(Check.SCAN_SERVICE, Status.OK, SCAN_SERVICE_REACHABLE_ONLY)
                 : result;
     }
 

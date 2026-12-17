@@ -481,7 +481,7 @@ export interface InstanceOverview {
     /** Kitchen tools work without an account (TOOLS_PUBLIC). */
     publicTools: boolean;
   };
-  services: {recipeImportUrl: string | null, recipeScanUrl: string | null};
+  services: {recipeImportUrl: string | null, scanServiceUrl: string | null};
   legal: {directory: string, documents: {document: string, published: boolean}[]};
   limits: {maxUploadMb: number, maxImageMb: number};
   /** Null unless GOOGLE_CLIENT_ID is set. */
@@ -501,7 +501,7 @@ export interface LiveUpdates {
   maxConnections: number;
 }
 
-export type InstanceCheckKind = 'MAIL' | 'RECIPE_IMPORT' | 'RECIPE_SCAN';
+export type InstanceCheckKind = 'MAIL' | 'RECIPE_IMPORT' | 'SCAN_SERVICE';
 
 export interface InstanceCheck {
   check: InstanceCheckKind;

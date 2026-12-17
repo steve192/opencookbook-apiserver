@@ -137,7 +137,8 @@ class IngredientScanApiIntegrationTest extends IntegrationTestBase {
     }
 
     private static MockMultipartFile photograph() {
-        return new MockMultipartFile("image", "fridge.jpg", "image/jpeg", "not-really-a-jpeg".getBytes(StandardCharsets.UTF_8));
+        return new MockMultipartFile("image", "fridge.jpg", "image/jpeg",
+                "not-really-a-jpeg".getBytes(StandardCharsets.UTF_8));
     }
 
     private static HttpServer subsystem() {

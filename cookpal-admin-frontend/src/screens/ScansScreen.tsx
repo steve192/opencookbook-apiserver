@@ -58,7 +58,7 @@ const fields: FieldDefinition<MlJob>[] = [
   {key: 'hasResult', label: 'Has a result', kind: 'boolean', importance: 'reference'},
 ];
 
-export const OcrJobsScreen = () => {
+export const ScansScreen = () => {
   const jobs = useCollection(MlApi.getJobs);
   const statistics = useAsyncData(MlApi.statistics, NO_STATISTICS);
   const quota = useAsyncData(MlApi.quota, NO_QUOTA);

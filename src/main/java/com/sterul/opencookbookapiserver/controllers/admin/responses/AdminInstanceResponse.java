@@ -41,7 +41,7 @@ public record AdminInstanceResponse(
     public record Scan(boolean configured, boolean enabled) {
     }
 
-    public record Services(String recipeImportUrl, String recipeScanUrl) {
+    public record Services(String recipeImportUrl, String scanServiceUrl) {
     }
 
     public record Legal(String directory, List<LegalDocument> documents) {
@@ -86,7 +86,7 @@ public record AdminInstanceResponse(
                         new Scan(features.scanningConfigured(), features.recipeScanEnabled()),
                         new Scan(features.scanningConfigured(), features.ingredientScanEnabled()),
                         features.publicTools()),
-                new Services(overview.services().recipeImportUrl(), overview.services().recipeScanUrl()),
+                new Services(overview.services().recipeImportUrl(), overview.services().scanServiceUrl()),
                 new Legal(overview.legal().directory(), overview.legal().documents().stream()
                         .map(state -> new LegalDocument(state.document().getPathSegment(), state.published()))
                         .toList()),

@@ -78,12 +78,15 @@ public class IngredientScanService {
     }
 
     private static MlSubsystemException unreadable(JsonSyntaxException cause) {
-        return new MlSubsystemException(ApiErrorCode.SCAN_FAILED, "The subsystem's ingredients could not be read", cause);
+        return new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
+                "The subsystem's ingredients could not be read", cause);
     }
 
     private static Optional<Ingredient> named(String name, List<Ingredient> own) {
         var normalised = IngredientNames.normalise(name);
-        return own.stream().filter(ingredient -> IngredientNames.normalise(ingredient.getName()).equals(normalised)).findFirst();
+        return own.stream()
+                .filter(ingredient -> IngredientNames.normalise(ingredient.getName()).equals(normalised))
+                .findFirst();
     }
 
     /** The ingredient linked to this very food, or else to another preparation of it. */

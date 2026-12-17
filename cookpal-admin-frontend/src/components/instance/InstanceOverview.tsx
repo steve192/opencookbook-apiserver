@@ -155,7 +155,7 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
 
           <Section title="Services">
             <Row label="Recipe import">{orNotSet(overview.services.recipeImportUrl)}</Row>
-            <Row label="Scans">{orNotSet(overview.services.recipeScanUrl)}</Row>
+            <Row label="Scans">{orNotSet(overview.services.scanServiceUrl)}</Row>
           </Section>
 
           <Section title="Legal documents">

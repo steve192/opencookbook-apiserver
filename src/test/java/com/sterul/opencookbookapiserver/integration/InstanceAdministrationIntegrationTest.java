@@ -124,7 +124,7 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.features.ingredientScan.configured").value(true))
                 .andExpect(jsonPath("$.features.ingredientScan.enabled").value(true))
                 .andExpect(jsonPath("$.services.recipeImportUrl").value("http://127.0.0.1:1"))
-                .andExpect(jsonPath("$.services.recipeScanUrl").value("http://127.0.0.1:1"))
+                .andExpect(jsonPath("$.services.scanServiceUrl").value("http://127.0.0.1:1"))
                 .andExpect(jsonPath("$.legal.directory").value("/opencookbook/legal"))
                 .andExpect(jsonPath("$.legal.documents", hasSize(3)))
                 .andExpect(jsonPath("$.legal.documents[0].document").value("terms"))
@@ -156,7 +156,7 @@ class InstanceAdministrationIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$[1].check").value("RECIPE_IMPORT"))
                 .andExpect(jsonPath("$[1].status").value("FAILED"))
                 .andExpect(jsonPath("$[1].detail").isString())
-                .andExpect(jsonPath("$[2].check").value("RECIPE_SCAN"))
+                .andExpect(jsonPath("$[2].check").value("SCAN_SERVICE"))
                 .andExpect(jsonPath("$[2].status").value("FAILED"))
                 .andExpect(jsonPath("$[2].detail").isString());
     }

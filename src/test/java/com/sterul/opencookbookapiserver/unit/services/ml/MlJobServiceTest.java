@@ -292,6 +292,7 @@ class MlJobServiceTest {
         assertEquals(MlJobStatus.FAILED, job.getStatus());
         assertEquals("SCAN_TIMED_OUT", job.getErrorCode());
         verify(proxy, never()).fetch(anyString());
+        verify(proxy).cancel(REMOTE_ID);
     }
 
     @Test

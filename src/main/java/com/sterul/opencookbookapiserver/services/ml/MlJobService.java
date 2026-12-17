@@ -325,6 +325,7 @@ public class MlJobService {
 
     private void abandon(MlJob job) {
         log.warn("Job {} was never finished and is being abandoned", job.getId());
+        stopRemotely(job);
         // Failing for a reason of our own rather than one the subsystem gave.
         fail(job, new MlSubsystemException(ApiErrorCode.SCAN_TIMED_OUT,
                 "The subsystem did not finish this job in time"));

@@ -28,10 +28,10 @@ public class MlJobResponses {
     public MlJobResponse of(MlJob job) {
         var response = MlJobResponse.of(job);
         if (job.getStatus() == MlJobStatus.COMPLETED && job.getResult() != null) {
-            if (MlJobTypes.INGREDIENT_SCAN.equals(job.getJobType())) {
-                addIngredients(response, job);
-            } else {
-                addRecipe(response, job);
+            switch (job.getJobType()) {
+                case MlJobTypes.RECIPE_OCR -> addRecipe(response, job);
+                case MlJobTypes.INGREDIENT_SCAN -> addIngredients(response, job);
+                default -> throw new IllegalStateException("Unknown job type " + job.getJobType());
             }
         }
         return response;
