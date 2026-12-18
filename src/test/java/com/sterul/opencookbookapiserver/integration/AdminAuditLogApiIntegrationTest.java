@@ -6,7 +6,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +47,8 @@ class AdminAuditLogApiIntegrationTest extends IntegrationTestBase {
     private AuditLogRepository auditLog;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private Clock clock;
 
     private CookpalUser anna;
 
@@ -51,14 +56,16 @@ class AdminAuditLogApiIntegrationTest extends IntegrationTestBase {
     void setUp() {
         auditLog.deleteAll();
         anna = TestAccounts.recreate(userRepository, "audit-admin-" + UUID.randomUUID() + "@example.com", "unused");
-        var now = Instant.now();
+        // Noon yesterday, so the recent entries share one day of the statistics whatever the time of the run.
+        var noon = LocalDate.now(clock).minusDays(1).atTime(LocalTime.NOON).atZone(clock.getZone()).toInstant();
         auditLog.saveAll(List.of(
-                entry(now.minus(3, ChronoUnit.HOURS), AuditAction.RECIPE_CREATED, AuditOutcome.SUCCEEDED, 200, null, "11"),
-                entry(now.minus(2, ChronoUnit.HOURS), AuditAction.RECIPE_UPDATED, AuditOutcome.REFUSED, 404,
+                entry(noon.minus(3, ChronoUnit.HOURS), AuditAction.RECIPE_CREATED, AuditOutcome.SUCCEEDED, 200, null,
+                        "11"),
+                entry(noon.minus(2, ChronoUnit.HOURS), AuditAction.RECIPE_UPDATED, AuditOutcome.REFUSED, 404,
                         "RESOURCE_NOT_FOUND", "12"),
-                entry(now.minus(1, ChronoUnit.HOURS), AuditAction.RECIPE_UPDATED, AuditOutcome.FAILED, 500,
+                entry(noon.minus(1, ChronoUnit.HOURS), AuditAction.RECIPE_UPDATED, AuditOutcome.FAILED, 500,
                         "INTERNAL_ERROR", "11"),
-                entry(now.minus(40, ChronoUnit.DAYS), AuditAction.RECIPE_DELETED, AuditOutcome.SUCCEEDED, 204, null,
+                entry(noon.minus(40, ChronoUnit.DAYS), AuditAction.RECIPE_DELETED, AuditOutcome.SUCCEEDED, 204, null,
                         "13")));
     }
 
