@@ -309,11 +309,6 @@
      "name": "Wattestäbchen"
     },
     {
-     "display": false,
-     "language": "de",
-     "name": "Watte"
-    },
-    {
      "display": true,
      "language": "en",
      "name": "cotton pads"
@@ -343,17 +338,12 @@
     {
      "display": true,
      "language": "de",
-     "name": "Creme"
+     "name": "Bodylotion"
     },
     {
      "display": false,
      "language": "de",
      "name": "Handcreme"
-    },
-    {
-     "display": false,
-     "language": "de",
-     "name": "Bodylotion"
     },
     {
      "display": false,
@@ -648,11 +638,6 @@
     {
      "display": false,
      "language": "de",
-     "name": "Tabs"
-    },
-    {
-     "display": false,
-     "language": "de",
      "name": "Klarspüler"
     },
     {
@@ -716,11 +701,6 @@
      "display": true,
      "language": "en",
      "name": "flowers"
-    },
-    {
-     "display": false,
-     "language": "en",
-     "name": "bouquet"
     },
     {
      "display": false,
@@ -875,11 +855,6 @@
      "display": true,
      "language": "en",
      "name": "tampons"
-    },
-    {
-     "display": false,
-     "language": "en",
-     "name": "pads"
     },
     {
      "display": false,
@@ -1149,6 +1124,11 @@
     {
      "display": false,
      "language": "de",
+     "name": "Futter"
+    },
+    {
+     "display": false,
+     "language": "de",
      "name": "Leckerli"
     },
     {
@@ -1170,6 +1150,11 @@
      "display": false,
      "language": "en",
      "name": "pet food"
+    },
+    {
+     "display": false,
+     "language": "en",
+     "name": "feed"
     },
     {
      "display": false,
@@ -1406,17 +1391,12 @@
     {
      "display": true,
      "language": "de",
-     "name": "Schwamm"
+     "name": "Spülschwamm"
     },
     {
      "display": false,
      "language": "de",
      "name": "Schwämme"
-    },
-    {
-     "display": false,
-     "language": "de",
-     "name": "Spülschwamm"
     },
     {
      "display": false,

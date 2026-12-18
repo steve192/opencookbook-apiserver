@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -56,22 +57,34 @@ final class CompoundSplitter {
         return Optional.empty();
     }
 
-    /** Like {@link #split}, falling back to a known edge word plus an unknown rest ("speise-zwiebel"). */
+    /** Like {@link #split}, falling back to the longest known edge plus an unknown rest ("speise-zwiebel"). */
     Optional<List<String>> splitNamingPart(String word) {
         var split = split(word);
         if (split.isPresent()) {
             return split;
         }
-        for (var known = word.length() - SHORTEST_PART; known >= SHORTEST_KNOWN_EDGE; known--) {
-            var rest = word.length() - known;
-            if (dictionary.contains(word.substring(rest))) {
-                return Optional.of(List.of(word.substring(0, rest), word.substring(rest)));
-            }
-            if (dictionary.contains(word.substring(0, known))) {
-                return Optional.of(List.of(word.substring(0, known), word.substring(known)));
+        var end = knownEdges(word, dictionary::contains, false).stream().findFirst();
+        var start = knownEdges(word, dictionary::contains, true).stream().findFirst();
+        // An end wins a tie.
+        if (end.isPresent() && (start.isEmpty() || end.get().length() >= start.get().length())) {
+            return Optional.of(List.of(word.substring(0, word.length() - end.get().length()), end.get()));
+        }
+        return start.map(known -> List.of(known, word.substring(known.length())));
+    }
+
+    /**
+     * Known starts or ends, longest first: at least {@value #SHORTEST_KNOWN_EDGE} letters, leaving
+     * {@value #SHORTEST_PART}.
+     */
+    static List<String> knownEdges(String word, Predicate<String> known, boolean atStart) {
+        var edges = new ArrayList<String>();
+        for (var length = word.length() - SHORTEST_PART; length >= SHORTEST_KNOWN_EDGE; length--) {
+            var edge = atStart ? word.substring(0, length) : word.substring(word.length() - length);
+            if (known.test(edge)) {
+                edges.add(edge);
             }
         }
-        return Optional.empty();
+        return edges;
     }
 
     private List<String> fewestPartsEndingAt(String word, int end, List<List<String>> fewest) {

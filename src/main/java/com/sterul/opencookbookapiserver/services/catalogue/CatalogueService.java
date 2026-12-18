@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.services.catalogue;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -64,6 +65,10 @@ public class CatalogueService {
 
     public Optional<CatalogueFood> findFood(String catalogueKey) {
         return foodRepository.findByCatalogueKey(catalogueKey);
+    }
+
+    public List<CatalogueFood> findFoods(Collection<String> catalogueKeys) {
+        return foodRepository.findAllByCatalogueKeyIn(catalogueKeys);
     }
 
     public long countLinkedIngredients(CatalogueFood food) {

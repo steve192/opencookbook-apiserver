@@ -217,7 +217,7 @@ are missing, and enabling it in the build (`LANGUAGES` in `scripts/cookpal_catal
 | `diet-classes.yaml` | The build stopped on a food nobody has classified, or a class is wrong | `overrides: {bls-R468000: MEAT}` with a comment naming the food. Answer **every** food the build listed; it will not ship a guess |
 | `aisles.yaml` | The build stopped on a food without an aisle, or a food is shelved elsewhere than its subgroup (sugar is baking, honey is not) | `overrides: {bls-S111000: BAKING}` with a comment naming the food |
 | `food-icons.yaml` | A base shows its aisle's icon where the app shows the food (shopping tiles and list, seasonal calendar), but another fits | `bls-G620100: carrot  # Karotte`. After adding an icon, run `npm run shopping-icons:sync` in the app: it takes the names from this checkout, and the next Metro start renders them |
-| `non-food.yaml` | Something bought in food shops that is no food | `toilet-paper: {aisle: HOUSEHOLD, icon: roll_of_paper, de: [...], en: [...]}` |
+| `non-food.yaml` | Something bought in food shops that is no food. Names are also found inside longer typed names ("Trockenshampoo"), so list no bare word that starts, ends or is a word of foods people type ("Creme", "Pads"), unless the catalogue knows those foods whole | `toilet-paper: {aisle: HOUSEHOLD, icon: roll_of_paper, de: [...], en: [...]}` |
 | `dataset.yaml` | Every release of this dataset | `label: "2026.4"` |
 
 ### Feature facts

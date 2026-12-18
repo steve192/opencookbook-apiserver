@@ -91,11 +91,7 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
         householdRepository.deleteAll();
         nameRuleRepository.deleteAll();
         foodRepository.deleteAll();
-        foodRepository.save(CatalogueFood.builder().catalogueKey("custom-flour").origin(CatalogueFood.Origin.CUSTOM)
-                .nutrients(NutrientValues.builder().energyKcal(350f).build()).aisle(Aisle.BAKING)
-                .names(new ArrayList<>(List.of(CatalogueFoodName.builder().languageIsoCode("de").name("Weizenmehl")
-                        .display(true).origin(CatalogueFoodName.Origin.ADMIN).build())))
-                .build());
+        saveFood("custom-flour", "Weizenmehl", Aisle.BAKING, null);
         indexUpdater.rebuild();
         List.of(ANNA, BERT, STRANGER).forEach(name -> TestAccounts.ensure(userRepository, name));
         householdId = TestHouseholds.start(mockMvc, ANNA, "Familie Test");
@@ -209,11 +205,14 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
     void typedNamesArePlacedInTheirAisle() throws Exception {
         var list = ShoppingOps.ownList(mockMvc, ANNA);
 
-        ops(ANNA, list, 0, add("Klopapier", null), add("Weizenmehl", "1 kg"), add("Zauberpulver", null))
+        ops(ANNA, list, 0, add("Klopapier", null), add("Weizenmehl", "1 kg"), add("Zauberpulver", null),
+                add("Trockenshampoo", null), add("Zauberweizenmehl", null))
                 .andExpect(jsonPath("$.items[?(@.name == 'Klopapier')].aisle").value("HOUSEHOLD"))
                 .andExpect(jsonPath("$.items[?(@.name == 'Klopapier')].icon").value("roll_of_paper"))
                 .andExpect(jsonPath("$.items[?(@.name == 'Weizenmehl')].aisle").value("BAKING"))
-                .andExpect(jsonPath("$.items[?(@.name == 'Zauberpulver')].aisle").value("OTHER"));
+                .andExpect(jsonPath("$.items[?(@.name == 'Zauberpulver')].aisle").value("OTHER"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Trockenshampoo')].aisle").value("DRUGSTORE"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Zauberweizenmehl')].aisle").value("BAKING"));
     }
 
     @Test
@@ -222,6 +221,37 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
         nameRules.notAFood("Weizenmehl", userRepository.findByEmailAddress(ANNA));
 
         ops(ANNA, list, 0, add("Weizenmehl", null))
+                .andExpect(jsonPath("$.items[0].aisle").value("OTHER"));
+    }
+
+    @Test
+    void foodsANameMeansEquallyPlaceItWhereTheyAgreeWithoutAnIconTheyDoNotShare() throws Exception {
+        saveFood("custom-beef-steak", "Steak Rind Hüfte", Aisle.MEAT_FISH, "cut_of_meat");
+        saveFood("custom-veal-steak", "Steak Kalb Hüfte", Aisle.MEAT_FISH, "poultry_leg");
+        indexUpdater.rebuild();
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
+
+        ops(ANNA, list, 0, add("Zaubersteak", null))
+                .andExpect(jsonPath("$.items[0].aisle").value("MEAT_FISH"))
+                .andExpect(jsonPath("$.items[0].icon").doesNotExist());
+    }
+
+    @Test
+    void aTypedNameAnAdministratorSaidIsNoFoodIsNotPlacedByTheFoodInsideIt() throws Exception {
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
+        nameRules.notAFood("Zauberweizenmehl", userRepository.findByEmailAddress(ANNA));
+
+        ops(ANNA, list, 0, add("Zauberweizenmehl", null))
+                .andExpect(jsonPath("$.items[0].aisle").value("OTHER"));
+    }
+
+    @Test
+    void aFoodATypedNameMayNeverLinkToDoesNotPlaceIt() throws Exception {
+        var list = ShoppingOps.ownList(mockMvc, ANNA);
+        nameRules.neverLinkTo("Zauberweizenmehl", foodRepository.findByCatalogueKey("custom-flour").orElseThrow(),
+                userRepository.findByEmailAddress(ANNA));
+
+        ops(ANNA, list, 0, add("Zauberweizenmehl", null))
                 .andExpect(jsonPath("$.items[0].aisle").value("OTHER"));
     }
 
@@ -411,5 +441,13 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
     private static Instant addedAt(String changes, String name) {
         List<String> times = JsonPath.read(changes, "$.items[?(@.name == '" + name + "')].addedAt");
         return Instant.parse(times.get(0));
+    }
+
+    private void saveFood(String key, String name, Aisle aisle, String icon) {
+        foodRepository.save(CatalogueFood.builder().catalogueKey(key).origin(CatalogueFood.Origin.CUSTOM)
+                .nutrients(NutrientValues.builder().energyKcal(350f).build()).aisle(aisle).icon(icon)
+                .names(new ArrayList<>(List.of(CatalogueFoodName.builder().languageIsoCode("de").name(name)
+                        .display(true).origin(CatalogueFoodName.Origin.ADMIN).build())))
+                .build());
     }
 }

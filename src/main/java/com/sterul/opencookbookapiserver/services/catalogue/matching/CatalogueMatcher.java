@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,6 +69,15 @@ public class CatalogueMatcher {
         if (!isReady()) {
             throw new ApiException(ApiErrorCode.CONFLICT, "The matcher is not ready: the catalogue is still being imported");
         }
+    }
+
+    /**
+     * The names inside the name the catalogue knows (a word or a stem, any language) or {@code alsoKnown} accepts;
+     * only the latter while not ready.
+     */
+    public InnerNames innerNames(String name, Predicate<String> alsoKnown) {
+        var current = index.get();
+        return InnerNames.of(name, word -> alsoKnown.test(word) || current != null && current.analyzer().knows(word));
     }
 
     /** @param language likely language of the name; null if unknown */

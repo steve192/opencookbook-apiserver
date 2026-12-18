@@ -11,4 +11,8 @@ public record PlacementQuery(String name, String language, CatalogueFood linkedF
     public static PlacementQuery typed(String name, String language) {
         return new PlacementQuery(name, language, null);
     }
+
+    public PlacementQuery withName(String otherName) {
+        return new PlacementQuery(otherName, language, linkedFood);
+    }
 }

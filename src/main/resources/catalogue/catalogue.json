@@ -4353,6 +4353,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGAN",
+   "icon": "bread",
    "key": "bls-B6A2100",
    "names": [
     {
@@ -5859,6 +5860,7 @@
    "aisle": "BREAD_BAKERY",
    "densityGPerMl": 0.319,
    "dietClass": "VEGAN",
+   "icon": "bread",
    "key": "bls-B821000",
    "names": [
     {
@@ -6994,6 +6996,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGAN",
+   "icon": "sheaf_of_rice",
    "key": "bls-C119100",
    "names": [
     {
@@ -7064,6 +7067,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGAN",
+   "icon": "sheaf_of_rice",
    "key": "bls-C119200",
    "names": [
     {
@@ -7845,6 +7849,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.55,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C211000",
    "names": [
     {
@@ -8059,6 +8064,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C213200",
    "names": [
     {
@@ -8144,6 +8150,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.5,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C214100",
    "names": [
     {
@@ -8219,6 +8226,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.55,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C214200",
    "names": [
     {
@@ -8388,6 +8396,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C218000",
    "names": [
     {
@@ -8618,6 +8627,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.8,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C219300",
    "names": [
     {
@@ -8887,6 +8897,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C223200",
    "names": [
     {
@@ -8931,6 +8942,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C223300",
    "names": [
     {
@@ -9145,6 +9157,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.55,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C234000",
    "names": [
     {
@@ -9262,6 +9275,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C235000",
    "names": [
     {
@@ -10491,6 +10505,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGAN",
+   "icon": "ear_of_corn",
    "key": "bls-C346000",
    "names": [
     {
@@ -11824,6 +11839,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.6,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C446000",
    "names": [
     {
@@ -11894,6 +11910,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.658,
    "dietClass": "VEGAN",
+   "icon": "flour",
    "key": "bls-C453000",
    "names": [
     {
@@ -14733,6 +14750,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "bread",
    "key": "bls-D032000",
    "names": [
     {
@@ -14947,6 +14965,7 @@
   {
    "aisle": "SWEETS_SNACKS",
    "dietClass": "VEGETARIAN",
+   "icon": "peanuts",
    "key": "bls-D041000",
    "names": [
     {
@@ -15116,6 +15135,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D072000",
    "names": [
     {
@@ -15305,6 +15325,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D079000",
    "names": [
     {
@@ -15937,6 +15958,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D0A5000",
    "names": [
     {
@@ -15974,6 +15996,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D0A5100",
    "names": [
     {
@@ -21208,6 +21231,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D490100",
    "names": [
     {
@@ -21245,6 +21269,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D490300",
    "names": [
     {
@@ -23539,6 +23564,7 @@
   {
    "aisle": "SWEETS_SNACKS",
    "dietClass": "VEGETARIAN",
+   "icon": "cookie",
    "key": "bls-D651700",
    "names": [
     {
@@ -29755,6 +29781,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D9A1000",
    "names": [
     {
@@ -29815,6 +29842,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D9A2000",
    "names": [
     {
@@ -30015,6 +30043,7 @@
   {
    "aisle": "BREAD_BAKERY",
    "dietClass": "VEGETARIAN",
+   "icon": "dough",
    "key": "bls-D9A3000",
    "names": [
     {
@@ -31190,6 +31219,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.012,
    "dietClass": "VEGETARIAN",
+   "icon": "egg",
    "key": "bls-E112100",
    "names": [
     {
@@ -31410,6 +31440,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.012,
    "dietClass": "VEGETARIAN",
+   "icon": "egg",
    "key": "bls-E113100",
    "names": [
     {
@@ -32950,6 +32981,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGETARIAN",
+   "icon": "potato",
    "key": "bls-E605000",
    "names": [
     {
@@ -39927,6 +39959,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "cranberries",
    "key": "bls-F401100",
    "names": [
     {
@@ -40308,6 +40341,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 0.756,
    "dietClass": "VEGAN",
+   "icon": "cranberries",
    "key": "bls-F407100",
    "names": [
     {
@@ -40501,6 +40535,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 1.154,
    "dietClass": "VEGAN",
+   "icon": "cranberries",
    "key": "bls-F414400",
    "names": [
     {
@@ -41037,6 +41072,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "fig",
    "key": "bls-F505100",
    "names": [
     {
@@ -41156,6 +41192,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 1.038,
    "dietClass": "VEGAN",
+   "icon": "pomegranate",
    "key": "bls-F506100",
    "names": [
     {
@@ -41190,6 +41227,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "persimmon",
    "key": "bls-F507100",
    "names": [
     {
@@ -41259,6 +41297,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 0.983,
    "dietClass": "VEGAN",
+   "icon": "passion_fruit",
    "key": "bls-F508100",
    "names": [
     {
@@ -41577,6 +41616,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "lychee",
    "key": "bls-F515100",
    "names": [
     {
@@ -41872,6 +41912,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 0.781,
    "dietClass": "VEGAN",
+   "icon": "papaya",
    "key": "bls-F517100",
    "names": [
     {
@@ -42568,6 +42609,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 0.583,
    "dietClass": "VEGAN",
+   "icon": "physalis",
    "key": "bls-F552100",
    "names": [
     {
@@ -53475,9 +53517,10 @@
    ]
   },
   {
-   "aisle": "FRUIT_VEG",
+   "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 0.633,
    "dietClass": "VEGAN",
+   "icon": "salt",
    "key": "bls-G490500",
    "names": [
     {
@@ -55212,6 +55255,7 @@
    "aisle": "FRUIT_VEG",
    "densityGPerMl": 0.625,
    "dietClass": "VEGAN",
+   "icon": "hot_pepper",
    "key": "bls-G553100",
    "names": [
     {
@@ -58251,6 +58295,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "horseradish",
    "key": "bls-G630100",
    "names": [
     {
@@ -59597,6 +59642,7 @@
    "aisle": "FROZEN",
    "densityGPerMl": 0.483,
    "dietClass": "VEGAN",
+   "icon": "green_beans",
    "key": "bls-G710200",
    "names": [
     {
@@ -61907,6 +61953,7 @@
   {
    "aisle": "FROZEN",
    "dietClass": "VEGAN",
+   "icon": "pea_pod",
    "key": "bls-G992100",
    "names": [
     {
@@ -63033,6 +63080,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGAN",
+   "icon": "steaming_bowl",
    "key": "bls-H030400",
    "names": [
     {
@@ -64106,6 +64154,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "almond",
    "key": "bls-H210100",
    "names": [
     {
@@ -64177,6 +64226,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.45,
    "dietClass": "VEGAN",
+   "icon": "almond",
    "key": "bls-H210400",
    "names": [
     {
@@ -64551,6 +64601,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.512,
    "dietClass": "VEGAN",
+   "icon": "peanuts",
    "key": "bls-H250100",
    "names": [
     {
@@ -64667,6 +64718,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.537,
    "dietClass": "VEGAN",
+   "icon": "seeds",
    "key": "bls-H310100",
    "names": [
     {
@@ -64739,6 +64791,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.562,
    "dietClass": "VEGAN",
+   "icon": "seeds",
    "key": "bls-H320100",
    "names": [
     {
@@ -64915,6 +64968,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.6,
    "dietClass": "VEGAN",
+   "icon": "seeds",
    "key": "bls-H420100",
    "names": [
     {
@@ -65295,6 +65349,7 @@
   {
    "aisle": "CANNED_JARS",
    "dietClass": "VEGAN",
+   "icon": "olive",
    "key": "bls-H520800",
    "names": [
     {
@@ -65493,6 +65548,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "bean_sprouts",
    "key": "bls-H620100",
    "names": [
     {
@@ -65633,6 +65689,7 @@
   {
    "aisle": "FRUIT_VEG",
    "dietClass": "VEGAN",
+   "icon": "bean_sprouts",
    "key": "bls-H650100",
    "names": [
     {
@@ -66642,6 +66699,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGAN",
+   "icon": "beans",
    "key": "bls-H765000",
    "names": [
     {
@@ -66977,6 +67035,7 @@
   {
    "aisle": "SWEETS_SNACKS",
    "dietClass": "VEGAN",
+   "icon": "peanuts",
    "key": "bls-H810000",
    "names": [
     {
@@ -67466,6 +67525,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.062,
    "dietClass": "VEGAN",
+   "icon": "tofu",
    "key": "bls-H861000",
    "names": [
     {
@@ -69246,6 +69306,7 @@
   {
    "aisle": "PASTA_RICE_GRAINS",
    "dietClass": "VEGAN",
+   "icon": "potato",
    "key": "bls-K270000",
    "names": [
     {
@@ -73154,8 +73215,9 @@
    ]
   },
   {
-   "aisle": "FRUIT_VEG",
+   "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "VEGAN",
+   "icon": "jar",
    "key": "bls-K762400",
    "names": [
     {
@@ -73554,6 +73616,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "cheese_wedge",
    "key": "bls-M052000",
    "names": [
     {
@@ -74471,6 +74534,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.021,
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M141100",
    "names": [
     {
@@ -74571,6 +74635,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.03,
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M141300",
    "names": [
     {
@@ -75037,6 +75102,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 0.979,
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M172500",
    "names": [
     {
@@ -75092,6 +75158,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 0.958,
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M172700",
    "names": [
     {
@@ -75146,6 +75213,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M172900",
    "names": [
     {
@@ -75450,6 +75518,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.283,
    "dietClass": "VEGETARIAN",
+   "icon": "canned_food",
    "key": "bls-M181400",
    "names": [
     {
@@ -81505,6 +81574,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M710100",
    "names": [
     {
@@ -81584,6 +81654,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 0.967,
    "dietClass": "VEGETARIAN",
+   "icon": "cheese_wedge",
    "key": "bls-M710800",
    "names": [
     {
@@ -81641,6 +81712,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 0.942,
    "dietClass": "VEGETARIAN",
+   "icon": "cheese_wedge",
    "key": "bls-M711100",
    "names": [
     {
@@ -81827,6 +81899,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M713100",
    "names": [
     {
@@ -81939,6 +82012,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "dairy_cup",
    "key": "bls-M713500",
    "names": [
     {
@@ -82111,6 +82185,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 1.075,
    "dietClass": "VEGETARIAN",
+   "icon": "cheese_wedge",
    "key": "bls-M741600",
    "names": [
     {
@@ -82507,6 +82582,7 @@
   {
    "aisle": "DAIRY_EGGS",
    "dietClass": "VEGETARIAN",
+   "icon": "cheese_wedge",
    "key": "bls-M7A6800",
    "names": [
     {
@@ -88616,6 +88692,7 @@
   {
    "aisle": "BEVERAGES",
    "dietClass": "VEGAN",
+   "icon": "beer_mug",
    "key": "bls-P165000",
    "names": [
     {
@@ -90615,6 +90692,7 @@
   {
    "aisle": "BEVERAGES",
    "dietClass": "VEGAN",
+   "icon": "wine_glass",
    "key": "bls-P461000",
    "names": [
     {
@@ -90829,6 +90907,7 @@
   {
    "aisle": "BEVERAGES",
    "dietClass": "VEGAN",
+   "icon": "tumbler_glass",
    "key": "bls-P540100",
    "names": [
     {
@@ -91219,6 +91298,7 @@
   {
    "aisle": "BEVERAGES",
    "dietClass": "VEGAN",
+   "icon": "tumbler_glass",
    "key": "bls-P620000",
    "names": [
     {
@@ -91517,6 +91597,7 @@
   {
    "aisle": "BEVERAGES",
    "dietClass": "VEGAN",
+   "icon": "tumbler_glass",
    "key": "bls-P741000",
    "names": [
     {
@@ -91634,6 +91715,7 @@
   {
    "aisle": "BEVERAGES",
    "dietClass": "VEGAN",
+   "icon": "tumbler_glass",
    "key": "bls-P752100",
    "names": [
     {
@@ -94217,6 +94299,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 0.9,
    "dietClass": "VEGETARIAN",
+   "icon": "jar",
    "key": "bls-Q683000",
    "names": [
     {
@@ -94272,6 +94355,7 @@
    "aisle": "DAIRY_EGGS",
    "densityGPerMl": 0.946,
    "dietClass": "VEGETARIAN",
+   "icon": "butter",
    "key": "bls-Q6A4000",
    "names": [
     {
@@ -94808,6 +94892,7 @@
   {
    "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "VEGAN",
+   "icon": "droplet",
    "key": "bls-Q940000",
    "names": [
     {
@@ -94897,6 +94982,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 0.94,
    "dietClass": "VEGETARIAN",
+   "icon": "jar",
    "key": "bls-Q991000",
    "names": [
     {
@@ -94975,6 +95061,7 @@
   {
    "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "VEGETARIAN",
+   "icon": "jar",
    "key": "bls-Q998000",
    "names": [
     {
@@ -95421,6 +95508,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 0.996,
    "dietClass": "VEGAN",
+   "icon": "sauce_bottle",
    "key": "bls-R121000",
    "names": [
     {
@@ -95590,6 +95678,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 1.062,
    "dietClass": "VEGAN",
+   "icon": "sauce_bottle",
    "key": "bls-R125000",
    "names": [
     {
@@ -95640,6 +95729,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 1.038,
    "dietClass": "VEGAN",
+   "icon": "jar",
    "key": "bls-R132000",
    "names": [
     {
@@ -95797,6 +95887,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 1.15,
    "dietClass": "VEGAN",
+   "icon": "sauce_bottle",
    "key": "bls-R141100",
    "names": [
     {
@@ -95876,6 +95967,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 1.061,
    "dietClass": "VEGAN",
+   "icon": "sauce_bottle",
    "key": "bls-R143000",
    "names": [
     {
@@ -96469,6 +96561,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.9,
    "dietClass": "VEGAN",
+   "icon": "baking_packet",
    "key": "bls-R421100",
    "names": [
     {
@@ -96548,6 +96641,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGETARIAN",
+   "icon": "baking_packet",
    "key": "bls-R434000",
    "names": [
     {
@@ -96640,6 +96734,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "baking_packet",
    "key": "bls-R458000",
    "names": [
     {
@@ -96704,6 +96799,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGAN",
+   "icon": "baking_packet",
    "key": "bls-R459000",
    "names": [
     {
@@ -96822,6 +96918,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "MEAT",
+   "icon": "baking_packet",
    "key": "bls-R468000",
    "names": [
     {
@@ -97261,6 +97358,7 @@
   {
    "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "VEGAN",
+   "icon": "pot_of_food",
    "key": "bls-R821000",
    "names": [
     {
@@ -97365,6 +97463,7 @@
   {
    "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "MEAT",
+   "icon": "pot_of_food",
    "key": "bls-R822000",
    "names": [
     {
@@ -97439,6 +97538,7 @@
   {
    "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "VEGAN",
+   "icon": "jar",
    "key": "bls-R910000",
    "names": [
     {
@@ -97960,6 +98060,7 @@
   {
    "aisle": "OILS_SPICES_SAUCES",
    "dietClass": "VEGAN",
+   "icon": "baking_packet",
    "key": "bls-R942000",
    "names": [
     {
@@ -98952,6 +99053,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.792,
    "dietClass": "VEGETARIAN",
+   "icon": "sugar",
    "key": "bls-S111000",
    "names": [
     {
@@ -99057,6 +99159,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.56,
    "dietClass": "VEGETARIAN",
+   "icon": "sugar",
    "key": "bls-S111100",
    "names": [
     {
@@ -99110,6 +99213,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.85,
    "dietClass": "VEGETARIAN",
+   "icon": "sugar",
    "key": "bls-S112000",
    "names": [
     {
@@ -99170,6 +99274,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.85,
    "dietClass": "VEGETARIAN",
+   "icon": "baking_packet",
    "key": "bls-S114000",
    "names": [
     {
@@ -100454,6 +100559,7 @@
   {
    "aisle": "BAKING",
    "dietClass": "VEGETARIAN",
+   "icon": "sugar",
    "key": "bls-S171000",
    "names": [
     {
@@ -103707,6 +103813,7 @@
   {
    "aisle": "SWEETS_SNACKS",
    "dietClass": "VEGETARIAN",
+   "icon": "candy",
    "key": "bls-S420000",
    "names": [
     {
@@ -103923,6 +104030,7 @@
   {
    "aisle": "SWEETS_SNACKS",
    "dietClass": "VEGETARIAN",
+   "icon": "candy",
    "key": "bls-S462000",
    "names": [
     {
@@ -108008,6 +108116,7 @@
    "aisle": "BAKING",
    "densityGPerMl": 0.359,
    "dietClass": "VEGETARIAN",
+   "icon": "chocolate_bar",
    "key": "bls-S711000",
    "names": [
     {
@@ -148196,6 +148305,7 @@
   {
    "aisle": "MEAT_FISH",
    "dietClass": "MEAT",
+   "icon": "poultry_leg",
    "key": "bls-V413000",
    "names": [
     {
@@ -154614,6 +154724,7 @@
    "aisle": "MEAT_FISH",
    "densityGPerMl": 0.667,
    "dietClass": "MEAT",
+   "icon": "poultry_leg",
    "key": "bls-V4B5100",
    "names": [
     {
@@ -159496,8 +159607,9 @@
    }
   },
   {
-   "aisle": "MEAT_FISH",
+   "aisle": "DAIRY_EGGS",
    "dietClass": "MEAT",
+   "icon": "dough",
    "key": "bls-W010000",
    "names": [
     {
@@ -160188,6 +160300,7 @@
   {
    "aisle": "DELI",
    "dietClass": "MEAT",
+   "icon": "salami",
    "key": "bls-W140000",
    "names": [
     {
@@ -166454,6 +166567,7 @@
   {
    "aisle": "DELI",
    "dietClass": "MEAT",
+   "icon": "sandwich",
    "key": "bls-W310000",
    "names": [
     {
@@ -172347,6 +172461,7 @@
    "aisle": "BEVERAGES",
    "densityGPerMl": 0.984,
    "dietClass": "VEGAN",
+   "icon": "sake",
    "key": "fdc-167723",
    "names": [
     {
@@ -174497,6 +174612,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 1.14,
    "dietClass": "MEAT",
+   "icon": "sauce_bottle",
    "key": "fdc-171610",
    "names": [
     {
@@ -175348,6 +175464,7 @@
    "aisle": "OILS_SPICES_SAUCES",
    "densityGPerMl": 1.2,
    "dietClass": "MEAT",
+   "icon": "sauce_bottle",
    "key": "fdc-174531",
    "names": [
     {

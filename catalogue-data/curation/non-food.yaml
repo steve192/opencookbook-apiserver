@@ -1,5 +1,8 @@
 # Things a food shop sells that are no food, for shopping lists. Their names must not be a food's:
 # the build refuses a name that is in the catalogue too. Icons are Fluent Emoji (fluent-icons.txt).
+# Names are also found inside longer typed names ("Trockenshampoo"), so a bare word that starts, ends or is a
+# word of foods people type ("Creme" in "Schokocreme", "Pads" in "Kaffeepads") does not belong here unless the
+# catalogue knows those foods whole ("Studentenfutter"); list its non-food compounds instead.
 
 baking-paper:
   aisle: HOUSEHOLD
@@ -38,7 +41,7 @@ dish-soap:
 dishwasher-tabs:
   aisle: HOUSEHOLD
   icon: bubbles
-  de: [Spülmaschinentabs, Geschirrspültabs, Tabs, Klarspüler, Spülmaschinensalz, Regeneriersalz]
+  de: [Spülmaschinentabs, Geschirrspültabs, Klarspüler, Spülmaschinensalz, Regeneriersalz]
   en: [dishwasher tablets, dishwasher tabs, rinse aid, dishwasher salt]
 detergent:
   aisle: HOUSEHOLD
@@ -53,7 +56,7 @@ cleaner:
 sponge:
   aisle: HOUSEHOLD
   icon: sponge
-  de: [Schwamm, Schwämme, Spülschwamm, Spültuch, Spültücher, Putzlappen, Mikrofasertuch, Lappen]
+  de: [Spülschwamm, Schwämme, Spültuch, Spültücher, Putzlappen, Mikrofasertuch, Lappen]
   en: [sponge, sponges, dishcloth, cleaning cloth, microfibre cloth]
 batteries:
   aisle: HOUSEHOLD
@@ -78,13 +81,13 @@ matches:
 pet-food:
   aisle: HOUSEHOLD
   icon: paw_prints
-  de: [Katzenfutter, Hundefutter, Katzenstreu, Tierfutter, Leckerli]
-  en: [cat food, dog food, cat litter, pet food, pet treats]
+  de: [Katzenfutter, Hundefutter, Katzenstreu, Tierfutter, Futter, Leckerli]
+  en: [cat food, dog food, cat litter, pet food, feed, pet treats]
 flowers:
   aisle: HOUSEHOLD
   icon: bouquet
   de: [Blumen, Blumenstrauß, Tulpen, Rosen]
-  en: [flowers, bouquet, tulips, roses]
+  en: [flowers, tulips, roses]
 shampoo:
   aisle: DRUGSTORE
   icon: lotion_bottle
@@ -113,7 +116,7 @@ deodorant:
 cream-body:
   aisle: DRUGSTORE
   icon: lotion_bottle
-  de: [Creme, Handcreme, Bodylotion, Gesichtscreme, Sonnencreme, Sonnenmilch, Lippenpflege, Labello]
+  de: [Bodylotion, Handcreme, Gesichtscreme, Sonnencreme, Sonnenmilch, Lippenpflege, Labello]
   en: [lotion, body lotion, hand cream, face cream, sunscreen, sun cream, lip balm]
 razor:
   aisle: DRUGSTORE
@@ -123,10 +126,10 @@ razor:
 hygiene:
   aisle: DRUGSTORE
   de: [Tampons, Binden, Slipeinlagen, Damenbinden, Menstruationstasse]
-  en: [tampons, pads, sanitary pads, panty liners, sanitary towels]
+  en: [tampons, sanitary pads, panty liners, sanitary towels]
 cotton:
   aisle: DRUGSTORE
-  de: [Wattepads, Wattestäbchen, Watte]
+  de: [Wattepads, Wattestäbchen]
   en: [cotton pads, cotton buds, cotton swabs, q-tips]
 diapers:
   aisle: DRUGSTORE

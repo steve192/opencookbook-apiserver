@@ -38,6 +38,16 @@ public class NameRuleService {
         return new RuleBook(repository.findAllByName(IngredientNames.normalise(name)));
     }
 
+    /**
+     * The rules of both names, each applying to {@code name}: what holds for "Minutensteak" holds for "steak"
+     * inside it.
+     */
+    @Transactional(readOnly = true)
+    public RuleBook ruleBookFor(String name, String alsoFrom) {
+        return RuleBook.appliedTo(name, repository.findAllByNameIn(List.of(IngredientNames.normalise(name),
+                IngredientNames.normalise(alsoFrom))));
+    }
+
     @Transactional(readOnly = true)
     public List<CatalogueNameRule> getRules() {
         return repository.findAllByOrderByNameAsc();
