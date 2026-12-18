@@ -1,5 +1,7 @@
 # Things a food shop sells that are no food, for shopping lists. Their names must not be a food's:
 # the build refuses a name that is in the catalogue too. Icons are Fluent Emoji (fluent-icons.txt).
+# Names are also found inside longer typed names ("Trockenshampoo"), so a bare word that ends food names
+# too ("Creme" in "Schokocreme") does not belong here; list its non-food compounds instead.
 
 baking-paper:
   aisle: HOUSEHOLD
@@ -78,8 +80,8 @@ matches:
 pet-food:
   aisle: HOUSEHOLD
   icon: paw_prints
-  de: [Katzenfutter, Hundefutter, Katzenstreu, Tierfutter, Leckerli]
-  en: [cat food, dog food, cat litter, pet food, pet treats]
+  de: [Katzenfutter, Hundefutter, Katzenstreu, Tierfutter, Futter, Leckerli]
+  en: [cat food, dog food, cat litter, pet food, feed, pet treats]
 flowers:
   aisle: HOUSEHOLD
   icon: bouquet
@@ -113,7 +115,7 @@ deodorant:
 cream-body:
   aisle: DRUGSTORE
   icon: lotion_bottle
-  de: [Creme, Handcreme, Bodylotion, Gesichtscreme, Sonnencreme, Sonnenmilch, Lippenpflege, Labello]
+  de: [Handcreme, Bodylotion, Gesichtscreme, Sonnencreme, Sonnenmilch, Lippenpflege, Labello]
   en: [lotion, body lotion, hand cream, face cream, sunscreen, sun cream, lip balm]
 razor:
   aisle: DRUGSTORE
@@ -126,7 +128,7 @@ hygiene:
   en: [tampons, pads, sanitary pads, panty liners, sanitary towels]
 cotton:
   aisle: DRUGSTORE
-  de: [Wattepads, Wattestäbchen, Watte]
+  de: [Wattepads, Wattestäbchen]
   en: [cotton pads, cotton buds, cotton swabs, q-tips]
 diapers:
   aisle: DRUGSTORE

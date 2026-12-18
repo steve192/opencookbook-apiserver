@@ -209,11 +209,14 @@ class ShoppingListApiIntegrationTest extends IntegrationTestBase {
     void typedNamesArePlacedInTheirAisle() throws Exception {
         var list = ShoppingOps.ownList(mockMvc, ANNA);
 
-        ops(ANNA, list, 0, add("Klopapier", null), add("Weizenmehl", "1 kg"), add("Zauberpulver", null))
+        ops(ANNA, list, 0, add("Klopapier", null), add("Weizenmehl", "1 kg"), add("Zauberpulver", null),
+                add("Trockenshampoo", null), add("Zauberweizenmehl", null))
                 .andExpect(jsonPath("$.items[?(@.name == 'Klopapier')].aisle").value("HOUSEHOLD"))
                 .andExpect(jsonPath("$.items[?(@.name == 'Klopapier')].icon").value("roll_of_paper"))
                 .andExpect(jsonPath("$.items[?(@.name == 'Weizenmehl')].aisle").value("BAKING"))
-                .andExpect(jsonPath("$.items[?(@.name == 'Zauberpulver')].aisle").value("OTHER"));
+                .andExpect(jsonPath("$.items[?(@.name == 'Zauberpulver')].aisle").value("OTHER"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Trockenshampoo')].aisle").value("DRUGSTORE"))
+                .andExpect(jsonPath("$.items[?(@.name == 'Zauberweizenmehl')].aisle").value("BAKING"));
     }
 
     @Test

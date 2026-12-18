@@ -198,6 +198,7 @@ overrides:
   bls-D073000: DAIRY_EGGS         # Brandmasse
   bls-D076000: DAIRY_EGGS         # Ausbackteig (mit Bier) ungesüßt
   bls-D079000: DAIRY_EGGS         # Pizzateig (mit Hefe)
+  bls-W010000: DAIRY_EGGS         # Mürbeteig für Fleisch-/Wurstpasteten
   bls-H120100: BAKING             # Walnuss
   bls-H120400: BAKING             # Walnuss gemahlen
   bls-H130400: BAKING             # Haselnuss gemahlen
@@ -212,6 +213,8 @@ overrides:
   bls-R160000: CANNED_JARS        # Tomatenmark
   bls-R161200: CANNED_JARS        # Tomaten passiert
   bls-R211200: FRUIT_VEG          # Ingwer
+  bls-G490500: OILS_SPICES_SAUCES # Knoblauch Pulver
+  bls-K762400: OILS_SPICES_SAUCES # Hefe Flocken
   bls-G345100: CANNED_JARS        # Sauerkraut abgetropft
   bls-G570100: CANNED_JARS        # Zuckermais
   bls-T121100: CANNED_JARS        # Thunfisch

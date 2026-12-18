@@ -309,11 +309,6 @@
      "name": "Wattestäbchen"
     },
     {
-     "display": false,
-     "language": "de",
-     "name": "Watte"
-    },
-    {
      "display": true,
      "language": "en",
      "name": "cotton pads"
@@ -342,11 +337,6 @@
    "names": [
     {
      "display": true,
-     "language": "de",
-     "name": "Creme"
-    },
-    {
-     "display": false,
      "language": "de",
      "name": "Handcreme"
     },
@@ -1149,6 +1139,11 @@
     {
      "display": false,
      "language": "de",
+     "name": "Futter"
+    },
+    {
+     "display": false,
+     "language": "de",
      "name": "Leckerli"
     },
     {
@@ -1170,6 +1165,11 @@
      "display": false,
      "language": "en",
      "name": "pet food"
+    },
+    {
+     "display": false,
+     "language": "en",
+     "name": "feed"
     },
     {
      "display": false,

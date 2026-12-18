@@ -6,26 +6,58 @@ bls-B101000: bread                  # Vollkornbrot
 bls-B271000: bread                  # Roggenmischbrot
 bls-B314000: bread                  # Weizentoastbrot
 bls-B511000: bread                  # Weizenbrötchen
+bls-B6A2100: bread                  # Roggenvollkornknäckebrot
 bls-B723000: pretzel                # Laugengebäck mit Hagelsalz
 bls-B782100: flatbread              # Weizenfladenbrot
 bls-B783012: flatbread              # Weizentortilla
+bls-B821000: bread                  # Paniermehl/Semmelbrösel/Semmelmehl
 bls-C118000: sheaf_of_rice          # Quinoa weiß
+bls-C119100: sheaf_of_rice          # Bulgur (Hartweizen) roh
+bls-C119200: sheaf_of_rice          # Couscous (Hartweizen) roh
 bls-C133000: sheaf_of_rice          # Hafer Flocken
+bls-C211000: flour                  # Weizen Vollkornmehl
+bls-C213200: flour                  # Weizen Mehl, Type 1050
+bls-C214100: flour                  # Weizen Mehl, Type 405
+bls-C214200: flour                  # Weizen Mehl, Type 550
+bls-C218000: flour                  # Weichweizen Grieß
+bls-C219300: flour                  # Hartweizen Grieß
+bls-C223200: flour                  # Roggen Mehl, Type 997
+bls-C223300: flour                  # Roggen Mehl, Type 1150
+bls-C234000: flour                  # Dinkel Mehl, Type 630
+bls-C235000: flour                  # Dinkel Vollkornmehl
+bls-C346000: ear_of_corn            # Mais Grieß
 bls-C351000: cooked_rice            # Reis unpoliert
 bls-C352000: cooked_rice            # Reis poliert
+bls-C446000: flour                  # Mais Stärke
+bls-C453000: flour                  # Reis Mehl
 bls-C512000: bowl_with_spoon        # Müsli Basismischung (ohne Trockenfrüchte) ungesüßt
 bls-C515400: bowl_with_spoon        # Cornflakes ungesüßt
 bls-C533000: popcorn                # Popcorn ungesüßt
 bls-C546000: flatbread              # Tortillachips (Nachos)
 bls-C660000: glass_of_milk          # Haferdrink ungesüßt
+bls-D032000: bread                  # Nährzwieback
+bls-D041000: peanuts                # Erdnussflips
 bls-D050000: pretzel                # Cracker
 bls-D064000: pretzel                # Salzbrezeln/Salzstangen (Laugendauergebäck)
+bls-D072000: dough                  # Blätterteig eifrei, roh
+bls-D079000: dough                  # Pizzateig (mit Hefe) roh
+bls-D0A5000: dough                  # Hefeteig (einfacher) gebacken
+bls-D0A5100: dough                  # Hefeteig (feiner) gebacken
+bls-D490100: dough                  # Quarkblätterteig gebacken
+bls-D490300: dough                  # Blätterteig (mit Ei) gebacken
 bls-D630400: cookie                 # Butterkekse/Butterplätzchen (Mürbeteig)
+bls-D651700: cookie                 # Backoblaten
 bls-D771600: croissant              # Croissant (Hefeblätterteig/Plunderteig)
+bls-D9A1000: dough                  # Vollkornblätterteig eifrei, roh
+bls-D9A2000: dough                  # Vollkornhefeteig süß roh
+bls-D9A3000: dough                  # Vollkornmürbeteig süß roh
 bls-E111100: egg                    # Hühnerei
+bls-E112100: egg                    # Hühnerei Eigelb, roh
+bls-E113100: egg                    # Hühnerei Eiklar, roh
 bls-E401000: spaghetti              # Teigwaren eifrei
 bls-E432000: steaming_bowl          # Eierteigwaren
 bls-E530000: spaghetti              # Vollkorneierteigwaren
+bls-E605000: potato                 # Kartoffel-Schupfnudeln roh
 bls-E606000: potato                 # Semmelknödel
 bls-F081100: rhubarb                # Rhabarber
 bls-F110100: red_apple              # Apfel
@@ -49,13 +81,23 @@ bls-F310100: grapes                 # Weintraube
 bls-F321100: red_currant            # Johannisbeere rot
 bls-F322100: white_currant          # Johannisbeere weiß
 bls-F323100: black_currant          # Johannisbeere schwarz
+bls-F401100: cranberries            # Preiselbeere roh
+bls-F407100: cranberries            # Moosbeere roh
+bls-F414400: cranberries            # Cranberries getrocknet, gezuckert
 bls-F501100: pineapple              # Ananas
 bls-F502100: avocado                # Avocado
 bls-F503100: banana                 # Banane
+bls-F505100: fig                    # Feige roh
+bls-F506100: pomegranate            # Granatapfel roh
+bls-F507100: persimmon              # Kaki roh
+bls-F508100: passion_fruit          # Maracuja/Passionsfrucht, roh
 bls-F514100: kiwi_fruit             # Kiwi
+bls-F515100: lychee                 # Litschi roh
 bls-F516100: mango                  # Mango
+bls-F517100: papaya                 # Papaya roh
 bls-F533100: melon                  # Honigmelone
 bls-F535100: watermelon             # Wassermelone
+bls-F552100: physalis               # Kapstachelbeere/Physalis, roh
 bls-F601100: lemon                  # Zitrone
 bls-F602100: lime                   # Limette
 bls-F603100: tangerine              # Orange
@@ -98,12 +140,14 @@ bls-G480100: onion                  # Speisezwiebel
 bls-G482100: spring_onion           # Frühlingszwiebel
 bls-G485100: onion                  # Schalotte
 bls-G490100: garlic                 # Knoblauch
+bls-G490500: salt                   # Knoblauch Pulver
 bls-G510100: eggplant               # Aubergine
 bls-G520100: cucumber               # Gurke
 bls-G520802: cucumber               # Gurke gesäuert (Gewürzgurke) abgetropft
 bls-G541100: bell_pepper            # Gemüsepaprika grün
 bls-G542100: yellow_bell_pepper     # Gemüsepaprika gelb
 bls-G543100: red_bell_pepper        # Gemüsepaprika rot
+bls-G553100: hot_pepper             # Pfefferschote grün, roh
 bls-G554100: hot_pepper             # Pfefferschote rot
 bls-G560400: tomato                 # Tomate getrocknet
 bls-G561100: tomato                 # Tomate
@@ -115,6 +159,7 @@ bls-G582100: zucchini               # Zucchini
 bls-G611100: swede                  # Kohlrübe
 bls-G613100: beetroot               # Rote Rübe
 bls-G620100: carrot                 # Karotte
+bls-G630100: horseradish            # Meerrettich roh
 bls-G640100: parsnip                # Pastinake
 bls-G650100: black_salsify          # Schwarzwurzel
 bls-G660100: celeriac               # Knollensellerie
@@ -122,12 +167,15 @@ bls-G670100: parsnip                # Wurzelpetersilie
 bls-G680100: radish                 # Rettich
 bls-G691100: small_red_radish       # Radieschen
 bls-G710100: green_beans            # Bohne grün
+bls-G710200: green_beans            # Bohne grün, tiefgefroren
 bls-G730100: broad_beans            # Dicke Bohne
 bls-G750100: pea_pod                # Sojabohne unreif (Edamame)
 bls-G760100: canned_food            # Erbse grün
 bls-G760200: ice                    # Erbse grün, tiefgefroren
 bls-G761100: pea_pod                # Zuckererbse
 bls-G898400: jar                    # Ajvar Konserve
+bls-G992100: pea_pod                # Gemüsemischung Erbsen-Karotten, roh
+bls-H030400: steaming_bowl          # Glasnudeln aus Mungbohnenstärke, roh
 bls-H110600: peanuts                # Erdnuss
 bls-H120100: walnut                 # Walnuss
 bls-H130100: hazelnut               # Haselnuss
@@ -136,32 +184,53 @@ bls-H150100: coconut                # Kokos Fruchtfleisch
 bls-H150400: coconut                # Kokos Fruchtfleisch, geraspelt, getrocknet
 bls-H154000: canned_food            # Kokosmilch
 bls-H170100: peanuts                # Cashewkern
+bls-H210100: almond                 # Mandel süß
+bls-H210400: almond                 # Mandel süß, gemahlen
+bls-H250100: peanuts                # Pistazie
+bls-H310100: seeds                  # Kürbiskern
+bls-H320100: seeds                  # Pinienkern
+bls-H420100: seeds                  # Sesam
 bls-H510802: olive                  # Oliven grün, gesäuert, abgetropft
+bls-H520800: olive                  # Oliven geschwärzt, in Salzlake, abgetropft
 bls-H610100: canned_food            # Bambussprossen
+bls-H620100: bean_sprouts           # Sojabohnensprossen/Sojabohnenkeimlinge, roh
+bls-H650100: bean_sprouts           # Mungbohnensprossen/Mungbohnenkeimlinge, roh
 bls-H720902: canned_food            # Kichererbse reif, Konserve, abgetropft
 bls-H725100: beans                  # Linse reif
 bls-H730000: beans                  # Linse rot reif
 bls-H739400: beans                  # Gartenbohne reif
 bls-H742902: canned_food            # Kidneybohne reif, Konserve, abgetropft
+bls-H765000: beans                  # Sojaschnetzel/Sojagranulat, texturiert, trocken
 bls-H800000: glass_of_milk          # Mandeldrink ungesüßt
+bls-H810000: peanuts                # Studentenfutter
 bls-H841100: glass_of_milk          # Sojadrink ungesüßt
+bls-H861000: tofu                   # Tofu
 bls-H880200: peanuts                # Erdnussbutter
 bls-H910500: hot_dog                # Vegetarische Wiener Würstchen
 bls-H960000: jar                    # Hummus
 bls-K110100: potato                 # Kartoffel geschält
 bls-K120100: potato                 # Kartoffel ungeschält
 bls-K130200: french_fries           # Pommes frites tiefgefroren
+bls-K270000: potato                 # Gnocchi roh
 bls-K280100: potato                 # Kartoffelchips, diverse Sorten
 bls-K420100: roasted_sweet_potato   # Batate
 bls-K701100: brown_mushroom         # Champignon
 bls-K740100: mushroom               # Austernpilz
+bls-K762400: jar                    # Hefe Flocken/Nährhefe
 bls-M012200: cheese_wedge           # Feta mind. 45 % Fett i. Tr.
 bls-M032100: cheese_wedge           # Mozzarella mind. 45 % Fett i. Tr.
+bls-M052000: cheese_wedge           # Salzlakenkäse aus Kuhmilch, Hirtenkäse, mind. 45 % Fett i. Tr.
 bls-M111200: glass_of_milk          # Milch fettarm, frisch, 1,5 % Fett, pasteurisiert
 bls-M111300: glass_of_milk          # Vollmilch frisch, 3,5 % Fett, pasteurisiert
 bls-M113300: glass_of_milk          # H-Vollmilch 3,5 % Fett, ultrahocherhitzt
+bls-M141100: dairy_cup              # Joghurt aus entrahmter Milch, max. 0,5 % Fett
+bls-M141300: dairy_cup              # Joghurt mild, mind. 3,5 % Fett
 bls-M150000: glass_of_milk          # Buttermilch
+bls-M172500: dairy_cup              # Sauerrahm/Saure Sahne, mind. 10 % Fett
+bls-M172700: dairy_cup              # Sauerrahm/Schmand, mind. 20 % Fett
+bls-M172900: dairy_cup              # Sauerrahm/Creme fraiche, 40 % Fett
 bls-M173800: glass_of_milk          # Schlagsahne mind. 30 % Fett
+bls-M181400: canned_food            # Kondensmilch mind. 8 % Fett, gezuckert
 bls-M182400: canned_food            # Kondensmilch mind. 7,5 % Fett
 bls-M206300: hot_beverage           # Milchmischgetränk 3,5 % Fett, mit Kakao/Schokolade, gesüßt
 bls-M303600: cheese_wedge           # Chester (Cheddar) mind. 45 % Fett i. Tr.
@@ -171,6 +240,13 @@ bls-M402600: cheese_wedge           # Gouda 48 % Fett i. Tr.
 bls-M524500: cheese_wedge           # Halloumi Grillkäse
 bls-M602600: cheese_wedge           # Camembert mind. 45 % Fett i. Tr.
 bls-M6A6800: cheese_wedge           # Salzlakenkäse aus Schafmilch, mind. 45 % Fett i. Tr.
+bls-M710100: dairy_cup              # Skyr, Frischkäse < 10 % Fett i. Tr.
+bls-M710800: cheese_wedge           # Frischkäsezubereitung Natur, mind. 60 % Fett i. Tr.
+bls-M711100: cheese_wedge           # Körniger Frischkäse < 10 % Fett i. Tr.
+bls-M713100: dairy_cup              # Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.
+bls-M713500: dairy_cup              # Speisequark Fettstufe, 40 % Fett i. Tr.
+bls-M741600: cheese_wedge           # Ricotta, Molkeneiweißkäse, mind. 45 % Fett i. Tr.
+bls-M7A6800: cheese_wedge           # Mascarpone mind. 80 % Fett i. Tr.
 bls-M810600: cheese_wedge           # Schmelzkäsezubereitung 45 - 52 % Fett i. Tr.
 bls-M820600: cheese_wedge           # Frischkäsezubereitung Natur, mind. 45 % Fett i. Tr.
 bls-N019000: cup_with_straw         # Eistee mit Zitronen-, gesüßt
@@ -181,33 +257,66 @@ bls-N330000: cup_with_straw         # Colagetränk koffeinhaltig
 bls-N410100: hot_beverage           # Kaffee (Getränk)
 bls-N630000: teacup_without_handle  # Schwarztee (Getränk)
 bls-P163000: beer_mug               # Pilsner Bier
+bls-P165000: beer_mug               # Lagerbier dunkel
 bls-P210000: wine_glass             # Weißwein trocken
 bls-P2A3000: wine_glass             # Rotwein trocken
 bls-P2A6000: bottle_with_popping_cork  # Qualitätsschaumwein, Sekt, trocken
+bls-P461000: wine_glass             # Sherry dry
+bls-P540100: tumbler_glass          # Mandellikör
+bls-P620000: tumbler_glass          # Weinbrand/Brandy
 bls-P712000: tumbler_glass          # Wodka
+bls-P741000: tumbler_glass          # Rum 37,5/40 % vol
+bls-P752100: tumbler_glass          # Obstbrand/Obstwasser
 bls-Q120000: droplet                # Olivenöl
 bls-Q180000: droplet                # Rapsöl
 bls-Q400000: butter                 # Pflanzenmargarine Vollfett, angereichert mit Vitaminen
 bls-Q630000: butter                 # Süßrahmbutter
+bls-Q683000: jar                    # Butterschmalz
+bls-Q6A4000: butter                 # Butter gesalzen
 bls-Q901000: jar                    # Tahin (Sesammus)
+bls-Q940000: droplet                # Bratöl/Frittieröl, pflanzlich
+bls-Q991000: jar                    # Mayonnaise (Fertigprodukt)
+bls-Q998000: jar                    # Salatcreme (Fertigprodukt)
 bls-R111000: salt                   # Speisesalz
+bls-R121000: sauce_bottle           # Weinessig
+bls-R125000: sauce_bottle           # Balsamicoessig
+bls-R132000: jar                    # Senf mittelscharf
+bls-R141100: sauce_bottle           # Tomatenketchup
+bls-R143000: sauce_bottle           # Sojasauce/Sojasoße
 bls-R160000: tomato                 # Tomatenmark
 bls-R161200: canned_food            # Tomaten passiert
 bls-R211200: ginger_root            # Ingwer
 bls-R258100: salt                   # Pfeffer schwarz, getrocknet
+bls-R421100: baking_packet          # Backpulver
+bls-R434000: baking_packet          # Sahnestandmittel
+bls-R458000: baking_packet          # Backhefe getrocknet (Trockenbackhefe)
+bls-R459000: baking_packet          # Backhefe frisch (Frischbackhefe)
+bls-R468000: baking_packet          # Gelatine/Speisegelatine
 bls-R481100: custard                # Puddingpulver Vanille, ungezuckert
+bls-R821000: pot_of_food            # Gemüse Bouillon/Brühe/Suppe (Brühwürfel, Pulver)
+bls-R822000: pot_of_food            # Hühner Bouillon/Brühe/Suppe (Brühwürfel, Pulver)
+bls-R910000: jar                    # Bratensoße Instantpulver
+bls-R942000: baking_packet          # Tortenguss klar (zubereitet mit Wasser und Zucker) für Gebäck/Torten
+bls-S111000: sugar                  # Zucker weiß (Raffinadezucker/Weißzucker)
+bls-S111100: sugar                  # Puderzucker
+bls-S112000: sugar                  # Zucker braun (Kandisfarin/Rohzucker)
+bls-S114000: baking_packet          # Vanillezucker
 bls-S115100: candy                  # Traubenzucker (Dextrose/Glukose)
 bls-S120000: honey_pot              # Honig
 bls-S132000: jar                    # Konfitüre extra
 bls-S145000: jar                    # Nuss-Nougat-Creme
 bls-S151100: honey_pot              # Ahornsirup
+bls-S171000: sugar                  # Tafelsüße Flüssigsüße (Süßstoffe: Cyclamat, Saccharin)
 bls-S210000: soft_ice_cream         # Cremeeis
 bls-S241000: ice_cream              # Vanilleeis
 bls-S361000: candy                  # Fruchtgummi (Gummibonbon)
 bls-S380000: candy                  # Komprimate (Pastillen, Presslinge)
+bls-S420000: candy                  # Marzipan
+bls-S462000: candy                  # Zuckerperlen (Liebesperlen)
 bls-S500000: chocolate_bar          # Schokolade
 bls-S560000: chocolate_bar          # Halbbitterschokolade
 bls-S660000: chocolate_bar          # Schokoladenstreusel
+bls-S711000: chocolate_bar          # Kakaopulver schwach entölt
 bls-T020100: squid                  # Tintenfisch
 bls-T107100: canned_food            # Makrele
 bls-T121100: canned_food            # Thunfisch
@@ -235,19 +344,25 @@ bls-U642100: cut_of_meat            # Schwein Bauch (wie gewachsen)
 bls-U681700: cut_of_meat            # Schwein Rohschinken, mager, Rohpökelware, geräuchert
 bls-U867100: meat_on_bone           # Lamm Bug
 bls-U985200: pot_of_food            # Rindfleischbrühe Konserve
+bls-V413000: poultry_leg            # Hähnchen Fleisch, ohne Haut, roh
 bls-V416100: poultry_leg            # Hähnchen Brustfilet
 bls-V464100: poultry_leg            # Ente Fleisch, mit Haut
 bls-V486100: poultry_leg            # Pute Brust, ohne Haut
 bls-V4A5100: poultry_leg            # Hähnchen Oberschenkel, mit Haut
+bls-V4B5100: poultry_leg            # Hähnchen Unterschenkel, mit Haut, roh
+bls-W010000: dough                  # Mürbeteig für Fleisch-/Wurstpasteten, roh
+bls-W140000: salami                 # Salami
 bls-W211100: hot_dog                # Bockwurst
 bls-W211200: hot_dog                # Wiener Würstchen
 bls-W215000: hot_dog                # Knackwurst
 bls-W222600: hot_dog                # Rostbratwurst
 bls-W231100: sandwich               # Lyoner
 bls-W234000: hot_dog                # Fleischwurst
+bls-W310000: sandwich               # Delikatess Leberwurst/Feine Leberwurst/Gutsleberwurst
 bls-W411300: bacon                  # Schwein Bauchspeck, Rohpökelware, geräuchert
 bls-W415000: bacon                  # Schwein Frühstücksspeck, Rohpökelware, geräuchert
 bls-W424000: cut_of_meat            # Schwein Kochschinken, Kochpökelware
+fdc-167723:  sake                   # Alcoholic beverage, rice (sake)
 fdc-168573: herb                    # Zitronengras
 fdc-169997: herb                    # Koriandergrün
 fdc-170917:  herb                   # Lorbeerblatt
@@ -258,10 +373,12 @@ fdc-171326:  salt                   # Muskatnuss
 fdc-171328:  herb                   # Oregano getrocknet
 fdc-171329: salt                    # Paprikapulver
 fdc-171579: jar                     # Pesto
+fdc-171610:  sauce_bottle           # Sauce, worcestershire
 fdc-172233: herb                    # Dill
 fdc-173470: herb                    # Thymian
 fdc-173473: herb                    # Rosmarin
 fdc-173475: herb                    # Minze
+fdc-174531:  sauce_bottle           # Sauce, fish, ready-to-serve
 fdc-174913: baguette_bread          # Ciabatta
 fdc-2346414: canned_food            # Apfelmus ungesüßt
 fdc-2685579: jar                    # Tomatensauce aus der Dose

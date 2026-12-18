@@ -70,6 +70,12 @@ public class CatalogueMatcher {
         }
     }
 
+    /** Whether the catalogue knows the word or one of its stems, in any language; false while not ready. */
+    public boolean knowsWord(String word) {
+        var current = index.get();
+        return current != null && current.analyzer().knows(word);
+    }
+
     /** @param language likely language of the name; null if unknown */
     public Optional<MatchCandidate> match(String typedName, String language) {
         return rank(typedName, language, 1).stream().filter(candidate -> candidate.band().links()).findFirst();

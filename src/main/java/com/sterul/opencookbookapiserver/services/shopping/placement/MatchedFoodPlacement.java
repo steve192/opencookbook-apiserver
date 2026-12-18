@@ -30,4 +30,18 @@ class MatchedFoodPlacement implements PlacementSource {
                 .flatMap(candidate -> catalogue.findFood(candidate.foodKey()))
                 .flatMap(ItemPlacement::of);
     }
+
+    /** Where equally likely foods are all sold, when they agree on the aisle; their icon only if they share it. */
+    Optional<ItemPlacement> placeTied(PlacementQuery query) {
+        var tied = suggester.tiedBest(query.name(), query.language(), nameRules.ruleBookFor(query.name()));
+        var placements = tied.stream()
+                .flatMap(candidate -> catalogue.findFood(candidate.foodKey()).flatMap(ItemPlacement::of).stream())
+                .toList();
+        var aisles = placements.stream().map(ItemPlacement::aisle).distinct().toList();
+        if (tied.isEmpty() || placements.size() < tied.size() || aisles.size() != 1) {
+            return Optional.empty();
+        }
+        var icons = placements.stream().map(ItemPlacement::icon).distinct().toList();
+        return Optional.of(new ItemPlacement(aisles.get(0), icons.size() == 1 ? icons.get(0) : null));
+    }
 }

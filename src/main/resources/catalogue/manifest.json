@@ -17,7 +17,7 @@
    "text": "Additional data: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (foundation 2026-04-30, sr legacy 2018-04), fdc.nal.usda.gov."
   }
  ],
- "checksum": "8586297c72c1d0def81e361da63b056a2287b01f93ad2b313012e1bf3b7be192",
+ "checksum": "3fcd40715c722b16ea605d93c1a1e8e7e4dd375923485856fcc74613c0b801bb",
  "files": [
   "catalogue.json",
   "units.json",
@@ -29,7 +29,7 @@
   "shopping-tiles.json"
  ],
  "foods": 5200,
- "label": "2026.4",
+ "label": "2026.5",
  "languages": [
   "de",
   "en"

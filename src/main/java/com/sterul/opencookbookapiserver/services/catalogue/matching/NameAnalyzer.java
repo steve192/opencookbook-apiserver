@@ -58,6 +58,16 @@ final class NameAnalyzer {
         return new AnalyzedName(name, words, List.of(), states);
     }
 
+    /** Whether a single typed word, or one of its stems, is a catalogue or lexicon word. */
+    boolean knows(String word) {
+        var words = analysis.typedWords(word);
+        if (words.size() != 1) {
+            return false;
+        }
+        var typed = words.get(0);
+        return splitter.isKnown(typed) || analysis.stems(typed).stream().anyMatch(splitter::isKnown);
+    }
+
     AnalyzedName catalogued(String name, String language) {
         Function<String, Set<String>> stemsOf = word -> analysis.stems(word, language);
         var cataloguedWords = analysis.cataloguedWords(name);
