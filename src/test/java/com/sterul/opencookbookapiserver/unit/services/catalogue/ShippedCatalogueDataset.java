@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.unit.services.catalogue;
 
+import com.sterul.opencookbookapiserver.services.catalogue.NonFoodItems;
 import com.sterul.opencookbookapiserver.services.catalogue.UnitLexicon;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDatasetReader;
 import com.sterul.opencookbookapiserver.services.ingredients.IngredientLineReader;
@@ -13,6 +14,7 @@ public final class ShippedCatalogueDataset {
 
     public static final CatalogueDatasetReader READER = new CatalogueDatasetReader();
     public static final UnitLexicon UNIT_LEXICON = new UnitLexicon(READER);
+    public static final NonFoodItems NON_FOOD = new NonFoodItems(READER);
 
     private ShippedCatalogueDataset() {
     }

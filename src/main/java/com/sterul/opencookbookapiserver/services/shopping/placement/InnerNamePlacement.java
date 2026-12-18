@@ -8,11 +8,12 @@ import org.springframework.stereotype.Component;
 import com.sterul.opencookbookapiserver.services.catalogue.NonFoodItems;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.NameRuleService;
 import com.sterul.opencookbookapiserver.services.catalogue.matching.CatalogueMatcher;
+import com.sterul.opencookbookapiserver.services.catalogue.matching.InnerNames;
 
 /**
  * Last: the known names inside a name nothing else places. A non-food name wins ("Trockenshampoo"); otherwise
- * the food matched by those names ("Minutensteak" as "steak"), or the aisle that equally likely foods share
- * ("Hüftsteak"). Places only; it never links, so nutrition is untouched.
+ * the foods those names most likely mean ("Minutensteak" as "steak"). Places only; it never links, so nutrition
+ * is untouched.
  */
 @Component
 @Order(4)
@@ -35,7 +36,7 @@ class InnerNamePlacement implements PlacementSource {
 
     @Override
     public Optional<ItemPlacement> place(PlacementQuery query) {
-        var inner = InnerNames.of(query.name(), this::isKnown);
+        var inner = matcher.innerNames(query.name(), nonFood::isName);
         return inner.parts().stream()
                 .map(part -> nonFoodPlacement.place(query.withName(part)))
                 .flatMap(Optional::stream)
@@ -44,14 +45,10 @@ class InnerNamePlacement implements PlacementSource {
     }
 
     private Optional<ItemPlacement> placeAsFood(PlacementQuery query, InnerNames inner) {
-        if (!inner.changed() || inner.parts().isEmpty() || nameRules.ruleBookFor(query.name()).isNotAFood(query.name())) {
+        if (!inner.changed() || inner.parts().isEmpty()) {
             return Optional.empty();
         }
-        var named = query.withName(inner.name());
-        return matchedFoodPlacement.place(named).or(() -> matchedFoodPlacement.placeTied(named));
-    }
-
-    private boolean isKnown(String word) {
-        return nonFood.find(word, null).isPresent() || matcher.knowsWord(word);
+        var rules = nameRules.ruleBookFor(inner.name(), query.name());
+        return matchedFoodPlacement.placeLikely(query.withName(inner.name()), rules);
     }
 }

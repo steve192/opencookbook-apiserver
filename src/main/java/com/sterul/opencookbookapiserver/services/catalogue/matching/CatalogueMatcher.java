@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,10 +71,13 @@ public class CatalogueMatcher {
         }
     }
 
-    /** Whether the catalogue knows the word or one of its stems, in any language; false while not ready. */
-    public boolean knowsWord(String word) {
+    /**
+     * The names inside the name the catalogue knows (a word or a stem, any language) or {@code alsoKnown} accepts;
+     * only the latter while not ready.
+     */
+    public InnerNames innerNames(String name, Predicate<String> alsoKnown) {
         var current = index.get();
-        return current != null && current.analyzer().knows(word);
+        return InnerNames.of(name, word -> alsoKnown.test(word) || current != null && current.analyzer().knows(word));
     }
 
     /** @param language likely language of the name; null if unknown */

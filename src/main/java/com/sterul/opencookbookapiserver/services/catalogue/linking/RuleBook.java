@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueNameRule;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
@@ -17,14 +18,24 @@ public final class RuleBook {
     private final Set<String> keptAsWritten = new HashSet<>();
 
     public RuleBook(Collection<CatalogueNameRule> rules) {
+        this(rules, CatalogueNameRule::getName);
+    }
+
+    private RuleBook(Collection<CatalogueNameRule> rules, Function<CatalogueNameRule, String> nameOf) {
         for (var rule : rules) {
             switch (rule.getKind()) {
-                case NOT_A_FOOD -> notFoods.add(rule.getName());
-                case NEVER_LINK_TO -> forbiddenFoodKeys.computeIfAbsent(rule.getName(), name -> new HashSet<>())
+                case NOT_A_FOOD -> notFoods.add(nameOf.apply(rule));
+                case NEVER_LINK_TO -> forbiddenFoodKeys.computeIfAbsent(nameOf.apply(rule), name -> new HashSet<>())
                         .add(rule.getCatalogueFood().getCatalogueKey());
-                case KEEP_AS_WRITTEN -> keptAsWritten.add(rule.getName());
+                case KEEP_AS_WRITTEN -> keptAsWritten.add(nameOf.apply(rule));
             }
         }
+    }
+
+    /** Every rule as if it were made for {@code name}. */
+    static RuleBook appliedTo(String name, Collection<CatalogueNameRule> rules) {
+        var normalised = IngredientNames.normalise(name);
+        return new RuleBook(rules, rule -> normalised);
     }
 
     public boolean isNotAFood(String name) {

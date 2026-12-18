@@ -32,6 +32,11 @@ public class NonFoodItems {
         return items;
     }
 
+    /** Whether the name is a non-food item's, in any language. */
+    public boolean isName(String name) {
+        return find(name, null).isPresent();
+    }
+
     /** @param language tried first; null if unknown */
     public Optional<CatalogueDataset.NonFoodItem> find(String name, String language) {
         var key = IngredientNames.normalise(name);

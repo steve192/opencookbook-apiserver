@@ -1,4 +1,4 @@
-package com.sterul.opencookbookapiserver.unit.services.shopping;
+package com.sterul.opencookbookapiserver.unit.services.catalogue.matching;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -10,12 +10,12 @@ import java.util.function.Predicate;
 
 import org.junit.jupiter.api.Test;
 
-import com.sterul.opencookbookapiserver.services.shopping.placement.InnerNames;
+import com.sterul.opencookbookapiserver.services.catalogue.matching.InnerNames;
 
 class InnerNamesTest {
 
     private static final Predicate<String> KNOWN = Set.of("rinder", "steak", "shampoo", "kartoffel", "schokolade", "hase",
-            "erdbeer")::contains;
+            "erdbeer", "hüft")::contains;
 
     @Test
     void anUnknownWordKeepsTheKnownWordItEndsWith() {
@@ -39,6 +39,20 @@ class InnerNamesTest {
 
         assertEquals("rinder steak", inner.name());
         assertTrue(inner.changed());
+    }
+
+    @Test
+    void theEdgesCoveringTheMostLettersWin() {
+        Predicate<String> known = Set.of("trockens", "trocken", "shampoo")::contains;
+
+        assertEquals(List.of("trocken", "shampoo"), InnerNames.of("Trockenshampoo", known).parts());
+    }
+
+    @Test
+    void ofOverlappingEdgesAsLongTheEndWins() {
+        Predicate<String> known = Set.of("zuck", "kerl")::contains;
+
+        assertEquals(List.of("kerl"), InnerNames.of("Zuckerl", known).parts());
     }
 
     @Test
@@ -66,8 +80,13 @@ class InnerNamesTest {
     }
 
     @Test
+    void decomposedLettersAreOneWord() {
+        assertEquals("hüft steak", InnerNames.of("Hüftsteak", KNOWN).name());
+    }
+
+    @Test
     void anEdgeNeedsFourLettersAndLeavesThree() {
-        Predicate<String> known = Set.of("ei", "eier", "teak")::contains;
+        Predicate<String> known = Set.of("eier", "teak")::contains;
 
         assertEquals(List.of(), InnerNames.of("Eimer", known).parts());
         assertEquals(List.of(), InnerNames.of("Steak", known).parts());

@@ -338,12 +338,12 @@
     {
      "display": true,
      "language": "de",
-     "name": "Handcreme"
+     "name": "Bodylotion"
     },
     {
      "display": false,
      "language": "de",
-     "name": "Bodylotion"
+     "name": "Handcreme"
     },
     {
      "display": false,
@@ -638,11 +638,6 @@
     {
      "display": false,
      "language": "de",
-     "name": "Tabs"
-    },
-    {
-     "display": false,
-     "language": "de",
      "name": "Klarspüler"
     },
     {
@@ -706,11 +701,6 @@
      "display": true,
      "language": "en",
      "name": "flowers"
-    },
-    {
-     "display": false,
-     "language": "en",
-     "name": "bouquet"
     },
     {
      "display": false,
@@ -865,11 +855,6 @@
      "display": true,
      "language": "en",
      "name": "tampons"
-    },
-    {
-     "display": false,
-     "language": "en",
-     "name": "pads"
     },
     {
      "display": false,
@@ -1406,17 +1391,12 @@
     {
      "display": true,
      "language": "de",
-     "name": "Schwamm"
+     "name": "Spülschwamm"
     },
     {
      "display": false,
      "language": "de",
      "name": "Schwämme"
-    },
-    {
-     "display": false,
-     "language": "de",
-     "name": "Spülschwamm"
     },
     {
      "display": false,

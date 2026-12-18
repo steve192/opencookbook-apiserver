@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.repositories;
 
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,6 +14,8 @@ import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueNameRule;
 public interface CatalogueNameRuleRepository extends JpaRepository<CatalogueNameRule, Long> {
 
     List<CatalogueNameRule> findAllByName(String name);
+
+    List<CatalogueNameRule> findAllByNameIn(Collection<String> names);
 
     List<CatalogueNameRule> findAllByOrderByNameAsc();
 

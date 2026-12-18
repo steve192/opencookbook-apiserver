@@ -69,6 +69,11 @@ final class TextAnalysis {
         return letters(BRACKETS.matcher(normalized(name)).replaceAll(" "));
     }
 
+    /** Lower-case letters-only words with their accents, for lookups that keep them; hyphens separate words. */
+    static List<String> wordsAsWritten(String name) {
+        return splitLetters(normalized(name).toLowerCase(Locale.ROOT));
+    }
+
     /** Words and numbers of a typed name, brackets included, plural markers removed. */
     List<String> typedWords(String name) {
         return tokens(PLURAL_MARKERS.matcher(normalized(name)).replaceAll(""));
@@ -102,7 +107,11 @@ final class TextAnalysis {
     }
 
     private static List<String> letters(String text) {
-        return Arrays.stream(NOT_LETTERS.split(fold(text))).filter(word -> !word.isEmpty()).toList();
+        return splitLetters(fold(text));
+    }
+
+    private static List<String> splitLetters(String text) {
+        return Arrays.stream(NOT_LETTERS.split(text)).filter(word -> !word.isEmpty()).toList();
     }
 
     private static List<String> tokens(String text) {
