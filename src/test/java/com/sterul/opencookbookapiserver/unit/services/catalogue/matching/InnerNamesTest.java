@@ -14,6 +14,13 @@ import com.sterul.opencookbookapiserver.services.catalogue.matching.InnerNames;
 
 class InnerNamesTest {
 
+    @Test
+    void anEndlessWordIsNoFailure() {
+        var word = "l'".repeat(20_000) + "eau";
+
+        assertEquals(List.of(word), InnerNames.of(word, known -> true).parts());
+    }
+
     private static final Predicate<String> KNOWN = Set.of("rinder", "steak", "shampoo", "kartoffel", "schokolade", "hase",
             "erdbeer", "hüft")::contains;
 
