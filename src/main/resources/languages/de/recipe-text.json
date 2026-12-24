@@ -1,0 +1,26 @@
+{
+  "ingredientHeadings": ["zutaten"],
+  "forWords": ["für"],
+  "needPhrases": ["du brauchst", "ihr braucht", "brauchst du", "benötigst"],
+  "stepHeadings": ["zubereitung", "anleitung", "schritte", "so geht'?s", "so geht es", "rezept"],
+  "stepWords": ["schritt"],
+  "groupStarts": ["für", "zum", "zur"],
+  "callsToAction": [
+    "kommentier", "kommentar",
+    "\\bfolg(?:e|t)? (?:mir|uns|@)", "\\bfolge\\b.*@", "abonnier",
+    "\\bspeicher(?:e|t|n)? (?:dir|euch|es|das|den)", "abspeichern",
+    "link in (?:der|meiner|unserer) bio", "in (?:meinem|unserem) profil",
+    "\\bwerbung\\b", "\\banzeige\\b", "gewinnspiel", "verlosung", "\\bverlose",
+    "rabattcode", "gutscheincode", "\\bcode\\s*:", "\\bmarkier(?:e|t)\\b", "\\b(?:von|via)\\s*@"
+  ],
+  "closers": ["guten appetit", "lasst es euch schmecken", "lass es dir schmecken", "viel spaß"],
+  "greetings": ["hallo", "hi", "hey", "ihr lieben", "liebe"],
+  "teasers": ["zum rezept", "hier kommt das rezept", "rezept (?:unten|im kommentar)"],
+  "nutrients": ["kalorien", "protein", "eiweiß", "kh", "kohlenhydrate", "fett", "ballaststoffe", "zucker"],
+  "energyWords": ["kalorien"],
+  "nutritionHeadings": ["nährwerte", "makros"],
+  "approximately": ["ca\\.?", "etwa"],
+  "servingWords": ["personen", "portionen"],
+  "yieldWords": ["ergibt"],
+  "lengthUnits": ["zoll"]
+}

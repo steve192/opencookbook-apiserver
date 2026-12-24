@@ -6,7 +6,7 @@ import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.seasonal.SeasonalCalendarService;
 import com.sterul.opencookbookapiserver.services.selection.IngredientTargetResolver;
 import com.sterul.opencookbookapiserver.services.selection.MatchTarget;
@@ -24,10 +24,10 @@ public class RecipeSuggestionService {
     private final IngredientTargetResolver targetResolver;
     private final CandidatePool candidatePool;
     private final CandidateRanker ranker;
-    private final MailLanguages languages;
+    private final UserLanguages languages;
 
     public RecipeSuggestionService(IngredientTargetResolver targetResolver, CandidatePool candidatePool,
-            CandidateRanker ranker, MailLanguages languages) {
+            CandidateRanker ranker, UserLanguages languages) {
         this.targetResolver = targetResolver;
         this.candidatePool = candidatePool;
         this.ranker = ranker;

@@ -1,6 +1,12 @@
 {
  "lexicons": [
   {
+   "additionWords": [
+    "plus"
+   ],
+   "alternativeWords": [
+    "oder"
+   ],
    "descriptions": [
     "gehackt",
     "fein",
@@ -46,6 +52,7 @@
     "gewachst",
     "unbehandelt",
     "Bio",
+    "natur",
     "servieren",
     "garnieren",
     "bestäuben",
@@ -80,13 +87,29 @@
     "Abtropfgewicht"
    ],
    "language": "de",
-   "preparationContext": [
-    "ohne Fett",
-    "mit Fett",
-    "Pfanne",
-    "Ofen",
-    "Mikrowelle",
-    "in Fett"
+   "numbers": {
+    "acht": 8.0,
+    "drei": 3.0,
+    "ein": 1.0,
+    "eine": 1.0,
+    "einen": 1.0,
+    "fünf": 5.0,
+    "neun": 9.0,
+    "sechs": 6.0,
+    "sieben": 7.0,
+    "vier": 4.0,
+    "zehn": 10.0,
+    "zwei": 2.0,
+    "zwölf": 12.0
+   },
+   "perPieceWords": [
+    "à",
+    "á",
+    "je"
+   ],
+   "rangeWords": [
+    "bis",
+    "oder"
    ],
    "sparingUses": [
     "für die Form",
@@ -267,6 +290,7 @@
     ],
     "gram": [
      "g",
+     "g.",
      "gr",
      "gr.",
      "Gramm"
@@ -331,6 +355,8 @@
     "pack": [
      "Pck.",
      "Pck",
+     "Pk",
+     "Pk.",
      "Pkt.",
      "Paket",
      "Päckchen",
@@ -400,7 +426,9 @@
      "Ring/e"
     ],
     "roll": [
-     "Rolle(n)"
+     "Rolle(n)",
+     "Rolle",
+     "Rollen"
     ],
     "root": [
      "Wurzel",
@@ -416,7 +444,9 @@
     "slice": [
      "Scheibe",
      "Scheibe/n",
-     "Scheiben"
+     "Scheiben",
+     "Schb",
+     "Schb."
     ],
     "slice-thick": [
      "gr. Scheibe(n)"
@@ -479,6 +509,8 @@
     ],
     "to-taste": [
      "etwas",
+     "ein paar",
+     "ein wenig",
      "n. B.",
      "nach Belieben",
      "nach Geschmack",
@@ -499,15 +531,26 @@
    }
   },
   {
+   "additionWords": [
+    "plus"
+   ],
+   "alternativeWords": [
+    "or"
+   ],
+   "connectors": [
+    "of"
+   ],
    "descriptions": [
     "chopped",
     "minced",
     "diced",
     "sliced",
     "grated",
+    "shredded",
     "crushed",
     "finely",
     "roughly",
+    "coarsely",
     "halved",
     "seeded",
     "deseeded",
@@ -518,13 +561,28 @@
     "garnish"
    ],
    "language": "en",
-   "preparationContext": [
-    "without fat",
-    "with fat",
-    "pan",
-    "oven",
-    "microwave",
-    "in fat"
+   "numbers": {
+    "a": 1.0,
+    "an": 1.0,
+    "eight": 8.0,
+    "five": 5.0,
+    "four": 4.0,
+    "nine": 9.0,
+    "one": 1.0,
+    "seven": 7.0,
+    "six": 6.0,
+    "ten": 10.0,
+    "three": 3.0,
+    "twelve": 12.0,
+    "two": 2.0
+   },
+   "perPieceWords": [
+    "each",
+    "apiece"
+   ],
+   "rangeWords": [
+    "to",
+    "or"
    ],
    "sparingUses": [
     "for the pan",
@@ -626,9 +684,7 @@
     ],
     "bar": [
      "bar",
-     "bars",
-     "stick",
-     "sticks"
+     "bars"
     ],
     "bottle": [
      "bottle",
@@ -709,6 +765,7 @@
     ],
     "gram": [
      "g",
+     "g.",
      "gram",
      "grams",
      "gramme",
@@ -880,7 +937,8 @@
     "stalk": [
      "stalk",
      "stalks",
-     "stick of celery"
+     "stick",
+     "sticks"
     ],
     "strip": [
      "strip",
@@ -925,7 +983,10 @@
      "to taste",
      "some",
      "as needed",
-     "optional"
+     "optional",
+     "a little",
+     "a few",
+     "a bit of"
     ],
     "tube": [
      "tube",
@@ -934,6 +995,451 @@
     "wedge": [
      "wedge",
      "wedges"
+    ]
+   }
+  },
+  {
+   "alternativeWords": [
+    "ou"
+   ],
+   "connectors": [
+    "de",
+    "d'"
+   ],
+   "descriptions": [
+    "cru",
+    "haché",
+    "émincé",
+    "ciselé",
+    "râpé",
+    "coupé",
+    "découpé",
+    "concassé",
+    "pressé",
+    "écrasé",
+    "battu",
+    "émietté",
+    "effeuillé",
+    "épépiné",
+    "dénoyauté",
+    "finement",
+    "grossièrement",
+    "moitié",
+    "tiède",
+    "chaud",
+    "froid",
+    "décongelé",
+    "bio",
+    "nature",
+    "non traité",
+    "petit",
+    "petite",
+    "petits",
+    "petites",
+    "gros",
+    "grosse",
+    "grosses",
+    "grand",
+    "grande",
+    "grands",
+    "grandes",
+    "servir",
+    "garnir",
+    "décorer",
+    "dresser",
+    "saupoudrer",
+    "badigeonner",
+    "étaler",
+    "choix",
+    "envie",
+    "goût",
+    "besoin",
+    "alternative",
+    "environ",
+    "env."
+   ],
+   "language": "fr",
+   "numbers": {
+    "cinq": 5.0,
+    "deux": 2.0,
+    "dix": 10.0,
+    "douze": 12.0,
+    "huit": 8.0,
+    "neuf": 9.0,
+    "quatre": 4.0,
+    "sept": 7.0,
+    "six": 6.0,
+    "trois": 3.0,
+    "un": 1.0,
+    "une": 1.0
+   },
+   "perPieceWords": [
+    "chacun",
+    "chacune",
+    "pièce"
+   ],
+   "rangeWords": [
+    "à",
+    "ou"
+   ],
+   "sparingUses": [
+    "pour le moule",
+    "pour les moules",
+    "pour graisser",
+    "pour beurrer le moule",
+    "pour fariner",
+    "pour saupoudrer",
+    "pour parsemer",
+    "pour garnir",
+    "pour décorer",
+    "pour la décoration",
+    "pour le plan de travail",
+    "pour étaler la pâte"
+   ],
+   "states": {
+    "BAKED": [
+     "gratiné"
+    ],
+    "BOILED": [
+     "cuit",
+     "bouilli",
+     "poché",
+     "blanchi"
+    ],
+    "CANNED": [
+     "conserve"
+    ],
+    "DRIED": [
+     "séché",
+     "déshydraté"
+    ],
+    "GRILLED": [
+     "grillé",
+     "toasté"
+    ],
+    "PAN_FRIED": [
+     "poêlé"
+    ],
+    "PICKLED": [
+     "mariné",
+     "saumure"
+    ],
+    "REDUCED_FAT": [
+     "allégé",
+     "écrémé",
+     "light"
+    ],
+    "SMOKED": [
+     "fumé"
+    ],
+    "STEAMED": [
+     "vapeur",
+     "braisé"
+    ],
+    "STEWED": [
+     "étuvé"
+    ]
+   },
+   "units": {
+    "bag": [
+     "sac",
+     "sacs"
+    ],
+    "ball": [
+     "boule",
+     "boules"
+    ],
+    "bar": [
+     "tablette",
+     "tablettes",
+     "plaquette",
+     "plaquettes"
+    ],
+    "bottle": [
+     "bouteille",
+     "bouteilles"
+    ],
+    "bottle-large": [
+     "grande bouteille",
+     "grandes bouteilles"
+    ],
+    "bottle-small": [
+     "petite bouteille",
+     "petites bouteilles"
+    ],
+    "bulb": [
+     "bulbe",
+     "bulbes"
+    ],
+    "bunch": [
+     "botte",
+     "bottes",
+     "bouquet",
+     "bouquets"
+    ],
+    "bunch-small": [
+     "petite botte",
+     "petit bouquet"
+    ],
+    "can": [
+     "boîte",
+     "boîtes",
+     "bte"
+    ],
+    "can-large": [
+     "grande boîte",
+     "grandes boîtes"
+    ],
+    "can-small": [
+     "petite boîte",
+     "petites boîtes"
+    ],
+    "centilitre": [
+     "cl",
+     "centilitre",
+     "centilitres"
+    ],
+    "centimetre": [
+     "cm"
+    ],
+    "clove": [
+     "gousse",
+     "gousses"
+    ],
+    "container": [
+     "barquette",
+     "barquettes",
+     "brique",
+     "briques"
+    ],
+    "crate": [
+     "cagette",
+     "cagettes"
+    ],
+    "cube": [
+     "cube",
+     "cubes"
+    ],
+    "cup-metric": [
+     "tasse",
+     "tasses"
+    ],
+    "dash": [
+     "trait",
+     "traits"
+    ],
+    "decilitre": [
+     "dl",
+     "décilitre",
+     "décilitres"
+    ],
+    "drop": [
+     "goutte",
+     "gouttes"
+    ],
+    "grains": [
+     "grains"
+    ],
+    "gram": [
+     "g",
+     "g.",
+     "gr",
+     "gr.",
+     "gramme",
+     "grammes"
+    ],
+    "handful": [
+     "poignée",
+     "poignées"
+    ],
+    "head": [
+     "tête",
+     "têtes"
+    ],
+    "jar": [
+     "bocal",
+     "bocaux"
+    ],
+    "kilogram": [
+     "kg",
+     "kilo",
+     "kilos",
+     "kilogramme",
+     "kilogrammes"
+    ],
+    "knife-tip": [
+     "pointe de couteau"
+    ],
+    "leaf": [
+     "feuille",
+     "feuilles"
+    ],
+    "litre": [
+     "l",
+     "litre",
+     "litres"
+    ],
+    "milligram": [
+     "mg",
+     "milligramme",
+     "milligrammes"
+    ],
+    "millilitre": [
+     "ml",
+     "millilitre",
+     "millilitres"
+    ],
+    "pack": [
+     "paquet",
+     "paquets",
+     "sachet",
+     "sachets"
+    ],
+    "pair": [
+     "paire",
+     "paires"
+    ],
+    "piece": [
+     "pièce",
+     "pièces",
+     "pc",
+     "pcs",
+     "morceau",
+     "morceaux",
+     "x"
+    ],
+    "piece-medium": [
+     "moyen",
+     "moyenne",
+     "moyens",
+     "moyennes"
+    ],
+    "pinch": [
+     "pincée",
+     "pincées"
+    ],
+    "portion": [
+     "portion",
+     "portions",
+     "part",
+     "parts"
+    ],
+    "pot": [
+     "pot",
+     "pots"
+    ],
+    "roll": [
+     "rouleau",
+     "rouleaux"
+    ],
+    "root": [
+     "racine",
+     "racines"
+    ],
+    "slice": [
+     "tranche",
+     "tranches",
+     "rondelle",
+     "rondelles"
+    ],
+    "slice-thick": [
+     "tranche épaisse",
+     "tranches épaisses"
+    ],
+    "slice-thin": [
+     "tranche fine",
+     "tranches fines"
+    ],
+    "sprig": [
+     "brin",
+     "brins",
+     "tige",
+     "tiges"
+    ],
+    "stalk": [
+     "branche",
+     "branches",
+     "bâton",
+     "bâtons"
+    ],
+    "strip": [
+     "lanière",
+     "lanières"
+    ],
+    "tablespoon": [
+     "c. à soupe",
+     "c. à s.",
+     "c.à.s.",
+     "càs",
+     "cs",
+     "c à s",
+     "cuil. à soupe",
+     "cuillère à soupe",
+     "cuillères à soupe",
+     "cuillerée à soupe",
+     "cuillerées à soupe",
+     "c. à table",
+     "cuillère à table",
+     "cuillères à table"
+    ],
+    "tablespoon-heaped": [
+     "c. à soupe bombée",
+     "c. à soupe bombées",
+     "cuillère à soupe bombée",
+     "cuillères à soupe bombées"
+    ],
+    "tablespoon-level": [
+     "c. à soupe rase",
+     "c. à soupe rases",
+     "cuillère à soupe rase",
+     "cuillères à soupe rases"
+    ],
+    "teaspoon": [
+     "c. à café",
+     "c. à c.",
+     "c.à.c.",
+     "càc",
+     "c à c",
+     "cuil. à café",
+     "cuillère à café",
+     "cuillères à café",
+     "cuillerée à café",
+     "cuillerées à café",
+     "c. à thé",
+     "cuillère à thé",
+     "cuillères à thé"
+    ],
+    "teaspoon-heaped": [
+     "c. à café bombée",
+     "c. à café bombées",
+     "cuillère à café bombée",
+     "cuillères à café bombées"
+    ],
+    "teaspoon-level": [
+     "c. à café rase",
+     "c. à café rases",
+     "cuillère à café rase",
+     "cuillères à café rases"
+    ],
+    "to-taste": [
+     "selon le goût",
+     "au goût",
+     "à volonté",
+     "facultatif",
+     "facultative",
+     "un peu",
+     "quelques",
+     "q.s.",
+     "qs",
+     "éventuellement"
+    ],
+    "tube": [
+     "tube",
+     "tubes"
+    ],
+    "wedge": [
+     "quartier",
+     "quartiers"
     ]
    }
   }

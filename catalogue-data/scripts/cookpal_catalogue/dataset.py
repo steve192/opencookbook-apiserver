@@ -9,7 +9,7 @@ from cookpal_catalogue.catalogue import LANGUAGES, Food
 from cookpal_catalogue.curation import NonFood
 from cookpal_catalogue.extraction import Provenance
 from cookpal_catalogue.feature_facts import FeatureFacts, SeasonalProduce
-from cookpal_catalogue.reference import Reference
+from cookpal_catalogue.reference import Lexicon, Reference
 
 CONTENT_FILES = ("catalogue.json", "units.json", "states.json", "lexicons.json", "non-food.json", "seasonal.json",
                  "soaking.json", "shopping-tiles.json")
@@ -51,7 +51,7 @@ def write(target: Path, label: str, foods: list[Food], non_food: list[NonFood], 
         "catalogue.json": {"foods": [_food(food) for food in foods]},
         "units.json": {"units": [_without_empty(asdict(unit)) for unit in reference.units.values()]},
         "states.json": {"states": [_without_empty(asdict(state)) for state in reference.states.values()]},
-        "lexicons.json": {"lexicons": [_without_empty(asdict(reference.lexicons[language])) for language in LANGUAGES]},
+        "lexicons.json": {"lexicons": [_shipped_lexicon(reference.lexicons[language]) for language in LANGUAGES]},
         "non-food.json": {"items": [_non_food(item) for item in non_food]},
         "seasonal.json": {"produce": [_seasonal(produce) for produce in facts.seasonal]},
         "soaking.json": {"foods": [{"food": key, "absorption": absorption} for key, absorption in facts.soaking.items()]},
@@ -140,9 +140,20 @@ def _camel_case(snake: str) -> str:
 
 
 def _without_empty(values: dict) -> dict:
-    """Drops absent and false-y optional fields, which keeps the shipped files small and diffs readable."""
-    return {_camel_case(key): value for key, value in values.items() if value not in (None, [], False)}
+    """Drops absent, False and empty optional fields, which keeps the shipped files small and diffs readable."""
+    return {_camel_case(key): value for key, value in values.items() if _present(value)}
+
+
+def _present(value) -> bool:
+    if isinstance(value, (list, tuple, dict)):
+        return len(value) > 0
+    return value is not None and value is not False
 
 
 def _encode(document: dict) -> bytes:
     return (json.dumps(document, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8")
+
+
+def _shipped_lexicon(lexicon: Lexicon) -> dict:
+    build_only = {"inflections", "preparation_context"}
+    return _without_empty({key: value for key, value in asdict(lexicon).items() if key not in build_only})

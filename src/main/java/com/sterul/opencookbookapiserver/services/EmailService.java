@@ -21,7 +21,7 @@ import com.sterul.opencookbookapiserver.entities.account.Invitation;
 import com.sterul.opencookbookapiserver.entities.account.PasswordResetLink;
 import com.sterul.opencookbookapiserver.services.mail.MailFrom;
 import com.sterul.opencookbookapiserver.services.mail.MailKind;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.mail.MailRenderer;
 
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +30,7 @@ import lombok.extern.slf4j.Slf4j;
  * Every mail this instance sends.
  *
  * The methods here decide what to say and to whom; how it looks is
- * {@link MailRenderer} and the templates, what language it is in is {@link MailLanguages}. Each
+ * {@link MailRenderer} and the templates, what language it is in is {@link UserLanguages}. Each
  * mail leaves as an html part and a plain text part, with the logo travelling inside it.
  */
 @Service
@@ -41,15 +41,15 @@ public class EmailService {
     private final MailFrom mailFrom;
     private final AccountLinkFactory accountLinks;
     private final MailRenderer mailRenderer;
-    private final MailLanguages mailLanguages;
+    private final UserLanguages userLanguages;
 
     public EmailService(JavaMailSender javaMailSender, MailFrom mailFrom, AccountLinkFactory accountLinks,
-            MailRenderer mailRenderer, MailLanguages mailLanguages) {
+            MailRenderer mailRenderer, UserLanguages userLanguages) {
         this.javaMailSender = javaMailSender;
         this.mailFrom = mailFrom;
         this.accountLinks = accountLinks;
         this.mailRenderer = mailRenderer;
-        this.mailLanguages = mailLanguages;
+        this.userLanguages = userLanguages;
     }
 
     public void sendActivationMail(ActivationLink activationLink) throws MessagingException {
@@ -68,7 +68,7 @@ public class EmailService {
     }
 
     public void sendInactivityNotice(CookpalUser user, LocalDate deletionOn) throws MessagingException {
-        var language = mailLanguages.forUser(user);
+        var language = userLanguages.forUser(user);
         send(MailKind.INACTIVITY_NOTICE, user.getEmailAddress(), language, Map.of(
                 "deletionDate", DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(language).format(deletionOn),
                 "signInLink", accountLinks.signIn()));
@@ -77,7 +77,7 @@ public class EmailService {
     /** Nobody owns the address yet, so it is written in the inviting administrator's language. */
     public void sendInvitationMail(Invitation invitation, int validForDays, String receiver)
             throws MessagingException {
-        send(MailKind.INVITATION, receiver, mailLanguages.forUser(invitation.getCreatedBy()), Map.of(
+        send(MailKind.INVITATION, receiver, userLanguages.forUser(invitation.getCreatedBy()), Map.of(
                 "invitationLink", accountLinks.invitation(invitation),
                 "validForDays", validForDays));
     }
@@ -87,7 +87,7 @@ public class EmailService {
     }
 
     private void send(MailKind kind, CookpalUser user, Map<String, Object> model) throws MessagingException {
-        send(kind, user.getEmailAddress(), mailLanguages.forUser(user), model);
+        send(kind, user.getEmailAddress(), userLanguages.forUser(user), model);
     }
 
     private void send(MailKind kind, String receiver, Locale language, Map<String, Object> model)

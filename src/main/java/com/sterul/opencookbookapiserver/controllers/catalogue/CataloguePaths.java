@@ -13,6 +13,8 @@ public final class CataloguePaths {
 
     public static final String SOAKING = BASE + "/soaking";
 
+    public static final String UNITS = BASE + "/units";
+
     /** What the kitchen tools read: public when the tools are. Read only. */
     public static final List<String> TOOL_PATHS = List.of(SEARCH, SEASONS, SOAKING);
 

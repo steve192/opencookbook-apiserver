@@ -14,6 +14,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import com.sterul.opencookbookapiserver.services.recipeimport.text.RecipeText;
 import com.sterul.opencookbookapiserver.services.recipeimport.text.RecipeTextReader;
+import com.sterul.opencookbookapiserver.unit.services.catalogue.ShippedCatalogueDataset;
 
 /**
  * Reading recipes from texts as people write them in captions, notes and messages. Every caption
@@ -29,7 +30,7 @@ class RecipeTextReaderTest {
     private static final String LINE_SEPARATOR = Character.toString(0x2028);
     private static final String FRACTION_SLASH = Character.toString(0x2044);
 
-    private final RecipeTextReader cut = new RecipeTextReader();
+    private final RecipeTextReader cut = new RecipeTextReader(ShippedCatalogueDataset.UNIT_LEXICON);
 
     private RecipeText read(String text) {
         var recipe = cut.read(text);
@@ -208,6 +209,13 @@ class RecipeTextReaderTest {
             var recipe = read("Zutaten:\n1 EL Öl + 1 TL Salz + Pfeffer\n2 EL Sesam (hell+schwarz)\n");
 
             assertEquals(List.of("1 EL Öl", "1 TL Salz", "Pfeffer", "2 EL Sesam (hell+schwarz)"), recipe.ingredientLines());
+        }
+
+        @Test
+        void anAmountAddedToTheNextOneStaysWithIt() {
+            var recipe = read("Ingredients:\n1/2 cup + 2 tbsp sugar\n1 cup + 2 tbsp + 1 tsp flour\n");
+
+            assertEquals(List.of("1/2 cup + 2 tbsp sugar", "1 cup + 2 tbsp + 1 tsp flour"), recipe.ingredientLines());
         }
 
         @Test

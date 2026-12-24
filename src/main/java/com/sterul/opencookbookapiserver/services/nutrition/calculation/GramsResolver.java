@@ -11,6 +11,7 @@ import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodPortion;
 import com.sterul.opencookbookapiserver.services.catalogue.UnitLexicon;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDataset;
+import com.sterul.opencookbookapiserver.services.ingredients.StatedSizes;
 
 /**
  * Converts a line's amount and unit into grams of its food. Variants without own portions or density use
@@ -22,13 +23,18 @@ public class GramsResolver {
     private static final double WATER_DENSITY = 1.0;
 
     private final UnitLexicon unitLexicon;
+    private final StatedSizes statedSizes;
 
-    public GramsResolver(UnitLexicon unitLexicon) {
+    public GramsResolver(UnitLexicon unitLexicon, StatedSizes statedSizes) {
         this.unitLexicon = unitLexicon;
+        this.statedSizes = statedSizes;
     }
 
-    /** @param ownPortions the owner's piece weights in grams, by unit key */
-    public AmountInGrams resolve(Float amount, String unitWord, CatalogueFood food, Map<String, Float> ownPortions) {
+    /**
+     * @param note the line's note, which may state the size of a piece ("400 g")
+     * @param ownPortions the owner's piece weights in grams, by unit key
+     */
+    public AmountInGrams resolve(Float amount, String unitWord, String note, CatalogueFood food, Map<String, Float> ownPortions) {
         var unit = unitLexicon.resolveLineUnit(unitWord);
         if (unit.isEmpty()) {
             return AmountInGrams.unresolved(LineStatus.UNIT_UNKNOWN);
@@ -36,15 +42,14 @@ public class GramsResolver {
         return switch (unit.get().kind()) {
             case PINCH -> AmountInGrams.resolved(count(amount) * unit.get().grams(), EnumSet.of(LineFlag.PINCH));
             case VAGUE -> AmountInGrams.unresolved(LineStatus.NO_AMOUNT);
-            case MASS -> amount == null ? AmountInGrams.unresolved(LineStatus.NO_AMOUNT)
-                    : AmountInGrams.resolved(amount * unit.get().grams(), EnumSet.noneOf(LineFlag.class));
+            case MASS -> amount == null ? AmountInGrams.unresolved(LineStatus.NO_AMOUNT) : mass(amount, unit.get());
             case VOLUME -> amount == null ? AmountInGrams.unresolved(LineStatus.NO_AMOUNT) : volume(amount, unit.get(), food);
-            case COUNT -> amount == null ? AmountInGrams.unresolved(LineStatus.NO_AMOUNT) : pieces(amount, unit.get(), food, ownPortions);
+            case COUNT -> amount == null ? AmountInGrams.unresolved(LineStatus.NO_AMOUNT) : pieces(amount, unit.get(), note, food, ownPortions);
         };
     }
 
     /** An amount of an ingredient in grams, through its food where it is linked; empty where it cannot be weighed. */
-    public Optional<Double> gramsOf(Float amount, String unitWord, Ingredient ingredient) {
+    public Optional<Double> gramsOf(Float amount, String unitWord, String note, Ingredient ingredient) {
         if (amount == null || ingredient == null) {
             return Optional.empty();
         }
@@ -52,7 +57,7 @@ public class GramsResolver {
         if (food == null) {
             return weightWithoutFood(amount, unitWord);
         }
-        var resolved = resolve(amount, unitWord, food, ingredient.getPortionOverrides());
+        var resolved = resolve(amount, unitWord, note, food, ingredient.getPortionOverrides());
         return resolved.status() == LineStatus.RESOLVED ? Optional.ofNullable(resolved.grams()) : Optional.empty();
     }
 
@@ -66,6 +71,10 @@ public class GramsResolver {
         });
     }
 
+    private static AmountInGrams mass(float amount, CatalogueDataset.Unit unit) {
+        return AmountInGrams.resolved(amount * unit.grams(), EnumSet.noneOf(LineFlag.class));
+    }
+
     private static AmountInGrams volume(float amount, CatalogueDataset.Unit unit, CatalogueFood food) {
         return millilitres(amount * unit.millilitres(), food);
     }
@@ -77,9 +86,19 @@ public class GramsResolver {
                 : AmountInGrams.resolved(millilitres * density, EnumSet.noneOf(LineFlag.class));
     }
 
-    /** Order: owner's weight, food portion, scaled ordinary portion, typical container content. */
-    private AmountInGrams pieces(float amount, CatalogueDataset.Unit unit, CatalogueFood food, Map<String, Float> ownPortions) {
+    /**
+     * Order: the size the line states, unless beside a container (a can's label counts the liquid a recipe
+     * drains off); the owner's weight, the food's portion, its scaled ordinary portion; a container's stated size,
+     * its typical content.
+     */
+    private AmountInGrams pieces(float amount, CatalogueDataset.Unit unit, String note, CatalogueFood food,
+            Map<String, Float> ownPortions) {
         var factor = unit.sizeOf() == null ? 1 : unit.factor();
+        var ordinaryUnit = unit.sizeOf() == null ? unit : unitLexicon.unit(unit.sizeOf()).orElseThrow();
+        var stated = statedSizes.in(note).map(size -> stated(amount, size, ordinaryUnit, food));
+        if (stated.isPresent() && !ordinaryUnit.isContainer()) {
+            return stated.get();
+        }
         if (ownPortions.containsKey(unit.key())) {
             return AmountInGrams.byOwnPortion(amount * ownPortions.get(unit.key()));
         }
@@ -90,7 +109,6 @@ public class GramsResolver {
         if (portion.isPresent()) {
             return AmountInGrams.resolved(amount * portion.get().getGrams(), portionFlags(portion.get()));
         }
-        var ordinaryUnit = unit.sizeOf() == null ? unit : unitLexicon.unit(unit.sizeOf()).orElseThrow();
         if (unit.sizeOf() != null) {
             var ordinary = portion(food, unit.sizeOf());
             if (ordinary.isPresent()) {
@@ -99,13 +117,22 @@ public class GramsResolver {
                 return AmountInGrams.resolved(amount * factor * ordinary.get().getGrams(), flags);
             }
         }
-        return typicalContent(ordinaryUnit, food)
-                .map(content -> {
-                    var flags = EnumSet.of(LineFlag.TYPICAL_CONTAINER_SIZE);
-                    flags.addAll(content.flags());
-                    return AmountInGrams.resolved(amount * factor * content.grams(), flags);
-                })
+        return stated.or(() -> typicalContent(ordinaryUnit, food)
+                        .map(content -> {
+                            var flags = EnumSet.of(LineFlag.TYPICAL_CONTAINER_SIZE);
+                            flags.addAll(content.flags());
+                            return AmountInGrams.resolved(amount * factor * content.grams(), flags);
+                        }))
                 .orElseGet(() -> AmountInGrams.unresolved(LineStatus.NO_PORTION));
+    }
+
+    private static AmountInGrams stated(float amount, StatedSizes.StatedSize size, CatalogueDataset.Unit ordinaryUnit,
+            CatalogueFood food) {
+        // Unless said otherwise, a size beside pieces is all of them: "2 Süßkartoffeln (ca. 1 kg)".
+        var total = size.perPiece() || ordinaryUnit.packaging() ? amount * size.amount() : size.amount();
+        return size.unit().kind() == CatalogueDataset.UnitKind.MASS
+                ? mass(total, size.unit())
+                : volume(total, size.unit(), food);
     }
 
     private static Optional<AmountInGrams> typicalContent(CatalogueDataset.Unit container, CatalogueFood food) {

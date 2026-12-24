@@ -149,7 +149,8 @@ The build runs these steps (`scripts/cookpal_catalogue/catalogue/`):
    within a tolerance. Duplicates are left out; `fdc-duplicates.yaml` corrects single decisions.
 5. **Names**, for bases only:
    - Curated names in `names/*.yaml` replace a food's derived names.
-   - Otherwise names are derived from the descriptions: preparation words taken out; a leading
+   - Otherwise names are derived from the descriptions, the sources' and, for languages no source is
+     published in, those in `descriptions/<lang>.yaml`: preparation words taken out; a leading
      slash list gives one name per alternative ("Dorsch/Kabeljau"); a bracketed word sharing the
      first or last four letters of a word of the name is a synonym ("Lachs geräuchert
      (Räucherlachs)").
@@ -193,15 +194,37 @@ of foods.
 
 | File | Content | Format |
 |---|---|---|
-| `units.yaml` | Language-neutral units and how to turn them into grams | `key: {kind: MASS, grams: 1}`; `VOLUME` with `millilitres`; `COUNT` (weight from the food's portion; `sizeOf` + `factor` for a scaled variant: `piece-small: {kind: COUNT, sizeOf: piece, factor: 0.7}`; containers whose size hardly varies may state `typicalGrams` or `typicalMillilitres`, used for foods without a portion of their own: `can: {kind: COUNT, typicalGrams: 400}`); `PINCH` with fixed `grams`; `VAGUE` |
+| `units.yaml` | Language-neutral units and how to turn them into grams | `key: {kind: MASS, grams: 1}`; `VOLUME` with `millilitres`; `COUNT` (weight from the food's portion; `sizeOf` + `factor` for a scaled variant: `piece-small: {kind: COUNT, sizeOf: piece, factor: 0.7}`; containers whose size hardly varies may state `typicalGrams` or `typicalMillilitres`, used for foods without a portion of their own: `can: {kind: COUNT, typicalGrams: 400}`; `packaging: true` marks what a food is sold in, so a size a line states beside it is one package's, "3 (8 oz) packages", while beside other units it is all pieces'); `PINCH` with fixed `grams`; `VAGUE` |
 | `states.yaml` | States and their kind | `BOILED: {kind: PREPARATION}`; `unprepared: true` for `RAW` |
-| `lexicon/<lang>.yaml` | Words per language for every unit and state, `preparationContext` phrases ("ohne Fett") that describe a preparation without being one, and `descriptions`: words saying how a food is cut, served or used ("gehackt", "lauwarm", "Form") | `units: {tablespoon: [EL, Esslöffel]}`, `states: {DRIED: [getrocknet]}`, `descriptions: [gehackt]`. Unit words cover every unit string the app and the recipe importers produce. State and description words need base forms only; the matcher stems them. A description a food's name lacks is not held against it; one it shares still counts for it. List only words that never tell two catalogue foods apart - not "frisch" or "gemahlen". |
+| `lexicon/<lang>.yaml` | The words one language writes ingredients and descriptions with, see [below](#lexicon-keys) | `units: {tablespoon: [EL, Esslöffel]}` |
 | `fdc-vocabulary.yaml` | American → British words (`eggplant: aubergine`), implied words (`egg: chicken`), phrases that name nothing (`year round average`) | used by the FDC duplicate rule |
 | `fluent-icons.txt` | Every Fluent Emoji icon name, Flat style, at commit `1ffb34c7` | one name per line |
 | `own-icons.txt` | CookPal's own icons for produce Fluent has none of; the app bundles them from `assets/own-icons` | one name per line, no Fluent name |
 
-A new language needs a lexicon file, names for it in `names/` and `synonyms/` where derived names
-are missing, and enabling it in the build (`LANGUAGES` in `scripts/cookpal_catalogue/catalogue/model.py`).
+#### Lexicon keys
+
+The matcher stems state and description words, so they need base forms only; they count in their own
+language. The unit words and those that join a line count in lines of any language.
+
+| Key | What it lists | Example |
+|---|---|---|
+| `units` | Words for every unit, covering every unit string the app and the recipe importers produce | `{tablespoon: [EL, Esslöffel]}` |
+| `states` | Words for every state | `{DRIED: [getrocknet]}` |
+| `descriptions` | Words saying how a food is cut, served or used. A description a food's name lacks is not held against it; one it shares still counts for it. Only words that never tell two catalogue foods apart, so not "frisch" or "gemahlen" | `[gehackt, lauwarm, Form]` |
+| `sparingUses` | Phrases for ingredients used only a little | `[für die Form]` |
+| `preparationContext` | Phrases in a source's descriptions that describe a preparation without being one; build only | `[ohne Fett]` |
+| `inflections` | Endings an adjective takes in a description, so that "gekochte" is "gekocht"; build only | `["", e, er]` |
+| `connectors` | Words between amount, unit and name | `[de, "d'"]`: "200 g de farine" names "farine" |
+| `numbers` | Number words a line may start with | `{une: 1}`: "une gousse d'ail" |
+| `rangeWords` | Words joining the ends of a range; a language that lists the word under `perPieceWords` reads it as that | `[à]`: "2 à 3 oignons" |
+| `alternativeWords` | Words starting an alternative, which goes to the note if it has its own amount or stands in brackets or after a comma | `[or]`: "1 cup cheddar or 1 cup jack cheese", "dill (or parsley)" |
+| `additionWords` | Words adding an amount in the same unit, or starting a note | `[plus]`: "1/4 c. plus 1/2 c.", "plus extra to serve" |
+| `perPieceWords` | Words saying a stated size is one piece's, as it is beside packaging; any other size is all pieces' ("2 sweet potatoes (about 1 kg)") | `[each]`: "2 salmon fillets (5 oz each)" |
+
+A new language needs a lexicon file, which enables it, and names for every food: names derived from a
+description in the language (`descriptions/<lang>.yaml` where no source has one), or curated in `names/`,
+plus everyday words in `synonyms/`, and names for every item in `non-food.yaml`. What the
+apiserver needs besides is in [`docs/languages.md`](../docs/languages.md).
 
 ### Corrections to single decisions
 
@@ -211,6 +234,7 @@ are missing, and enabling it in the build (`LANGUAGES` in `scripts/cookpal_catal
 | `families.yaml` | *prepared food without an unprepared base* or a wrong *variant linked by name* | `attach: {T420132: T422100}` (prepared code → base code); `bases: [G860192]` |
 | `fdc-duplicates.yaml` | *FDC food decided by rule* got it wrong | `<fdc id>: <BLS code>` or `<fdc id>: new`, with a comment: `# <description> (rule: <what the rule said>)` |
 | `names/bls.yaml`, `names/fdc.yaml` | A food's derived names are poor, misspelled, or missing (every new FDC food needs German names) | `bls-K110100: {de: [Kartoffel geschält], en: [Potato peeled]}` - replaces all derived names; first per language is shown. Quote names containing commas. |
+| `descriptions/<lang>.yaml` | Every base without curated names, in a language no source is published in. Written like a source description, so that names derive from it the same way: preparation words, slash lists and bracketed synonyms work as above | `bls-G620100: Carotte` |
 | `synonyms/*.yaml` | People write a food differently than its name ("Butter" for "Süßrahmbutter", "Möhre" for "Karotte") | same format; added, never shown first, except that a shopping tile shows a food's first synonym (list the display name first where it is the shop word). List a form only if it is irregular (`Eier`) or another word - plurals, inflections and typos are the matcher's job. A synonym belongs to the food most recipes mean by it. |
 | `portions.yaml` | A food recipes count in pieces, slices, packs or cubes has no weight for that unit; a container holds something else than its typical size (a drained can); an FDC weight follows US packaging where German recipes assume another | `bls-G480100: {piece: {grams: 150}}` (estimated) or `{piece: {grams: 110, fdc: 123456}}` (taken from an FDC measure) |
 | `properties.yaml` | A food measured by spoon or cup has no density (a volume is then weighed as water), or density or negligibility is wrong | `bls-C133000: {density: 0.37}`, `bls-R111000: {negligible: true}` |
@@ -253,7 +277,7 @@ where to correct it.
 | `prepared food without an unprepared base (kept as a food of its own)` | Bought prepared (fine as is), or its base exists under another code (`attach`). | `families.yaml` |
 | `preparation in code but not in name` | Informational: the code says prepared, the name does not. Wrong only if the food is clearly unprepared. | `families.yaml` `bases` |
 | `derived name dropped` | Two foods derived the same name, or a curated name took it. The everyday word should belong to one of them. | `synonyms/` (give it to the right food) or `names/` |
-| `full source description used as name` | The food had no usable name left. | `names/` |
+| `full description used as name` | The food had no usable name left. | `names/` |
 | `no de name, other language used` | A new FDC food without German names. **Every one should get German names.** | `names/fdc.yaml` |
 | `synonyms of a variant ignored` | Names belong to bases; the food became a variant. | move the synonyms to its base |
 | `excluded, incomplete nutrients` | Informational. Include only if a later release fills the values. | - |
@@ -265,7 +289,7 @@ where to correct it.
 
 After the build report, check the names that matter most in practice: search the everyday
 ingredients recipes use (`find_foods.py`) and make sure each is reachable by its everyday word in
-both languages, adding `synonyms/` where not. The matcher tests below measure exactly that.
+every language, adding `synonyms/` where not. The matcher tests below measure exactly that.
 
 ## Checking the result in the apiserver
 
@@ -275,7 +299,7 @@ From the repository root (Java 25, see the main README):
 # the dataset itself: checksum, unique names, display names, plausible nutrients, known units and states
 mvn test -DskipAdminUi -Dtest=ShippedDatasetIntegrityTest
 # matching and the whole estimate, on the gold sets
-mvn test -DskipAdminUi -Dtest='CatalogueMatcher*Test,NutritionCalculatorGoldRecipesTest'
+mvn test -DskipAdminUi -Dtest='CatalogueMatcher*Test,NutritionCalculatorGoldRecipesTest,PublishedRecipesTest'
 # everything
 mvn test -DskipAdminUi
 ```
@@ -287,6 +311,12 @@ mvn test -DskipAdminUi
   rises above its ceiling. Recipes missing by more than half list the lines that contributed nothing
   - usually a missing portion weight or an unlinked ingredient. A recipe far above its reference
   often means a synonym on the wrong food (dry beans where recipes mean canned ones).
+- `PublishedRecipesTest` cooks `gold/recipes-published.tsv` as users would: each recipe for a user of its
+  language, and all recipes together for users of every language, in several orders. It fails when a
+  language links a larger share of its lines wrongly, misses more, or cannot weigh more linked lines than
+  the ceiling (the same share for every language), or when a user cooking from every language gets other
+  foods than single-language users. It writes `local/published-recipes-report.txt` with every miss, every
+  line that is not weighed and each recipe's energy next to the one its site states.
 - When names changed a lot, refit the matcher's weights:
   `mvn test -DskipAdminUi -Pcalibrate-matcher` rewrites `src/main/resources/catalogue/matcher-weights.json`
   only if the new weights do at least as well on the gold sets. After changing matching logic or
@@ -301,6 +331,7 @@ Floors and ceilings in these tests are the last measured results; they may only 
 | File | Content | Format |
 |---|---|---|
 | `gold/names-reference.tsv` | Ingredient names as recipes write them - plurals, adjectives, state words, compounds, typos, English - with the catalogue foods they mean, and traps where nothing fits ("Salz und Pfeffer") | `name<TAB>language<TAB>keys` with alternatives separated by `\|`, or `-` when no food fits |
+| `gold/recipes-published.tsv` | 40 recipes per language from German, Austrian, Swiss, British, American, Australian and French recipe sites, drawn at random from their listing pages: only the ingredient lines as the sites list them, each labelled with the foods it may mean. A food the catalogue lacks is `-`; a close food counts where a cook would pick it (sake for mirin) | `recipe<TAB>id<TAB>language<TAB>servings<TAB>kcal<TAB>source` and `line<TAB>recipe id<TAB>line<TAB>keys` rows, keys as in the reference set, kcal as the site states it per serving or `-` |
 | `local/gold-recipes.tsv` | 40 everyday recipes with Chefkoch's energy per serving, written by `scripts/fetch_gold_recipes.py` (only servings, the reference value and each line's amount, unit and name). **Never committed:** Chefkoch's data; the test skips itself without it. | `recipe<TAB>id<TAB>servings<TAB>kcal` and `line<TAB>recipe id<TAB>amount<TAB>unit<TAB>name` rows |
 | `local/names-production.tsv` | Names users of an instance wrote, with how often, labelled like the reference set. **Never committed.** | as the reference set, plus a fourth column: occurrences |
 

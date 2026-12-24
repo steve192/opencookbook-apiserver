@@ -3,6 +3,7 @@ from string import ascii_uppercase
 import pytest
 
 from cookpal_catalogue import catalogue, paths, reference
+from cookpal_catalogue.catalogue.model import LANGUAGES
 from cookpal_catalogue.curation import Aisles, Curation, DietClasses, Families, FdcVocabulary, SourceInclusion
 from cookpal_catalogue.sources import bls, fdc
 
@@ -98,15 +99,33 @@ def test_a_derived_name_two_foods_share_belongs_to_neither_and_the_description_s
     names = {food.key: [name.text for name in food.names if name.language == "de"] for food in foods.values()}
     assert names == {"bls-C213100": ["Weizen Mehl"], "bls-C213200": ["Weizen Mehl (BLS C213200)"]}
     assert report.lines["derived name dropped"]
-    assert report.lines["full source description used as name"]
+    assert report.lines["full description used as name"]
 
 
-def test_a_new_fdc_food_without_a_german_description_is_named_in_english_in_both_languages():
+def test_a_new_fdc_food_without_a_german_description_is_named_in_english_in_every_language():
     foods, report = build([], [fdc_row(2710829, "Fonio, grain, dry, raw", 360)])
 
     food = foods["fdc-2710829"]
-    assert {name.language for name in food.names} == {"de", "en"}
+    assert {name.language for name in food.names} == set(LANGUAGES)
     assert report.lines["no de name, other language used"]
+
+
+def test_a_language_no_source_publishes_is_named_from_curated_descriptions():
+    foods, report = build([bls_row("G620100", "Möhre roh", "Carrot raw", 39)],
+                          descriptions={"fr": {"bls-G620100": "Carotte", "bls-Z999900": "Inconnu"}})
+
+    assert [(name.text, name.display) for name in foods["bls-G620100"].names if name.language == "fr"] == [("Carotte", True)]
+    assert report.lines["stale curation in descriptions/fr.yaml (ignored)"] == ["bls-Z999900"]
+
+
+def test_descriptions_in_a_language_that_is_not_enabled_stop_the_build():
+    with pytest.raises(ValueError, match="not enabled"):
+        build([bls_row("G620100", "Möhre roh", "Carrot raw", 39)], descriptions={"xx": {"bls-G620100": "Karot"}})
+
+
+def test_a_curated_description_in_a_language_the_source_publishes_stops_the_build():
+    with pytest.raises(ValueError, match="bls-G620100"):
+        build([bls_row("G620100", "Möhre roh", "Carrot raw", 39)], descriptions={"en": {"bls-G620100": "Carrot"}})
 
 
 def test_curation_referring_to_codes_a_release_no_longer_has_is_reported_not_fatal():
@@ -127,7 +146,7 @@ def test_synonyms_are_added_after_a_foods_names_and_never_shown_first():
     foods, _ = build([bls_row("K110100", "Kartoffel geschält", "Potato peeled", 83)],
                      synonyms={"bls-K110100": {"de": ["Kartoffel", "Kartoffel geschält"], "en": ["Potato"]}})
 
-    names = [(name.language, name.text, name.display) for name in foods["bls-K110100"].names]
+    names = [(name.language, name.text, name.display) for name in foods["bls-K110100"].names if name.language in ("de", "en")]
     assert names == [("de", "Kartoffel geschält", True), ("de", "Kartoffel", False),
                      ("en", "Potato peeled", True), ("en", "Potato", False)]
 
@@ -173,7 +192,8 @@ def test_names_alike_but_for_their_numbers_are_reported_where_the_foods_differ_i
                        bls_row("B256000", "Weizenmischbrot mit Ölsamen", "Wheat-rye bread (> 50 % wheat) with oilseeds", 250),
                        bls_row("B276000", "Roggenmischbrot mit Ölsamen", "Rye-wheat bread (> 50 % rye) with oilseeds", 240)])
 
-    assert report.lines["names alike to the matcher, differing in energy"] == [
+    lines = report.lines["names alike to the matcher, differing in energy"]
+    assert [line for line in lines if "(de)" in line or "(en)" in line] == [
         "'fett gouda' (de): bls-M402400 265 kcal, bls-M402600 379 kcal", "'fat gouda' (en): bls-M402400 265 kcal, bls-M402600 379 kcal"]
 
 

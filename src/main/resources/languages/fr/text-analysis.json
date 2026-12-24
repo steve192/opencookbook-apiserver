@@ -1,0 +1,9 @@
+{
+  "stopwords": { "words": "languages/fr/stopwords.txt", "format": "snowball" },
+  "stemmers": [
+    [{ "name": "frenchLightStem" }],
+    [{ "name": "frenchMinimalStem" }]
+  ],
+  "wordFilters": [{ "name": "elision" }],
+  "loanwordsFrom": []
+}

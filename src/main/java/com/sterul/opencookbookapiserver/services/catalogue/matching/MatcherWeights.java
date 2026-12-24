@@ -14,7 +14,6 @@ public record MatcherWeights(
         double otherFoodWords,
         double missingStates,
         double extraStates,
-        double otherLanguage,
         double margin) {
 
     /** Shipped next to the dataset, but not covered by its checksum. */
@@ -33,8 +32,7 @@ public record MatcherWeights(
                 + conflictingFoodWords * features.conflictingFoodWords()
                 + otherFoodWords * features.otherFoodWords()
                 + missingStates * features.missingStates()
-                + extraStates * features.extraStates()
-                + otherLanguage * features.otherLanguage();
+                + extraStates * features.extraStates();
     }
 
     double confidence(MatchFeatures features) {

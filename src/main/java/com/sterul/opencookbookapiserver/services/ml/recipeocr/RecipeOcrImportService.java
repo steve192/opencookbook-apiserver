@@ -73,19 +73,26 @@ public class RecipeOcrImportService {
 
     private List<IngredientNeed> ingredientsOf(RecipeOcrResult result, String language) {
         return result.getIngredients().stream()
-                .flatMap(parsed -> lineOf(parsed, language).map(IngredientLine::toNeed).stream())
+                .flatMap(parsed -> lineOf(parsed, language).stream())
+                // The subsystem writes its units in one spelling ("EL"); the editor offers the user's own.
+                .map(line -> new IngredientLine(line.amount(), unitLexicon.inLanguage(line.unit(), language),
+                        line.name(), line.note()).toNeed())
                 .toList();
     }
 
-    /** One ingredient, with the unit checked against what this instance understands; empty without a name. */
+    /**
+     * One ingredient, read again here where this instance knows more than the subsystem: a unit it lacks
+     * ("Schnapsglas") or a quantity it missed ("une pincée"). Empty without a name.
+     */
     private Optional<IngredientLine> lineOf(RecipeOcrResult.Ingredient parsed, String language) {
         var unit = trimmed(parsed.getUnit());
-        if (!unit.isEmpty() && !unitLexicon.isKnownUnit(unit)) {
+        var amount = parsed.getAmount() == null ? null : parsed.getAmount().floatValue();
+        var unknownUnit = !unit.isEmpty() && !unitLexicon.isKnownUnit(unit);
+        if (unknownUnit || amount == null && unit.isEmpty()) {
             var raw = trimmed(parsed.getRaw());
-            log.debug("Unknown unit '{}' from the subsystem, re-reading '{}'", unit, raw);
+            log.debug("Re-reading '{}', the subsystem proposed amount {} and unit '{}'", raw, amount, unit);
             return lineReader.read(raw, language);
         }
-        var amount = parsed.getAmount() == null ? null : parsed.getAmount().floatValue();
         return lineReader.read(amount, unit, parsed.getName(), parsed.getAdditionalInfo(), language);
     }
 

@@ -1,0 +1,19 @@
+{
+  "ingredientHeadings": ["ingrediki"],
+  "forWords": ["pura"],
+  "needPhrases": ["tu nidi"],
+  "stepHeadings": ["preparati"],
+  "stepWords": ["stapi"],
+  "groupStarts": ["pura"],
+  "callsToAction": ["\\bfolovi\\b"],
+  "closers": ["bon miami"],
+  "greetings": ["saluti"],
+  "teasers": ["recipi suba"],
+  "nutrients": ["kalori"],
+  "energyWords": ["kalori"],
+  "nutritionHeadings": ["nutrisi"],
+  "approximately": ["cirki"],
+  "servingWords": ["porsi"],
+  "yieldWords": ["fari"],
+  "lengthUnits": ["dumi"]
+}

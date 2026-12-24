@@ -42,7 +42,6 @@ public class GoogleSignInService {
             throw new UserAlreadyExistsException("Google does not vouch for the current owner of the address");
         } else {
             users.confirmAddress(user);
-            users.rememberLanguageOfCurrentRequest(user);
         }
         users.linkGoogle(user);
         return signIns.signInWithoutPassword(user);

@@ -140,6 +140,8 @@ class Curation:
     properties: dict[str, Properties] = field(default_factory=dict)
     # Everyday names added to a food's other names ("Kartoffel" for "Kartoffel geschält"), never shown first.
     synonyms: dict[str, dict[str, list[str]]] = field(default_factory=dict)
+    # Language -> catalogue key -> description, for languages no source is published in; names derive from it.
+    descriptions: dict[str, dict[str, str]] = field(default_factory=dict)
     aisles: Aisles = field(default_factory=lambda: Aisles({}, {}, {}, {}))
     # Catalogue keys of the bases a shopping list offers as a tile.
     shopping_tiles: frozenset[str] = frozenset()
@@ -167,6 +169,8 @@ def load(curation: Path) -> Curation:
         portions=_portions(_read(curation / "portions.yaml")),
         properties=_properties(_read(curation / "properties.yaml")),
         synonyms=_names(sorted((curation / "synonyms").glob("*.yaml"))),
+        descriptions={path.stem: _descriptions(_read(path), path.name)
+                      for path in sorted((curation / "descriptions").glob("*.yaml"))},
         aisles=_aisles(_read(curation / "aisles.yaml")),
         shopping_tiles=frozenset(str(key) for key in _read(curation / "shopping-tiles.yaml")),
         food_icons={str(key): str(icon) for key, icon in _read(curation / "food-icons.yaml").items()},
@@ -221,6 +225,12 @@ def _names(paths: list[Path]) -> dict[str, dict[str, list[str]]]:
                 raise InvalidCuration(f"{path.name}: names for {key} must map languages to non-empty lists")
             names[key] = {language: [str(word) for word in words] for language, words in languages.items()}
     return names
+
+
+def _descriptions(document: dict, file: str) -> dict[str, str]:
+    if not all(isinstance(description, str) and description.strip() for description in document.values()):
+        raise InvalidCuration(f"descriptions/{file}: every key needs a description")
+    return {str(key): description for key, description in document.items()}
 
 
 def _portions(document: dict) -> dict[str, list[CuratedPortion]]:

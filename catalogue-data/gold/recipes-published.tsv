@@ -1,0 +1,1432 @@
+# Published recipes: 40 per language from 17 recipe sites, ingredient lines only, as the sites list them
+# (schema.org recipeIngredient). Each line is labelled with the catalogue foods it may mean.
+# recipe <id> <language> <servings> <kcal per serving the site states, "-" for none> <source>
+# line <recipe id> <line> <expected food keys, "|" between alternatives, "-" for no food>
+recipe	de-01	de	4	295	https://eatsmarter.de/rezepte/gebackene-rosmarinkartoffeln-0
+line	de-01	2 Zweige Rosmarin	fdc-173473
+line	de-01	1200 g große, vorwiegend festkochende Kartoffeln (6 große, vorwiegend festkochende Kartoffeln)	bls-K110100
+line	de-01	2 EL Olivenöl	bls-Q120000
+line	de-01	grobes Meersalz	bls-R112000
+line	de-01	100 g Zwiebeln (2 Zwiebeln)	bls-G480100
+line	de-01	2 Knoblauchzehen	bls-G490100
+line	de-01	800 g Champignons	bls-K701100
+line	de-01	0.5 Bund Schnittlauch	bls-G081100
+line	de-01	150 g saure Sahne	bls-M172500
+line	de-01	Salz	bls-R111000
+line	de-01	Pfeffer	bls-R258100
+recipe	de-02	de	6	280	https://eatsmarter.de/rezepte/blumenkohl-nuggets
+line	de-02	800 g Blumenkohl (1 kleiner Blumenkohl)	bls-G311100
+line	de-02	2 Eier (Größe M)	bls-E111100
+line	de-02	100 g Pecorino	fdc-171249
+line	de-02	100 g Mandelmehl	bls-H210400
+line	de-02	0.5 TL Muskatnuss	fdc-171326
+line	de-02	1 Msp. Paprikapulver rosenscharf	fdc-171329
+line	de-02	Salz	bls-R111000
+line	de-02	Pfeffer	bls-R258100
+line	de-02	1 Handvoll Petersilie	bls-G250100
+line	de-02	2 EL Vollkorn-Semmelbrösel	bls-B821000
+line	de-02	150 g Feldsalat	bls-G104100
+line	de-02	150 g Radicchio	bls-G106100
+line	de-02	2 Kakis	bls-F507100
+line	de-02	2 TL Limettensaft	bls-F602600
+line	de-02	1 EL Olivenöl	bls-Q120000
+line	de-02	1 Msp. Cayennepfeffer	fdc-170932
+recipe	de-03	de	6	149	https://eatsmarter.de/rezepte/gratinierter-ratatouille-aus-dem-ofen
+line	de-03	300 g Zucchini (1 Zucchini)	bls-G582100
+line	de-03	300 g Auberginen (1 Aubergine)	bls-G510100
+line	de-03	Salz	bls-R111000
+line	de-03	800 g Paprikaschoten (2 rote + 2 gelbe 4 Paprikaschoten)	bls-G543100
+line	de-03	2 Stiele Basilikum	bls-G061000
+line	de-03	2 Zweige Thymian	fdc-173470
+line	de-03	2 Zwiebeln	bls-G480100
+line	de-03	2 Knoblauchzehen	bls-G490100
+line	de-03	3 EL Olivenöl	bls-Q120000
+line	de-03	425 g Pizzatomaten (Dose)	bls-G568900
+line	de-03	Pfeffer	bls-R258100
+line	de-03	40 g Parmesan (1 Stück)	bls-M306400
+line	de-03	3 EL Vollkorn-Semmelbrösel	bls-B821000
+recipe	de-04	de	2	354	https://eatsmarter.de/rezepte/couscous-gemuese-pfanne
+line	de-04	250 g Brokkoli	bls-G312100
+line	de-04	200 g rote Paprikaschoten (1 rote Paprikaschote)	bls-G543100
+line	de-04	100 g Möhren (1 Möhre)	bls-G620100
+line	de-04	1 Knoblauchzehe	bls-G490100
+line	de-04	2 EL Olivenöl	bls-Q120000
+line	de-04	75 g Erbsen (tiefgekühlt)	bls-G760100
+line	de-04	1 EL Currypulver	fdc-170924
+line	de-04	1 TL Harissa	-
+line	de-04	Salz	bls-R111000
+line	de-04	Pfeffer	bls-R258100
+line	de-04	200 ml klassische Gemüsebrühe	fdc-171583
+line	de-04	100 g Couscous (möglichst Vollkorn)	bls-C119200
+line	de-04	2 Frühlingszwiebeln	bls-G482100
+recipe	de-05	de	4	512	https://eatsmarter.de/rezepte/huehnersuppe-grossmutters-art
+line	de-05	1.5 kg Hähnchen (1 Hähnchen)	bls-V414100|bls-V413000
+line	de-05	3 Zwiebeln	bls-G480100
+line	de-05	2 Lorbeerblätter	fdc-170917
+line	de-05	12 schwarze Pfefferkörner	bls-R258100
+line	de-05	Salz	bls-R111000
+line	de-05	300 g Knollensellerie (0.5 Knollensellerie)	bls-G660100
+line	de-05	400 g große Möhren (3 große Möhren)	bls-G620100
+line	de-05	150 g kleine Stange Lauch (1 kleine Stange Lauch)	bls-G470100
+line	de-05	150 g Pastinaken (2 Pastinaken)	bls-G640100
+line	de-05	150 g Petersilienwurzel (3 Petersilienwurzeln)	bls-G670100
+line	de-05	200 g Hokkaido-Kürbis (1 Stück)	bls-G581000
+line	de-05	175 g Vollkorn-Suppennudeln	bls-E530000|bls-E510000|bls-E432000
+line	de-05	2 Stiele Liebstöckel	-
+recipe	de-06	de	4	107	https://eatsmarter.de/rezepte/gefuellte-champignons-mit-spinat-0
+line	de-06	40 g Pinienkerne	bls-H320100
+line	de-06	400 g Spinat	bls-G211100
+line	de-06	Salz	bls-R111000
+line	de-06	1 Knoblauchzehe	bls-G490100
+line	de-06	2 Frühlingszwiebeln	bls-G482100
+line	de-06	12 größere Champignons	bls-K701100
+line	de-06	4 EL Olivenöl (40 ml)	bls-Q120000
+line	de-06	Pfeffer	bls-R258100
+line	de-06	1 Kopf Radicchio	bls-G106100
+line	de-06	2 Stiele Basilikum	bls-G061000
+line	de-06	1 EL Weißweinessig	bls-R121000
+line	de-06	1 TL Ahornsirup	bls-S151100
+recipe	de-07	de	80	32	https://eatsmarter.de/rezepte/rotes-johannisbeergelee
+line	de-07	1800 g rote Johannisbeeren	bls-F321100
+line	de-07	500 g Gelierzucker aus Vollrohrzucker (3:1)	bls-S111000
+line	de-07	12 Kaffeebohnen	-
+recipe	de-08	de	10	498	https://www.essen-und-trinken.de/rezepte/87244-rzpt-ramen-japanische-nudelsuppe
+line	de-08	1 kg Schweinebauch	bls-U642100
+line	de-08	1 weiße Zwiebel	bls-G480100
+line	de-08	120 g Speck	bls-W415000
+line	de-08	1 Bund Suppengrün	bls-G093100
+line	de-08	2 Knoblauchzehe	bls-G490100
+line	de-08	40 g Ingwer	bls-R211200
+line	de-08	6 Shiitake-Pilz	bls-K724100
+line	de-08	6 Hähnchenflügel	bls-V417100
+line	de-08	1 Stück Kombu-Alge	-
+line	de-08	15 g Bonito-Flocken	bls-T120100
+line	de-08	125 ml Sojasauce	bls-R143000
+line	de-08	80 ml Mirin-Reiswein	fdc-167723
+line	de-08	2 El Reisessig	bls-R121000
+line	de-08	3 Tl Öl	bls-Q180000
+line	de-08	360 g Ramen-Nudeln	bls-E401000
+line	de-08	1 Beet rote Daikonkresse	bls-G280100
+line	de-08	3 El Koriander	fdc-169997
+line	de-08	3 Tl Togarashi-Gewürz	-
+line	de-08	5 Frühlingszwiebel	bls-G482100
+line	de-08	80 g Baby-Blattspinat	bls-G211100
+line	de-08	1 Stange Lauch	bls-G470100
+line	de-08	2 Möhre	bls-G620100
+line	de-08	150 g Shiitake-Pilz	bls-K724100
+line	de-08	150 g Zuckerschote	bls-G761100
+line	de-08	125 g Baby-Maiskolben	bls-G570100
+line	de-08	4 Mini-Pak-choi	bls-G324100
+line	de-08	4 Bio-Ei	bls-E111100
+line	de-08	Salz	bls-R111000
+recipe	de-09	de	4	982	https://www.essen-und-trinken.de/rezepte/45247-rzpt-edelfische-mit-currysauce-und-penne
+line	de-09	80 g Schalotte	bls-G485100
+line	de-09	2 Knoblauchzehe	bls-G490100
+line	de-09	100 g Möhre	bls-G620100
+line	de-09	100 g Knollensellerie	bls-G660100
+line	de-09	100 g Lauch	bls-G470100
+line	de-09	8 Zweige Dill	fdc-172233
+line	de-09	5 El Olivenöl	bls-Q120000
+line	de-09	1 El Currypulver	fdc-170924
+line	de-09	150 ml Weißwein	bls-P210000
+line	de-09	200 ml Fischfond	-
+line	de-09	500 g Penne Rigate	bls-E401000
+line	de-09	Salz	bls-R111000
+line	de-09	Pfeffer	bls-R258100
+line	de-09	200 g Zanderfilet	bls-T603100
+line	de-09	200 g Lachsfilet	bls-T410100
+line	de-09	200 g Doradenfilet	bls-T617100
+line	de-09	150 ml Schlagsahne	bls-M173800
+line	de-09	20 g Butter	bls-Q630000
+recipe	de-10	de	12	425	https://www.essen-und-trinken.de/rezepte/56894-rzpt-marmorkuchen
+line	de-10	200 g Butter	bls-Q630000
+line	de-10	200 g Zucker	bls-S111000
+line	de-10	1 El Zucker	bls-S111000
+line	de-10	Prisen Salz	bls-R111000
+line	de-10	4 Bio-Ei	bls-E111100
+line	de-10	300 g Mehl	bls-C214100
+line	de-10	2 Tl Backpulver	bls-R421100
+line	de-10	150 ml Milch	bls-M111300
+line	de-10	25 g Kakaopulver	bls-S711000
+line	de-10	200 g Zartbitter-Kuchenglasur	bls-S671000|bls-S560000|bls-R9A5100
+recipe	de-11	de	4	507	https://www.essen-und-trinken.de/rezepte/90076-rzpt-haehnchen-kichererbsen-eintopf
+line	de-11	1 Bund Frühlingszwiebel	bls-G482100
+line	de-11	20 g Ingwer	bls-R211200
+line	de-11	300 g Brokkoli	bls-G312100
+line	de-11	350 g Hähnchenbrust	bls-V416100
+line	de-11	1 Dose Kichererbse	bls-H720902
+line	de-11	2 El neutrales Öl	bls-Q180000
+line	de-11	70 g gelbe Currypaste	-
+line	de-11	400 ml Kokosmilch	bls-H154000
+line	de-11	600 ml Hühnerbrühe	fdc-174536
+line	de-11	Salz	bls-R111000
+line	de-11	0.5 El brauner Zucker	bls-S112000
+line	de-11	3 El Limettensaft	bls-F602600
+line	de-11	4 El Röstzwiebeln	bls-G860192
+recipe	de-12	de	4	-	https://www.essen-und-trinken.de/rezepte/59377-rzpt-rezept-fuer-hackfleisch-tacos
+line	de-12	1 El Öl	bls-Q180000
+line	de-12	0.5 Tl Chili-Pulver	fdc-171319
+line	de-12	Knoblauch	bls-G490100
+line	de-12	1 Tl edelsüßes Paprikapulver	fdc-171329
+line	de-12	1 Tl Kreuzkümmelsaat	fdc-170923
+line	de-12	1 Tl Koriandersaat	fdc-170922
+line	de-12	0.5 Tl Oregano	fdc-171328
+line	de-12	1 Tl Zucker	bls-S111000
+line	de-12	500 g Rinderhackfleisch	bls-U010100
+line	de-12	1 weiße Zwiebel	bls-G480100
+line	de-12	1 Knoblauchzehe	bls-G490100
+line	de-12	2 El Tomatenmark	bls-R160000
+line	de-12	12 Tacochips	bls-C546000
+line	de-12	4 Blätter Eisbergsalat	bls-G103100
+line	de-12	190 g Cheddar-Käse	bls-M303600
+line	de-12	100 g Salsa	fdc-746777
+line	de-12	Salz	bls-R111000
+recipe	de-13	de	16	331	https://www.essen-und-trinken.de/rezepte/52165-rzpt-rich-dark-fruitcake
+line	de-13	1 Bio-Zitrone	bls-F601100
+line	de-13	1 Bio-Orange	bls-F603100
+line	de-13	100 ml Weinbrand	bls-P620000
+line	de-13	100 g Sultanine	bls-F840100
+line	de-13	100 g Feige	bls-F505100
+line	de-13	50 g Aprikose	bls-F201100
+line	de-13	100 g Backpflaume	bls-F220400
+line	de-13	80 g rote Cocktailkirsche	bls-S472200
+line	de-13	25 g Orangeat	bls-R381100
+line	de-13	25 g Zitronat	bls-R381200
+line	de-13	100 g brauner Zucker	bls-S112000
+line	de-13	1 El Zuckerrübensirup	-
+line	de-13	100 g Butter	bls-Q630000
+line	de-13	2 Bio-Ei	bls-E111100
+line	de-13	180 g Mehl	bls-C214100
+line	de-13	1 Tl Backpulver	bls-R421100
+line	de-13	2 Tl 5-Gewürze-Pulver	-
+line	de-13	50 g Walnusskern	bls-H120100
+line	de-13	Butter	bls-Q630000
+line	de-13	100 g Mandelkern	bls-H210100
+line	de-13	20 g rote Cocktailkirsche	bls-S472200
+line	de-13	100 ml Weinbrand	bls-P620000
+line	de-13	60 g Butter	bls-Q630000
+recipe	de-14	de	20	313	https://www.essen-und-trinken.de/rezepte/55510-rzpt-quark-aprikosen-stollen
+line	de-14	1 Würfel frische Hefe	bls-R459000
+line	de-14	100 ml Milch	bls-M111300
+line	de-14	25 g Honig	bls-S120000
+line	de-14	25 g Zucker	bls-S111000
+line	de-14	200 g Mehl	bls-C214100
+line	de-14	Mehl	bls-C214100
+line	de-14	100 g Marzipanrohmasse	bls-S421000
+line	de-14	200 g Butter	bls-Q630000
+line	de-14	25 g Zucker	bls-S111000
+line	de-14	0.75 Tl Salz	bls-R111000
+line	de-14	200 g Mehl	bls-C214100
+line	de-14	0.5 Tl Zimt	fdc-171320
+line	de-14	Mehl	bls-C214100
+line	de-14	250 g Magerquark	bls-M713100
+line	de-14	100 g Aprikose	bls-F201100
+line	de-14	1 Vanilleschote	-
+line	de-14	50 g Zucker	bls-S111000
+line	de-14	1 Tl Bio-Zitronenschale	-
+line	de-14	1 El Zitronensaft	bls-F601600
+line	de-14	Salz	bls-R111000
+line	de-14	1 Bio-Ei	bls-E111100
+line	de-14	1 Tl Vanillepuddingpulver	bls-R481100
+line	de-14	150 g Butter	bls-Q630000
+line	de-14	80 g Puderzucker	bls-S111100
+line	de-14	Klarsichtfolie	-
+line	de-14	Butter	bls-Q630000
+line	de-14	Backpapier	-
+line	de-14	Alufolie	-
+recipe	de-15	de	4	504	https://www.essen-und-trinken.de/rezepte/91522-rzpt-cremige-tomaten-polenta-mit-kichererbsen
+line	de-15	1 Dose Kichererbse	bls-H720902
+line	de-15	6 El Olivenöl	bls-Q120000
+line	de-15	300 g Kirschtomate	bls-G561100
+line	de-15	0.5 Tl edelsüßes Paprikapulver	fdc-171329
+line	de-15	Salz	bls-R111000
+line	de-15	Pfeffer	bls-R258100
+line	de-15	1 El Tomatenmark	bls-R160000
+line	de-15	500 ml Milch	bls-M111300
+line	de-15	2 Knoblauchzehe	bls-G490100
+line	de-15	1 Lorbeerblatt	fdc-170917
+line	de-15	140 g Polenta	bls-C346000
+line	de-15	2 Stiele Thymian	fdc-173470
+line	de-15	6 El Parmesan	bls-M306400
+recipe	de-16	de	2	3085	https://www.gutekueche.at/osterlaemmchen-rezept-55903
+line	de-16	1.5 TL Backpulver	bls-R421100
+line	de-16	360 g Butter	bls-Q630000
+line	de-16	6 Stk Eier (M, getrennt)	bls-E111100
+line	de-16	480 g Mehl	bls-C214100
+line	de-16	1 Prise Salz	bls-R111000
+line	de-16	3 Pk Vanillezucker	bls-S114000
+line	de-16	330 g Zucker	bls-S111000
+recipe	de-17	de	2	737	https://www.gutekueche.at/keto-burger-rezept-56203
+line	de-17	0.25 TL Pfeffer (schwarz, gemahlen)	bls-R258100
+line	de-17	400 g Rinderfaschiertes (20 % Fettanteil)	bls-U010100
+line	de-17	0.5 TL Salz	bls-R111000
+line	de-17	4 Schb Cheddar (à 20 g)	bls-M303600
+line	de-17	1 EL Rapsöl	bls-Q180000
+line	de-17	8 Stk Salatblätter (Romanasalat, groß)	bls-G107100
+line	de-17	0.5 TL Sesam	bls-H420100
+line	de-17	1 Stk Tomate (groß)	bls-G561100
+recipe	de-18	de	12	481	https://www.gutekueche.at/eierlikoerkuchen-rezept-22554
+line	de-18	1 Pk Backpulver	bls-R421100
+line	de-18	5 Stk Eier (Größe M)	bls-E111100
+line	de-18	250 ml Eierlikör	bls-P546000
+line	de-18	200 ml Pflanzenöl (z.B. Sonnenblumenöl oder Rapsöl)	bls-Q180000
+line	de-18	250 g Staubzucker	bls-S111100
+line	de-18	2 Pk Vanillezucker	bls-S114000
+line	de-18	250 g Weizenmehl (glatt, W480)	bls-C214100
+line	de-18	100 ml Eierlikör	bls-P546000
+line	de-18	180 g Staubzucker	bls-S111100
+recipe	de-19	de	4	1094	https://www.gutekueche.at/ruehrteig-grundrezept-rezept-5387
+line	de-19	1 Pk Backpulver	bls-R421100
+line	de-19	250 g Butter (weich)	bls-Q630000
+line	de-19	5 Stk Eier (Größe M)	bls-E111100
+line	de-19	80 ml Milch	bls-M111300
+line	de-19	1 Prise Salz	bls-R111000
+line	de-19	1 Pk Vanillezucker	bls-S114000
+line	de-19	300 g Weizenmehl (glatt)	bls-C214100
+line	de-19	1 Stk Zitronenschale (gerieben)	-
+line	de-19	250 g Zucker	bls-S111000
+recipe	de-20	de	2	666	https://www.gutekueche.at/straussensteak-auf-kartoffelpuree-rezept-56216
+line	de-20	40 g Butter	bls-Q630000
+line	de-20	500 g Kartoffeln (mehligkochend)	bls-K110100
+line	de-20	125 ml Milch	bls-M111300
+line	de-20	1 Prise Muskatnuss (frisch gerieben)	fdc-171326
+line	de-20	1 TL Salz	bls-R111000
+line	de-20	0.25 TL Salz	bls-R111000
+line	de-20	1.5 l Wasser	bls-N110000
+line	de-20	15 g Butter	bls-Q630000
+line	de-20	1 Stk Knoblauchzehe	bls-G490100
+line	de-20	0.25 TL Pfeffer (schwarz, gemahlen)	bls-R258100
+line	de-20	2 EL Rapsöl	bls-Q180000
+line	de-20	1 Zweig Rosmarin	fdc-173473
+line	de-20	0.5 TL Salz	bls-R111000
+line	de-20	2 Stk Straußensteaks (aus der Keule, à 180 g)	-
+line	de-20	20 g Butter (kalt)	bls-Q630000
+line	de-20	1 Prise Pfeffer (schwarz, gemahlen)	bls-R258100
+line	de-20	150 ml Rindsuppe (klar)	bls-U985200
+line	de-20	100 ml Rotwein (trocken)	bls-P2A3000
+line	de-20	1 Prise Salz	bls-R111000
+line	de-20	1 Stk Schalotte	bls-G485100
+line	de-20	1 TL Tomatenmark	bls-R160000
+line	de-20	10 g Baby-Leaf-Salat (gemischt)	bls-G105100
+line	de-20	2 Stk Cocktailtomaten	bls-G561100
+recipe	de-21	de	16	290	https://www.gutekueche.at/saftiger-maulbeerkuchen-vom-blech-rezept-55999
+line	de-21	1 Pk Backpulver	bls-R421100
+line	de-21	250 g Butter (weich)	bls-Q630000
+line	de-21	4 Stk Eier (M)	bls-E111100
+line	de-21	350 g Mehl (glatt Typ 480)	bls-C214100
+line	de-21	150 ml Milch	bls-M111300
+line	de-21	1 Prise Salz	bls-R111000
+line	de-21	200 g Staubzucker (gesiebt)	bls-S111100
+line	de-21	1 Pk Vanillezucker	bls-S114000
+line	de-21	2 EL Kristallzucker (optional)	bls-S111000
+line	de-21	500 g Maulbeeren (frisch)	bls-F331100
+line	de-21	0.5 EL Staubzucker	bls-S111100
+recipe	de-22	de	12	274	https://www.gutekueche.at/cupcake-grundrezept-rezept-5243
+line	de-22	1 TL Backpulver	bls-R421100
+line	de-22	120 g Butter (weich)	bls-Q630000
+line	de-22	2 Stk Eier (Größe M)	bls-E111100
+line	de-22	4 EL Milch	bls-M111300
+line	de-22	1 Prise Salz	bls-R111000
+line	de-22	1 Pk Vanillezucker	bls-S114000
+line	de-22	120 g Weizenmehl (glatt, W480)	bls-C214100
+line	de-22	120 g Zucker	bls-S111000
+line	de-22	1 Pk Sahnesteif	bls-R434000
+line	de-22	250 ml Schlagobers	bls-M173800
+line	de-22	100 g Zucker	bls-S111000
+recipe	de-23	de	4	711	https://www.gutekueche.at/keto-karfiol-auflauf-mit-speck-rezept-56165
+line	de-23	1 EL Butter	bls-Q630000
+line	de-23	4 Stk Eier (Größe M)	bls-E111100
+line	de-23	100 g Frischkäse (natur, Doppelrahmstufe)	bls-M710800
+line	de-23	150 g Gouda (gerieben)	bls-M402600
+line	de-23	800 g Karfiol	bls-G311100
+line	de-23	1 Prise Muskatnuss (gerieben)	fdc-171326
+line	de-23	50 g Parmesan (frisch gerieben)	bls-M306400
+line	de-23	2 EL Petersilie (frisch gehackt)	bls-G250100
+line	de-23	0.25 TL Pfeffer (schwarz, gemahlen)	bls-R258100
+line	de-23	0.25 TL Salz	bls-R111000
+line	de-23	150 ml Schlagobers	bls-M173800
+line	de-23	150 g Speck (gewürfelt)	bls-W415000
+line	de-23	10 g Butter	bls-Q630000
+recipe	de-24	de	8	98	https://fooby.ch/de/rezepte/14176/suesse-cr-pes
+line	de-24	75 g Weissmehl	bls-C214100
+line	de-24	1 Prise Salz	bls-R111000
+line	de-24	2 dl Buttermilch	bls-M150000
+line	de-24	2 frische Eier	bls-E111100
+line	de-24	2 TL Puderzucker	bls-S111100
+line	de-24	20 g Butter	bls-Q630000
+line	de-24	Bratbutter	bls-Q683000|bls-Q630000
+recipe	de-25	de	60	52	https://fooby.ch/de/rezepte/27107/butterherzli
+line	de-25	150 g Butter	bls-Q630000
+line	de-25	250 g Puderzucker	bls-S111100
+line	de-25	1 Bio-Orange	bls-F603100
+line	de-25	2 frische Eigelbe	bls-E112100
+line	de-25	250 g Weissmehl	bls-C214100
+line	de-25	1 Msp. Backpulver	bls-R421100
+line	de-25	wenig Weissmehl	bls-C214100
+recipe	de-26	de	4	605	https://fooby.ch/de/rezepte/12722/spargel-lachs-pasta
+line	de-26	1 kg weisse Spargel	bls-G450100
+line	de-26	100 g geräucherter Lachs in Tranchen	bls-T410600
+line	de-26	2 Schalotten	bls-G485100
+line	de-26	1 Bund Schnittlauch	bls-G081100
+line	de-26	350 g Teigwaren	bls-E401000
+line	de-26	Salzwasser	bls-N110000
+line	de-26	1 EL Olivenöl	bls-Q120000
+line	de-26	200 g Crème fraîche	bls-M172900
+line	de-26	½ TL Salz	bls-R111000
+line	de-26	wenig Pfeffer	bls-R258100
+recipe	de-27	de	4	631	https://fooby.ch/de/rezepte/15048/cinque-pi
+line	de-27	350 g Teigwaren (z.B. Penne)	bls-E401000
+line	de-27	Salzwasser	bls-N110000
+line	de-27	3 dl Halbrahm	bls-M173800|bls-M171500
+line	de-27	3 EL Tomatenpüree	bls-R160000|bls-R161200
+line	de-27	1 Knoblauchzehe	bls-G490100
+line	de-27	½ TL Salz	bls-R111000
+line	de-27	wenig Pfeffer	bls-R258100
+line	de-27	50 g geriebener Parmesan	bls-M306400
+line	de-27	2 EL glattblättrige Petersilie	bls-G250100
+line	de-27	250 g Cherry-Tomaten	bls-G561100
+recipe	de-28	de	40	54	https://fooby.ch/de/rezepte/20485/anis-guetzli
+line	de-28	2 frische Eier	bls-E111100
+line	de-28	220 g Puderzucker	bls-S111100
+line	de-28	1 Prise Salz	bls-R111000
+line	de-28	275 g Weissmehl	bls-C214100
+line	de-28	1 EL Anis	fdc-171316
+line	de-28	wenig Butter	bls-Q630000
+recipe	de-29	de	4	606	https://fooby.ch/de/rezepte/14331/tiramisu
+line	de-29	50 g Zucker	bls-S111000
+line	de-29	2 frische Eigelbe	bls-E112100
+line	de-29	1 Bio-Orange	bls-F603100
+line	de-29	250 g Mascarpone	bls-M7A6800
+line	de-29	2 frische Eiweisse	bls-E113100
+line	de-29	1 Prise Salz	bls-R111000
+line	de-29	2 EL Zucker	bls-S111000
+line	de-29	2 dl starker Kaffee	bls-N410100
+line	de-29	4 EL Amaretto	bls-P540100
+line	de-29	150 g Löffelbiskuits	bls-D710200
+line	de-29	Kakaopulver	bls-S711000
+recipe	de-30	de	25	71	https://fooby.ch/de/rezepte/27098/chraebeli-mit-kirsch
+line	de-30	2 frische Eier	bls-E111100
+line	de-30	160 g Puderzucker	bls-S111100
+line	de-30	1 Prise Salz	bls-R111000
+line	de-30	1 EL Anis , geröstet	fdc-171316
+line	de-30	1 ½ EL Kirsch	bls-P752100
+line	de-30	250 g Weissmehl	bls-C214100
+recipe	de-31	de	4	540	https://fooby.ch/de/rezepte/13562/pastasalat
+line	de-31	250 g Teigwaren	bls-E401000
+line	de-31	Salzwasser	bls-N110000
+line	de-31	3 EL Aceto balsamico bianco	bls-R125000
+line	de-31	4 EL Olivenöl	bls-Q120000
+line	de-31	1 Bio-Zitrone	bls-F601100
+line	de-31	¾ TL Salz	bls-R111000
+line	de-31	wenig Pfeffer	bls-R258100
+line	de-31	1 Glas Grillgemüse in Öl	-
+line	de-31	5 getrocknete Tomaten in Öl	bls-G567702|bls-G560400
+line	de-31	120 g Mozzarella-Perlen	bls-M032100
+line	de-31	50 g entsteinte schwarze Oliven	bls-H520800
+line	de-31	2 EL Pinienkerne	bls-H320100
+line	de-31	100 g Rucola	bls-G130100
+recipe	de-32	de	2	-	https://www.einfachbacken.de/rezepte/wurzelbrot
+line	de-32	450 g Dinkelmehl	bls-C234000
+line	de-32	150 g Weizenvollkornmehl	bls-C211000
+line	de-32	21 g frische Hefe	bls-R459000
+line	de-32	380 g lauwarmes Wasser	bls-N110000
+line	de-32	16 g Salz	bls-R111000
+line	de-32	1 EL Honig	bls-S120000
+line	de-32	Etwas Mehl zum Arbeiten	bls-C214100
+recipe	de-33	de	2	-	https://www.einfachbacken.de/rezepte/gebrannte-mandeln-im-airfryer
+line	de-33	200 g naturbelassene Mandeln	bls-H210100
+line	de-33	0.25 TL Zimt	fdc-171320
+line	de-33	70 g Zucker	bls-S111000
+line	de-33	1 Packung Vanillinzucker	bls-R452000
+line	de-33	3 EL Wasser	bls-N110000
+recipe	de-34	de	10	-	https://www.einfachbacken.de/rezepte/spekulatius-parfait-das-perfekte-weihnachtsdessert
+line	de-34	300 g Sahne	bls-M173800
+line	de-34	2 Eiweiß (Gr. M)	bls-E113100
+line	de-34	85 g Zucker	bls-S111000
+line	de-34	4 Eigelb (Gr. M)	bls-E112100
+line	de-34	75 g Zucker	bls-S111000
+line	de-34	0.5 TL Zimt	fdc-171320
+line	de-34	80 g Spekulatius zu feinen Bröseln gehackt	bls-D730600
+line	de-34	120 g Spekulatius für die Schichten	bls-D730600
+recipe	de-35	de	14	-	https://www.einfachbacken.de/rezepte/schinken-blaetterteig-spiesse-das-perfekte-fingerfood
+line	de-35	1 Ei (Gr. M)	bls-E111100
+line	de-35	1 Packung Blätterteig (270 g aus dem Kühlregal)	bls-D072000
+line	de-35	100 g roher Serrano-Schinken	bls-U681700|bls-U682700|bls-W441000
+line	de-35	2 rote Apfel zum Garnieren	bls-F110100
+line	de-35	Frischer Thymian zum Garnieren	fdc-173470
+recipe	de-36	de	24	-	https://www.einfachbacken.de/rezepte/taylor-swift-chai-cookies
+line	de-36	120 g weiche Butter	bls-Q630000
+line	de-36	100 ml neutrales Öl (z.B. Sonnenblumenöl)	bls-Q180000
+line	de-36	100 g Zucker	bls-S111000
+line	de-36	60 g Puderzucker	bls-S111100
+line	de-36	1 Beutel Chai - Tee	bls-N630000
+line	de-36	1 Ei (Größe M)	bls-E111100
+line	de-36	2 TL Vanilleextrakt	fdc-173471
+line	de-36	275 g Weizenmehl (Type 405)	bls-C214100
+line	de-36	0.5 TL Backpulver	bls-R421100
+line	de-36	1 Prise Salz	bls-R111000
+line	de-36	0.5 TL gemahlener Zimt	fdc-171320
+line	de-36	3 EL Zucker	bls-S111000
+line	de-36	150 g Puderzucker	bls-S111100
+line	de-36	1 Prise gemahlener Zimt	fdc-171320
+line	de-36	2 EL Milch	bls-M111300
+line	de-36	1 Beutel Chai - Tee	bls-N630000
+recipe	de-37	de	45	-	https://www.einfachbacken.de/rezepte/schwarzwaelder-kirsch-plaetzchen-das-beste-rezept
+line	de-37	300 g Weizenmehl (Type 405)	bls-C214100
+line	de-37	100 g Puderzucker	bls-S111100
+line	de-37	3 EL Backkakao (ca. 20 g)	bls-S711000
+line	de-37	1 Prise Salz	bls-R111000
+line	de-37	180 g kalte Butter	bls-Q630000
+line	de-37	1 Ei (Gr. M)	bls-E111100
+line	de-37	200 g weiße Kuvertüre	bls-S580000
+line	de-37	100 g Sahne (alternativ: Butter	bls-M173800
+line	de-37	siehe Tipp)	-
+line	de-37	150 g Sauerkirsch- Konfitüre	bls-S132000
+line	de-37	2 EL Kirschwasser	bls-P752100
+line	de-37	Etwas Mehl zum Arbeiten	bls-C214100
+recipe	de-38	de	1	-	https://www.einfachbacken.de/rezepte/schneeflockentorte-das-beste-rezept
+line	de-38	250 g Karamellkeks	bls-D630400
+line	de-38	100 g Butter	bls-Q630000
+line	de-38	Etwas Fett für die Form	bls-Q630000
+line	de-38	3 Blatt Gelatine	bls-R468000
+line	de-38	500 g Mascarpone	bls-M7A6800
+line	de-38	500 g Quark	bls-M713500
+line	de-38	60 g Zucker	bls-S111000
+line	de-38	1 TL Vanilleextrakt	fdc-173471
+line	de-38	2 TL Zitronensaft	bls-F601600
+line	de-38	200 g Sahne	bls-M173800
+line	de-38	80 g Baiser	bls-D610200
+recipe	de-39	de	24	-	https://www.einfachbacken.de/rezepte/vegane-nussecken-einfach-so-lecker
+line	de-39	170 g Weizenmehl (Type 405)	bls-C214100
+line	de-39	1 TL Backpulver	bls-R421100
+line	de-39	60 g Zucker	bls-S111000
+line	de-39	70 g pflanzliche Margarine	bls-Q400000
+line	de-39	2 TL Agavendicksaft	-
+line	de-39	2 TL Wasser	bls-N110000
+line	de-39	Etwas Margarine und Mehl für die Form	bls-Q400000
+line	de-39	80 g pflanzliche Margarine	bls-Q400000
+line	de-39	65 g Zucker	bls-S111000
+line	de-39	1 Packung Vanillezucker	bls-S114000
+line	de-39	100 g gehackte Mandeln	bls-H210100
+line	de-39	220 g gemahlene Haselnüsse	bls-H130400
+line	de-39	125 g Schokoglasur (Zartbitter)	bls-S671000|bls-S560000|bls-R9A5100
+line	de-39	Etwas Margarine und Mehl für die Form	bls-Q400000
+line	de-39	200 g Aprikosenmarmelade	bls-S132000
+line	de-39	125 g Zartbitter - Schokoglasur	bls-S671000|bls-S560000|bls-R9A5100
+recipe	de-40	de	4	92	https://eatsmarter.de/rezepte/fenchel-vom-grill
+line	de-40	4 Knollen Fenchel	bls-G430100
+line	de-40	2 EL Olivenöl	bls-Q120000
+line	de-40	1 Zweig Rosmarin	fdc-173473
+line	de-40	Salz	bls-R111000
+line	de-40	Pfeffer aus der Mühle	bls-R258100
+recipe	en-01	en	12	266	https://www.bbcgoodfood.com/recipes/financiers
+line	en-01	150g unsalted butter plus extra for the tin	bls-Q630000
+line	en-01	175g icing sugar plus extra to serve	bls-S111100
+line	en-01	150g ground almonds	bls-H210400
+line	en-01	50g plain flour	bls-C214100
+line	en-01	4 egg whites (freeze the yolks for another recipe)	bls-E113100
+line	en-01	2 tbsp flaked almonds	bls-H210100
+recipe	en-02	en	10	462	https://www.bbcgoodfood.com/recipes/easy-vegetable-lasagne
+line	en-02	3 red peppers cut into large chunks	bls-G543100
+line	en-02	2 aubergines cut into ½ cm thick slices	bls-G510100
+line	en-02	8 tbsp olive oil plus extra for the dish	bls-Q120000
+line	en-02	300g lasagne sheets	bls-E401000
+line	en-02	125g mozzarella	bls-M032100
+line	en-02	handful cherry tomatoes halved	bls-G561100
+line	en-02	1 tbsp olive oil	bls-Q120000
+line	en-02	2 onions finely chopped	bls-G480100
+line	en-02	2 garlic cloves sliced	bls-G490100
+line	en-02	1 carrot roughly chopped	bls-G620100
+line	en-02	2 tbsp tomato purée	bls-R160000|bls-R161200
+line	en-02	200ml white wine	bls-P210000
+line	en-02	3 x 400g cans chopped tomatoes	bls-G568900
+line	en-02	1 bunch of basil leaves picked	bls-G061000
+line	en-02	85g butter	bls-Q630000
+line	en-02	85g plain flour	bls-C214100
+line	en-02	750ml milk	bls-M111300
+recipe	en-03	en	4	439	https://www.bbcgoodfood.com/recipes/deli-pasta-salad
+line	en-03	300g farfalle (pasta bows)	bls-E401000
+line	en-03	200g frozen peas	bls-G760200
+line	en-03	1 large tomato	bls-G561100
+line	en-03	10 sundried tomatoes in oil	bls-G567702|bls-G560400
+line	en-03	2 tbsp olive oil	bls-Q120000
+line	en-03	2 tsp white wine vinegar	bls-R121000
+line	en-03	1 garlic clove	bls-G490100
+line	en-03	large handful fresh basil leaves	bls-G061000
+line	en-03	85g pack prosciutto or salami	bls-W140000|bls-W441000|bls-U681700
+recipe	en-04	en	4	801	https://www.bbcgoodfood.com/recipes/creamy-mushroom-pasta
+line	en-04	2 tbsp olive oil	bls-Q120000
+line	en-04	1 tbsp butter	bls-Q630000
+line	en-04	1 onion finely chopped	bls-G480100
+line	en-04	250g button chestnut mushroom sliced	bls-K701100
+line	en-04	1 garlic clove finely grated	bls-G490100
+line	en-04	100ml dry white wine	bls-P210000
+line	en-04	200ml double cream	bls-M173800
+line	en-04	1 lemon zest only	-
+line	en-04	200g parmesan (or vegetarian alternative), grated, plus extra to serve	bls-M306400
+line	en-04	300g tagliatelle or linguini	bls-E432000
+line	en-04	½ small bunch parsley finely chopped	bls-G250100
+recipe	en-05	en	4	633	https://www.bbcgoodfood.com/recipes/chicken-caesar-salad
+line	en-05	1 medium ciabatta loaf (or 4 thick slices crusty white bread)	fdc-174913
+line	en-05	3 tbsp olive oil	bls-Q120000
+line	en-05	2 skinless, boneless chicken breasts	bls-V416100
+line	en-05	1 large cos or romaine lettuce leaves separated	bls-G107100
+line	en-05	1 garlic clove	bls-G490100
+line	en-05	2 anchovies from a tin	bls-T104100
+line	en-05	medium block parmesan or Grano Padano cheese for grating and shaving (you won't use it all)	bls-M306400
+line	en-05	5 tbsp Hellmann's Real Mayonnaise	bls-Q991000
+line	en-05	1 tbsp white wine vinegar	bls-R121000
+recipe	en-06	en	4	280	https://www.bbcgoodfood.com/recipes/crispy-greek-style-pie
+line	en-06	200g bag spinach leaves	bls-G211100
+line	en-06	175g jar sundried tomato in oil	bls-G567702|bls-G560400
+line	en-06	100g feta cheese crumbled	bls-M012200
+line	en-06	2 eggs	bls-E111100
+line	en-06	125g filo pastry	-
+recipe	en-07	en	2	366	https://www.bbcgoodfood.com/recipes/chorizo-chickpea-soup
+line	en-07	400g can chopped tomato	bls-G568900
+line	en-07	110g pack of chorizo sausage (unsliced)	fdc-746781
+line	en-07	140g wedge Savoy cabbage	bls-G343100
+line	en-07	sprinkling dried chilli flakes	fdc-171319|fdc-170932
+line	en-07	410g can chickpea drained and rinsed	bls-H720902
+line	en-07	1 chicken or vegetable stock cube	bls-R810000|fdc-174536|fdc-171583
+line	en-07	crusty bread or garlic bread, to serve	bls-B311000
+recipe	en-08	en	2	480	https://www.bbcgoodfood.com/recipes/cavolo-nero-orecchiette
+line	en-08	150g orecchiette	bls-E401000
+line	en-08	200g cavolo nero separated into stems and leaves	bls-G322100
+line	en-08	1 tbsp olive oil	bls-Q120000
+line	en-08	3 garlic cloves crushed	bls-G490100
+line	en-08	1 red chilli (deseeded if you like), finely chopped	bls-G554100
+line	en-08	1 banana shallot finely chopped	bls-G485100
+line	en-08	1 lemon zested and juiced	bls-F601100|bls-F601600
+line	en-08	75g ricotta	bls-M741600
+line	en-08	15g almonds roughly chopped and toasted	bls-H210100
+recipe	en-09	en	12	184	https://www.tasteofhome.com/recipes/cacio-e-pepe-stuffing/
+line	en-09	10 cups cubed Italian bread or brioche	fdc-174913
+line	en-09	6 tablespoons butter, melted	bls-Q630000
+line	en-09	1 medium onion, finely chopped	bls-G480100
+line	en-09	1 garlic clove, minced	bls-G490100
+line	en-09	2 teaspoons coarsely ground pepper	bls-R258100
+line	en-09	1-1/4 cups grated Parmesan cheese, divided	bls-M306400
+line	en-09	2-1/2 cups reduced-sodium chicken broth	fdc-174536
+line	en-09	2 large eggs	bls-E111100
+line	en-09	1/4 teaspoon salt	bls-R111000
+recipe	en-10	en	2	161	https://www.tasteofhome.com/recipes/ferrero-rocher-blossom-cookies/
+line	en-10	1/2 cup butter, softened	bls-Q630000
+line	en-10	2/3 cup sugar	bls-S111000
+line	en-10	1 large egg, separated, room temperature	bls-E111100
+line	en-10	2 tablespoons 2% milk	bls-M111200|bls-M111300
+line	en-10	1 teaspoon vanilla extract	fdc-173471
+line	en-10	1 cup all-purpose flour	bls-C214100
+line	en-10	1/3 cup baking cocoa	bls-S711000
+line	en-10	1/4 teaspoon salt	bls-R111000
+line	en-10	1-1/4 cups finely chopped hazelnuts	bls-H130100
+line	en-10	3 tablespoons Nutella	bls-S145000
+line	en-10	24 Ferrero Rocher chocolates	bls-S500000
+recipe	en-11	en	14	177	https://www.tasteofhome.com/recipes/fall-harvest-minestrone/
+line	en-11	1 pound bulk Italian sausage	fdc-746780|bls-U065100
+line	en-11	6 cups beef broth	bls-U985200
+line	en-11	2 medium sweet potatoes, peeled and cut into cubes	bls-K420100
+line	en-11	2 cans (14-1/2 ounces each) Italian diced tomatoes, undrained	bls-G568900
+line	en-11	6 cups chopped fresh kale	bls-G322100
+line	en-11	1 medium red onion, finely chopped	bls-G480100
+line	en-11	1 medium carrot, finely chopped	bls-G620100
+line	en-11	2 garlic cloves, minced	bls-G490100
+line	en-11	1/2 teaspoon minced fresh sage	fdc-170935
+line	en-11	1/2 teaspoon minced fresh rosemary	fdc-173473
+line	en-11	1-1/2 cups uncooked spiral pasta or small pasta shells	bls-E401000
+line	en-11	Optional toppings: Shredded Parmesan cheese, crushed red pepper flakes, minced fresh sage or rosemary	bls-M306400
+recipe	en-12	en	2	121	https://www.tasteofhome.com/recipes/creamy-caesar-dressing/
+line	en-12	1 cup mayonnaise	bls-Q991000
+line	en-12	1/2 cup grated Parmesan cheese	bls-M306400
+line	en-12	1/3 cup heavy whipping cream	bls-M173800
+line	en-12	2 tablespoons white wine	bls-P210000
+line	en-12	1 tablespoon lemon juice	bls-F601600
+line	en-12	2 teaspoons Worcestershire sauce	fdc-171610
+line	en-12	1 to 2 anchovy fillets	bls-T104100
+line	en-12	1 to 2 garlic cloves, minced	bls-G490100
+line	en-12	1 teaspoon Dijon mustard	bls-R132000
+line	en-12	1/2 teaspoon salt	bls-R111000
+line	en-12	1/2 teaspoon pepper	bls-R258100
+line	en-12	Chopped romaine lettuce, butter croutons and shaved Parmesan cheese for serving	bls-G107100
+recipe	en-13	en	6	470	https://www.tasteofhome.com/recipes/cottage-cheese-meatballs/
+line	en-13	1 pound ground beef	bls-U010100
+line	en-13	1/2 pound bulk Italian sausage	fdc-746780|bls-U065100
+line	en-13	1 cup dry bread crumbs	bls-B821000
+line	en-13	1 large egg, room temperature	bls-E111100
+line	en-13	1/2 cup 4% cottage cheese	bls-M711100
+line	en-13	1/2 cup grated Parmesan cheese, plus more for serving	bls-M306400
+line	en-13	1 tablespoon Italian seasoning	-
+line	en-13	1/4 cup grated onion	bls-G480100
+line	en-13	2 garlic cloves, minced	bls-G490100
+line	en-13	1/2 teaspoon salt	bls-R111000
+line	en-13	1/2 teaspoon pepper	bls-R258100
+line	en-13	2 tablespoons olive oil	bls-Q120000
+line	en-13	1 jar (24 ounces) marinara sauce	fdc-332282
+line	en-13	Hot cooked pasta, optional	bls-E401032
+line	en-13	2 tablespoons minced fresh parsley, optional	bls-G250100
+recipe	en-14	en	6	557	https://www.tasteofhome.com/recipes/chicago-dog-panzanella/
+line	en-14	6 poppy seed hot dog buns, cut into 1-inch cubes	bls-B516400|bls-B511000
+line	en-14	2 tablespoons olive oil	bls-Q120000
+line	en-14	1 pound Chicago-style beef hot dogs	bls-W211200
+line	en-14	1 large vine-ripened tomato, cut into thin wedges	bls-G561100
+line	en-14	2 celery ribs, including leaves, chopped	bls-G220100
+line	en-14	4 dill pickle spears, chopped	bls-G520802
+line	en-14	1/2 cup thinly sliced white onion	bls-G480100
+line	en-14	1/2 cup thinly sliced sport peppers	bls-G550802
+line	en-14	DRESSING:	-
+line	en-14	1/3 cup extra virgin olive oil	bls-Q120000
+line	en-14	1/4 cup dill pickle juice	-
+line	en-14	3 tablespoons yellow mustard	bls-R132000
+line	en-14	1 tablespoon grated onion or shallot	bls-G485100|bls-G480100
+line	en-14	2 tablespoons poppy seeds	bls-H450100
+line	en-14	1 teaspoon celery salt	bls-R111000
+line	en-14	1/2 teaspoon salt	bls-R111000
+line	en-14	1/4 teaspoon pepper	bls-R258100
+line	en-14	1/4 cup sweet pickle relish	bls-G520802
+recipe	en-15	en	7	268	https://www.tasteofhome.com/recipes/cranberry-glogg/
+line	en-15	4 cups cranberry juice	fdc-2003594
+line	en-15	2 cups ruby port wine or grape juice	bls-P431000
+line	en-15	1 cup golden raisins	bls-F840100
+line	en-15	1/4 cup sugar	bls-S111000
+line	en-15	2 cinnamon sticks (3 inches)	fdc-171320
+line	en-15	4 cardamom pods, crushed	fdc-170919
+line	en-15	6 whole cloves	fdc-171321
+line	en-15	Optional: orange slices, fresh cranberries and additional cinnamon sticks for garnish	bls-F603100
+recipe	en-16	en	5	769	https://www.tasteofhome.com/recipes/christmas-style-enchiladas/
+line	en-16	1 can (10 ounces) enchilada sauce, divided	-
+line	en-16	1 can (10 ounces) green enchilada sauce, divided	-
+line	en-16	4 ounces cream cheese, cubed	bls-M820600
+line	en-16	1 cup salsa	fdc-746777
+line	en-16	3 cups cooked shredded chicken breast	bls-V416132
+line	en-16	1/2 cup plus 2 tablespoons shredded Mexican cheese blend, divided	bls-M402600|bls-M303600
+line	en-16	10 corn tortillas (6 inches)	bls-B783012
+line	en-16	1/2 cup queso fresco	fdc-2647442
+line	en-16	1/4 cup minced fresh cilantro	fdc-169997
+recipe	en-17	en	3	179.2	https://www.food.com/recipe/vegan-bacon-148899
+line	en-17	1 lb firm tofu, cut into strips shaped like bacon	bls-H861000
+line	en-17	2 tablespoons nutritional yeast	bls-K762400
+line	en-17	2 tablespoons soya sauce	bls-R143000
+line	en-17	1 teaspoon liquid smoke	-
+line	en-17	1 tablespoon oil, something neutral, not olive oil	bls-Q180000
+recipe	en-18	en	1	539.8	https://www.food.com/recipe/mexican-meatloaf-74508
+line	en-18	1 1/2 lbs ground beef	bls-U010100
+line	en-18	3/4 cup mild picante sauce	fdc-746777
+line	en-18	1 (4 ounce) can diced green chilies, drained	bls-G553100
+line	en-18	1/2 cup finely crushed tortilla chips	bls-C546000
+line	en-18	1 medium onion, chopped	bls-G480100
+line	en-18	1 large egg, lightly beaten	bls-E111100
+line	en-18	1 1/2 teaspoons ground cumin	fdc-170923
+line	en-18	1 -2 teaspoon chili powder (to your preference)	fdc-171319
+line	en-18	1 teaspoon salt	bls-R111000
+line	en-18	picante sauce	fdc-746777
+line	en-18	1 cup shredded monterey jack cheese or 1 cup sharp cheddar cheese	bls-M303600|bls-M402600
+line	en-18	sour cream	bls-M172500
+line	en-18	fresh cilantro stem	fdc-169997
+recipe	en-19	en	12	182.7	https://www.food.com/recipe/mozzarella-sticks-30977
+line	en-19	1/4 cup flour	bls-C214100
+line	en-19	1 cup Italian style breadcrumbs	bls-B821000
+line	en-19	2 eggs	bls-E111100
+line	en-19	1 tablespoon milk	bls-M111300
+line	en-19	1 lb mozzarella cheese, cut into 3/4 inch x 3/4 inch strips (or you can use string cheese and cut each in half)	bls-M032100
+line	en-19	1 cup vegetable oil	bls-Q180000
+line	en-19	1 cup jarred pizza sauce or 1 cup marinara sauce	fdc-332282
+recipe	en-20	en	4	832.1	https://www.food.com/recipe/calzones-with-pasta-sauce-153294
+line	en-20	1 cup small curd cottage cheese	bls-M711100
+line	en-20	3 tablespoons grated parmesan cheese	bls-M306400
+line	en-20	1 large egg	bls-E111100
+line	en-20	1 tablespoon chopped fresh parsley	bls-G250100
+line	en-20	1/2 teaspoon garlic powder	bls-G490500
+line	en-20	1 (3 1/2 ounce) package pepperoni slices, chopped	bls-W140000
+line	en-20	4 slices monterey jack cheese, chopped	bls-M402600
+line	en-20	2 (10 ounce) cans refrigerated prepared pizza crust	bls-D079000
+line	en-20	2 cups pasta sauce, thawed	fdc-332282
+line	en-20	2 small onions, chopped	bls-G480100
+line	en-20	4 garlic cloves, chopped	bls-G490100
+line	en-20	1/4 cup vegetable oil	bls-Q180000
+line	en-20	2 (28 ounce) cans diced tomatoes, undrained	bls-G568900
+line	en-20	2 (12 ounce) cans tomato paste	bls-R160000
+line	en-20	8 cups water	bls-N110000
+line	en-20	1/4 cup sugar	bls-S111000
+line	en-20	2 tablespoons dried Italian seasoning	-
+line	en-20	1 tablespoon salt	bls-R111000
+line	en-20	1 tablespoon dried basil	bls-R231000
+line	en-20	2 teaspoons black pepper	bls-R258100
+line	en-20	1 teaspoon dry crushed red pepper	bls-G543100
+recipe	en-21	en	4	671.1	https://www.food.com/recipe/chicken-parm-meatloaf-537796
+line	en-21	1 small yellow onion, cut into chunks	bls-G480100
+line	en-21	3 garlic cloves	bls-G490100
+line	en-21	1/4 cup fresh parsley leaves, plus more for garnish	bls-G250100
+line	en-21	3 basil leaves, plus more for garnish	bls-G061000
+line	en-21	1 cup marinara sauce, divided	fdc-332282
+line	en-21	1 cup Italian seasoned breadcrumbs	bls-B821000
+line	en-21	1/2 cup grated parmesan cheese	bls-M306400
+line	en-21	1 egg, beaten	bls-E111100
+line	en-21	2 teaspoons italian seasoning	-
+line	en-21	1/2 teaspoon salt	bls-R111000
+line	en-21	1/4 teaspoon black pepper	bls-R258100
+line	en-21	1 1/2 lbs ground chicken	fdc-2514746
+line	en-21	1/2 cup shredded mozzarella cheese	bls-M032100
+line	en-21	2 1/2 tablespoons unsalted butter	bls-Q630000
+line	en-21	1/2 cup panko breadcrumbs	bls-B821000
+line	en-21	1 teaspoon garlic powder	bls-G490500
+line	en-21	2 tablespoons grated parmesan cheese	bls-M306400
+line	en-21	1 tablespoon chopped parsley	bls-G250100
+line	en-21	1 tablespoon chopped basil	bls-G061000
+recipe	en-22	en	12	458.5	https://www.food.com/recipe/meatloaf-muffins-with-stove-top-stuffing-195530
+line	en-22	1 (6 ounce) box Stove Top stuffing mix (any flavor is fine)	-
+line	en-22	2 eggs	bls-E111100
+line	en-22	1 cup water	bls-N110000
+line	en-22	2 lbs ground beef or 2 lbs turkey	bls-U010100
+recipe	en-23	en	1	3029.2	https://www.food.com/recipe/milagro-meatloaf-41604
+line	en-23	1 tablespoon unsalted butter	bls-Q630000
+line	en-23	1/2 cup minced onion	bls-G480100
+line	en-23	1/2 green bell peppers or 1/2 red bell pepper, finely chopped	bls-G541100|bls-G543100
+line	en-23	2 garlic cloves, minced	bls-G490100
+line	en-23	1 teaspoon fresh ground black pepper	bls-R258100
+line	en-23	1 teaspoon cayenne	fdc-170932
+line	en-23	1 teaspoon salt	bls-R111000
+line	en-23	1/2 teaspoon cumin seed, toasted and ground	fdc-170923
+line	en-23	1 1/4 lbs lean ground beef	bls-U010100
+line	en-23	3/4 lb ground pork	bls-U020100
+line	en-23	1 1/2 cups dry breadcrumbs	bls-B821000
+line	en-23	1/4 cup tomato-based barbecue sauce	bls-R148200
+line	en-23	3 tablespoons sour cream	bls-M172500
+line	en-23	1 tablespoon Worcestershire sauce	fdc-171610
+line	en-23	1 egg	bls-E111100
+line	en-23	milk, as needed	bls-M111300
+line	en-23	additional barbecue sauce (optional)	bls-R148200
+recipe	en-24	en	6	630.5	https://www.food.com/recipe/hot-onion-souffle-dip-232859
+line	en-24	3 (8 ounce) packages cream cheese, softened	bls-M820600
+line	en-24	2 cups parmesan cheese	bls-M306400
+line	en-24	1/2 cup mayonnaise	bls-Q991000
+line	en-24	1 (16 ounce) package frozen chopped onions	bls-G480100
+recipe	en-25	en	14	77	https://www.recipetineats.com/lace-almond-tuiles-recipe/
+line	en-25	2/3 cup caster sugar (superfine sugar)	bls-S111000
+line	en-25	1/4 cup plain flour (all-purpose flour)	bls-C214100
+line	en-25	50g / 3 1/2 tbsp unsalted butter (, melted)	bls-Q630000
+line	en-25	3 tbsp orange juice ((Note: I use 15 ml tablespoons. Some tablespoon measures in Australia are 20 ml))	bls-F603600
+line	en-25	3/4 cup almond flakes (, or slivered almonds)	bls-H210100
+recipe	en-26	en	5	-	https://www.recipetineats.com/lebanese-fattoush-salad/
+line	en-26	2 pita bread or 1 lebanese bread	bls-B782100
+line	en-26	2 tbsp olive oil	bls-Q120000
+line	en-26	1/4 tsp cooking salt / kosher salt	bls-R111000
+line	en-26	5 cups cos/romaine lettuce (, cut into large bite size pieces)	bls-G107100
+line	en-26	2 Lebanese cucumbers (, thinly sliced into 3mm rounds)	bls-G520100
+line	en-26	1 cup cherry tomatoes (, halved (~200g), or 1 1/2 regular tomatoes cut into large chunks)	bls-G561100
+line	en-26	1/2 small red onion (, thinly sliced)	bls-G480100
+line	en-26	5 red radish (, finely sliced)	bls-G680100
+line	en-26	1/2 cup mint leaves (, lightly packed (large ones torn in half))	fdc-173475
+line	en-26	1 tbsp roughly chopped parsley	bls-G250100
+line	en-26	1/4 cup extra virgin olive oil	bls-Q120000
+line	en-26	2 tbsp lemon juice	bls-F601600
+line	en-26	2 tsp pomegranate molasses	-
+line	en-26	1 medium garlic clove (, finely grated or crushed using garlic crusher)	bls-G490100
+line	en-26	1 tsp sumac ((still worth making without))	-
+line	en-26	1/2 tsp cooking salt / kosher salt	bls-R111000
+recipe	en-27	en	24	126	https://www.recipetineats.com/galettes-bretonnes-britanny-butter-biscuits-recipe/
+line	en-27	180g / 12 tbsp salted butter (, softened (Note 1))	bls-Q6A4000
+line	en-27	2/3 cup caster sugar / superfine sugar ((Note 2))	bls-S111000
+line	en-27	1 egg yolk (, from large eggs (55g/2oz each in shell), at room temperature (Note 3))	bls-E112100
+line	en-27	1 tsp vanilla extract	fdc-173471
+line	en-27	2 cups plain flour / all-purpose flour	bls-C214100
+line	en-27	1 egg yolk (, from large eggs (55g/2oz each in shell), at room temperature )	bls-E112100
+line	en-27	1 tsp milk	bls-M111300
+recipe	en-28	en	4	606	https://www.recipetineats.com/crispy-shredded-halloumi-salad-with-kale/
+line	en-28	225g/ 7.9oz halloumi (, shredded using a box grater (Note 1))	bls-M524500
+line	en-28	1 1/2 tbsp olive oil	bls-Q120000
+line	en-28	1/4 cup pine nuts ((or slivered almonds))	bls-H320100
+line	en-28	5 tightly packed cups kale leaves (, chopped into ~1 - 1.5cm/ 0.4 - 0.6" pieces (Note 2))	bls-G322100
+line	en-28	1/4 red onion (, very finely sliced then roughly chopped (~1/4 cup), or green onion finely sliced)	bls-G480100
+line	en-28	1/4 cup roughly chopped dill ((or parsley))	fdc-172233
+line	en-28	3 cups cooked white rice ((1 cup uncooked rice grains), or brown rice or quinoa, warm or cooled)	bls-C352032
+line	en-28	3 tbsp apple cider vinegar	bls-R123100
+line	en-28	1/3 cup extra virgin oil olive oil	bls-Q120000
+line	en-28	1 tsp honey	bls-S120000
+line	en-28	1/2 tsp Dijon mustard	bls-R132000
+line	en-28	1 garlic clove (, finely grated or crushed using garlic crusher)	bls-G490100
+line	en-28	1/4 tsp heaped cooking salt / kosher salt ((halve for table salt, +50% for flakes))	bls-R111000
+line	en-28	1/8 tsp black pepper	bls-R258100
+line	en-28	Soft boiled egg (, halved (Note 3))	bls-E107122
+recipe	en-29	en	15	115	https://www.recipetineats.com/crepes/
+line	en-29	1 2/3 cups plain flour / all-purpose flour (, sifted)	bls-C214100
+line	en-29	3 tbsp caster sugar / superfine sugar (, regular white sugar is fine too)	bls-S111000
+line	en-29	1/4 tsp cooking salt / kosher salt	bls-R111000
+line	en-29	3 large eggs (, (55g/2oz each in shell) - fridge cold is fine)	bls-E111100
+line	en-29	2 cups full fat milk (, but works with lite milk too)	bls-M111300
+line	en-29	1/3 cup water ((Note 1))	bls-N110000
+line	en-29	2 tbsp vegetable oil or other neutral flavoured oil ((Note 1))	bls-Q180000
+line	en-29	45 g (3 tbsp) unsalted butter (, cut into small cubes (for cooking))	bls-Q630000
+line	en-29	Icing sugar then rolled - simple French home style	bls-S111100
+line	en-29	Berries, whipped cream, melted chocolate or Nutella, icing sugar - as pictured in the post	bls-M173800
+line	en-29	More suggestions listed in the post - see above	-
+recipe	en-30	en	8	191	https://www.recipetineats.com/immunity-boosting-green-goddess-soup-its-delish/
+line	en-30	2 tbsp olive oil	bls-Q120000
+line	en-30	1 onion (, diced (Note 1))	bls-G480100
+line	en-30	1 leek (white part only) or another onion (, diced (Note 1))	bls-G470100
+line	en-30	1 medium fennel (, chopped (Note 2))	bls-G430100
+line	en-30	2 celery stems (, roughly chopped)	bls-G220100
+line	en-30	5 garlic cloves (, roughly minced)	bls-G490100
+line	en-30	3/4 tsp all spice powder ((sub mixed spice))	fdc-171315
+line	en-30	3/4 tsp cumin powder ((sub coriander))	fdc-170923
+line	en-30	1 medium potato ((any type), peeled, 1.5 cm cubes )	bls-K110100
+line	en-30	1 head broccoli (, florets (peel and chop stalk too))	bls-G312100
+line	en-30	2 1/2 tsp cooking / kosher salt	bls-R111000
+line	en-30	3/4 tsp black pepper	bls-R258100
+line	en-30	1.75 litres / quarts water ((Note 3))	bls-N110000
+line	en-30	1 cup frozen peas ((Note 4))	bls-G760200
+line	en-30	5 cups (tightly packed) kale leaves (, roughly chopped (1 small bunch, Note 5))	bls-G322100
+line	en-30	5 cups (tightly packed) baby spinach ((Note 6))	bls-G211100
+line	en-30	3/4 cup thickened cream ((Note 7))	bls-M173800
+line	en-30	2 tbsp sunflower seeds, toasted ((or croutons or other toasted nuts, Note 8))	bls-H430100
+line	en-30	Cream and/or olive oil for drizzling	bls-Q120000|bls-M173800
+recipe	en-31	en	16	233	https://www.recipetineats.com/choc-chip-peanut-butter-cookies/
+line	en-31	100g / 7 tbsp unsalted butter (, cut into ~1cm / 0.2" cubes)	bls-Q630000
+line	en-31	1/2 cup (tightly packed) brown sugar	bls-S112000
+line	en-31	1/2 cup caster sugar / superfine sugar (, or regular/granulated white sugar)	bls-S111000
+line	en-31	1/2 tsp vanilla extract	fdc-173471
+line	en-31	1 tsp honey ((Note 1))	bls-S120000
+line	en-31	1/4 tsp cooking salt / kosher salt	bls-R111000
+line	en-31	1 large egg (, fridge cold is fine)	bls-E111100
+line	en-31	1/2 cup smooth peanut butter spread ((ie Aus: Bega, US: Jif, Skippy, UK: Sun-Pat, NOT the runny natural sugar-free type))	bls-H880200
+line	en-31	1 1/4 cups plain flour / all-purpose flour ((Note 4 for gluten-free))	bls-C214100
+line	en-31	1 tsp baking soda / bi-carbonate soda (, not baking powder (Note 2))	fdc-175040
+line	en-31	150g (3/4 cup) dark choc chips / US semi-sweet chips	bls-S560000
+recipe	en-32	en	5	688	https://www.recipetineats.com/creamy-tuscan-chicken-soup/
+line	en-32	500 g/1 lb chicken thighs (, skinless boneless (Note 1 for breast))	bls-V4A5100
+line	en-32	1/2 tsp each salt and pepper	-
+line	en-32	30g / 2 tbsp unsalted butter	bls-Q630000
+line	en-32	1 onion (, finely chopped)	bls-G480100
+line	en-32	2 garlic cloves (, minced)	bls-G490100
+line	en-32	2 large celery stems (, finely sliced (sub 2 carrots))	bls-G220100
+line	en-32	1/2 cup chardonnay ( or other dry white wine, optional (Note 2))	bls-P210000
+line	en-32	4 cups chicken stock/broth (, low sodium)	fdc-174536
+line	en-32	3 cups water	bls-N110000
+line	en-32	1 tsp cooking/kosher salt	bls-R111000
+line	en-32	1/2 tsp black pepper	bls-R258100
+line	en-32	250g/8 oz small pasta shells ((or other small pasta, rice, potato etc - see Note 3))	bls-E401000
+line	en-32	1 cup (tightly packed) parmesan, (finely grated or store bought pre-grated (sandy type) (Note 4))	bls-M306400
+line	en-32	1 cup thickened/heavy cream ((Note 5 for milk sub))	bls-M173800
+line	en-32	2 packed cups baby spinach (, chopped kale or similar)	bls-G211100
+line	en-32	1/2 cup sun dried tomato strips (, chopped into 1cm pieces, plus bit of oil drizzling (Note 6))	bls-G560400
+line	en-32	2 tsp cornflour/cornstarch mixed with 2 tsp water	bls-C446000
+recipe	en-33	en	50	43	https://www.delish.com/cooking/recipe-ideas/a74725217/sausage-stuffed-fried-olives-recipe/
+line	en-33	1 (8-oz.) jar pitted Castelvetrano olives	bls-H510802
+line	en-33	4 oz. ground Italian sausage	fdc-746780|bls-U065100
+line	en-33	2 tbsp. finely grated Pecorino	fdc-171249
+line	en-33	Kosher salt	bls-R111000
+line	en-33	Freshly ground black pepper	bls-R258100
+line	en-33	1 large egg	bls-E111100
+line	en-33	All-purpose flour, for dredging (3 to 4 Tbsp.)	bls-C214100
+line	en-33	Plain fine Italian breadcrumbs, for dredging (about 1/3 cup)	bls-B821000
+line	en-33	Neutral oil, for frying	bls-Q940000|bls-Q180000
+line	en-33	1/3 c. mayonnaise	bls-Q991000
+line	en-33	1 small clove garlic, grated	bls-G490100
+line	en-33	1 tbsp. finely chopped Calabrian chiles in oil	bls-G554100|bls-G550802
+line	en-33	2 tsp. fresh lemon juice	bls-F601600
+recipe	en-34	en	6	3345	https://www.delish.com/cooking/recipe-ideas/a30609287/how-to-marinate-chicken/
+line	en-34	4 lb. mix of bone-in chicken thighs, breasts, and drumsticks	bls-V4A5100|bls-V416100|bls-V4B5100
+line	en-34	1/2 c. low-sodium soy sauce	bls-R143000
+line	en-34	3 tbsp. honey	bls-S120000
+line	en-34	2 tbsp. rice wine vinegar	bls-R121000
+line	en-34	2 tsp. toasted sesame oil	bls-Q230000
+line	en-34	2 green onions, cut into thirds	bls-G482100
+line	en-34	1 2"-piece ginger, thinly sliced	bls-R211200
+line	en-34	3 garlic cloves, smashed	bls-G490100
+line	en-34	1 jalapeño, halved	bls-G553100
+recipe	en-35	en	4	410	https://www.delish.com/cooking/recipe-ideas/a64578117/caesar-salad-dressing-recipe/
+line	en-35	3 oil-packed anchovy fillets, finely chopped	bls-T104100
+line	en-35	2 large egg yolks	bls-E112100
+line	en-35	2 garlic cloves, grated	bls-G490100
+line	en-35	1 tbsp. Dijon mustard	bls-R132000
+line	en-35	1 tbsp. fresh lemon juice	bls-F601600
+line	en-35	2/3 c. neutral oil	bls-Q180000
+line	en-35	1/3 c. finely grated Parmesan	bls-M306400
+line	en-35	1/2 tsp. freshly ground black pepper	bls-R258100
+line	en-35	Kosher salt	bls-R111000
+recipe	en-36	en	10	554	https://www.delish.com/cooking/recipe-ideas/a62818789/croissant-stuffing-recipe/
+line	en-36	1 lb. croissants (10 to 12), torn into 2" to 3" pieces	bls-D771600
+line	en-36	6 tbsp. unsalted butter, divided, plus more for baking dish	bls-Q630000
+line	en-36	1 tbsp. (or more) extra-virgin olive oil	bls-Q120000
+line	en-36	1 lb. ground pork breakfast sausage	bls-U065100|bls-U020100
+line	en-36	2 medium yellow onions, finely chopped	bls-G480100
+line	en-36	4 stalks celery, finely chopped	bls-G220100
+line	en-36	Kosher salt	bls-R111000
+line	en-36	Freshly ground black pepper	bls-R258100
+line	en-36	2 medium or 1 large tart apple (such as Honeycrisp or Granny Smith), cored, cut into 1/2" cubes	bls-F110100
+line	en-36	3 cloves garlic, finely chopped	bls-G490100
+line	en-36	1 tbsp. finely chopped fresh rosemary	fdc-173473
+line	en-36	1 tbsp. finely chopped fresh sage	fdc-170935
+line	en-36	1 tbsp. finely chopped fresh thyme	fdc-173470
+line	en-36	1/2 c. dry white wine	bls-P210000
+line	en-36	3/4 c. coarsely chopped toasted pecans	bls-H160100
+line	en-36	3/4 c. dried cranberries	bls-F414400
+line	en-36	2 large eggs, lightly beaten	bls-E111100
+line	en-36	2 c. (or more) low-sodium chicken broth	fdc-174536
+recipe	en-37	en	4	245	https://www.delish.com/cooking/recipe-ideas/a45293549/cranberry-aperol-spritz-recipe/
+line	en-37	12 oz. Aperol	bls-P560100|bls-P560000
+line	en-37	12 oz. cranberry juice cocktail	fdc-2003594
+line	en-37	1/2 orange, juiced	bls-F603600
+line	en-37	20 oz. Prosecco	bls-P2A6000
+line	en-37	Ice	-
+line	en-37	Fresh cranberries, orange slices, and rosemary sprigs, for serving	fdc-173473|bls-F407100|bls-F603100
+recipe	en-38	en	12	464	https://www.delish.com/cooking/recipe-ideas/a44534776/best-cranberry-cinnamon-rolls-recipe/
+line	en-38	1/3 c. plus 1/2 c. whole milk	bls-M111300
+line	en-38	3 tbsp. packed dark brown sugar, divided	bls-S112000
+line	en-38	2 1/4 tsp. (1/4 oz.) active dry yeast	bls-R458000
+line	en-38	1/4 c. (30 g.) plus 3 c. (360 g.) bread flour	bls-C214200|bls-C214100
+line	en-38	2 large eggs, room temperature	bls-E111100
+line	en-38	6 tbsp. unsalted butter, melted, slightly cooled	bls-Q630000
+line	en-38	2 tsp. finely grated orange zest	-
+line	en-38	1 tsp. kosher salt	bls-R111000
+line	en-38	1 tsp. pure vanilla extract	fdc-173471
+line	en-38	Cooking spray	bls-Q180000
+line	en-38	2 c. frozen or fresh cranberries (8 oz.)	bls-F407100
+line	en-38	1/4 c. fresh orange juice	bls-F603600
+line	en-38	1/4 c. plus 5 tbsp. packed dark brown sugar	bls-S112000
+line	en-38	6 tbsp. unsalted butter, softened	bls-Q630000
+line	en-38	1 1/2 tsp. ground cinnamon	fdc-171320
+line	en-38	1 tsp. ground cardamom	fdc-170919
+line	en-38	Bread flour, for surface	bls-C214200
+line	en-38	1/2 c. heavy cream	bls-M173800
+line	en-38	1 large egg, beaten to blend	bls-E111100
+line	en-38	2 c. (230 g.) confectioners’ sugar	bls-S111100
+line	en-38	1/4 c. heavy cream	bls-M173800
+line	en-38	2 tbsp. fresh orange juice	bls-F603600
+line	en-38	1/2 tsp. pure vanilla extract	fdc-173471
+line	en-38	1/4 tsp. kosher salt	bls-R111000
+recipe	en-39	en	10	-	https://www.delish.com/cooking/recipe-ideas/a55387/classic-homemade-turkey-stuffing-recipe/
+line	en-39	2 lb. crusty country bread (about 2 loaves), preferably sourdough, cut into 1 1/2" pieces	bls-B251000|bls-B311000
+line	en-39	6 tbsp. unsalted butter, divided, plus more for dish	bls-Q630000
+line	en-39	1 large yellow onion, chopped	bls-G480100
+line	en-39	2 medium leeks, tough outer layer removed, thinly sliced into half-moons	bls-G470100
+line	en-39	4 garlic cloves, finely chopped	bls-G490100
+line	en-39	Kosher salt	bls-R111000
+line	en-39	Freshly ground black pepper	bls-R258100
+line	en-39	2 large eggs	bls-E111100
+line	en-39	2 1/2 c. low-sodium chicken broth	fdc-174536
+line	en-39	1 1/2 c. whole milk	bls-M111300
+line	en-39	2 tbsp. mixed chopped fresh herbs, such as sage, rosemary, and/or thyme	fdc-173473|fdc-170935|fdc-173470
+line	en-39	Pinch of crushed red pepper flakes	fdc-170932|fdc-171319
+recipe	en-40	en	32	35	https://www.delish.com/cooking/recipe-ideas/a74701318/cranberry-aperol-spritz-jell-o-shots-recipe/
+line	en-40	Cooking spray	bls-Q180000
+line	en-40	2 c. cranberry cocktail, 1 cup room temperature, 1 cup chilled	fdc-2003594
+line	en-40	4 (1/4-oz.) packets unflavored gelatin (from a 1-oz. box), divided	bls-R468000
+line	en-40	1 1/2 c. orange juice	bls-F603600
+line	en-40	1 c. Aperol, chilled	bls-P560100|bls-P560000
+line	en-40	2 c. Prosecco, 1 cup room temperature, 1 cup chilled	bls-P2A6000
+line	en-40	Sugared cranberries and rosemary, for garnish (optional)	bls-F407100|bls-F414400|fdc-173473
+recipe	fr-01	fr	4	578	https://www.marmiton.org/recettes/recette_tarte-thon-tomate-et-moutarde_17226.aspx
+line	fr-01	1 pâte feuilletée	bls-D072000
+line	fr-01	2 boîtes de thon (moyennes)	bls-T121902|bls-T121702
+line	fr-01	2 tomates rondes	bls-G561100
+line	fr-01	3 cuillères à soupe de moutarde (fine et forte !)	bls-R133000
+line	fr-01	2 oeufs entiers	bls-E111100
+line	fr-01	20 cl de crème fraîche semi-liquide ou épaisse	bls-M176800|bls-M173800
+line	fr-01	3 cuillères à soupe de lait	bls-M111300
+line	fr-01	1 pincée de sel	bls-R111000
+line	fr-01	2 pincées de poivre + 5 baies	bls-R258100
+recipe	fr-02	fr	6	60	https://www.marmiton.org/recettes/recette_confit-d-oignons-ultra-rapide_36636.aspx
+line	fr-02	500 g d'oignons	bls-G480100
+line	fr-02	1 cuillère à café de sucre en poudre	bls-S111000
+line	fr-02	3 cuillères à soupe de vinaigre balsamique	bls-R125000
+line	fr-02	huile d'olive	bls-Q120000
+recipe	fr-03	fr	6	728	https://www.marmiton.org/recettes/recette_filet-mignon-en-croute_14407.aspx
+line	fr-03	2 filets mignons de porc	bls-U611100
+line	fr-03	2 pâtes feuilletées	bls-D072000
+line	fr-03	4 tranches de jambon blanc	bls-W424000
+line	fr-03	200 g de gruyère râpé	bls-M305700
+line	fr-03	2 oignons jaunes	bls-G480100
+line	fr-03	2 jaunes d'oeuf	bls-E112100
+recipe	fr-04	fr	4	407	https://www.marmiton.org/recettes/recette_soupe-a-l-oignon_10891.aspx
+line	fr-04	4 oignons	bls-G480100
+line	fr-04	50 g de beurre	bls-Q630000
+line	fr-04	1 cuillère à soupe d'huile	bls-Q320000
+line	fr-04	1 cuillère à soupe de farine	bls-C214100
+line	fr-04	25 cl de vin blanc	bls-P210000
+line	fr-04	1 l d'eau	bls-N110000
+line	fr-04	6 tranches de pains de mie	bls-B314000
+line	fr-04	100 g de comté râpé	bls-M302700|bls-M302600|bls-M305700|bls-M300600
+line	fr-04	sel	bls-R111000
+line	fr-04	poivre	bls-R258100
+recipe	fr-05	fr	6	408	https://www.marmiton.org/recettes/recette_soupe-aux-7-legumes_65063.aspx
+line	fr-05	1 poireau	bls-G470100
+line	fr-05	6 carottes	bls-G620100
+line	fr-05	1 navet	bls-G614100
+line	fr-05	1 branche de céleri	bls-G220100
+line	fr-05	2 pommes de terre	bls-K110100
+line	fr-05	2 tomates	bls-G561100
+line	fr-05	1 courgette	bls-G582100
+line	fr-05	1 oignon	bls-G480100
+line	fr-05	1 bouillon	bls-U985200|bls-R810000|fdc-171583
+line	fr-05	10 cl de crème fraîche	bls-M176800
+line	fr-05	beurre	bls-Q630000
+recipe	fr-06	fr	6	340	https://www.marmiton.org/recettes/recette_quiche-au-poireau-et-saumon-fume_16938.aspx
+line	fr-06	1 pâte brisée	bls-D0A8000|bls-W010000
+line	fr-06	2 poireaux	bls-G470100
+line	fr-06	4 tranches de saumon fumé	bls-T410600
+line	fr-06	2 oeufs	bls-E111100
+line	fr-06	50 g de gruyère râpé	bls-M305700
+line	fr-06	4 cuillères à soupe de crème fraîche allégée	bls-M172700|bls-M172500
+line	fr-06	6 cuillères à soupe de lait	bls-M111300
+line	fr-06	poivre	bls-R258100
+line	fr-06	sel	bls-R111000
+line	fr-06	muscade	fdc-171326
+recipe	fr-07	fr	8	171	https://www.cuisineaz.com/recettes/entree-froide-a-preparer-a-l-avance-120849.aspx
+line	fr-07	500 g Filet de saumon	bls-T410100
+line	fr-07	150 g Saumon fumé	bls-T410600
+line	fr-07	4 Œuf(s)	bls-E111100
+line	fr-07	200 ml Crème fraiche liquide	bls-M173800
+line	fr-07	1 Citron	bls-F601100
+line	fr-07	2 c. à soupe Aneth	fdc-172233
+line	fr-07	1 Échalote	bls-G485100
+line	fr-07	Sel, poivre	-
+recipe	fr-08	fr	6	-	https://www.cuisineaz.com/recettes/vin-chaud-facile-6807.aspx
+line	fr-08	1 l Vin rouge	bls-P2A3000
+line	fr-08	100 g Sucre roux	bls-S112000
+line	fr-08	3 Orange(s) bio	bls-F603100
+line	fr-08	3 Bâton(s) de cannelle	fdc-171320
+line	fr-08	2 Etoile de Badiane	fdc-171316
+line	fr-08	2 Clou(s) de girofle	fdc-171321
+recipe	fr-09	fr	8	315	https://www.cuisineaz.com/recettes/buche-de-noel-mascarpone-framboises-et-speculoos-a-l-airfryer-126290.aspx
+line	fr-09	4 pièce(s) Œuf(s)	bls-E111100
+line	fr-09	100 g Sucre en poudre	bls-S111000
+line	fr-09	100 g Farine de blé	bls-C214100
+line	fr-09	5 g Levure chimique	bls-R421100
+line	fr-09	1 c. à café Extrait de vanille	fdc-173471
+line	fr-09	250 g Mascarpone	bls-M7A6800
+line	fr-09	20 cl Crème liquide entière	bls-M173800
+line	fr-09	60 g Sucre glace	bls-S111100
+line	fr-09	250 g Purée de framboises	bls-F302100
+line	fr-09	150 g Biscuit(s) spéculoos	bls-D730600|bls-D630400
+line	fr-09	60 g Beurre doux	bls-Q630000
+recipe	fr-10	fr	4	-	https://www.750g.com/lasagnes-a-la-bolognaise-r1545.htm
+line	fr-10	20 feuilles de lasagnes	bls-E401000
+line	fr-10	125 g de gruyère râpé IGP	bls-M305700
+line	fr-10	500 g de viande hachée	bls-U050100
+line	fr-10	400 g de tomates pelées concassées	bls-G568900
+line	fr-10	3 oignons	bls-G480100
+line	fr-10	8 cl d'huile d'olive	bls-Q120000
+line	fr-10	Persil haché	bls-G250100
+line	fr-10	50 cl de lait demi-écrémé	bls-M111200
+line	fr-10	40 g de beurre	bls-Q630000
+line	fr-10	30 g de farine	bls-C214100
+line	fr-10	Sel ou sel fin	bls-R111000
+line	fr-10	Poivre	bls-R258100
+line	fr-10	Noix de muscade	fdc-171326
+recipe	fr-11	fr	4	-	https://www.750g.com/pommes-de-terre-au-four-facon-raclette-vege-r209858.htm
+line	fr-11	4 tranches végé haricots blancs	-
+line	fr-11	4 g de pommes de terre	bls-K110100
+line	fr-11	Tranche de fromage à raclette	bls-M307700
+line	fr-11	2 c. à s. d'huile d'olive	bls-Q120000
+line	fr-11	2 c. à s. de crème fraîche épaisse	bls-M176800
+line	fr-11	4 cornichons	bls-G520802
+line	fr-11	Brin de ciboulette	bls-G081100
+line	fr-11	Poivre	bls-R258100
+recipe	fr-12	fr	6	-	https://www.750g.com/genoise-r47713.htm
+line	fr-12	4 oeufs	bls-E111100
+line	fr-12	125 g de sucre	bls-S111000
+line	fr-12	125 g de farine	bls-C214100
+line	fr-12	2 c. à s. de lait	bls-M111300
+line	fr-12	1 c. à c. de levure chimique	bls-R421100
+line	fr-12	1 pincée de sel ou sel fin	bls-R111000
+line	fr-12	1 pot de confiture	bls-S132000
+line	fr-12	Mousse au chocolat	bls-M861000
+recipe	fr-13	fr	6	-	https://www.750g.com/ras-le-bol-de-la-creme-au-beurre-vive-la-buche-a-la-creme-de-marron-r200313.htm
+line	fr-13	50 g de sucre	bls-S111000
+line	fr-13	30 g de fécule de maïs Maïzena	bls-C446000
+line	fr-13	30 g de farine	bls-C214100
+line	fr-13	3 jaunes d'oeuf	bls-E112100
+line	fr-13	3 blancs d’oeufs	bls-E113100
+line	fr-13	1 c. à s. de sirop de sucre de canne	bls-S112000|bls-S111000
+line	fr-13	1 c. à s. d'eau	bls-N110000
+line	fr-13	500 g de crème de marrons	bls-S143000
+line	fr-13	125 g de beurre mou	bls-Q630000
+line	fr-13	20 cl de crème liquide	bls-M173800
+line	fr-13	1 c. à s. de rhum	bls-P741000
+line	fr-13	6 marrons glacés	bls-H230100
+recipe	fr-14	fr	4	-	https://www.750g.com/courgettes-au-air-fryer-r209267.htm
+line	fr-14	4 courgettes petites	bls-G582100
+line	fr-14	2 c. à s. d'huile d'olive	bls-Q120000
+line	fr-14	2 pincées de sel ou sel fin	bls-R111000
+line	fr-14	1 tour de moulin de poivre noir	bls-R258100
+line	fr-14	1 c. à s. d'ail en poudre	bls-G490500
+line	fr-14	1 c. à s. de piment d'Espelette	fdc-171319|fdc-170932
+recipe	fr-15	fr	6	304	https://www.750g.com/pate-a-crepes-r1370.htm
+line	fr-15	250 g de farine	bls-C214100
+line	fr-15	4 oeufs	bls-E111100
+line	fr-15	50 cl de lait demi-écrémé	bls-M111200
+line	fr-15	50 g de sucre	bls-S111000
+line	fr-15	25 g de beurre	bls-Q630000
+recipe	fr-16	fr	4	-	https://www.cuisineaz.com/recettes/puree-de-pommes-de-terre-au-companion-98889.aspx
+line	fr-16	1 kg Pomme(s) de terre	bls-K110100
+line	fr-16	100 ml Lait	bls-M111300
+line	fr-16	50 g Beurre	bls-Q630000
+line	fr-16	1 pincée(s) Noix de muscade	fdc-171326
+line	fr-16	Sel poivre	-
+recipe	fr-17	fr	4	480	https://www.cuisineaz.com/recettes/glacage-au-chocolat-122410.aspx
+line	fr-17	50 g Chocolat pâtissier	bls-S560000
+line	fr-17	20 g Beurre mou	bls-Q630000
+line	fr-17	1 c. à soupe Crème liquide	bls-M173800
+line	fr-17	1 sachet(s) Sucre vanillé	bls-S114000
+recipe	fr-18	fr	8	414	https://www.cuisineaz.com/recettes/gateau-aux-noix-122782.aspx
+line	fr-18	2 Œuf(s)	bls-E111100
+line	fr-18	1 Yaourt	bls-M141300
+line	fr-18	125 g Cerneaux de noix	bls-H120100
+line	fr-18	70 g Farine	bls-C214100
+line	fr-18	100 g Sucre	bls-S111000
+line	fr-18	100 g Beurre	bls-Q630000
+line	fr-18	1 sachet(s) Sucre vanillé	bls-S114000
+line	fr-18	1 c. à café Levure chimique	bls-R421100
+recipe	fr-19	fr	6	248	https://www.ptitchef.com/recettes/plat/quiche-sans-pate-au-thon-carottes-et-cottage-cheese-facile-et-proteinee-fid-1615280
+line	fr-19	300 g de carottes, soit environ 4 carottes	bls-G620100
+line	fr-19	50 g d’oignon, soit environ 1 petit oignon	bls-G480100
+line	fr-19	186 g de thon au naturel égoutté	bls-T121902
+line	fr-19	4 œufs	bls-E111100
+line	fr-19	200 g de cottage cheese	bls-M711100
+line	fr-19	100 ml de lait demi-écrémé	bls-M111200
+line	fr-19	70 g d’emmental râpé	bls-M304600
+line	fr-19	25 g de Maïzena	bls-C446000
+line	fr-19	1 c. à soupe d’huile d’olive	bls-Q120000
+line	fr-19	1 c. à café de cumin moulu	fdc-170923
+line	fr-19	1 c. à soupe d’origan	fdc-171328
+line	fr-19	0,5 c. à café de noix de muscade	fdc-171326
+line	fr-19	Sel	bls-R111000
+line	fr-19	Poivre	bls-R258100
+recipe	fr-20	fr	9	346	https://www.ptitchef.com/recettes/dessert/gewurzkuchen-gateau-moelleux-aux-epices-de-noel-et-au-chocolat-fid-1616809
+line	fr-20	2 blancs d’œuf	bls-E113100
+line	fr-20	50 gr de sucre	bls-S111000
+line	fr-20	1 pincée de sel	bls-R111000
+line	fr-20	2 jaunes d’œuf	bls-E112100
+line	fr-20	75 gr de sucre	bls-S111000
+line	fr-20	75 g de beurre mou	bls-Q630000
+line	fr-20	160 g de farine	bls-C214100
+line	fr-20	1½ c. à soupe de cacao en poudre non sucré	bls-S711000
+line	fr-20	50 g de poudre de noisettes	bls-H130400
+line	fr-20	25 g de poudre d’amandes	bls-H210400
+line	fr-20	10 g d’épices à pain d’épices	-
+line	fr-20	1½ c. à café de levure chimique	bls-R421100
+line	fr-20	100 g de chocolat noir de couverture	bls-S671000
+line	fr-20	30 g chocolat blanc râpé	bls-S580000
+recipe	fr-21	fr	6	346	https://www.ptitchef.com/recettes/aperitif/couronne-feuilletee-au-pesto-mozzarella-et-tomates-sechees-fid-1616555
+line	fr-21	1 pâte feuilletée rectangulaire	bls-D072000
+line	fr-21	100 gr de pesto vert	fdc-171579
+line	fr-21	75 gr de mozzarella (+/-)	bls-M032100
+line	fr-21	40 gr de tomates séchées (+/-)	bls-G560400
+line	fr-21	1 œuf	bls-E111100
+line	fr-21	1 cuillère à café de graines de sésame	bls-H420100
+line	fr-21	1 cuillère à café de parmesan (optionnel)	bls-M306400
+recipe	fr-22	fr	8	571	https://www.ptitchef.com/recettes/dessert/flan-patissier-a-la-cacahuete-et-caramel-au-miel-fid-1616614
+line	fr-22	3 œufs	bls-E111100
+line	fr-22	120 g de sucre	bls-S111000
+line	fr-22	600 ml de lait entier	bls-M111300
+line	fr-22	60 g de Maïzena	bls-C446000
+line	fr-22	200 ml de crème liquide entière à 30 % de matière grasse	bls-M173800
+line	fr-22	70 g de beurre de cacahuète	bls-H880200
+line	fr-22	70 g de beurre	bls-Q630000
+line	fr-22	70 g de sucre	bls-S111000
+line	fr-22	30 g de miel	bls-S120000
+line	fr-22	30 g de cacahuètes hachées	bls-H110600
+line	fr-22	1 pâte feuilletée	bls-D072000
+line	fr-22	20 g de cacahuètes concassées	bls-H110600
+recipe	fr-23	fr	6	777	https://www.ptitchef.com/recettes/dessert/buche-de-noel-fourree-a-la-chantilly-fid-1558706
+line	fr-23	5 oeufs (à température ambiante)	bls-E111100
+line	fr-23	125gr de sucre	bls-S111000
+line	fr-23	115gr de farine	bls-C214100
+line	fr-23	40gr de beurre (fondu)	bls-Q630000
+line	fr-23	1 pincée de sel	bls-R111000
+line	fr-23	400ml de crème liquide 30% MG (très froide)	bls-M173800
+line	fr-23	45gr de sucre	bls-S111000
+line	fr-23	1 gousse de vanille	-
+line	fr-23	200ml de crème liquide	bls-M173800
+line	fr-23	200gr de chocolat noir	bls-S560000
+recipe	fr-24	fr	3	-	https://www.ptitchef.com/recettes/dessert/cremes-dessert-au-turron-la-recette-espagnole-que-vous-allez-adorer-fid-1616033
+line	fr-24	1 jaune d'œuf	bls-E112100
+line	fr-24	10 gr de fécule de maïs (Maïzena)	bls-C446000
+line	fr-24	15 cl de lait entier	bls-M111300
+line	fr-24	10 cl de crème liquide entière (30% MG)	bls-M173800
+line	fr-24	180 gr de pâte à tartiner au turrón (ou turrón blando)	bls-S145000
+line	fr-24	20 gr de turrón blando	-
+recipe	fr-25	fr	4	-	https://www.lesfoodies.com/lalsacienne/recette/soupe-de-broucolaques
+line	fr-25	"QUAND LES VAMPIRES ONT LES CROCS" d'Alain Pozzuoli éditions Didier Carpentier.	-
+line	fr-25	1 gros oignon rouge	bls-G480100
+line	fr-25	200 gr de lentilles vertes	bls-H725100
+line	fr-25	1 petite boîte de concentré de tomate	bls-R160000
+line	fr-25	2 gousses d’ail	bls-G490100
+line	fr-25	1 morceau de beurre	bls-Q630000
+line	fr-25	1 filet de citron	bls-F601600|bls-F601100
+line	fr-25	1 pincée de safran	fdc-170934
+line	fr-25	1 petit piment doux	bls-G554100|bls-G543100
+line	fr-25	1 filet d’huile d’olive	bls-Q120000
+line	fr-25	Thym, laurier	fdc-170917|fdc-173470
+line	fr-25	Sel et poivre	-
+recipe	fr-26	fr	6	268	https://www.lesfoodies.com/mariejo/recette/gateau-culte-savoie-gaston-lenotre
+line	fr-26	6 œufs	bls-E111100
+line	fr-26	120 g de sucre	bls-S111000
+line	fr-26	50 g de sucre supplémentaire	bls-S111000
+line	fr-26	115 g de farine	bls-C214100
+line	fr-26	35 g de maïzena	bls-C446000
+line	fr-26	Le zeste d’un citron vert	-
+line	fr-26	Le jus d’un demi- citron vert	bls-F602600
+line	fr-26	Beurre et sucre cristal pour chemiser le moule	bls-Q630000|bls-S111000
+line	fr-26	Sucre glace pour la décoration (facultatif)	bls-S111100
+recipe	fr-27	fr	8	234	https://www.lesfoodies.com/lexibule/recette/soupe-tomates-et-riz
+line	fr-27	2 c. à soupe huile d'olive	bls-Q120000
+line	fr-27	2 oignons (en dés (moi 1 gros oignons espagnol))	bls-G480100
+line	fr-27	2 gousses ail (pressées)	bls-G490100
+line	fr-27	3 carottes (pelées et taillées en dés)	bls-G620100
+line	fr-27	2 branches céleri (hachées)	bls-G220100
+line	fr-27	3/4 tasse riz à grain long (non cuit)	bls-C352000
+line	fr-27	2 c. à soupe farine (moi farine grillée maison)	bls-C214100
+line	fr-27	1 boîte tomates en dés ((796 ml) (moi défait les morceaux de tomate pratiquement en purée question de goût))	bls-G568900
+line	fr-27	2 c. à soupe miel	bls-S120000
+line	fr-27	1 boîte jus de tomate (540 ml)	bls-G560600
+line	fr-27	8 tasses bouillon de poulet	fdc-174536
+line	fr-27	1 c. à thé sel (au goût)	bls-R111000
+line	fr-27	poivre du moulin (au goût)	bls-R258100
+line	fr-27	1 grosse c. à soupe sambal oelek (facultatif mais délicieux)	bls-R146100
+line	fr-27	1 c. à thé thym séché	fdc-170938
+line	fr-27	1/2 c. à thé origan séché (et/ou basilic séché (moi les 2))	fdc-171328
+recipe	fr-28	fr	10	414	https://www.lesfoodies.com/bibi38/recette/sables-13
+line	fr-28	500 gr farine	bls-C214100
+line	fr-28	125 gr sucre glace	bls-S111100
+line	fr-28	1 sachet levure chimique	bls-R421100
+line	fr-28	250 gr ASTRA MOU (ne prendre que celle ci)	bls-Q400000
+line	fr-28	25 gr eau	bls-N110000
+recipe	fr-29	fr	4	727	https://www.lesfoodies.com/fanfan14/recette/joue-porc-confite-au-cidre-et-au-miel
+line	fr-29	1,3 kg de joues de porc	bls-U601000
+line	fr-29	2 carottes	bls-G620100
+line	fr-29	2 cuillères à soupe de farine	bls-C214100
+line	fr-29	30 gr de beurre	bls-Q630000
+line	fr-29	2 cuillères à soupe d’huile d’olive	bls-Q120000
+line	fr-29	1 oignon	bls-G480100
+line	fr-29	1 feuille de laurier	fdc-170917
+line	fr-29	3 brins de thym	fdc-173470
+line	fr-29	2 cuillères à soupe de miel	bls-S120000
+line	fr-29	750 ml de cidre brut	bls-P353100
+line	fr-29	1 pincée de sel	bls-R111000
+recipe	fr-30	fr	4	459	https://www.lesfoodies.com/mariejo/recette/arroz-feijao-malandrinho-avec-chourico-riz-haricots-chorizo
+line	fr-30	250 g de riz Carolino	bls-C352000
+line	fr-30	1 oignon finement émincé	bls-G480100
+line	fr-30	2 gousses d'ail pressées	bls-G490100
+line	fr-30	1 feuille de laurier	fdc-170917
+line	fr-30	4 c. à soupe d'huile d'olive	bls-Q120000
+line	fr-30	8 à 10 rondelles de chorizo, coupées en morceaux	fdc-746781
+line	fr-30	3 tomates coupées en dés	bls-G561100
+line	fr-30	1 poivron rouge coupé en petits morceaux	bls-G543100
+line	fr-30	1 c. à soupe de concentré de tomate	bls-R160000
+line	fr-30	1 boîte de haricots rouges (portugais de préférence)	bls-H742902
+line	fr-30	eau , la quantité d'eau doit être trois fois son volume d'eau.	bls-N110000
+line	fr-30	Sel et poivre au goût.	-
+line	fr-30	persil, de la coriandre ou de la ciboulette coupé (facultatif)	fdc-169997|bls-G250100|bls-G081100
+recipe	fr-31	fr	4	-	https://www.cuisineactuelle.fr/recettes/couscous-royal-marocain-258780
+line	fr-31	400 g Collier d'agneau	bls-U837100
+line	fr-31	200 g Semoule de blé dur moyenne	bls-C219300
+line	fr-31	4 Cuisses de poulet	bls-V4A5100|bls-V4B5100
+line	fr-31	4 Merguez	-
+line	fr-31	1 Boîte moyenne de pois chiches	bls-H720902
+line	fr-31	1 Petite boîte de concentré de tomate	bls-R160000
+line	fr-31	4 Navets	bls-G614100
+line	fr-31	4 Carottes	bls-G620100
+line	fr-31	2 Oignons	bls-G480100
+line	fr-31	2 Branches de céleri	bls-G220100
+line	fr-31	2 gousses Ail	bls-G490100
+line	fr-31	20 g Beurre	bls-Q630000
+line	fr-31	4 cuil. à soupe Huile d'olive	bls-Q120000
+line	fr-31	1 Pointe de harissa	-
+line	fr-31	1 cuil. à café Ras el hanout	-
+line	fr-31	1 poignée Coriandre fraîche	fdc-169997
+line	fr-31	1 cuil. à café épices marocaines	-
+recipe	fr-32	fr	4	-	https://www.cuisineactuelle.fr/recettes/potatoes-maison-aux-epices-284508
+line	fr-32	1 kg Pommes de terre	bls-K110100
+line	fr-32	3 cuil. à soupe Paprika	fdc-171329
+line	fr-32	1 cuil. à soupe Piment doux	fdc-171329
+line	fr-32	3 cuil. à soupe Huile	bls-Q320000
+line	fr-32	1 cuil. à soupe Ail semoule	bls-G490500
+line	fr-32	Sel	bls-R111000
+line	fr-32	Poivre	bls-R258100
+recipe	fr-33	fr	3	-	https://www.cuisineactuelle.fr/recettes/curry-de-legumes-express-213947
+line	fr-33	0.5 Petit brocoli	bls-G312100
+line	fr-33	Chou-fleur	bls-G311100
+line	fr-33	1 Tomate	bls-G561100
+line	fr-33	1 Courgette	bls-G582100
+line	fr-33	1 Carotte	bls-G620100
+line	fr-33	1 Pomme de terre	bls-K110100
+line	fr-33	50 cl Lait de coco	bls-H154000
+line	fr-33	1 Oignon	bls-G480100
+line	fr-33	10 g Beurre	bls-Q630000
+line	fr-33	Feuilles de citronnier	-
+line	fr-33	1 cuil. à soupe Curry en poudre	fdc-170924
+line	fr-33	Sel	bls-R111000
+line	fr-33	Poivre	bls-R258100
+recipe	fr-34	fr	6	-	https://www.cuisineactuelle.fr/recettes/pain-depices-ultra-moelleux-au-thermomix-219092
+line	fr-34	250 g Miel	bls-S120000
+line	fr-34	10 cl Lait	bls-M111300
+line	fr-34	100 g Sucre roux	bls-S112000
+line	fr-34	250 g Farine	bls-C214100
+line	fr-34	1 sachet Levure chimique	bls-R421100
+line	fr-34	1 C. à café de bicarbonate	fdc-175040
+line	fr-34	1 C. à café de cannelle	fdc-171320
+line	fr-34	1 C. à café de 4-épices	-
+line	fr-34	1 C. à café de gingembre	bls-R211200
+line	fr-34	2 Oeufs	bls-E111100
+line	fr-34	75 g Beurre	bls-Q630000
+recipe	fr-35	fr	4	-	https://www.cuisineactuelle.fr/recettes/saute-de-porc-a-lasiatique-217363
+line	fr-35	500 g Araignée de porc	bls-U601000
+line	fr-35	100 g Pousses d’épinards	bls-G211100
+line	fr-35	2 Oignons cébettes	bls-G482100
+line	fr-35	1 Citron vert	bls-F602100
+line	fr-35	1 Échalote	bls-G485100
+line	fr-35	1 Piment rouge fort	bls-G554100
+line	fr-35	2 gousses Ail	bls-G490100
+line	fr-35	2 Cm de racine de gingembre	bls-R211200
+line	fr-35	8 Brins de coriandre	fdc-169997
+line	fr-35	2 Gros oeufs	bls-E111100
+line	fr-35	250 g Riz basmati	bls-C352000
+line	fr-35	4 Cuil .à soupe de sauce nuoc mâm	fdc-174531
+line	fr-35	4 Cuil. à soupe de noix de cajou concassées	bls-H170100
+line	fr-35	3 Cuil. à soupe d’huile d’arachide	bls-Q210000
+line	fr-35	2 Cuil. à soupe de purée de cacahuète	bls-H110800
+line	fr-35	1 Cuil. à café de miel	bls-S120000
+recipe	fr-36	fr	8	-	https://cuisine.journaldesfemmes.fr/recette/3283921-calzone-aux-epinards-et-feuilles-de-blettes
+line	fr-36	500 g farine	bls-C214100
+line	fr-36	40 g huile d'olives	bls-Q120000
+line	fr-36	20 g levure de boulanger fraiche	bls-R459000
+line	fr-36	1 c à s origan	fdc-171328
+line	fr-36	250 m,l; eau	bls-N110000
+line	fr-36	10 g sel	bls-R111000
+line	fr-36	500 g Épinard frais ou congelés	bls-G211100
+line	fr-36	250 g feuilles de blettes	bls-G230100
+line	fr-36	1 Unitée oignon	bls-G480100
+line	fr-36	1 Unitée gousse ail	bls-G490100
+line	fr-36	100 g feta	bls-M012200
+line	fr-36	1 Unitée branche de coriandre, persil, et menthe	fdc-169997
+recipe	fr-37	fr	6	220	https://cuisine.journaldesfemmes.fr/recette/344606-amandine-aux-poires
+line	fr-37	1 pâte sablée	bls-D0A6000|bls-D0A8000
+line	fr-37	8 demi-poire en sirop	bls-F130902
+line	fr-37	100 g sucre en poudre	bls-S111000
+line	fr-37	1 sachet sucre vanillé	bls-S114000
+line	fr-37	100 g beurre salé	bls-Q6A4000
+line	fr-37	125 g amande en poudre	bls-H210400
+line	fr-37	2 c à s farine	bls-C214100
+line	fr-37	2 oeuf	bls-E111100
+recipe	fr-38	fr	3	250	https://cuisine.journaldesfemmes.fr/recette/312768-glace-a-la-fraise
+line	fr-38	500 g fraise	bls-F301100
+line	fr-38	150 g sucre glace	bls-S111100
+line	fr-38	25 cl crème liquide	bls-M173800
+recipe	fr-39	fr	8	150	https://cuisine.journaldesfemmes.fr/recette/192972-pain-d-epices
+line	fr-39	250 g farine	bls-C214100
+line	fr-39	200 g miel liquide	bls-S120000
+line	fr-39	50 g sucre roux	bls-S112000
+line	fr-39	10 cl crème liquide	bls-M173800
+line	fr-39	1 sachet levure chimique	bls-R421100
+line	fr-39	1 sachet sucre vanillé	bls-S114000
+line	fr-39	½ c à c mélange 4 épices	-
+line	fr-39	½ c à c anis en grain	fdc-171316
+recipe	fr-40	fr	6	400	https://cuisine.journaldesfemmes.fr/recette/350239-terrine-de-foie-gras
+line	fr-40	500 g foie gras déveiné	-
+line	fr-40	0,5 c à s gros sel	bls-R111000
+line	fr-40	8 g sel	bls-R111000
+line	fr-40	0,25 c à c poivre	bls-R258100
+line	fr-40	0,5 c à c sucre	bls-S111000
+line	fr-40	0,25 c à c 4 épices	-
+line	fr-40	1 pincée muscade	fdc-171326

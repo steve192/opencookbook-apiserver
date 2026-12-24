@@ -17,6 +17,10 @@ bls-M111100: {density: 1.035}  # Magermilch
 bls-M141300: {density: 1.03}   # Joghurt
 bls-Q630000: {density: 0.91}   # Butter
 bls-Q683000: {density: 0.9}    # Butterschmalz
+bls-M304600: {density: 0.46}   # Emmentaler: FDC 108 g per cup shredded
+bls-M305700: {density: 0.46}   # Greyerzer: FDC 108 g per cup shredded
+bls-M306400: {density: 0.38}   # Parmesan: FDC grated 100 g per cup, 5 g per tbsp
+fdc-171249: {density: 0.38}    # Pecorino: as grated parmesan
 
 # --- flour, starch, flakes
 bls-C214200: {density: 0.55}   # Weizenmehl Type 550
@@ -25,6 +29,7 @@ bls-C211000: {density: 0.55}   # Vollkornmehl
 bls-C446000: {density: 0.6}    # Speisestärke
 bls-C133000: {density: 0.37}   # Haferflocken
 bls-H210400: {density: 0.45}   # gemahlene Mandeln
+bls-C119200: {density: 0.73}   # Couscous: FDC 173 g per cup
 
 # --- sugar, baking
 bls-S112000: {density: 0.85}   # brauner Zucker
@@ -32,6 +37,10 @@ bls-S111100: {density: 0.56}   # Puderzucker
 bls-S114000: {density: 0.85}   # Vanillezucker
 bls-R421100: {density: 0.9}    # Backpulver
 bls-R114000: {density: 1.2}    # Jodsalz
+
+# --- nuts and dried fruit
+bls-H120100: {density: 0.46}   # Walnuss: FDC median of 80 to 120 g per cup (ground, halves, chopped, pieces)
+bls-F840100: {density: 0.61}   # Rosinen: FDC 145 g per cup, not packed
 
 # --- sauces and spreads
 bls-R141100: {density: 1.15}   # Ketchup

@@ -9,144 +9,174 @@ baking-paper:
   icon: roll_of_paper
   de: [Backpapier, Backförmchen, Muffinförmchen]
   en: [baking paper, parchment paper, muffin cases, cupcake liners]
+  fr: [papier cuisson, papier sulfurisé, caissettes à muffins, moules en papier]
 toilet-paper:
   aisle: HOUSEHOLD
   icon: roll_of_paper
   de: [Toilettenpapier, Klopapier, Feuchttücher, feuchtes Toilettenpapier]
   en: [toilet paper, toilet roll, toilet rolls, wet wipes]
+  fr: [papier toilette, papier WC, PQ, lingettes, papier toilette humide]
 kitchen-roll:
   aisle: HOUSEHOLD
   icon: roll_of_paper
   de: [Küchenrolle, Küchenpapier, Haushaltsrolle, Servietten]
   en: [kitchen roll, paper towels, kitchen paper, napkins, serviettes]
+  fr: [essuie-tout, Sopalin, papier absorbant, serviettes, serviettes en papier]
 tissues:
   aisle: HOUSEHOLD
   icon: roll_of_paper
   de: [Taschentücher, Tempo, Kosmetiktücher]
   en: [tissues, paper tissues, facial tissues]
+  fr: [mouchoirs, mouchoirs en papier, Kleenex]
 foil:
   aisle: HOUSEHOLD
   icon: roll_of_paper
   de: [Alufolie, Aluminiumfolie, Frischhaltefolie, Klarsichtfolie]
   en: [aluminium foil, aluminum foil, tin foil, cling film, plastic wrap]
+  fr: [papier aluminium, papier alu, film alimentaire, film étirable]
 bags:
   aisle: HOUSEHOLD
   de: [Müllbeutel, Müllsäcke, Mülltüten, Gefrierbeutel, Frühstücksbeutel, Zipbeutel, Biomüllbeutel]
   en: [bin bags, trash bags, garbage bags, freezer bags, sandwich bags, zip bags]
+  fr: [sacs poubelle, sacs-poubelle, sacs congélation, sacs de congélation, sacs zip, sacs à compost]
 dish-soap:
   aisle: HOUSEHOLD
   icon: bubbles
   de: [Spülmittel, Handspülmittel, Spüli]
   en: [washing-up liquid, dish soap, dishwashing liquid]
+  fr: [liquide vaisselle, produit vaisselle]
 dishwasher-tabs:
   aisle: HOUSEHOLD
   icon: bubbles
   de: [Spülmaschinentabs, Geschirrspültabs, Klarspüler, Spülmaschinensalz, Regeneriersalz]
   en: [dishwasher tablets, dishwasher tabs, rinse aid, dishwasher salt]
+  fr: [pastilles lave-vaisselle, tablettes lave-vaisselle, liquide de rinçage, sel lave-vaisselle, sel régénérant]
 detergent:
   aisle: HOUSEHOLD
   icon: bubbles
   de: [Waschmittel, Waschpulver, Flüssigwaschmittel, Colorwaschmittel, Vollwaschmittel, Weichspüler, Fleckentferner, Waschmittel-Pods]
   en: [laundry detergent, detergent, washing powder, fabric softener, stain remover, laundry pods]
+  fr: [lessive, lessive liquide, lessive en poudre, adoucissant, détachant, capsules de lessive]
 cleaner:
   aisle: HOUSEHOLD
   icon: bubbles
   de: [Reiniger, Allzweckreiniger, Badreiniger, WC-Reiniger, Glasreiniger, Entkalker, Scheuermilch, Essigreiniger, Putzmittel, Kalkreiniger]
   en: [cleaner, all-purpose cleaner, bathroom cleaner, toilet cleaner, glass cleaner, descaler, cleaning spray]
+  fr: [nettoyant, produit ménager, nettoyant multi-usage, nettoyant salle de bain, nettoyant WC, nettoyant vitres, anticalcaire, détartrant, crème à récurer, vinaigre ménager]
 sponge:
   aisle: HOUSEHOLD
   icon: sponge
   de: [Spülschwamm, Schwämme, Spültuch, Spültücher, Putzlappen, Mikrofasertuch, Lappen]
   en: [sponge, sponges, dishcloth, cleaning cloth, microfibre cloth]
+  fr: [éponges, éponge, lavette, chiffon, chiffon microfibre, serpillière]
 batteries:
   aisle: HOUSEHOLD
   icon: battery
   de: [Batterien, Batterie, AA-Batterien, AAA-Batterien, Knopfzelle]
   en: [batteries, battery, aa batteries, aaa batteries]
+  fr: [piles, pile, piles AA, piles AAA, pile bouton]
 light-bulb:
   aisle: HOUSEHOLD
   icon: light_bulb
   de: [Glühbirne, Glühbirnen, Leuchtmittel, LED-Lampe]
   en: [light bulb, light bulbs, bulb]
+  fr: [ampoule, ampoules, ampoule LED]
 candles:
   aisle: HOUSEHOLD
   icon: candle
   de: [Kerzen, Teelichter, Kerze]
   en: [candles, tea lights, candle]
+  fr: [bougies, bougie, bougies chauffe-plat]
 matches:
   aisle: HOUSEHOLD
   icon: fire
   de: [Streichhölzer, Feuerzeug, Grillanzünder, Grillkohle]
   en: [matches, lighter, firelighters, charcoal]
+  fr: [briquet, "boîte d'allumettes", allume-feu, charbon de bois]
 pet-food:
   aisle: HOUSEHOLD
   icon: paw_prints
   de: [Katzenfutter, Hundefutter, Katzenstreu, Tierfutter, Futter, Leckerli]
   en: [cat food, dog food, cat litter, pet food, feed, pet treats]
+  fr: [nourriture pour chat, nourriture pour chien, croquettes pour chat, croquettes pour chien, litière, nourriture pour animaux, friandises pour chat, friandises pour chien]
 flowers:
   aisle: HOUSEHOLD
   icon: bouquet
   de: [Blumen, Blumenstrauß, Tulpen, Rosen]
   en: [flowers, tulips, roses]
+  fr: [bouquet de fleurs, tulipes]
 shampoo:
   aisle: DRUGSTORE
   icon: lotion_bottle
   de: [Shampoo, Spülung, Haarspülung, Conditioner, Haarkur]
   en: [shampoo, conditioner, hair conditioner]
+  fr: [shampoing, shampooing, après-shampoing, masque capillaire]
 shower-gel:
   aisle: DRUGSTORE
   icon: lotion_bottle
   de: [Duschgel, Duschbad, Badezusatz]
   en: [shower gel, body wash, bubble bath]
+  fr: [gel douche, bain moussant]
 soap:
   aisle: DRUGSTORE
   icon: soap
   de: [Seife, Handseife, Flüssigseife, Seifenspender]
   en: [soap, hand soap, liquid soap]
+  fr: [savon, savon pour les mains, savon liquide]
 toothpaste:
   aisle: DRUGSTORE
   icon: toothbrush
   de: [Zahnpasta, Zahncreme, Zahnbürste, Zahnbürsten, Zahnseide, Mundspülung, Aufsteckbürsten]
   en: [toothpaste, toothbrush, toothbrushes, dental floss, floss, mouthwash]
+  fr: [dentifrice, brosse à dents, brosses à dents, fil dentaire, bain de bouche]
 deodorant:
   aisle: DRUGSTORE
   icon: lotion_bottle
   de: [Deo, Deodorant, Deoroller, Deospray]
   en: [deodorant, deo, antiperspirant]
+  fr: [déodorant, déo, anti-transpirant]
 cream-body:
   aisle: DRUGSTORE
   icon: lotion_bottle
   de: [Bodylotion, Handcreme, Gesichtscreme, Sonnencreme, Sonnenmilch, Lippenpflege, Labello]
   en: [lotion, body lotion, hand cream, face cream, sunscreen, sun cream, lip balm]
+  fr: [lait corporel, crème pour les mains, crème hydratante, crème solaire, écran solaire, baume à lèvres]
 razor:
   aisle: DRUGSTORE
   icon: razor
   de: [Rasierer, Rasierklingen, Rasierschaum, Rasiergel]
   en: [razor, razors, razor blades, shaving foam, shaving gel]
+  fr: [rasoir, rasoirs, lames de rasoir, mousse à raser, gel à raser]
 hygiene:
   aisle: DRUGSTORE
   de: [Tampons, Binden, Slipeinlagen, Damenbinden, Menstruationstasse]
   en: [tampons, sanitary pads, panty liners, sanitary towels]
+  fr: [tampons, serviettes hygiéniques, protège-slips, coupe menstruelle]
 cotton:
   aisle: DRUGSTORE
   de: [Wattepads, Wattestäbchen]
   en: [cotton pads, cotton buds, cotton swabs, q-tips]
+  fr: [cotons, disques de coton, cotons-tiges, coton-tige]
 diapers:
   aisle: DRUGSTORE
   icon: baby_bottle
   de: [Windeln, Babywindeln, Feuchttücher Baby, Babynahrung, Babybrei, Gläschen]
   en: [diapers, nappies, baby wipes, baby food]
+  fr: [couches, couches bébé, lingettes bébé, nourriture pour bébé]
 medicine:
   aisle: DRUGSTORE
   icon: pill
   de: [Medikamente, Tabletten, Schmerztabletten, Ibuprofen, Paracetamol, Vitamine, Vitamintabletten, Nahrungsergänzung]
   en: [medicine, tablets, painkillers, ibuprofen, paracetamol, vitamins, supplements]
+  fr: [médicaments, comprimés, antidouleurs, ibuprofène, paracétamol, Doliprane, vitamines, compléments alimentaires]
 plasters:
   aisle: DRUGSTORE
   icon: adhesive_bandage
   de: [Pflaster, Verband, Desinfektionsmittel]
   en: [plasters, band-aids, bandage, disinfectant]
+  fr: [pansements, bandage, désinfectant]
 hair:
   aisle: DRUGSTORE
   de: [Haargel, Haarspray, Haarwachs, Haargummis, Haarfarbe]
   en: [hair gel, hairspray, hair wax, hair ties, hair dye]
+  fr: [gel coiffant, laque, cire coiffante, élastiques, coloration]

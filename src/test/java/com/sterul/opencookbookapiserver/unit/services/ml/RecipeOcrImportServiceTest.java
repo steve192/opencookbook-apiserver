@@ -103,12 +103,37 @@ class RecipeOcrImportServiceTest {
     }
 
     @Test
+    void aKnownUnitArrivesInTheOwnersSpelling() {
+        var result = ingredientResult(
+                "{\"raw\": \"2 EL Zucker\", \"amount\": 2.0, \"unit\": \"EL\","
+                        + " \"name\": \"Zucker\", \"additionalInfo\": \"\", \"confidence\": 0.9}");
+
+        owner.setLanguage("fr");
+        assertEquals("c. à soupe", toRecipe(result).getNeededIngredients().get(0).getUnit());
+        owner.setLanguage("en");
+        assertEquals("tbsp", toRecipe(result).getNeededIngredients().get(0).getUnit());
+    }
+
+    @Test
     void anIngredientWithoutAnAmountHasNone() {
         var result = ingredientResult(
                 "{\"raw\": \"Salz\", \"amount\": null, \"unit\": \"\", \"name\": \"Salz\","
                         + " \"additionalInfo\": \"\", \"confidence\": 0.9}");
 
         assertNull(toRecipe(result).getNeededIngredients().get(0).getAmount());
+    }
+
+    @Test
+    void aQuantityTheSubsystemMissedIsReadHere() {
+        var result = ingredientResult(
+                "{\"raw\": \"une pincée de sel\", \"amount\": null, \"unit\": \"\", \"name\": \"une pincée de sel\","
+                        + " \"additionalInfo\": \"\", \"confidence\": 0.9}");
+
+        var need = toRecipe(result).getNeededIngredients().get(0);
+
+        assertEquals(1f, need.getAmount());
+        assertEquals("pincée", need.getUnit());
+        assertEquals("sel", need.getIngredient().getName());
     }
 
     @Test

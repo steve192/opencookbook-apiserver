@@ -17,11 +17,14 @@ public final class ApiLevel {
     public static final String L1 = "1";
     /** Ingredient scans. */
     public static final String L2 = "2";
+    /** Unit words for the recipe editor; the account's language is set in the app, not by signing in. */
+    public static final String L3 = "3";
 
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
             new Release(L1, LocalDate.of(2026, 12, 14)),
-            new Release(L2, LocalDate.of(2026, 12, 14)));
+            new Release(L2, LocalDate.of(2026, 12, 14)),
+            new Release(L3, LocalDate.of(2026, 12, 19)));
 
     private ApiLevel() {
     }

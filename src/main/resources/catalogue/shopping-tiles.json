@@ -4,2261 +4,2584 @@
    "food": "bls-B101000",
    "names": {
     "de": "Vollkornbrot",
-    "en": "Wholemeal bread"
+    "en": "Wholemeal bread",
+    "fr": "Pain complet"
    }
   },
   {
    "food": "bls-B271000",
    "names": {
     "de": "Bauernbrot",
-    "en": "Farmhouse bread"
+    "en": "Farmhouse bread",
+    "fr": "Pain de campagne"
    }
   },
   {
    "food": "bls-B314000",
    "names": {
     "de": "Toast",
-    "en": "White toast bread"
+    "en": "White toast bread",
+    "fr": "Pain de mie"
    }
   },
   {
    "food": "bls-B511000",
    "names": {
     "de": "Brötchen",
-    "en": "Bread roll"
+    "en": "Bread roll",
+    "fr": "Petits pains"
    }
   },
   {
    "food": "bls-B6A2100",
    "names": {
     "de": "Knäckebrot",
-    "en": "Crispbread"
+    "en": "Crispbread",
+    "fr": "Pain suédois"
    }
   },
   {
    "food": "bls-B723000",
    "names": {
     "de": "Brezel",
-    "en": "Pretzel"
+    "en": "Pretzel",
+    "fr": "Bretzel"
    }
   },
   {
    "food": "bls-B782100",
    "names": {
     "de": "Fladenbrot",
-    "en": "Flatbread"
+    "en": "Flatbread",
+    "fr": "Pain pita"
    }
   },
   {
    "food": "bls-B783012",
    "names": {
     "de": "Tortilla",
-    "en": "Tortilla"
+    "en": "Tortilla",
+    "fr": "Tortillas"
    }
   },
   {
    "food": "bls-B821000",
    "names": {
     "de": "Paniermehl",
-    "en": "Breadcrumbs"
+    "en": "Breadcrumbs",
+    "fr": "Chapelure"
    }
   },
   {
    "food": "bls-C118000",
    "names": {
     "de": "Quinoa",
-    "en": "Quinoa"
+    "en": "Quinoa",
+    "fr": "Quinoa"
    }
   },
   {
    "food": "bls-C119100",
    "names": {
     "de": "Bulgur",
-    "en": "Bulgur"
+    "en": "Bulgur",
+    "fr": "Boulgour"
    }
   },
   {
    "food": "bls-C119200",
    "names": {
     "de": "Couscous",
-    "en": "Couscous"
+    "en": "Couscous",
+    "fr": "Couscous"
    }
   },
   {
    "food": "bls-C133000",
    "names": {
     "de": "Haferflocken",
-    "en": "Oats"
+    "en": "Oats",
+    "fr": "Flocons d'avoine"
    }
   },
   {
    "food": "bls-C211000",
    "names": {
     "de": "Vollkornmehl",
-    "en": "Wholemeal flour"
+    "en": "Wholemeal flour",
+    "fr": "Farine complète"
    }
   },
   {
    "food": "bls-C214100",
    "names": {
     "de": "Mehl",
-    "en": "Flour"
+    "en": "Flour",
+    "fr": "Farine"
    }
   },
   {
    "food": "bls-C218000",
    "names": {
     "de": "Grieß",
-    "en": "Semolina"
+    "en": "Semolina",
+    "fr": "Semoule fine"
    }
   },
   {
    "food": "bls-C223200",
    "names": {
     "de": "Roggenmehl",
-    "en": "Rye flour"
+    "en": "Rye flour",
+    "fr": "Farine de seigle"
    }
   },
   {
    "food": "bls-C234000",
    "names": {
     "de": "Dinkelmehl",
-    "en": "Spelt flour"
+    "en": "Spelt flour",
+    "fr": "Farine d'épeautre"
    }
   },
   {
    "food": "bls-C346000",
    "names": {
     "de": "Polenta",
-    "en": "Polenta"
+    "en": "Polenta",
+    "fr": "Polenta"
    }
   },
   {
    "food": "bls-C351000",
    "names": {
     "de": "Naturreis",
-    "en": "Brown rice"
+    "en": "Brown rice",
+    "fr": "Riz complet"
    }
   },
   {
    "food": "bls-C352000",
    "names": {
     "de": "Reis",
-    "en": "Rice"
+    "en": "Rice",
+    "fr": "Riz"
    }
   },
   {
    "food": "bls-C446000",
    "names": {
     "de": "Speisestärke",
-    "en": "Cornstarch"
+    "en": "Cornstarch",
+    "fr": "Fécule de maïs"
    }
   },
   {
    "food": "bls-C512000",
    "names": {
     "de": "Müsli",
-    "en": "Muesli"
+    "en": "Muesli",
+    "fr": "Muesli"
    }
   },
   {
    "food": "bls-C515400",
    "names": {
     "de": "Cornflakes",
-    "en": "Cornflakes"
+    "en": "Cornflakes",
+    "fr": "Corn flakes"
    }
   },
   {
    "food": "bls-C533000",
    "names": {
     "de": "Popcorn",
-    "en": "Popcorn"
+    "en": "Popcorn",
+    "fr": "Pop-corn"
    }
   },
   {
    "food": "bls-C546000",
    "names": {
     "de": "Tortillachips",
-    "en": "Tortilla chips"
+    "en": "Tortilla chips",
+    "fr": "Tortilla chips"
    }
   },
   {
    "food": "bls-C660000",
    "names": {
     "de": "Hafermilch",
-    "en": "Oat milk"
+    "en": "Oat milk",
+    "fr": "Lait d'avoine"
    }
   },
   {
    "food": "bls-D032000",
    "names": {
     "de": "Zwieback",
-    "en": "Rusk"
+    "en": "Rusk",
+    "fr": "Biscottes"
    }
   },
   {
    "food": "bls-D041000",
    "names": {
     "de": "Erdnussflips",
-    "en": "Peanut puffs"
+    "en": "Peanut puffs",
+    "fr": "Soufflés à la cacahuète"
    }
   },
   {
    "food": "bls-D050000",
    "names": {
     "de": "Cracker",
-    "en": "Crackers"
+    "en": "Crackers",
+    "fr": "Crackers"
    }
   },
   {
    "food": "bls-D064000",
    "names": {
     "de": "Salzstangen",
-    "en": "Pretzel sticks"
+    "en": "Pretzel sticks",
+    "fr": "Bretzels apéritif"
    }
   },
   {
    "food": "bls-D072000",
    "names": {
     "de": "Blätterteig",
-    "en": "Puff pastry"
+    "en": "Puff pastry",
+    "fr": "Pâte feuilletée"
    }
   },
   {
    "food": "bls-D079000",
    "names": {
     "de": "Pizzateig",
-    "en": "Pizza dough"
+    "en": "Pizza dough",
+    "fr": "Pâte à pizza"
    }
   },
   {
    "food": "bls-D630400",
    "names": {
     "de": "Butterkekse",
-    "en": "Biscuits"
+    "en": "Biscuits",
+    "fr": "Petits-beurre"
    }
   },
   {
    "food": "bls-D771600",
    "names": {
     "de": "Croissant",
-    "en": "Croissant"
+    "en": "Croissant",
+    "fr": "Croissants"
    }
   },
   {
    "food": "bls-E111100",
    "names": {
     "de": "Eier",
-    "en": "Eggs"
+    "en": "Eggs",
+    "fr": "Œufs"
    }
   },
   {
    "food": "bls-E401000",
    "names": {
     "de": "Nudeln",
-    "en": "Pasta"
+    "en": "Pasta",
+    "fr": "Pâtes"
    }
   },
   {
    "food": "bls-E432000",
    "names": {
     "de": "Eiernudeln",
-    "en": "Egg noodles"
+    "en": "Egg noodles",
+    "fr": "Pâtes aux œufs"
    }
   },
   {
    "food": "bls-E438000",
    "names": {
     "de": "Frische Nudeln",
-    "en": "Fresh pasta"
+    "en": "Fresh pasta",
+    "fr": "Pâtes fraîches"
    }
   },
   {
    "food": "bls-E530000",
    "names": {
     "de": "Vollkornnudeln",
-    "en": "Whole wheat pasta"
+    "en": "Whole wheat pasta",
+    "fr": "Pâtes complètes"
    }
   },
   {
    "food": "bls-E605000",
    "names": {
     "de": "Schupfnudeln",
-    "en": "Potato noodles (Schupfnudeln)"
+    "en": "Potato noodles (Schupfnudeln)",
+    "fr": "Quenelles de pomme de terre Schupfnudeln"
    }
   },
   {
    "food": "bls-E606000",
    "names": {
     "de": "Semmelknödel",
-    "en": "White bread dumplings"
+    "en": "White bread dumplings",
+    "fr": "Knödel de pain"
    }
   },
   {
    "food": "bls-F081100",
    "names": {
     "de": "Rhabarber",
-    "en": "Rhubarb"
+    "en": "Rhubarb",
+    "fr": "Rhubarbe"
    }
   },
   {
    "food": "bls-F110100",
    "names": {
     "de": "Apfel",
-    "en": "Apple"
+    "en": "Apple",
+    "fr": "Pomme"
    }
   },
   {
    "food": "bls-F110600",
    "names": {
     "de": "Apfelsaft",
-    "en": "Apple juice"
+    "en": "Apple juice",
+    "fr": "Jus de pomme"
    }
   },
   {
    "food": "bls-F130100",
    "names": {
     "de": "Birne",
-    "en": "Pear"
+    "en": "Pear",
+    "fr": "Poire"
    }
   },
   {
    "food": "bls-F201100",
    "names": {
     "de": "Aprikose",
-    "en": "Apricot"
+    "en": "Apricot",
+    "fr": "Abricot"
    }
   },
   {
    "food": "bls-F202100",
    "names": {
     "de": "Nektarine",
-    "en": "Nectarine"
+    "en": "Nectarine",
+    "fr": "Nectarine"
    }
   },
   {
    "food": "bls-F203100",
    "names": {
     "de": "Pfirsich",
-    "en": "Peach"
+    "en": "Peach",
+    "fr": "Pêche"
    }
   },
   {
    "food": "bls-F211100",
    "names": {
     "de": "Kirsche",
-    "en": "Cherries"
+    "en": "Cherries",
+    "fr": "Cerises"
    }
   },
   {
    "food": "bls-F212100",
    "names": {
     "de": "Schattenmorellen",
-    "en": "Sour cherries"
+    "en": "Sour cherries",
+    "fr": "Griottes"
    }
   },
   {
    "food": "bls-F220100",
    "names": {
     "de": "Pflaume",
-    "en": "Plum"
+    "en": "Plum",
+    "fr": "Prune"
    }
   },
   {
    "food": "bls-F301100",
    "names": {
     "de": "Erdbeere",
-    "en": "Strawberry"
+    "en": "Strawberry",
+    "fr": "Fraise"
    }
   },
   {
    "food": "bls-F302100",
    "names": {
     "de": "Himbeere",
-    "en": "Raspberry"
+    "en": "Raspberry",
+    "fr": "Framboise"
    }
   },
   {
    "food": "bls-F303100",
    "names": {
     "de": "Brombeere",
-    "en": "Blackberry"
+    "en": "Blackberry",
+    "fr": "Mûre"
    }
   },
   {
    "food": "bls-F304100",
    "names": {
     "de": "Blaubeere",
-    "en": "Blueberries"
+    "en": "Blueberries",
+    "fr": "Myrtilles"
    }
   },
   {
    "food": "bls-F310100",
    "names": {
     "de": "Trauben",
-    "en": "Grapes"
+    "en": "Grapes",
+    "fr": "Raisin"
    }
   },
   {
    "food": "bls-F321100",
    "names": {
     "de": "Johannisbeere",
-    "en": "Currant"
+    "en": "Currant",
+    "fr": "Groseilles"
    }
   },
   {
    "food": "bls-F501100",
    "names": {
     "de": "Ananas",
-    "en": "Pineapple"
+    "en": "Pineapple",
+    "fr": "Ananas"
    }
   },
   {
    "food": "bls-F502100",
    "names": {
     "de": "Avocado",
-    "en": "Avocado"
+    "en": "Avocado",
+    "fr": "Avocat"
    }
   },
   {
    "food": "bls-F503100",
    "names": {
     "de": "Banane",
-    "en": "Banana"
+    "en": "Banana",
+    "fr": "Banane"
    }
   },
   {
    "food": "bls-F505100",
    "names": {
     "de": "Feige",
-    "en": "Fig"
+    "en": "Fig",
+    "fr": "Figue"
    }
   },
   {
    "food": "bls-F506100",
    "names": {
     "de": "Granatapfel",
-    "en": "Pomegranate"
+    "en": "Pomegranate",
+    "fr": "Grenade"
    }
   },
   {
    "food": "bls-F507100",
    "names": {
     "de": "Kaki",
-    "en": "Persimmon"
+    "en": "Persimmon",
+    "fr": "Kaki"
    }
   },
   {
    "food": "bls-F508100",
    "names": {
     "de": "Maracuja",
-    "en": "Passion fruit"
+    "en": "Passion fruit",
+    "fr": "Fruit de la passion"
    }
   },
   {
    "food": "bls-F514100",
    "names": {
     "de": "Kiwi",
-    "en": "Kiwi fruit"
+    "en": "Kiwi fruit",
+    "fr": "Kiwi"
    }
   },
   {
    "food": "bls-F515100",
    "names": {
     "de": "Litschi",
-    "en": "Lychee"
+    "en": "Lychee",
+    "fr": "Litchi"
    }
   },
   {
    "food": "bls-F516100",
    "names": {
     "de": "Mango",
-    "en": "Mango"
+    "en": "Mango",
+    "fr": "Mangue"
    }
   },
   {
    "food": "bls-F517100",
    "names": {
     "de": "Papaya",
-    "en": "Papaya"
+    "en": "Papaya",
+    "fr": "Papaye"
    }
   },
   {
    "food": "bls-F533100",
    "names": {
     "de": "Honigmelone",
-    "en": "Honeydew melon"
+    "en": "Honeydew melon",
+    "fr": "Melon miel"
    }
   },
   {
    "food": "bls-F535100",
    "names": {
     "de": "Wassermelone",
-    "en": "Watermelon"
+    "en": "Watermelon",
+    "fr": "Pastèque"
    }
   },
   {
    "food": "bls-F552100",
    "names": {
     "de": "Physalis",
-    "en": "Physalis"
+    "en": "Physalis",
+    "fr": "Physalis"
    }
   },
   {
    "food": "bls-F601100",
    "names": {
     "de": "Zitrone",
-    "en": "Lemon"
+    "en": "Lemon",
+    "fr": "Citron"
    }
   },
   {
    "food": "bls-F602100",
    "names": {
     "de": "Limette",
-    "en": "Lime"
+    "en": "Lime",
+    "fr": "Citron vert"
    }
   },
   {
    "food": "bls-F603100",
    "names": {
     "de": "Orange",
-    "en": "Orange"
+    "en": "Orange",
+    "fr": "Orange"
    }
   },
   {
    "food": "bls-F603600",
    "names": {
     "de": "O-Saft",
-    "en": "Orange juice"
+    "en": "Orange juice",
+    "fr": "Jus d'orange"
    }
   },
   {
    "food": "bls-F604100",
    "names": {
     "de": "Grapefruit",
-    "en": "Grapefruit"
+    "en": "Grapefruit",
+    "fr": "Pamplemousse"
    }
   },
   {
    "food": "bls-F606100",
    "names": {
     "de": "Mandarine",
-    "en": "Mandarin"
+    "en": "Mandarin",
+    "fr": "Mandarine"
    }
   },
   {
    "food": "bls-F607100",
    "names": {
     "de": "Clementine",
-    "en": "Clementine"
+    "en": "Clementine",
+    "fr": "Clémentine"
    }
   },
   {
    "food": "bls-F840100",
    "names": {
     "de": "Rosinen",
-    "en": "Raisins"
+    "en": "Raisins",
+    "fr": "Raisins secs"
    }
   },
   {
    "food": "bls-G012902",
    "names": {
     "de": "Kapern",
-    "en": "Capers"
+    "en": "Capers",
+    "fr": "Câpres"
    }
   },
   {
    "food": "bls-G061000",
    "names": {
     "de": "Basilikum",
-    "en": "Basil"
+    "en": "Basil",
+    "fr": "Basilic"
    }
   },
   {
    "food": "bls-G081100",
    "names": {
     "de": "Schnittlauch",
-    "en": "Chives"
+    "en": "Chives",
+    "fr": "Ciboulette"
    }
   },
   {
    "food": "bls-G104100",
    "names": {
     "de": "Feldsalat",
-    "en": "Lamb's lettuce"
+    "en": "Lamb's lettuce",
+    "fr": "Mâche"
    }
   },
   {
    "food": "bls-G105100",
    "names": {
     "de": "Salat",
-    "en": "Lettuce"
+    "en": "Lettuce",
+    "fr": "Salade"
    }
   },
   {
    "food": "bls-G107100",
    "names": {
     "de": "Romanasalat",
-    "en": "Romaine lettuce"
+    "en": "Romaine lettuce",
+    "fr": "Salade romaine"
    }
   },
   {
    "food": "bls-G130100",
    "names": {
     "de": "Rucola",
-    "en": "Arugula"
+    "en": "Arugula",
+    "fr": "Roquette"
    }
   },
   {
    "food": "bls-G211100",
    "names": {
     "de": "Spinat",
-    "en": "Spinach"
+    "en": "Spinach",
+    "fr": "Épinards"
    }
   },
   {
    "food": "bls-G211200",
    "names": {
     "de": "TK-Spinat",
-    "en": "Frozen spinach"
+    "en": "Frozen spinach",
+    "fr": "Épinards surgelés"
    }
   },
   {
    "food": "bls-G220100",
    "names": {
     "de": "Staudensellerie",
-    "en": "Celery"
+    "en": "Celery",
+    "fr": "Céleri branche"
    }
   },
   {
    "food": "bls-G230100",
    "names": {
     "de": "Mangold",
-    "en": "Chard"
+    "en": "Chard",
+    "fr": "Blette"
    }
   },
   {
    "food": "bls-G250100",
    "names": {
     "de": "Petersilie",
-    "en": "Parsley"
+    "en": "Parsley",
+    "fr": "Persil"
    }
   },
   {
    "food": "bls-G311100",
    "names": {
-    "de": "Blumenkohl",
-    "en": "Cauliflower"
+    "de": "Karfiol",
+    "en": "Cauliflower",
+    "fr": "Chou-fleur"
    }
   },
   {
    "food": "bls-G312100",
    "names": {
     "de": "Brokkoli",
-    "en": "Broccoli"
+    "en": "Broccoli",
+    "fr": "Brocoli"
    }
   },
   {
    "food": "bls-G321100",
    "names": {
     "de": "Chinakohl",
-    "en": "Napa cabbage"
+    "en": "Napa cabbage",
+    "fr": "Chou chinois"
    }
   },
   {
    "food": "bls-G322100",
    "names": {
     "de": "Grünkohl",
-    "en": "Kale"
+    "en": "Kale",
+    "fr": "Chou kale"
    }
   },
   {
    "food": "bls-G331100",
    "names": {
     "de": "Kohlrabi",
-    "en": "Kohlrabi"
+    "en": "Kohlrabi",
+    "fr": "Chou-rave"
    }
   },
   {
    "food": "bls-G332100",
    "names": {
     "de": "Rosenkohl",
-    "en": "Brussels sprouts"
+    "en": "Brussels sprouts",
+    "fr": "Chou de Bruxelles"
    }
   },
   {
    "food": "bls-G341100",
    "names": {
     "de": "Rotkohl",
-    "en": "Red cabbage"
+    "en": "Red cabbage",
+    "fr": "Chou rouge"
    }
   },
   {
    "food": "bls-G342100",
    "names": {
     "de": "Weißkohl",
-    "en": "Cabbage"
+    "en": "Cabbage",
+    "fr": "Chou blanc"
    }
   },
   {
    "food": "bls-G345100",
    "names": {
     "de": "Sauerkraut",
-    "en": "Sauerkraut"
+    "en": "Sauerkraut",
+    "fr": "Choucroute"
    }
   },
   {
    "food": "bls-G410100",
    "names": {
     "de": "Artischocke",
-    "en": "Artichokes"
+    "en": "Artichokes",
+    "fr": "Artichaut"
    }
   },
   {
    "food": "bls-G430100",
    "names": {
     "de": "Fenchel",
-    "en": "Fennel bulb"
+    "en": "Fennel bulb",
+    "fr": "Fenouil"
    }
   },
   {
    "food": "bls-G450100",
    "names": {
     "de": "Spargel",
-    "en": "Asparagus"
+    "en": "Asparagus",
+    "fr": "Asperge"
    }
   },
   {
    "food": "bls-G470100",
    "names": {
     "de": "Porree",
-    "en": "Leek"
+    "en": "Leek",
+    "fr": "Poireau"
    }
   },
   {
    "food": "bls-G480100",
    "names": {
     "de": "Zwiebel",
-    "en": "Onion"
+    "en": "Onion",
+    "fr": "Oignons"
    }
   },
   {
    "food": "bls-G482100",
    "names": {
     "de": "Frühlingszwiebel",
-    "en": "Scallion"
+    "en": "Scallion",
+    "fr": "Oignons nouveaux"
    }
   },
   {
    "food": "bls-G485100",
    "names": {
     "de": "Schalotte",
-    "en": "Shallot"
+    "en": "Shallot",
+    "fr": "Échalote"
    }
   },
   {
    "food": "bls-G490100",
    "names": {
     "de": "Knoblauch",
-    "en": "Garlic"
+    "en": "Garlic",
+    "fr": "Ail"
    }
   },
   {
    "food": "bls-G510100",
    "names": {
     "de": "Aubergine",
-    "en": "Eggplant"
+    "en": "Eggplant",
+    "fr": "Aubergines"
    }
   },
   {
    "food": "bls-G520100",
    "names": {
     "de": "Gurke",
-    "en": "Cucumber"
+    "en": "Cucumber",
+    "fr": "Concombre"
    }
   },
   {
    "food": "bls-G520802",
    "names": {
     "de": "Gewürzgurken",
-    "en": "Pickles"
+    "en": "Pickles",
+    "fr": "Cornichons"
    }
   },
   {
    "food": "bls-G541100",
    "names": {
     "de": "Grüne Paprika",
-    "en": "Green pepper"
+    "en": "Green pepper",
+    "fr": "Poivron vert"
    }
   },
   {
    "food": "bls-G542100",
    "names": {
     "de": "Gelbe Paprika",
-    "en": "Yellow pepper"
+    "en": "Yellow pepper",
+    "fr": "Poivron jaune"
    }
   },
   {
    "food": "bls-G543100",
    "names": {
     "de": "Paprika",
-    "en": "Red pepper"
+    "en": "Red pepper",
+    "fr": "Poivron"
    }
   },
   {
    "food": "bls-G554100",
    "names": {
     "de": "Chili",
-    "en": "Chili"
+    "en": "Chili",
+    "fr": "Piment"
    }
   },
   {
    "food": "bls-G560400",
    "names": {
     "de": "Getrocknete Tomaten",
-    "en": "Sun-dried tomatoes"
+    "en": "Sun-dried tomatoes",
+    "fr": "Tomates séchées"
    }
   },
   {
    "food": "bls-G561100",
    "names": {
     "de": "Tomate",
-    "en": "Tomatoes"
+    "en": "Tomatoes",
+    "fr": "Tomates"
    }
   },
   {
    "food": "bls-G568900",
    "names": {
     "de": "Geschälte Tomaten",
-    "en": "Canned tomatoes"
+    "en": "Canned tomatoes",
+    "fr": "Tomates pelées"
    }
   },
   {
    "food": "bls-G570100",
    "names": {
     "de": "Mais",
-    "en": "Sweetcorn"
+    "en": "Sweetcorn",
+    "fr": "Maïs"
    }
   },
   {
    "food": "bls-G581000",
    "names": {
     "de": "Kürbis",
-    "en": "Pumpkin"
+    "en": "Pumpkin",
+    "fr": "Potiron"
    }
   },
   {
    "food": "bls-G582100",
    "names": {
     "de": "Zucchini",
-    "en": "Zucchini"
+    "en": "Zucchini",
+    "fr": "Courgettes"
    }
   },
   {
    "food": "bls-G613100",
    "names": {
     "de": "Rote Bete",
-    "en": "Beets"
+    "en": "Beets",
+    "fr": "Betterave"
    }
   },
   {
    "food": "bls-G620100",
    "names": {
     "de": "Möhre",
-    "en": "Carrots"
+    "en": "Carrots",
+    "fr": "Carottes"
    }
   },
   {
    "food": "bls-G640100",
    "names": {
     "de": "Pastinake",
-    "en": "Parsnip"
+    "en": "Parsnip",
+    "fr": "Panais"
    }
   },
   {
    "food": "bls-G660100",
    "names": {
     "de": "Sellerie",
-    "en": "Celery root"
+    "en": "Celery root",
+    "fr": "Céleri-rave"
    }
   },
   {
    "food": "bls-G691100",
    "names": {
     "de": "Radieschen",
-    "en": "Radishes"
+    "en": "Radishes",
+    "fr": "Radis"
    }
   },
   {
    "food": "bls-G710100",
    "names": {
     "de": "Grüne Bohnen",
-    "en": "Green beans"
+    "en": "Green beans",
+    "fr": "Haricots verts"
    }
   },
   {
    "food": "bls-G750100",
    "names": {
     "de": "Edamame",
-    "en": "Edamame"
+    "en": "Edamame",
+    "fr": "Edamame"
    }
   },
   {
    "food": "bls-G760100",
    "names": {
     "de": "Erbsen",
-    "en": "Peas"
+    "en": "Peas",
+    "fr": "Petits pois"
    }
   },
   {
    "food": "bls-G760200",
    "names": {
     "de": "TK-Erbsen",
-    "en": "Frozen peas"
+    "en": "Frozen peas",
+    "fr": "Petits pois surgelés"
    }
   },
   {
    "food": "bls-G761100",
    "names": {
     "de": "Zuckerschoten",
-    "en": "Snow peas"
+    "en": "Snow peas",
+    "fr": "Pois gourmands"
    }
   },
   {
    "food": "bls-G898400",
    "names": {
     "de": "Ajvar",
-    "en": "Ajvar"
+    "en": "Ajvar",
+    "fr": "Ajvar"
    }
   },
   {
    "food": "bls-H030400",
    "names": {
     "de": "Glasnudeln",
-    "en": "Glass noodles"
+    "en": "Glass noodles",
+    "fr": "Vermicelles de soja"
    }
   },
   {
    "food": "bls-H110600",
    "names": {
     "de": "Erdnüsse",
-    "en": "Peanuts"
+    "en": "Peanuts",
+    "fr": "Cacahuètes"
    }
   },
   {
    "food": "bls-H120100",
    "names": {
     "de": "Walnüsse",
-    "en": "Walnuts"
+    "en": "Walnuts",
+    "fr": "Noix"
    }
   },
   {
    "food": "bls-H130100",
    "names": {
     "de": "Haselnüsse",
-    "en": "Hazelnuts"
+    "en": "Hazelnuts",
+    "fr": "Noisettes"
    }
   },
   {
    "food": "bls-H130400",
    "names": {
     "de": "Gemahlene Haselnüsse",
-    "en": "Ground hazelnuts"
+    "en": "Ground hazelnuts",
+    "fr": "Noisettes en poudre"
    }
   },
   {
    "food": "bls-H150100",
    "names": {
     "de": "Kokosnuss",
-    "en": "Coconut"
+    "en": "Coconut",
+    "fr": "Noix de coco"
    }
   },
   {
    "food": "bls-H150400",
    "names": {
     "de": "Kokosraspeln",
-    "en": "Desiccated coconut"
+    "en": "Desiccated coconut",
+    "fr": "Noix de coco râpée"
    }
   },
   {
    "food": "bls-H154000",
    "names": {
     "de": "Kokosmilch",
-    "en": "Coconut milk"
+    "en": "Coconut milk",
+    "fr": "Lait de coco"
    }
   },
   {
    "food": "bls-H170100",
    "names": {
     "de": "Cashewkerne",
-    "en": "Cashews"
+    "en": "Cashews",
+    "fr": "Noix de cajou"
    }
   },
   {
    "food": "bls-H210100",
    "names": {
     "de": "Mandeln",
-    "en": "Almonds"
+    "en": "Almonds",
+    "fr": "Amandes"
    }
   },
   {
    "food": "bls-H210400",
    "names": {
     "de": "Gemahlene Mandeln",
-    "en": "Ground almonds"
+    "en": "Ground almonds",
+    "fr": "Poudre d'amande"
    }
   },
   {
    "food": "bls-H250100",
    "names": {
     "de": "Pistazien",
-    "en": "Pistachios"
+    "en": "Pistachios",
+    "fr": "Pistaches"
    }
   },
   {
    "food": "bls-H310100",
    "names": {
     "de": "Kürbiskerne",
-    "en": "Pumpkin seeds"
+    "en": "Pumpkin seeds",
+    "fr": "Graines de courge"
    }
   },
   {
    "food": "bls-H320100",
    "names": {
     "de": "Pinienkerne",
-    "en": "Pine nuts"
+    "en": "Pine nuts",
+    "fr": "Pignons de pin"
    }
   },
   {
    "food": "bls-H420100",
    "names": {
     "de": "Sesam",
-    "en": "Sesame"
+    "en": "Sesame",
+    "fr": "Sésame"
    }
   },
   {
    "food": "bls-H510802",
    "names": {
     "de": "Oliven",
-    "en": "Olives"
+    "en": "Olives",
+    "fr": "Olives"
    }
   },
   {
    "food": "bls-H610100",
    "names": {
     "de": "Bambussprossen",
-    "en": "Bamboo shoots"
+    "en": "Bamboo shoots",
+    "fr": "Pousses de bambou"
    }
   },
   {
    "food": "bls-H620100",
    "names": {
     "de": "Sojasprossen",
-    "en": "Soybean sprouts"
+    "en": "Soybean sprouts",
+    "fr": "Pousses de soja"
    }
   },
   {
    "food": "bls-H650100",
    "names": {
     "de": "Mungbohnensprossen",
-    "en": "Mung bean sprouts"
+    "en": "Mung bean sprouts",
+    "fr": "Germes de haricot mungo"
    }
   },
   {
    "food": "bls-H720902",
    "names": {
     "de": "Kichererbsen",
-    "en": "Chickpeas"
+    "en": "Chickpeas",
+    "fr": "Pois chiches"
    }
   },
   {
    "food": "bls-H725100",
    "names": {
     "de": "Linsen",
-    "en": "Lentils"
+    "en": "Lentils",
+    "fr": "Lentilles"
    }
   },
   {
    "food": "bls-H730000",
    "names": {
     "de": "Rote Linsen",
-    "en": "Red lentils"
+    "en": "Red lentils",
+    "fr": "Lentilles corail"
    }
   },
   {
    "food": "bls-H739400",
    "names": {
     "de": "Weiße Bohnen",
-    "en": "White beans"
+    "en": "White beans",
+    "fr": "Haricots blancs"
    }
   },
   {
    "food": "bls-H742902",
    "names": {
     "de": "Kidneybohnen",
-    "en": "Kidney beans"
+    "en": "Kidney beans",
+    "fr": "Haricots rouges"
    }
   },
   {
    "food": "bls-H765000",
    "names": {
     "de": "Sojaschnetzel",
-    "en": "Textured soy protein"
+    "en": "Textured soy protein",
+    "fr": "Protéines de soja texturées"
    }
   },
   {
    "food": "bls-H800000",
    "names": {
     "de": "Mandelmilch",
-    "en": "Almond milk"
+    "en": "Almond milk",
+    "fr": "Lait d'amande"
    }
   },
   {
    "food": "bls-H810000",
    "names": {
     "de": "Studentenfutter",
-    "en": "Fruit and nut mix"
+    "en": "Fruit and nut mix",
+    "fr": "Mélange étudiant"
    }
   },
   {
    "food": "bls-H841100",
    "names": {
     "de": "Sojamilch",
-    "en": "Soy milk"
+    "en": "Soy milk",
+    "fr": "Lait de soja"
    }
   },
   {
    "food": "bls-H861000",
    "names": {
     "de": "Tofu",
-    "en": "Tofu"
+    "en": "Tofu",
+    "fr": "Tofu"
    }
   },
   {
    "food": "bls-H880200",
    "names": {
     "de": "Erdnussbutter",
-    "en": "Peanut butter"
+    "en": "Peanut butter",
+    "fr": "Beurre de cacahuète"
    }
   },
   {
    "food": "bls-H910500",
    "names": {
     "de": "Vegetarische Würstchen",
-    "en": "Vegetarian sausages"
+    "en": "Vegetarian sausages",
+    "fr": "Saucisses végétariennes"
    }
   },
   {
    "food": "bls-H960000",
    "names": {
     "de": "Hummus",
-    "en": "Hummus"
+    "en": "Hummus",
+    "fr": "Houmous"
    }
   },
   {
    "food": "bls-K110100",
    "names": {
     "de": "Kartoffel",
-    "en": "Potato"
+    "en": "Potato",
+    "fr": "Pommes de terre"
    }
   },
   {
    "food": "bls-K130200",
    "names": {
     "de": "Pommes",
-    "en": "French fries"
+    "en": "French fries",
+    "fr": "Frites"
    }
   },
   {
    "food": "bls-K270000",
    "names": {
     "de": "Gnocchi",
-    "en": "Gnocchi"
+    "en": "Gnocchi",
+    "fr": "Gnocchis"
    }
   },
   {
    "food": "bls-K280100",
    "names": {
     "de": "Chips",
-    "en": "Crisps"
+    "en": "Crisps",
+    "fr": "Chips"
    }
   },
   {
    "food": "bls-K420100",
    "names": {
     "de": "Süßkartoffel",
-    "en": "Sweet potato"
+    "en": "Sweet potato",
+    "fr": "Patates douces"
    }
   },
   {
    "food": "bls-K701100",
    "names": {
     "de": "Champignons",
-    "en": "Mushrooms"
+    "en": "Mushrooms",
+    "fr": "Champignons"
    }
   },
   {
    "food": "bls-K740100",
    "names": {
     "de": "Austernpilz",
-    "en": "Oyster mushroom"
+    "en": "Oyster mushroom",
+    "fr": "Pleurote"
    }
   },
   {
    "food": "bls-K762400",
    "names": {
     "de": "Hefeflocken",
-    "en": "Nutritional yeast"
+    "en": "Nutritional yeast",
+    "fr": "Levure maltée"
    }
   },
   {
    "food": "bls-M012200",
    "names": {
     "de": "Feta",
-    "en": "Feta"
+    "en": "Feta",
+    "fr": "Feta"
    }
   },
   {
    "food": "bls-M032100",
    "names": {
     "de": "Mozzarella",
-    "en": "Mozzarella"
+    "en": "Mozzarella",
+    "fr": "Mozzarella"
    }
   },
   {
    "food": "bls-M111200",
    "names": {
     "de": "Fettarme Milch",
-    "en": "Low-fat milk"
+    "en": "Low-fat milk",
+    "fr": "Lait demi-écrémé"
    }
   },
   {
    "food": "bls-M111300",
    "names": {
     "de": "Milch",
-    "en": "Milk"
+    "en": "Milk",
+    "fr": "Lait"
    }
   },
   {
    "food": "bls-M113300",
    "names": {
     "de": "H-Milch",
-    "en": "UHT milk"
+    "en": "UHT milk",
+    "fr": "Lait UHT"
    }
   },
   {
    "food": "bls-M141300",
    "names": {
     "de": "Joghurt",
-    "en": "Yogurt"
+    "en": "Yogurt",
+    "fr": "Yaourt"
    }
   },
   {
    "food": "bls-M150000",
    "names": {
     "de": "Buttermilch",
-    "en": "Buttermilk"
+    "en": "Buttermilk",
+    "fr": "Babeurre"
    }
   },
   {
    "food": "bls-M171500",
    "names": {
     "de": "Kaffeesahne",
-    "en": "Single cream"
+    "en": "Single cream",
+    "fr": "Crème légère"
    }
   },
   {
    "food": "bls-M172500",
    "names": {
     "de": "Saure Sahne",
-    "en": "Sour cream"
+    "en": "Sour cream",
+    "fr": "Crème aigre"
    }
   },
   {
    "food": "bls-M172700",
    "names": {
     "de": "Schmand",
-    "en": "Smetana"
+    "en": "Smetana",
+    "fr": "Smetana"
    }
   },
   {
    "food": "bls-M172900",
    "names": {
     "de": "Crème fraîche",
-    "en": "Crème fraîche"
+    "en": "Crème fraîche",
+    "fr": "Crème fraîche"
    }
   },
   {
    "food": "bls-M173800",
    "names": {
     "de": "Sahne",
-    "en": "Cream"
+    "en": "Cream",
+    "fr": "Crème liquide"
    }
   },
   {
    "food": "bls-M182400",
    "names": {
     "de": "Kondensmilch",
-    "en": "Evaporated milk"
+    "en": "Evaporated milk",
+    "fr": "Lait concentré non sucré"
    }
   },
   {
    "food": "bls-M206300",
    "names": {
     "de": "Heiße Schokolade",
-    "en": "Hot chocolate"
+    "en": "Hot chocolate",
+    "fr": "Chocolat chaud"
    }
   },
   {
    "food": "bls-M303600",
    "names": {
     "de": "Cheddar",
-    "en": "Cheddar"
+    "en": "Cheddar",
+    "fr": "Cheddar"
    }
   },
   {
    "food": "bls-M304600",
    "names": {
     "de": "Emmentaler",
-    "en": "Emmental"
+    "en": "Emmental",
+    "fr": "Emmental"
    }
   },
   {
    "food": "bls-M306400",
    "names": {
     "de": "Parmesan",
-    "en": "Parmesan"
+    "en": "Parmesan",
+    "fr": "Parmesan"
    }
   },
   {
    "food": "bls-M402600",
    "names": {
     "de": "Gouda",
-    "en": "Gouda"
+    "en": "Gouda",
+    "fr": "Gouda"
    }
   },
   {
    "food": "bls-M524500",
    "names": {
     "de": "Halloumi",
-    "en": "Halloumi"
+    "en": "Halloumi",
+    "fr": "Halloumi"
    }
   },
   {
    "food": "bls-M602600",
    "names": {
     "de": "Camembert",
-    "en": "Camembert"
+    "en": "Camembert",
+    "fr": "Camembert"
    }
   },
   {
    "food": "bls-M6A6800",
    "names": {
     "de": "Schafskäse",
-    "en": "Sheep's cheese"
+    "en": "Sheep's cheese",
+    "fr": "Fromage de brebis"
    }
   },
   {
    "food": "bls-M710100",
    "names": {
     "de": "Skyr",
-    "en": "Skyr"
+    "en": "Skyr",
+    "fr": "Skyr"
    }
   },
   {
    "food": "bls-M711100",
    "names": {
     "de": "Hüttenkäse",
-    "en": "Cottage cheese"
+    "en": "Cottage cheese",
+    "fr": "Cottage cheese"
    }
   },
   {
    "food": "bls-M713100",
    "names": {
     "de": "Magerquark",
-    "en": "Low-fat quark"
+    "en": "Low-fat quark",
+    "fr": "Fromage blanc 0 %"
    }
   },
   {
    "food": "bls-M713500",
    "names": {
     "de": "Quark",
-    "en": "Quark"
+    "en": "Quark",
+    "fr": "Fromage blanc"
    }
   },
   {
    "food": "bls-M741600",
    "names": {
     "de": "Ricotta",
-    "en": "Ricotta"
+    "en": "Ricotta",
+    "fr": "Ricotta"
    }
   },
   {
    "food": "bls-M7A6800",
    "names": {
     "de": "Mascarpone",
-    "en": "Mascarpone"
+    "en": "Mascarpone",
+    "fr": "Mascarpone"
    }
   },
   {
    "food": "bls-M810600",
    "names": {
     "de": "Schmelzkäse",
-    "en": "Processed cheese"
+    "en": "Processed cheese",
+    "fr": "Fromage fondu"
    }
   },
   {
    "food": "bls-M820600",
    "names": {
     "de": "Frischkäse",
-    "en": "Cream cheese"
+    "en": "Cream cheese",
+    "fr": "Fromage frais"
    }
   },
   {
    "food": "bls-N019000",
    "names": {
     "de": "Eistee",
-    "en": "Iced tea"
+    "en": "Iced tea",
+    "fr": "Thé glacé"
    }
   },
   {
    "food": "bls-N110000",
    "names": {
     "de": "Wasser",
-    "en": "Water"
+    "en": "Water",
+    "fr": "Eau"
    }
   },
   {
    "food": "bls-N120000",
    "names": {
     "de": "Mineralwasser",
-    "en": "Mineral water"
+    "en": "Mineral water",
+    "fr": "Eau gazeuse"
    }
   },
   {
    "food": "bls-N256000",
    "names": {
     "de": "Apfelschorle",
-    "en": "Apple spritzer"
+    "en": "Apple spritzer",
+    "fr": "Jus de pomme pétillant"
    }
   },
   {
    "food": "bls-N330000",
    "names": {
     "de": "Cola",
-    "en": "Cola"
+    "en": "Cola",
+    "fr": "Cola"
    }
   },
   {
    "food": "bls-N410100",
    "names": {
     "de": "Kaffee",
-    "en": "Coffee"
+    "en": "Coffee",
+    "fr": "Café"
    }
   },
   {
    "food": "bls-N630000",
    "names": {
     "de": "Tee",
-    "en": "Tea"
+    "en": "Tea",
+    "fr": "Thé"
    }
   },
   {
    "food": "bls-P163000",
    "names": {
     "de": "Bier",
-    "en": "Beer"
+    "en": "Beer",
+    "fr": "Bière"
    }
   },
   {
    "food": "bls-P210000",
    "names": {
     "de": "Weißwein",
-    "en": "White wine"
+    "en": "White wine",
+    "fr": "Vin blanc"
    }
   },
   {
    "food": "bls-P2A3000",
    "names": {
     "de": "Rotwein",
-    "en": "Red wine"
+    "en": "Red wine",
+    "fr": "Vin rouge"
    }
   },
   {
    "food": "bls-P2A6000",
    "names": {
     "de": "Sekt",
-    "en": "Sparkling wine"
+    "en": "Sparkling wine",
+    "fr": "Vin mousseux"
    }
   },
   {
    "food": "bls-P712000",
    "names": {
     "de": "Wodka",
-    "en": "Vodka"
+    "en": "Vodka",
+    "fr": "Vodka"
    }
   },
   {
    "food": "bls-Q120000",
    "names": {
     "de": "Olivenöl",
-    "en": "Olive oil"
+    "en": "Olive oil",
+    "fr": "Huile d'olive"
    }
   },
   {
    "food": "bls-Q180000",
    "names": {
     "de": "Öl",
-    "en": "Oil"
+    "en": "Oil",
+    "fr": "Huile de colza"
    }
   },
   {
    "food": "bls-Q400000",
    "names": {
     "de": "Margarine",
-    "en": "Margarine"
+    "en": "Margarine",
+    "fr": "Margarine"
    }
   },
   {
    "food": "bls-Q630000",
    "names": {
     "de": "Butter",
-    "en": "Butter"
+    "en": "Butter",
+    "fr": "Beurre"
    }
   },
   {
    "food": "bls-Q683000",
    "names": {
     "de": "Butterschmalz",
-    "en": "Ghee"
+    "en": "Ghee",
+    "fr": "Beurre clarifié"
    }
   },
   {
    "food": "bls-Q901000",
    "names": {
     "de": "Tahini",
-    "en": "Tahini"
+    "en": "Tahini",
+    "fr": "Tahini"
    }
   },
   {
    "food": "bls-Q991000",
    "names": {
     "de": "Mayo",
-    "en": "Mayo"
+    "en": "Mayo",
+    "fr": "Mayonnaise"
    }
   },
   {
    "food": "bls-R111000",
    "names": {
     "de": "Salz",
-    "en": "Salt"
+    "en": "Salt",
+    "fr": "Sel"
    }
   },
   {
    "food": "bls-R121000",
    "names": {
     "de": "Essig",
-    "en": "Vinegar"
+    "en": "Vinegar",
+    "fr": "Vinaigre"
    }
   },
   {
    "food": "bls-R125000",
    "names": {
     "de": "Balsamico",
-    "en": "Balsamic"
+    "en": "Balsamic",
+    "fr": "Vinaigre balsamique"
    }
   },
   {
    "food": "bls-R132000",
    "names": {
     "de": "Senf",
-    "en": "Mustard"
+    "en": "Mustard",
+    "fr": "Moutarde mi-forte"
    }
   },
   {
    "food": "bls-R141100",
    "names": {
     "de": "Ketchup",
-    "en": "Ketchup"
+    "en": "Ketchup",
+    "fr": "Ketchup"
    }
   },
   {
    "food": "bls-R143000",
    "names": {
     "de": "Sojasauce",
-    "en": "Soy sauce"
+    "en": "Soy sauce",
+    "fr": "Sauce soja"
    }
   },
   {
    "food": "bls-R160000",
    "names": {
     "de": "Tomatenmark",
-    "en": "Tomato paste"
+    "en": "Tomato paste",
+    "fr": "Concentré de tomate"
    }
   },
   {
    "food": "bls-R161200",
    "names": {
     "de": "Passierte Tomaten",
-    "en": "Passata"
+    "en": "Passata",
+    "fr": "Coulis de tomate"
    }
   },
   {
    "food": "bls-R211200",
    "names": {
     "de": "Ingwer",
-    "en": "Ginger"
+    "en": "Ginger",
+    "fr": "Gingembre"
    }
   },
   {
    "food": "bls-R258100",
    "names": {
     "de": "Pfeffer",
-    "en": "Pepper"
+    "en": "Pepper",
+    "fr": "Poivre"
    }
   },
   {
    "food": "bls-R421100",
    "names": {
     "de": "Backpulver",
-    "en": "Baking powder"
+    "en": "Baking powder",
+    "fr": "Levure chimique"
    }
   },
   {
    "food": "bls-R434000",
    "names": {
     "de": "Sahnesteif",
-    "en": "Whipped cream stabilizer"
+    "en": "Whipped cream stabilizer",
+    "fr": "Fixe-chantilly"
    }
   },
   {
    "food": "bls-R458000",
    "names": {
     "de": "Trockenhefe",
-    "en": "Dry yeast"
+    "en": "Dry yeast",
+    "fr": "Levure sèche"
    }
   },
   {
    "food": "bls-R459000",
    "names": {
     "de": "Hefe",
-    "en": "Yeast"
+    "en": "Yeast",
+    "fr": "Levure de boulanger"
    }
   },
   {
    "food": "bls-R468000",
    "names": {
     "de": "Gelatine",
-    "en": "Gelatin"
+    "en": "Gelatin",
+    "fr": "Gélatine"
    }
   },
   {
    "food": "bls-R481100",
    "names": {
     "de": "Puddingpulver",
-    "en": "Custard powder"
+    "en": "Custard powder",
+    "fr": "Préparation pour flan"
    }
   },
   {
    "food": "bls-R821000",
    "names": {
     "de": "Brühwürfel",
-    "en": "Stock cube"
+    "en": "Stock cube",
+    "fr": "Bouillon cube"
    }
   },
   {
    "food": "bls-R910000",
    "names": {
     "de": "Bratensoße",
-    "en": "Gravy"
+    "en": "Gravy",
+    "fr": "Jus de rôti"
    }
   },
   {
    "food": "bls-R942000",
    "names": {
     "de": "Tortenguss",
-    "en": "Cake glaze"
+    "en": "Cake glaze",
+    "fr": "Nappage"
    }
   },
   {
    "food": "bls-S111000",
    "names": {
     "de": "Zucker",
-    "en": "Sugar"
+    "en": "Sugar",
+    "fr": "Sucre"
    }
   },
   {
    "food": "bls-S111100",
    "names": {
     "de": "Puderzucker",
-    "en": "Confectioners' sugar"
+    "en": "Confectioners' sugar",
+    "fr": "Sucre glace"
    }
   },
   {
    "food": "bls-S112000",
    "names": {
     "de": "Brauner Zucker",
-    "en": "Brown sugar"
+    "en": "Brown sugar",
+    "fr": "Cassonade"
    }
   },
   {
    "food": "bls-S114000",
    "names": {
     "de": "Vanillezucker",
-    "en": "Vanilla sugar"
+    "en": "Vanilla sugar",
+    "fr": "Sucre vanillé"
    }
   },
   {
    "food": "bls-S115100",
    "names": {
     "de": "Traubenzucker",
-    "en": "Dextrose"
+    "en": "Dextrose",
+    "fr": "Dextrose"
    }
   },
   {
    "food": "bls-S120000",
    "names": {
     "de": "Honig",
-    "en": "Honey"
+    "en": "Honey",
+    "fr": "Miel"
    }
   },
   {
    "food": "bls-S132000",
    "names": {
     "de": "Marmelade",
-    "en": "Jam"
+    "en": "Jam",
+    "fr": "Confiture"
    }
   },
   {
    "food": "bls-S145000",
    "names": {
     "de": "Nutella",
-    "en": "Chocolate hazelnut spread"
+    "en": "Chocolate hazelnut spread",
+    "fr": "Pâte à tartiner"
    }
   },
   {
    "food": "bls-S151100",
    "names": {
     "de": "Ahornsirup",
-    "en": "Maple syrup"
+    "en": "Maple syrup",
+    "fr": "Sirop d'érable"
    }
   },
   {
    "food": "bls-S171000",
    "names": {
     "de": "Süßstoff",
-    "en": "Sweetener"
+    "en": "Sweetener",
+    "fr": "Édulcorant"
    }
   },
   {
    "food": "bls-S210000",
    "names": {
     "de": "Eis",
-    "en": "Ice cream"
+    "en": "Ice cream",
+    "fr": "Glace"
    }
   },
   {
    "food": "bls-S241000",
    "names": {
     "de": "Vanilleeis",
-    "en": "Vanilla ice cream"
+    "en": "Vanilla ice cream",
+    "fr": "Glace à la vanille"
    }
   },
   {
    "food": "bls-S361000",
    "names": {
     "de": "Gummibärchen",
-    "en": "Gummy bears"
+    "en": "Gummy bears",
+    "fr": "Bonbons gélifiés"
    }
   },
   {
    "food": "bls-S420000",
    "names": {
     "de": "Marzipan",
-    "en": "Marzipan"
+    "en": "Marzipan",
+    "fr": "Massepain"
    }
   },
   {
    "food": "bls-S462000",
    "names": {
     "de": "Liebesperlen",
-    "en": "Sprinkles"
+    "en": "Sprinkles",
+    "fr": "Perles de sucre"
    }
   },
   {
    "food": "bls-S500000",
    "names": {
     "de": "Schokolade",
-    "en": "Chocolate"
+    "en": "Chocolate",
+    "fr": "Chocolat"
    }
   },
   {
    "food": "bls-S560000",
    "names": {
     "de": "Zartbitterschokolade",
-    "en": "Semisweet chocolate"
+    "en": "Semisweet chocolate",
+    "fr": "Chocolat noir"
    }
   },
   {
    "food": "bls-S660000",
    "names": {
     "de": "Schokostreusel",
-    "en": "Chocolate sprinkles"
+    "en": "Chocolate sprinkles",
+    "fr": "Vermicelles en chocolat"
    }
   },
   {
    "food": "bls-S711000",
    "names": {
     "de": "Kakao",
-    "en": "Cocoa"
+    "en": "Cocoa",
+    "fr": "Cacao"
    }
   },
   {
    "food": "bls-S830000",
    "names": {
     "de": "Müsliriegel",
-    "en": "Cereal bar"
+    "en": "Cereal bar",
+    "fr": "Barres de céréales"
    }
   },
   {
    "food": "bls-T020100",
    "names": {
     "de": "Tintenfisch",
-    "en": "Cuttlefish"
+    "en": "Cuttlefish",
+    "fr": "Seiche"
    }
   },
   {
    "food": "bls-T107100",
    "names": {
     "de": "Makrele",
-    "en": "Mackerel"
+    "en": "Mackerel",
+    "fr": "Maquereau"
    }
   },
   {
    "food": "bls-T121100",
    "names": {
     "de": "Thunfisch",
-    "en": "Tuna"
+    "en": "Tuna",
+    "fr": "Thon"
    }
   },
   {
    "food": "bls-T121702",
    "names": {
     "de": "Thunfisch in Öl",
-    "en": "Canned tuna"
+    "en": "Canned tuna",
+    "fr": "Thon à l'huile"
    }
   },
   {
    "food": "bls-T121902",
    "names": {
     "de": "Thunfisch naturell",
-    "en": "Tuna in water"
+    "en": "Tuna in water",
+    "fr": "Thon au naturel"
    }
   },
   {
    "food": "bls-T204100",
    "names": {
     "de": "Kabeljau",
-    "en": "Cod fillet"
+    "en": "Cod fillet",
+    "fr": "Cabillaud"
    }
   },
   {
    "food": "bls-T410100",
    "names": {
     "de": "Lachs",
-    "en": "Salmon fillet"
+    "en": "Salmon fillet",
+    "fr": "Saumon"
    }
   },
   {
    "food": "bls-T410600",
    "names": {
     "de": "Räucherlachs",
-    "en": "Smoked salmon"
+    "en": "Smoked salmon",
+    "fr": "Saumon fumé"
    }
   },
   {
    "food": "bls-T422100",
    "names": {
     "de": "Forelle",
-    "en": "Trout"
+    "en": "Trout",
+    "fr": "Truite"
    }
   },
   {
    "food": "bls-T753100",
    "names": {
     "de": "Garnelen",
-    "en": "Prawns"
+    "en": "Prawns",
+    "fr": "Crevettes"
    }
   },
   {
    "food": "bls-T792100",
    "names": {
     "de": "Muscheln",
-    "en": "Mussels"
+    "en": "Mussels",
+    "fr": "Moules"
    }
   },
   {
    "food": "bls-T930100",
    "names": {
     "de": "Fischstäbchen",
-    "en": "Fish fingers"
+    "en": "Fish fingers",
+    "fr": "Poisson pané"
    }
   },
   {
    "food": "bls-U010100",
    "names": {
     "de": "Rinderhack",
-    "en": "Minced beef"
+    "en": "Minced beef",
+    "fr": "Bœuf haché"
    }
   },
   {
    "food": "bls-U020100",
    "names": {
     "de": "Schweinehack",
-    "en": "Pork mince"
+    "en": "Pork mince",
+    "fr": "Porc haché"
    }
   },
   {
    "food": "bls-U050100",
    "names": {
     "de": "Hackfleisch",
-    "en": "Mince"
+    "en": "Mince",
+    "fr": "Viande hachée"
    }
   },
   {
    "food": "bls-U131100",
    "names": {
     "de": "Rindersteak",
-    "en": "Beef steak"
+    "en": "Beef steak",
+    "fr": "Steak"
    }
   },
   {
    "food": "bls-U151100",
    "names": {
     "de": "Rindergulasch",
-    "en": "Beef stew meat"
+    "en": "Beef stew meat",
+    "fr": "Bœuf à braiser"
    }
   },
   {
    "food": "bls-U201000",
    "names": {
     "de": "Rindfleisch",
-    "en": "Beef"
+    "en": "Beef",
+    "fr": "Bœuf"
    }
   },
   {
    "food": "bls-U221100",
    "names": {
     "de": "Roastbeef",
-    "en": "Roast beef"
+    "en": "Roast beef",
+    "fr": "Rosbif"
    }
   },
   {
    "food": "bls-U401000",
    "names": {
     "de": "Kalbfleisch",
-    "en": "Veal"
+    "en": "Veal",
+    "fr": "Veau"
    }
   },
   {
    "food": "bls-U541100",
    "names": {
     "de": "Schweineschnitzel",
-    "en": "Pork schnitzel"
+    "en": "Pork schnitzel",
+    "fr": "Escalopes de porc"
    }
   },
   {
    "food": "bls-U601000",
    "names": {
     "de": "Schweinefleisch",
-    "en": "Pork"
+    "en": "Pork",
+    "fr": "Porc"
    }
   },
   {
    "food": "bls-U611100",
    "names": {
     "de": "Schweinefilet",
-    "en": "Pork fillet"
+    "en": "Pork fillet",
+    "fr": "Filet mignon de porc"
    }
   },
   {
    "food": "bls-U642100",
    "names": {
     "de": "Schweinebauch",
-    "en": "Pork belly"
+    "en": "Pork belly",
+    "fr": "Poitrine de porc"
    }
   },
   {
    "food": "bls-U681700",
    "names": {
     "de": "Räucherschinken",
-    "en": "Smoked ham"
+    "en": "Smoked ham",
+    "fr": "Jambon cru"
    }
   },
   {
    "food": "bls-U685100",
    "names": {
     "de": "Schinkenwürfel",
-    "en": "Diced ham"
+    "en": "Diced ham",
+    "fr": "Pointe de jambon de porc"
    }
   },
   {
    "food": "bls-U867100",
    "names": {
     "de": "Lamm Bug",
-    "en": "Lamb shoulder"
+    "en": "Lamb shoulder",
+    "fr": "Épaule d'agneau"
    }
   },
   {
    "food": "bls-U985200",
    "names": {
     "de": "Brühe",
-    "en": "Stock"
+    "en": "Stock",
+    "fr": "Bouillon"
    }
   },
   {
    "food": "bls-V416100",
    "names": {
     "de": "Hähnchenbrust",
-    "en": "Chicken breast"
+    "en": "Chicken breast",
+    "fr": "Blancs de poulet"
    }
   },
   {
    "food": "bls-V464100",
    "names": {
     "de": "Ente",
-    "en": "Duck"
+    "en": "Duck",
+    "fr": "Canard"
    }
   },
   {
    "food": "bls-V486100",
    "names": {
     "de": "Putenbrust",
-    "en": "Turkey breast"
+    "en": "Turkey breast",
+    "fr": "Escalopes de dinde"
    }
   },
   {
    "food": "bls-V4A5100",
    "names": {
     "de": "Hähnchenschenkel",
-    "en": "Chicken thighs"
+    "en": "Chicken thighs",
+    "fr": "Hauts de cuisse de poulet"
    }
   },
   {
    "food": "bls-W140000",
    "names": {
     "de": "Salami",
-    "en": "Salami"
+    "en": "Pepperoni",
+    "fr": "Salami"
    }
   },
   {
    "food": "bls-W211100",
    "names": {
     "de": "Bockwurst",
-    "en": "Bockwurst"
+    "en": "Bockwurst",
+    "fr": "Bockwurst"
    }
   },
   {
    "food": "bls-W211200",
    "names": {
     "de": "Wiener Würstchen",
-    "en": "Vienna sausage"
+    "en": "Hot dogs",
+    "fr": "Saucisse de Vienne"
    }
   },
   {
    "food": "bls-W215000",
    "names": {
     "de": "Knackwurst",
-    "en": "Knackwurst"
+    "en": "Knackwurst",
+    "fr": "Saucisse fumée"
    }
   },
   {
    "food": "bls-W222600",
    "names": {
     "de": "Bratwurst",
-    "en": "Bratwurst"
+    "en": "Bratwurst",
+    "fr": "Saucisses"
    }
   },
   {
    "food": "bls-W231100",
    "names": {
     "de": "Lyoner",
-    "en": "Lyon sausage"
+    "en": "Lyon sausage",
+    "fr": "Saucisse de Lyon"
    }
   },
   {
    "food": "bls-W234000",
    "names": {
     "de": "Fleischwurst",
-    "en": "Bologna"
+    "en": "Bologna",
+    "fr": "Fleischwurst"
    }
   },
   {
    "food": "bls-W310000",
    "names": {
     "de": "Leberwurst",
-    "en": "Liver sausage"
+    "en": "Liver sausage",
+    "fr": "Saucisse de foie"
    }
   },
   {
    "food": "bls-W411300",
    "names": {
     "de": "Bauchspeck",
-    "en": "Pancetta"
+    "en": "Pancetta",
+    "fr": "Lardons"
    }
   },
   {
    "food": "bls-W415000",
    "names": {
     "de": "Bacon",
-    "en": "Bacon"
+    "en": "Bacon",
+    "fr": "Bacon"
    }
   },
   {
    "food": "bls-W424000",
    "names": {
     "de": "Kochschinken",
-    "en": "Ham"
+    "en": "Ham",
+    "fr": "Jambon"
    }
   },
   {
    "food": "fdc-168573",
    "names": {
     "de": "Zitronengras",
-    "en": "Lemongrass"
+    "en": "Lemongrass",
+    "fr": "Citronnelle"
    }
   },
   {
    "food": "fdc-169997",
    "names": {
     "de": "Koriandergrün",
-    "en": "Cilantro"
+    "en": "Cilantro",
+    "fr": "Coriandre"
    }
   },
   {
    "food": "fdc-170917",
    "names": {
     "de": "Lorbeerblatt",
-    "en": "Bay leaf"
+    "en": "Bay leaf",
+    "fr": "Feuille de laurier"
    }
   },
   {
    "food": "fdc-170923",
    "names": {
-    "de": "Kreuzkümmel",
-    "en": "Cumin"
+    "de": "Kreuzkümmelsaat",
+    "en": "Cumin",
+    "fr": "Cumin"
    }
   },
   {
    "food": "fdc-170924",
    "names": {
     "de": "Currypulver",
-    "en": "Curry powder"
+    "en": "Curry powder",
+    "fr": "Curry en poudre"
    }
   },
   {
    "food": "fdc-171320",
    "names": {
     "de": "Zimt",
-    "en": "Cinnamon"
+    "en": "Cinnamon",
+    "fr": "Cannelle"
    }
   },
   {
    "food": "fdc-171326",
    "names": {
     "de": "Muskatnuss",
-    "en": "Nutmeg"
+    "en": "Nutmeg",
+    "fr": "Noix de muscade"
    }
   },
   {
    "food": "fdc-171328",
    "names": {
     "de": "Oregano",
-    "en": "Oregano"
+    "en": "Oregano",
+    "fr": "Origan"
    }
   },
   {
    "food": "fdc-171329",
    "names": {
     "de": "Paprikapulver",
-    "en": "Paprika"
+    "en": "Paprika",
+    "fr": "Paprika"
    }
   },
   {
    "food": "fdc-171579",
    "names": {
     "de": "Pesto",
-    "en": "Pesto"
+    "en": "Pesto",
+    "fr": "Pesto"
    }
   },
   {
    "food": "fdc-171610",
    "names": {
     "de": "Worcestersauce",
-    "en": "Worcestershire sauce"
+    "en": "Worcestershire sauce",
+    "fr": "Sauce Worcestershire"
    }
   },
   {
    "food": "fdc-172233",
    "names": {
     "de": "Dill",
-    "en": "Dill"
+    "en": "Dill",
+    "fr": "Aneth"
    }
   },
   {
    "food": "fdc-173470",
    "names": {
     "de": "Thymian",
-    "en": "Thyme"
+    "en": "Thyme",
+    "fr": "Thym"
    }
   },
   {
    "food": "fdc-173471",
    "names": {
     "de": "Vanilleextrakt",
-    "en": "Vanilla essence"
+    "en": "Vanilla essence",
+    "fr": "Extrait de vanille"
    }
   },
   {
    "food": "fdc-173473",
    "names": {
     "de": "Rosmarin",
-    "en": "Rosemary"
+    "en": "Rosemary",
+    "fr": "Romarin"
    }
   },
   {
    "food": "fdc-173475",
    "names": {
     "de": "Minze",
-    "en": "Mint"
+    "en": "Mint",
+    "fr": "Menthe"
    }
   },
   {
    "food": "fdc-174531",
    "names": {
     "de": "Fischsauce",
-    "en": "Fish sauce"
+    "en": "Fish sauce",
+    "fr": "Sauce poisson"
    }
   },
   {
    "food": "fdc-174913",
    "names": {
     "de": "Ciabatta",
-    "en": "Ciabatta"
+    "en": "Ciabatta",
+    "fr": "Ciabatta"
    }
   },
   {
    "food": "fdc-2346414",
    "names": {
     "de": "Apfelmus",
-    "en": "Applesauce"
+    "en": "Applesauce",
+    "fr": "Compote de pommes"
    }
   },
   {
    "food": "fdc-2685579",
    "names": {
     "de": "Tomatensoße",
-    "en": "Tomato sauce"
+    "en": "Tomato sauce",
+    "fr": "Sauce tomate"
    }
   }
  ]

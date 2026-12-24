@@ -6,7 +6,7 @@ import java.util.Set;
 /**
  * A word as the matcher compares it.
  *
- * @param stems    one per language for typed names, whose language is unknown
+ * @param stems    one per stemmer of the language
  * @param parts    compound parts; empty for a simple word
  * @param foodWord    whether the word alone names a catalogue food
  * @param description a typed word saying how the food is cut or served ("gehackt"), not what it is

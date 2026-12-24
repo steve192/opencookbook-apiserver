@@ -10,6 +10,7 @@ import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueData
 public record AdminCatalogueDatasetResponse(
         String label,
         String checksum,
+        List<String> languages,
         int foods,
         List<CatalogueDataset.Attribution> attributions,
         List<CatalogueDataset.SourceRelease> sources,
@@ -25,7 +26,7 @@ public record AdminCatalogueDatasetResponse(
     }
 
     public static AdminCatalogueDatasetResponse of(CatalogueDataset.Manifest manifest, List<CatalogueDatasetImport> imports) {
-        return new AdminCatalogueDatasetResponse(manifest.label(), manifest.checksum(), manifest.foods(),
+        return new AdminCatalogueDatasetResponse(manifest.label(), manifest.checksum(), manifest.languages(), manifest.foods(),
                 manifest.attributions(), manifest.sources(), imports.stream().map(Import::fromEntity).toList());
     }
 }

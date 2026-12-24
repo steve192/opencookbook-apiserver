@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.services.catalogue;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -10,18 +11,30 @@ public final class IngredientNames {
 
     /** Websites put non-breaking and thin spaces between an amount and its unit. */
     private static final Pattern WHITESPACE = Pattern.compile("[\\s\\p{Zs}]+");
+    /** Not the comma of a number: "1,5 kg", "1,500 g". */
+    private static final Pattern COMMA = Pattern.compile("\\s*+(?:(?<!\\d),|,(?!\\d))\\s*+");
 
     private IngredientNames() {
     }
 
-    /** Trimmed and single-spaced. */
+    /** Trimmed, single-spaced and composed: some websites write "à" as "a" and a combining accent. */
     public static String tidy(String name) {
-        return WHITESPACE.matcher(name).replaceAll(" ").trim();
+        return WHITESPACE.matcher(Normalizer.normalize(name, Normalizer.Form.NFC)).replaceAll(" ").trim();
     }
 
     /** Tidy and lower case. */
     public static String normalise(String name) {
         return tidy(name).toLowerCase(Locale.ROOT);
+    }
+
+    /** As {@link #splitOutsideBrackets} at commas. */
+    public static List<String> commaParts(String text) {
+        return splitOutsideBrackets(text, COMMA);
+    }
+
+    /** "400 g" of "(400 g)"; any other text as it is. */
+    public static String withoutEnclosingBrackets(String text) {
+        return text.startsWith("(") && text.endsWith(")") ? text.substring(1, text.length() - 1) : text;
     }
 
     /** "Joghurt, Beeren (Himbeeren, Brombeeren)" is two parts. */
@@ -36,7 +49,7 @@ public final class IngredientNames {
             } else if ((character == ')' || character == ']') && depth > 0) {
                 depth--;
             } else if (depth == 0) {
-                var match = separator.matcher(text).region(i, text.length());
+                var match = separator.matcher(text).region(i, text.length()).useTransparentBounds(true);
                 if (match.lookingAt()) {
                     parts.add(text.substring(start, i).trim());
                     start = match.end();

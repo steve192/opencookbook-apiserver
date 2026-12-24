@@ -127,7 +127,7 @@ public class PlanningPool {
             if (target == null) {
                 continue;
             }
-            var grams = gramsResolver.gramsOf(item.getAmount(), item.getUnit(), ingredientById.get(item.getIngredientId()));
+            var grams = gramsResolver.gramsOf(item.getAmount(), item.getUnit(), "", ingredientById.get(item.getIngredientId()));
             grams.ifPresent(weight -> measured.add(target));
             initial.put(target, grams.orElse(1.0));
         }
@@ -144,7 +144,7 @@ public class PlanningPool {
             }
             // A line that cannot be weighed cannot be shown to use stock up, so it takes nothing measured.
             var amount = pantry.measured().contains(target) ?
-                    lines.stream().map(line -> gramsResolver.gramsOf(line.getAmount(), line.getUnit(), line.getIngredient()))
+                    lines.stream().map(line -> gramsResolver.gramsOf(line.getAmount(), line.getUnit(), line.getNote(), line.getIngredient()))
                             .flatMap(Optional::stream).mapToDouble(Double::doubleValue).sum() :
                     1.0;
             if (amount > 0) {

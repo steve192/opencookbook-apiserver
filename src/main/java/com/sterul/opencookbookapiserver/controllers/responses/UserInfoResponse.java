@@ -15,5 +15,7 @@ public class UserInfoResponse {
     /** Null until the first shopping import asked. */
     ShoppingProvider shoppingProvider;
     boolean shoppingSuggestions;
+    /** Null for an account that never told; the app then keeps its own until it signs in again. */
+    String language;
     List<String> roles;
 }

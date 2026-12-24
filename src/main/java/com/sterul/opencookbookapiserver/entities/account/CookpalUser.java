@@ -41,12 +41,13 @@ public class CookpalUser extends AuditableEntity {
     private Role roles;
 
     /**
-     * The language mails to this account are written in, as a plain language tag ("de", "en").
+     * The language this account gets, as a plain language tag ("de", "en"): its mails, food names, matching and
+     * reading follow it.
      *
-     * Kept on the account because a mail is usually sent while nobody is holding a request open
-     * - and even when one is, the account is the better answer than whatever browser happens to
-     * be asking. It is filled in from the client's Accept-Language and updated whenever that
-     * changes, so an account that has never said anything leaves it null and gets the default.
+     * Kept on the account because a mail is usually sent while nobody is holding a request open,
+     * and even when one is, the account is the better answer than whatever browser happens to
+     * be asking. Its owner chooses it in the app; until then the client's Accept-Language fills it
+     * in, so an account that has never said anything leaves it null and gets the default.
      */
     private String language;
 

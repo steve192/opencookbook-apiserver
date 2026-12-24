@@ -10,7 +10,7 @@ import com.sterul.opencookbookapiserver.controllers.responses.RecipeNutritionRes
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimited;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDatasetReader;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutritionCalculator;
 import com.sterul.opencookbookapiserver.services.sharing.ShareService;
 
@@ -30,10 +30,10 @@ public class SharedRecipeNutritionController {
     private final ShareService shareService;
     private final NutritionCalculator calculator;
     private final CatalogueDatasetReader datasetReader;
-    private final MailLanguages languages;
+    private final UserLanguages languages;
 
     public SharedRecipeNutritionController(ShareService shareService, NutritionCalculator calculator,
-            CatalogueDatasetReader datasetReader, MailLanguages languages) {
+            CatalogueDatasetReader datasetReader, UserLanguages languages) {
         this.shareService = shareService;
         this.calculator = calculator;
         this.datasetReader = datasetReader;

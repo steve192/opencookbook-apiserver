@@ -12,6 +12,7 @@ import {CatalogueApi, CatalogueFood, CatalogueFoodSummary, CustomFoodDraft, erro
   Nutrients, RecipeDiet} from '../api';
 import {CollectionScreen} from '../components/collection/CollectionScreen';
 import {FieldDefinition, RowAction} from '../components/collection/types';
+import {foodName} from '../components/foodLabels';
 import {DIET_COLORS, DIET_LABELS, DIETS} from '../components/diets';
 import {EntityFormDialog} from '../components/form/EntityFormDialog';
 import {FormFieldDefinition, PairListEntry} from '../components/form/types';
@@ -19,9 +20,9 @@ import {StatTiles} from '../components/StatTiles';
 import {useActionRunner} from '../hooks/useActionRunner';
 import {useAsyncData, useCollection} from '../hooks/useAsyncData';
 
-const LANGUAGES = ['de', 'en'];
-
-const NO_DATASET: NutritionDataset = {label: '', checksum: '', foods: 0, attributions: [], sources: [], imports: []};
+const NO_DATASET: NutritionDataset = {
+  label: '', checksum: '', languages: [], foods: 0, attributions: [], sources: [], imports: [],
+};
 
 const NUTRIENTS: {key: keyof Nutrients, label: string}[] = [
   {key: 'energyKcal', label: 'Energy (kcal)'},
@@ -54,9 +55,16 @@ const ORIGIN_COLORS: Record<string, 'warning' | 'secondary' | 'primary' | 'defau
   Custom: 'primary',
 };
 
-const fields: FieldDefinition<CatalogueFoodSummary>[] = [
-  {key: 'displayNameDe', label: 'Name (de)', width: 240},
-  {key: 'displayNameEn', label: 'Name (en)', width: 240, importance: 'secondary'},
+const nameFields = (languages: string[]): FieldDefinition<CatalogueFoodSummary>[] =>
+  languages.map((language, index) => ({
+    key: 'displayName-' + language,
+    label: 'Name (' + language + ')',
+    width: 240,
+    value: (food) => food.displayNames[language] ?? null,
+    importance: index === 0 ? 'primary' : 'secondary',
+  }));
+
+const otherFields: FieldDefinition<CatalogueFoodSummary>[] = [
   {
     key: 'origin',
     filter: 'options',
@@ -142,13 +150,13 @@ const foodFormFields: FormFieldDefinition<CustomFoodForm>[] = [
   {name: 'negligible', label: 'Contributes next to nothing (water, salt)', type: 'switch', section: 'Amounts'},
 ];
 
-const EMPTY_FOOD_FORM: CustomFoodForm = {
-  names: [{languageIsoCode: 'de', name: ''}, {languageIsoCode: 'en', name: ''}],
+const emptyFoodForm = (languages: string[]): CustomFoodForm => ({
+  names: languages.map((language) => ({languageIsoCode: language, name: ''})),
   portions: [],
   densityGPerMl: null,
   negligible: false,
   ...NUTRIENTS.reduce((nutrients, {key}) => ({...nutrients, [key]: null}), {} as Nutrients),
-};
+});
 
 const toForm = (food: CatalogueFood): CustomFoodForm => ({
   names: food.names.map((name) => ({languageIsoCode: name.languageIsoCode, name: name.name})),
@@ -198,6 +206,8 @@ export const CatalogueScreen = () => {
     dataset.reload();
   }, [foods.reload, dataset.reload]);
   const runner = useActionRunner(reload);
+  const languages = dataset.data.languages;
+  const fields = useMemo(() => [...nameFields(languages), ...otherFields], [languages]);
 
   const [editing, setEditing] = useState<CatalogueFood>();
   const [adding, setAdding] = useState(false);
@@ -267,7 +277,7 @@ export const CatalogueScreen = () => {
         icon: <DeleteIcon fontSize="small" />,
         color: 'error',
         hidden: isDataset,
-        confirm: (food) => 'Delete ' + (food.displayNameDe ?? food.catalogueKey) +
+        confirm: (food) => 'Delete ' + foodName(food) +
           '? Only possible while no ingredient links to it; merge it otherwise.',
         onRun: (food) => runner.run('Deleted ' + food.catalogueKey, () => CatalogueApi.delete(food.id)),
       },
@@ -281,7 +291,7 @@ export const CatalogueScreen = () => {
         fields={fields}
         data={foods}
         getRowId={(food) => food.id}
-        detailsTitle={(food) => food.displayNameDe ?? food.catalogueKey}
+        detailsTitle={(food) => foodName(food)}
         emptyMessage="The catalogue is empty until the shipped dataset has been imported"
         header={
           <>
@@ -296,7 +306,7 @@ export const CatalogueScreen = () => {
 
       <EntityFormDialog<DietClassForm>
         open={!!classifying}
-        title={classifying ? 'Diet of ' + (classifying.displayNameDe ?? classifying.catalogueKey) : ''}
+        title={classifying ? 'Diet of ' + foodName(classifying) : ''}
         fields={dietClassFormFields}
         initialValues={{dietClass: classifying?.dietClass ?? ''}}
         submitLabel="Save"
@@ -308,7 +318,7 @@ export const CatalogueScreen = () => {
         open={adding || !!editing}
         title={editing ? 'Edit ' + editing.catalogueKey : 'Add a custom food'}
         fields={foodFormFields}
-        initialValues={editing ? toForm(editing) : EMPTY_FOOD_FORM}
+        initialValues={editing ? toForm(editing) : emptyFoodForm(languages)}
         submitLabel={editing ? 'Save' : 'Add'}
         onClose={() => {
           setEditing(undefined);
@@ -319,7 +329,7 @@ export const CatalogueScreen = () => {
 
       <EntityFormDialog<MergeForm>
         open={!!merging}
-        title={'Merge ' + (merging?.displayNameDe ?? merging?.catalogueKey ?? '')}
+        title={merging ? 'Merge ' + foodName(merging) : ''}
         fields={mergeFormFields}
         initialValues={{targetId: null}}
         submitLabel="Merge"
@@ -330,6 +340,7 @@ export const CatalogueScreen = () => {
       {naming && (
         <NamesDialog
           food={naming}
+          languages={languages}
           onClose={() => setNaming(undefined)}
           onAdd={(language, name) => runner.run('Added ' + name,
               async () => setNaming(await CatalogueApi.addName(naming.id, language, name)))}
@@ -371,11 +382,12 @@ const DatasetPanel = (props: {dataset: NutritionDataset}) => {
 // Only admin-added names can be removed.
 const NamesDialog = (props: {
   food: CatalogueFood,
+  languages: string[],
   onClose: () => void,
   onAdd: (language: string, name: string) => Promise<boolean>,
   onRemove: (language: string, name: string) => Promise<boolean>,
 }) => {
-  const [language, setLanguage] = useState(LANGUAGES[0]);
+  const [language, setLanguage] = useState(props.languages[0] ?? '');
   const [name, setName] = useState('');
 
   const add = async () => {
@@ -403,7 +415,7 @@ const NamesDialog = (props: {
         <Stack direction="row" spacing={1}>
           <TextField select size="small" label="Language" value={language} sx={{width: 120}}
             onChange={(event) => setLanguage(event.target.value)}>
-            {LANGUAGES.map((option) => <MenuItem key={option} value={option}>{option}</MenuItem>)}
+            {props.languages.map((option) => <MenuItem key={option} value={option}>{option}</MenuItem>)}
           </TextField>
           <TextField size="small" label="Another name" fullWidth value={name}
             onChange={(event) => setName(event.target.value)}

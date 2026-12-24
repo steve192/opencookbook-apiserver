@@ -10,7 +10,6 @@ package com.sterul.opencookbookapiserver.services.catalogue.matching;
  * @param unexplainedWords     typed words naming nothing known
  * @param conflictingFoodWords typed words naming another food ("Erdnuss" in "Erdnussbutter")
  * @param otherFoodWords       unexplained candidate words naming another food ("Butter" of "Buttermilch")
- * @param otherLanguage        1 if the matched name is in another language than the typed one
  * @param margin               distance to the next candidate; negative behind the best
  */
 public record MatchFeatures(
@@ -23,11 +22,10 @@ public record MatchFeatures(
         double otherFoodWords,
         double missingStates,
         double extraStates,
-        double otherLanguage,
         double margin) {
 
     MatchFeatures withMargin(double newMargin) {
         return new MatchFeatures(queryCoverage, candidateCoverage, exact, fuzzyShare, unexplainedWords,
-                conflictingFoodWords, otherFoodWords, missingStates, extraStates, otherLanguage, newMargin);
+                conflictingFoodWords, otherFoodWords, missingStates, extraStates, newMargin);
     }
 }

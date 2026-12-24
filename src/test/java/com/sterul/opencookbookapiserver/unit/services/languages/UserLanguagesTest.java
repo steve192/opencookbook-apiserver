@@ -1,4 +1,4 @@
-package com.sterul.opencookbookapiserver.unit.services.mail;
+package com.sterul.opencookbookapiserver.unit.services.languages;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,19 +13,20 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import com.sterul.opencookbookapiserver.unit.services.catalogue.ShippedCatalogueDataset;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 
 /**
- * Which language a mail comes out in.
+ * Which language a user gets, and so a mail comes out in.
  *
  * Worth pinning because the wrong answer is invisible from here: nothing fails, somebody just
  * gets a mail they cannot read. The distinction that matters most is between a client that asked
  * for English and one that asked for nothing - only the first should ever be written down.
  */
-class MailLanguagesTest {
+class UserLanguagesTest {
 
-    private final MailLanguages cut = new MailLanguages();
+    private final UserLanguages cut = new UserLanguages(ShippedCatalogueDataset.READER);
 
     @AfterEach
     void forgetTheRequest() {
@@ -56,13 +57,13 @@ class MailLanguagesTest {
     @Test
     void anAccountAskingForALanguageWeDoNotHaveGetsTheDefault() {
         // A tag left over from a translation that has since been removed.
-        assertEquals(MailLanguages.DEFAULT, cut.forUser(userWithLanguage("fr")));
+        assertEquals(UserLanguages.DEFAULT, cut.forUser(userWithLanguage("ja")));
     }
 
     @Test
     void withNoAccountAndNoRequestTheDefaultIsEnglish() {
         assertEquals(Locale.ENGLISH, cut.forCurrentRequest());
-        assertEquals(Locale.ENGLISH, MailLanguages.DEFAULT);
+        assertEquals(Locale.ENGLISH, UserLanguages.DEFAULT);
     }
 
     @Test
@@ -75,7 +76,7 @@ class MailLanguagesTest {
     void aLanguageWeDoNotHaveIsNotAnAnswer() {
         // Empty rather than English, so that nothing writes "en" down on the strength of a
         // client that never mentioned it.
-        assertTrue(cut.fromAcceptLanguage("fr-FR,fr;q=0.9").isEmpty());
+        assertTrue(cut.fromAcceptLanguage("ja-JP,ja;q=0.9").isEmpty());
         assertTrue(cut.fromAcceptLanguage("").isEmpty());
         assertTrue(cut.fromAcceptLanguage(null).isEmpty());
     }
@@ -117,7 +118,7 @@ class MailLanguagesTest {
         // English" must stay distinguishable, because only the first should never be stored.
         assertTrue(cut.fromAcceptLanguage(header).isEmpty(), header + " should not have matched");
         // But a mail still has to come out in something.
-        assertEquals(MailLanguages.DEFAULT, cut.forUser(userWithLanguage(null)));
+        assertEquals(UserLanguages.DEFAULT, cut.forUser(userWithLanguage(null)));
     }
 
     @Test

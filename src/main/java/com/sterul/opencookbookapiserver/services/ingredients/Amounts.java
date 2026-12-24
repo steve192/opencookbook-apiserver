@@ -3,30 +3,38 @@ package com.sterul.opencookbookapiserver.services.ingredients;
 import java.text.Normalizer;
 import java.util.regex.Pattern;
 
-/** Amounts as recipes write them: "2", "1,5", "1/2", "½", "1½" or "1 1/2". */
+/** Amounts as recipes write them: "2", "1,5", "1/2", "½", "1½", "1 1/2" or "1-1/2". */
 public final class Amounts {
 
     /** Matches one amount; possessive, so it never backtracks. */
-    public static final String REGEX = "(?:\\d++(?:[.,]\\d++)?(?:/\\d++|\\s++\\d++/\\d++|\\s*+\\p{No})?|\\p{No})";
+    public static final String REGEX = "(?:\\d++(?:[.,]\\d++)?(?:/\\d++|(?:\\s++|-)\\d++/\\d++|\\s*+\\p{No})?|\\p{No})";
 
-    /** After an amount, the rest of a range ("-3" of "2-3"), or nothing. */
-    public static final String OPTIONAL_RANGE_END = "(?:\\s*+[-\\u2013]\\s*+" + REGEX + ")?+";
-
-    private static final Pattern WHITESPACE = Pattern.compile("\\s++");
+    /** Between the whole number and the fraction of "1 1/2" or "1-1/2". */
+    private static final Pattern MIXED_JOINT = Pattern.compile("\\s++|-");
     private static final Pattern VULGAR_FRACTION = Pattern.compile("\\p{No}");
     private static final Pattern NUMBER_WITH_VULGAR_FRACTION = Pattern.compile("(\\d++(?:\\.\\d++)?)(\\p{No})");
     private static final String FRACTION_SLASH = "⁄";
+    /** "1.000", "1,500": a separator before every three digits. */
+    private static final Pattern THOUSANDS = Pattern.compile("[1-9]\\d{0,2}(?:[.,]\\d{3})++");
 
     private Amounts() {
     }
 
     /**
-     * @param written the amount alone
+     * @param written     the amount alone
+     * @param inThousands whether the unit after it counts in thousands, which makes "1.000" a thousand rather than one
      * @throws NumberFormatException if it is no amount
      */
-    public static float parse(String written) {
-        var amount = written.trim().replace(',', '.');
-        var parts = WHITESPACE.split(amount);
+    public static float parse(String written, boolean inThousands) {
+        var amount = written.trim();
+        return inThousands && THOUSANDS.matcher(amount).matches()
+                ? Float.parseFloat(amount.replace(".", "").replace(",", ""))
+                : parse(amount);
+    }
+
+    private static float parse(String written) {
+        var amount = written.replace(',', '.');
+        var parts = MIXED_JOINT.split(amount);
         if (parts.length > 1) {
             return Float.parseFloat(parts[0]) + fraction(parts[1]);
         }

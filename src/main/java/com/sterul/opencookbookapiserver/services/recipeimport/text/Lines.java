@@ -17,10 +17,6 @@ final class Lines {
             "[\\p{IsExtended_Pictographic}\\p{IsEmoji_Component}&&[^#*0-9]]+");
     private static final String BULLETS = "-*+>\\u2022\\u00B7\\u2013\\u2014\\u2192\\u25B8\\u2713";
     private static final Pattern BULLET = Pattern.compile("^[" + BULLETS + "][" + BULLETS + "\\s]*");
-    /** "1.", "2)", "Step 3:" but not "1.5 tbsp". */
-    private static final Pattern NUMBERED = Pattern.compile(
-            "^(?:(?:schritt|step)\\s*\\d{1,2}\\s*[.):]?|\\d{1,2}[.)](?!\\d))\\s*(.*)$",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern QUANTITY = Pattern.compile("^" + Amounts.REGEX);
     private static final Pattern SENTENCE_BOUNDARY = Pattern.compile("(?<=[.!?])\\s+");
     private static final Pattern SENTENCE_BREAK = Pattern.compile("[.!?]\\s+\\p{Lu}");
@@ -46,20 +42,22 @@ final class Lines {
 
     static boolean hasBullet(String line) {
         var plain = plain(line);
-        return BULLET.matcher(plain).find() && numbered(line).isEmpty() || startsWithEmoji(line);
+        return BULLET.matcher(plain).find() && RecipeTextLexicon.numbered(line).isEmpty() || startsWithEmoji(line);
     }
 
     static String withoutBullet(String line) {
         return BULLET.matcher(plain(line)).replaceFirst("");
     }
 
-    static Optional<String> numbered(String line) {
-        var matcher = NUMBERED.matcher(withoutBullet(line));
-        return matcher.matches() ? Optional.of(matcher.group(1)) : Optional.empty();
+    static boolean startsWithQuantity(String line) {
+        return RecipeTextLexicon.numbered(line).isEmpty() && afterAmount(line).isPresent();
     }
 
-    static boolean startsWithQuantity(String line) {
-        return numbered(line).isEmpty() && QUANTITY.matcher(withoutBullet(line)).find();
+    /** What follows a line's leading amount: "cup" of "1/2 cup"; empty without one. */
+    static Optional<String> afterAmount(String line) {
+        var text = withoutBullet(line);
+        var quantity = QUANTITY.matcher(text);
+        return quantity.find() ? Optional.of(text.substring(quantity.end()).trim()) : Optional.empty();
     }
 
     static boolean isProse(String line) {

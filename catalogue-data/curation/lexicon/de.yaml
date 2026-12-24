@@ -3,8 +3,19 @@
 # State words are stemmed like typed names: list inflected forms only where stemming misses them.
 language: de
 
+# How a line joins amount and name: "eine Prise Salz", "2 bis 3 Zwiebeln".
+numbers: {ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, zwölf: 12}
+rangeWords: [bis, oder]
+alternativeWords: [oder]
+additionWords: [plus]
+# Words saying a stated size is per piece, as a container's is: "2 Lachsfilets (je 150 g)". Else it is the whole line's.
+perPieceWords: [à, á, je]
+
+# Endings an adjective takes in a description: "gekochte" is "gekocht".
+inflections: ["", e, er, es, en, em]
+
 units:
-  gram: [g, gr, gr., Gramm]
+  gram: [g, g., gr, gr., Gramm]
   kilogram: [kg, Kilo, Kilogramm]
   milligram: [mg, Milligramm]
   millilitre: [ml, Milliliter]
@@ -28,7 +39,7 @@ units:
   clove: [Zehe, Zehe/n, Zehen]
   bunch: [Bund, Bündel, Rispe(n)]
   bunch-small: [kl. Bund]
-  slice: [Scheibe, Scheibe/n, Scheiben]
+  slice: [Scheibe, Scheibe/n, Scheiben, Schb, Schb.]
   slice-thick: [gr. Scheibe(n)]
   slice-thin: [kl. Scheibe(n)]
   leaf: [Blatt, Blätter]
@@ -49,11 +60,11 @@ units:
   bottle-small: [kl. Flasche/n, Fläschchen]
   bottle-large: [gr. Flasche(n)]
   container: [Becher, Schälchen, Eimer, Fässchen]
-  pack: [Pck., Pck, Pkt., Paket, Päckchen, Packung, Packungen, Kästchen, Beet/e]
+  pack: [Pck., Pck, Pk, Pk., Pkt., Paket, Päckchen, Packung, Packungen, Kästchen, Beet/e]
   bag: [Beutel, Tüte, Tüten, Tüte/n]
   cube: [Würfel]
   bar: [Tafel, Tafeln, Riegel]
-  roll: [Rolle(n)]
+  roll: [Rolle(n), Rolle, Rollen]
   sheet: [Platte/n, Blatt Teig]
   tube: [Tube/n]
   pot: [Topf]
@@ -76,7 +87,7 @@ units:
   splash: [Spritzer]
   drop: [Tropfen]
 
-  to-taste: [etwas, n. B., nach Belieben, nach Geschmack, einige, viel, wenig, evtl., extra, mehr, Prozent %]
+  to-taste: [etwas, ein paar, ein wenig, n. B., nach Belieben, nach Geschmack, einige, viel, wenig, evtl., extra, mehr, Prozent %]
 
 states:
   RAW: [roh]
@@ -110,7 +121,7 @@ sparingUses: [für die Form, für die Formen, zum Einfetten, zum Bestäuben, zum
 descriptions: [gehackt, fein, grob, gewürfelt, geschnitten, kleingeschnitten, gerieben, geraspelt, gepresst,
   durchgepresst, zerdrückt, zerkleinert, verquirlt, halbiert, geviertelt, gehobelt, gezupft, gestiftelt, entkernt,
   entsteint, Stein, aufgetaut, ausgepresst, Ringe, Spalten, klein, daumengroß, reif, zart, ganz, lauwarm, warm, kalt,
-  kühl, eiskalt, heiß, zimmerwarm, gehäuft, gestrichen, gestr., optional, gewachst, unbehandelt, Bio, servieren,
+  kühl, eiskalt, heiß, zimmerwarm, gehäuft, gestrichen, gestr., optional, gewachst, unbehandelt, Bio, natur, servieren,
   garnieren, bestäuben, bestreuen, bestreichen, dekorieren, Deko, anbraten, braten, frittieren, einfetten,
   einweichen, verfeinern, Mühle, Form, Formen, Auflaufform, Arbeitsfläche, arbeiten, ausrollen, Teigverarbeitung,
   # "nach Wahl", "ca. 200 g", "alternativ Dinkelmehl": the cook is told to choose, not which food it is.

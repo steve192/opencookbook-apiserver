@@ -6,7 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.io.ByteArrayOutputStream;
@@ -24,13 +27,16 @@ import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import com.jayway.jsonpath.JsonPath;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import jakarta.mail.internet.MimeMessage;
 
 /**
- * The language of a mail, over real http.
+ * The language of an account and of its mails, over real http.
  *
  * The unit tests either side of this one take the language as given. What is checked here is the
  * one thing they cannot be: that the header a client sends actually arrives, is written down, and
@@ -83,11 +89,79 @@ class MailLanguageIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void signingInFromAPhoneInAnotherLanguageChangesIt() throws Exception {
+    void signingInFromAPhoneInAnotherLanguageKeepsTheAccountsLanguage() throws Exception {
         var address = signUp(ENGLISH_BROWSER);
         activate(address);
 
-        logIn(address, GERMAN_BROWSER);
+        logIn(address, GERMAN_BROWSER, ApiLevel.newest().level());
+
+        assertEquals("en", userRepository.findByEmailAddress(address).getLanguage());
+    }
+
+    @Test
+    void signingInGivesAnAccountWithoutALanguageTheClients() throws Exception {
+        var address = signUp(null);
+        activate(address);
+
+        logIn(address, GERMAN_BROWSER, ApiLevel.newest().level());
+
+        assertEquals("de", userRepository.findByEmailAddress(address).getLanguage());
+    }
+
+    @Test
+    void anAppWithoutTheLanguageSettingChangesItBySigningIn() throws Exception {
+        var address = signUp(ENGLISH_BROWSER);
+        activate(address);
+
+        logIn(address, GERMAN_BROWSER, ApiLevel.L2);
+
+        assertEquals("de", userRepository.findByEmailAddress(address).getLanguage());
+    }
+
+    @Test
+    void renewingATokenFromAnAppWithoutTheLanguageSettingChangesIt() throws Exception {
+        var address = signUp(ENGLISH_BROWSER);
+        activate(address);
+        var refreshToken = logIn(address, ENGLISH_BROWSER, ApiLevel.L2);
+
+        renew(refreshToken, GERMAN_BROWSER, ApiLevel.L2);
+
+        assertEquals("de", userRepository.findByEmailAddress(address).getLanguage());
+    }
+
+    @Test
+    void renewingATokenKeepsTheAccountsLanguageAlsoForAnAppFromBeforeApiLevels() throws Exception {
+        var address = signUp(ENGLISH_BROWSER);
+        activate(address);
+        var refreshToken = logIn(address, ENGLISH_BROWSER, ApiLevel.newest().level());
+
+        refreshToken = renew(refreshToken, GERMAN_BROWSER, ApiLevel.newest().level());
+        renew(refreshToken, GERMAN_BROWSER, null);
+
+        assertEquals("en", userRepository.findByEmailAddress(address).getLanguage());
+    }
+
+    @Test
+    void theLanguageChosenInTheAppIsTheAccountsAndItsMailsFollow() throws Exception {
+        var address = signUp(GERMAN_BROWSER);
+
+        mockMvc.perform(chooseLanguage(address, "fr"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.language").value("fr"));
+        mockMvc.perform(post("/api/v1/users/requestPasswordReset")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("Accept-Language", GERMAN_BROWSER)
+                .content("{\"emailAddress\":\"" + address + "\"}"))
+                .andExpect(status().isOk());
+
+        assertEquals("Réinitialise ton mot de passe CookPal", subjectOfSentMail());
+    }
+
+    @Test
+    void aLanguageTheInstanceDoesNotHaveIsRefused() throws Exception {
+        var address = signUp(GERMAN_BROWSER);
+
+        mockMvc.perform(chooseLanguage(address, "xx")).andExpect(status().isBadRequest());
 
         assertEquals("de", userRepository.findByEmailAddress(address).getLanguage());
     }
@@ -137,12 +211,35 @@ class MailLanguageIntegrationTest extends IntegrationTestBase {
         userRepository.save(user);
     }
 
-    private void logIn(String address, String acceptLanguage) throws Exception {
-        mockMvc.perform(post("/api/v1/users/login")
+    private MockHttpServletRequestBuilder chooseLanguage(String address, String language) {
+        return put("/api/v1/users/self/language")
+                .with(user(address))
                 .contentType(MediaType.APPLICATION_JSON)
-                .header("Accept-Language", acceptLanguage)
-                .content("{\"emailAddress\":\"" + address + "\",\"password\":\"a-password\"}"))
-                .andExpect(status().isOk());
+                .content("{\"language\":\"" + language + "\"}");
+    }
+
+    /** @return the refresh token */
+    private String logIn(String address, String acceptLanguage, String apiLevel) throws Exception {
+        return refreshTokenOf(post("/api/v1/users/login")
+                .header(ApiLevel.HEADER, apiLevel)
+                .content("{\"emailAddress\":\"" + address + "\",\"password\":\"a-password\"}"), acceptLanguage);
+    }
+
+    /** @param apiLevel null for an app from before API levels */
+    private String renew(String refreshToken, String acceptLanguage, String apiLevel) throws Exception {
+        var request = post("/api/v1/users/refreshToken").content("{\"refreshToken\":\"" + refreshToken + "\"}");
+        if (apiLevel != null) {
+            request.header(ApiLevel.HEADER, apiLevel);
+        }
+        return refreshTokenOf(request, acceptLanguage);
+    }
+
+    private String refreshTokenOf(MockHttpServletRequestBuilder request, String acceptLanguage) throws Exception {
+        var response = mockMvc.perform(request.contentType(MediaType.APPLICATION_JSON)
+                .header("Accept-Language", acceptLanguage))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.read(response, "$.refreshToken");
     }
 
     private String subjectOfSentMail() throws Exception {

@@ -12,6 +12,9 @@ background whenever a server starts with a dataset it has not imported yet. The 
 
 What was changed, and the full attribution, is described in [`catalogue-data/ATTRIBUTION.md`](../catalogue-data/ATTRIBUTION.md).
 
+The catalogue's languages are the server's languages; what each one needs is described in
+[`languages.md`](languages.md).
+
 Shopping list icons are [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT); the catalogue only
 names them, the app renders them from the `@iconify-json/fluent-emoji-flat` package when Metro starts.
 

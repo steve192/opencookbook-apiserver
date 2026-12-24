@@ -16,6 +16,7 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 
+import com.sterul.opencookbookapiserver.unit.services.catalogue.ShippedCatalogueDataset;
 import com.sterul.opencookbookapiserver.configurations.EmailConfiguration;
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.entities.account.ActivationLink;
@@ -26,7 +27,7 @@ import com.sterul.opencookbookapiserver.services.AccountLinkFactory;
 import com.sterul.opencookbookapiserver.services.AppLinkFactory;
 import com.sterul.opencookbookapiserver.services.EmailService;
 import com.sterul.opencookbookapiserver.services.mail.MailFrom;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.mail.MailMessages;
 import com.sterul.opencookbookapiserver.services.mail.MailRenderer;
 import com.sterul.opencookbookapiserver.unit.MailText;
@@ -60,7 +61,7 @@ class EmailServiceTest {
                 new AccountLinkFactory(appLinks),
                 new MailRenderer(emailConfiguration.mailVelocityEngine(),
                         new MailMessages(emailConfiguration.mailMessageSource()), configuration),
-                new MailLanguages());
+                new UserLanguages(ShippedCatalogueDataset.READER));
 
         // A real session, so that the message is encoded exactly as it would be on the way out.
         when(javaMailSender.createMimeMessage()).thenAnswer(call -> new JavaMailSenderImpl().createMimeMessage());
@@ -190,6 +191,6 @@ class EmailServiceTest {
         cut.sendActivationMail(activationLinkFor(user("someone@cookpal.invalid", null)));
 
         assertEquals("Confirm your CookPal account", captureSentMessage().getSubject());
-        assertEquals(Locale.ENGLISH, MailLanguages.DEFAULT);
+        assertEquals(Locale.ENGLISH, UserLanguages.DEFAULT);
     }
 }

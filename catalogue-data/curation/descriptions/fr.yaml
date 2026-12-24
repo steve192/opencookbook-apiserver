@@ -1,0 +1,3304 @@
+# French descriptions of the bases without curated names, written like the source descriptions so that names
+# derive from them the same way (see the README). The first derived name is shown.
+
+bls-B101000: Pain complet
+bls-B106000: Pain complet aux graines oléagineuses
+bls-B106500: Pain complet aux graines de tournesol
+bls-B106700: Pain complet aux graines de courge
+bls-B106800: Pain complet aux noix
+bls-B107300: Pain complet au babeurre
+bls-B107900: Pain complet au fromage blanc
+bls-B111000: Pain complet de blé
+bls-B111200: Pain de mie complet
+bls-B111300: Pain complet de blé aux graines de courge
+bls-B111400: Pain complet de blé aux noix
+bls-B111500: Pain complet de blé aux graines oléagineuses
+bls-B111600: Pain complet de blé aux graines de tournesol
+bls-B111700: Pain complet de blé au babeurre
+bls-B111800: Pain complet de blé au fromage blanc
+bls-B121000: Pain complet de seigle
+bls-B121100: Pain complet de seigle aux graines de courge
+bls-B121200: Pain complet de seigle aux noix
+bls-B121300: Pain complet de seigle aux graines oléagineuses
+bls-B121400: Pain complet de seigle aux graines de tournesol
+bls-B121500: Pain complet de seigle au babeurre
+bls-B121600: Pain complet de seigle au fromage blanc
+bls-B122000: Pain de seigle complet concassé
+bls-B131000: Pain complet d'avoine
+bls-B221000: Pain de seigle
+bls-B226000: Pain de seigle aux graines oléagineuses
+bls-B226500: Pain de seigle aux graines de tournesol
+bls-B226700: Pain de seigle aux graines de courge
+bls-B226800: Pain de seigle aux noix
+bls-B227300: Pain de seigle au babeurre
+bls-B227700: Pain de seigle au fromage blanc
+bls-B231000: Pain d'avoine
+bls-B251000: Pain bis blé-seigle
+bls-B254000: Pain de mie blé-seigle
+bls-B255500: Pain bis blé-seigle aux oignons
+bls-B255700: Pain bis blé-seigle au carvi
+bls-B256000: Pain bis blé-seigle aux graines oléagineuses
+bls-B256500: Pain bis blé-seigle aux graines de tournesol
+bls-B256700: Pain bis blé-seigle aux noix
+bls-B257300: Pain bis blé-seigle au babeurre
+bls-B257700: Pain bis blé-seigle au fromage blanc
+bls-B259000: Pain bis blé-seigle aux graines de courge
+bls-B271000: Pain bis seigle-blé
+bls-B275500: Pain bis seigle-blé aux oignons
+bls-B275700: Pain bis seigle-blé au carvi
+bls-B276000: Pain bis seigle-blé aux graines oléagineuses
+bls-B276500: Pain bis seigle-blé aux graines de tournesol
+bls-B276700: Pain bis seigle-blé aux graines de courge
+bls-B276800: Pain bis seigle-blé aux noix
+bls-B277300: Pain bis seigle-blé au babeurre
+bls-B277700: Pain bis seigle-blé au fromage blanc
+bls-B291000: Pain multicéréale aux graines
+bls-B309000: Pain blanc sans gluten
+bls-B311000: Pain blanc/Pain de blé
+bls-B314000: Pain de mie/Pain de mie au beurre
+bls-B314100: Pain de mie au seigle
+bls-B314200: Pain de mie multicéréale aux graines
+bls-B401000: Petit pain complet
+bls-B406000: Petit pain complet aux graines oléagineuses
+bls-B406500: Petit pain complet aux graines de tournesol
+bls-B406700: Petit pain complet aux graines de courge
+bls-B406800: Petit pain complet aux noix
+bls-B411000: Petit pain complet de blé
+bls-B416000: Petit pain complet de blé aux graines oléagineuses
+bls-B416500: Petit pain complet de blé aux graines de tournesol
+bls-B416700: Petit pain complet de blé aux graines de courge
+bls-B416800: Petit pain complet de blé aux noix
+bls-B421000: Petit pain complet de seigle
+bls-B426000: Petit pain complet de seigle aux graines oléagineuses
+bls-B426500: Petit pain complet de seigle aux graines de tournesol
+bls-B426700: Petit pain complet de seigle aux graines de courge
+bls-B426800: Petit pain complet de seigle aux noix
+bls-B491000: Petit pain complet d'épeautre
+bls-B491100: Petit pain complet d'épeautre aux graines de courge
+bls-B491200: Petit pain complet d'épeautre aux noix
+bls-B491300: Petit pain complet d'épeautre aux graines oléagineuses
+bls-B491400: Petit pain complet d'épeautre aux graines de tournesol
+bls-B511000: Petit pain blanc
+bls-B511100: Petit pain blanc au carvi et au sel
+bls-B511200: Petit pain blanc aux lardons
+bls-B515500: Petit pain blanc aux oignons
+bls-B516000: Petit pain blanc aux graines oléagineuses
+bls-B516300: Petit pain blanc au sésame
+bls-B516400: Petit pain blanc au pavot
+bls-B516500: Petit pain blanc aux graines de tournesol
+bls-B516700: Petit pain blanc aux graines de courge
+bls-B517700: Petit pain blanc au fromage blanc
+bls-B521000: Petit pain de seigle
+bls-B521100: Petit pain de seigle au carvi et au sel
+bls-B521200: Petit pain de seigle aux lardons
+bls-B526000: Petit pain de seigle aux graines oléagineuses
+bls-B526300: Petit pain de seigle au sésame
+bls-B526400: Petit pain de seigle au pavot
+bls-B526500: Petit pain de seigle aux graines de tournesol
+bls-B526700: Petit pain de seigle aux graines de courge
+bls-B531000: Petit pain à l'avoine
+bls-B551000: Petit pain bis blé-seigle
+bls-B551100: Petit pain bis blé-seigle aux graines de courge
+bls-B551200: Petit pain bis blé-seigle au pavot
+bls-B551300: Petit pain bis blé-seigle aux graines oléagineuses
+bls-B551400: Petit pain bis blé-seigle au sésame
+bls-B551500: Petit pain bis blé-seigle aux graines de tournesol
+bls-B551600: Petit pain bis blé-seigle au carvi et au sel
+bls-B551700: Petit pain bis blé-seigle aux lardons
+bls-B551800: Petit pain bis blé-seigle aux oignons
+bls-B561000: Petit pain d'épeautre
+bls-B561100: Petit pain d'épeautre aux graines de courge
+bls-B561200: Petit pain d'épeautre aux noix
+bls-B561300: Petit pain d'épeautre aux graines oléagineuses
+bls-B561400: Petit pain d'épeautre aux graines de tournesol
+bls-B591000: Petit pain multicéréale
+bls-B629000: Pain craquant sans gluten
+bls-B6A1000: Pain suédois de blé au sésame
+bls-B6A1100: Pain suédois complet de blé au fromage, aux graines et à la tomate
+bls-B6A1200: Pain suédois complet de blé façon muesli, sucré
+bls-B6A1300: Pain suédois complet de blé aux graines oléagineuses
+bls-B6A1400: Pain suédois complet de blé aux graines et au fromage
+bls-B6A1500: Pain suédois complet de blé aux graines, au fromage et à la carotte
+bls-B6A1600: Pain suédois complet de blé aux graines, au fromage et aux oignons
+bls-B6A2000: Pain suédois de seigle
+bls-B6A2100: Pain suédois complet de seigle
+bls-B6A2200: Pain suédois complet de seigle au babeurre
+bls-B6A2300: Pain suédois complet de seigle au lait
+bls-B6A2400: Pain suédois complet de seigle à l'épeautre
+bls-B6A2500: Pain suédois complet de seigle au malt d'orge
+bls-B6A2600: Pain suédois complet de seigle au son et aux graines
+bls-B6A2700: Pain suédois complet de seigle au carvi
+bls-B6A2800: Pain suédois complet de seigle aux graines de courge
+bls-B6A2900: Pain suédois complet de seigle au lin et au germe de blé
+bls-B6A3000: Pain suédois complet de seigle aux graines oléagineuses
+bls-B6A3100: Pain suédois complet de seigle au sésame
+bls-B6A3200: Pain suédois complet de seigle aux graines de tournesol
+bls-B6A4000: Pain suédois complet multicéréale
+bls-B6A4100: Pain suédois complet multicéréale aux graines
+bls-B6A5000: Pain suédois complet d'épeautre façon muesli, sucré
+bls-B6A5100: Pain suédois complet d'épeautre aux graines oléagineuses
+bls-B6A5200: Pain suédois complet d'épeautre aux graines et au fromage
+bls-B6A6000: Pain suédois sans gluten, sans lactose
+bls-B710500: Pain d'épeautre
+bls-B710600: Pain d'épeautre aux graines de courge
+bls-B710700: Pain d'épeautre aux noix
+bls-B710800: Pain d'épeautre aux graines oléagineuses
+bls-B710900: Pain d'épeautre aux graines de tournesol
+bls-B717000: Pain de millet sans gluten
+bls-B718000: Pain à la châtaigne sans gluten
+bls-B719000: Pain aux raisins sans gluten
+bls-B723000: Bretzel au gros sel
+bls-B723100: Bretzel sans le sel
+bls-B723200: Bretzel aux graines de courge
+bls-B723300: Bretzel au sésame
+bls-B723400: Bretzel aux graines de tournesol
+bls-B723500: Bretzel au fromage
+bls-B723600: Bretzel au fromage et aux lardons
+bls-B780500: Pumpernickel
+bls-B781200: Baguette
+bls-B781300: Petit pain baguette
+bls-B781400: Baguette aux noix
+bls-B781500: Baguette complète
+bls-B781600: Baguette complète d'épeautre
+bls-B782100: Pain plat/Pain pita
+bls-B783012: Tortilla de blé
+bls-B821000: Chapelure
+bls-B822000: Chapelure sans gluten
+bls-B881100: Pain protéiné
+bls-B881200: Petit pain protéiné
+bls-B8A1000: Baguette sans gluten
+bls-B8A2000: Petit pain sans gluten
+bls-B8A3000: Pain de sarrasin sans gluten
+bls-B8A4000: Pain au levain sans gluten
+bls-B8A5000: Pain au levain aux graines de courge, sans gluten
+bls-B8A6000: Pain au levain aux graines oléagineuses, sans gluten
+bls-B8A7000: Pain au levain aux graines de tournesol, sans gluten
+bls-B8A8000: Pain de mie sans gluten
+bls-B8A9000: Pain complet sans gluten
+bls-B8B1000: Pain craquant multicéréale enrichi en vitamines et minéraux
+bls-B8B2000: Pain craquant au seigle
+bls-B8B3000: Pain craquant complet
+bls-B8B4000: Pain craquant au blé
+bls-B8B5000: Pain craquant au blé et au beurre
+bls-B8B6000: Pain craquant à l'épeautre
+bls-C111000: Blé en grains
+bls-C113000: Flocons de blé
+bls-C114000: Germe de blé
+bls-C117000: Gruau de blé
+bls-C118000: Quinoa blanc
+bls-C118100: Quinoa tricolore
+bls-C119100: Boulgour
+bls-C119200: Couscous/Semoule de couscous
+bls-C121000: Seigle en grains
+bls-C123000: Flocons de seigle
+bls-C126000: Semoule de seigle
+bls-C131000: Avoine en grains
+bls-C133000: Flocons d'avoine
+bls-C136000: Semoule d'avoine
+bls-C137000: Gruau d'avoine
+bls-C138000: Son d'avoine
+bls-C141000: Orge en grains
+bls-C143000: Flocons d'orge
+bls-C146000: Semoule d'orge
+bls-C147000: Gruau d'orge
+bls-C148000: Orge perlé
+bls-C211000: Farine complète de blé
+bls-C211100: Blé complet concassé
+bls-C212000: Blé concassé de boulangerie, type 1700
+bls-C213100: Farine de blé T80
+bls-C213200: Farine de blé T110
+bls-C213500: Farine de blé T150
+bls-C214100: Farine de blé T45
+bls-C214200: Farine de blé T55
+bls-C215000: Semoule de blé extra-fine
+bls-C216000: Amidon de blé
+bls-C217000: Son de blé
+bls-C218000: Semoule de blé tendre
+bls-C219000: Farine complète de blé dur
+bls-C219100: Semoule complète de blé dur
+bls-C219200: Blé dur en grains
+bls-C219300: Semoule de blé dur
+bls-C221000: Farine complète de seigle
+bls-C221100: Seigle complet concassé
+bls-C222000: Seigle concassé de boulangerie, type 1800
+bls-C223100: Farine de seigle T85
+bls-C223200: Farine de seigle, type 997
+bls-C223300: Farine de seigle T130
+bls-C223400: Farine de seigle, type 1370
+bls-C223600: Farine de seigle T170
+bls-C232000: Avoine concassée
+bls-C233000: Farine d'avoine
+bls-C234000: Farine d'épeautre, type 630
+bls-C234100: Farine d'épeautre T80
+bls-C234200: Farine d'épeautre T110
+bls-C235000: Farine complète d'épeautre
+bls-C235100: Épeautre complet concassé
+bls-C236000: Épeautre en grains
+bls-C236100: Flocons d'épeautre
+bls-C237000: Son d'épeautre
+bls-C238000: Semoule d'épeautre
+bls-C240000: Farine complète d'amidonnier
+bls-C240100: Amidonnier en grains
+bls-C240200: Flocons d'amidonnier
+bls-C241000: Farine complète de petit épeautre
+bls-C241100: Petit épeautre en grains
+bls-C241200: Flocons de petit épeautre
+bls-C242000: Orge concassée
+bls-C243000: Farine d'orge
+bls-C311000: Épeautre vert en grains
+bls-C317000: Gruau d'épeautre vert
+bls-C322000: Sarrasin
+bls-C326000: Semoule de sarrasin
+bls-C327000: Gruau de sarrasin
+bls-C332000: Millet
+bls-C333100: Flocons de millet
+bls-C335000: Amarante
+bls-C346000: Semoule de maïs
+bls-C347000: Gruau de maïs
+bls-C351000: Riz complet
+bls-C352000: Riz blanc
+bls-C353100: Riz sauvage
+bls-C354100: Mélange de riz et riz sauvage
+bls-C356000: Semoule de riz
+bls-C359000: Riz parboiled
+bls-C412000: Épeautre vert concassé
+bls-C413000: Farine d'épeautre vert
+bls-C414000: Mélange de farines pauvre en protéines, sans gluten, pauvre en sodium
+bls-C414100: Mélange de farines sans gluten
+bls-C415000: Mélange de farines pour pain, sans gluten
+bls-C416000: Mélange de farines pour gâteau, sans gluten
+bls-C421000: Farine complète de sarrasin
+bls-C422000: Sarrasin concassé
+bls-C424000: Farine de sarrasin
+bls-C432000: Millet concassé
+bls-C433000: Farine de millet
+bls-C433100: Farine de millet brun
+bls-C443000: Farine de maïs
+bls-C446000: Amidon de maïs/Fécule de maïs
+bls-C453000: Farine de riz
+bls-C456000: Amidon de riz
+bls-C457000: Son de riz
+bls-C492000: Mélange de céréales concassées
+bls-C512000: Muesli de base sans fruits secs, nature
+bls-C512300: Muesli aux fruits secs, nature
+bls-C512600: Bircher muesli aux fruits secs et aux noix, nature
+bls-C512700: Muesli aux fruits secs, sans gluten, sucré
+bls-C512800: Muesli au chocolat, sans gluten, sucré
+bls-C513300: Muesli au chocolat, sucré
+bls-C514200: Muesli croustillant classique, sucré
+bls-C514300: Muesli croustillant classique, sucré, enrichi en vitamines et minéraux
+bls-C514400: Muesli croustillant aux fruits secs, sucré
+bls-C514500: Muesli croustillant aux fruits secs, sucré, enrichi en vitamines et minéraux
+bls-C514600: Muesli croustillant au chocolat, sucré
+bls-C514700: Muesli croustillant au chocolat, sucré, enrichi en vitamines et minéraux
+bls-C515000: Corn flakes sucrés
+bls-C515100: Corn flakes sucrés, enrichis en vitamines
+bls-C515200: Corn flakes glacés au sucre et aux cacahuètes, enrichis en vitamines et minéraux
+bls-C515300: Corn flakes glacés au sucre et aux cacahuètes
+bls-C515400: Corn flakes nature
+bls-C515600: Corn flakes glacés au sucre
+bls-C518000: Pop-corn salé
+bls-C519000: Pop-corn sucré
+bls-C522000: Pétales de céréales sucrés
+bls-C522100: Pétales de céréales sucrés, enrichis en vitamines et minéraux
+bls-C522200: Pétales de céréales sucrés aux fruits secs
+bls-C522300: Pétales de céréales sucrés aux fruits secs, enrichis en vitamines et minéraux
+bls-C522400: Pétales de céréales sucrés aux noix
+bls-C522500: Pétales de céréales sucrés aux noix, enrichis en vitamines et minéraux
+bls-C522600: Pétales de céréales sucrés au chocolat
+bls-C522700: Pétales de céréales sucrés au chocolat, enrichis en vitamines et minéraux
+bls-C526000: Polenta cuite à l'eau, au sel et à la matière grasse
+bls-C530100: Amarante soufflée, nature
+bls-C530200: Quinoa soufflé, nature
+bls-C531000: Blé soufflé, nature
+bls-C532000: Riz soufflé, nature
+bls-C532100: Chocolat au lait au riz soufflé
+bls-C532200: Chocolat blanc au riz soufflé
+bls-C532700: Galettes de riz soufflé, non salées
+bls-C532800: Galettes de riz soufflé, salées
+bls-C532900: Galettes de riz soufflé enrobées de chocolat
+bls-C533000: Pop-corn nature
+bls-C533100: Galettes de maïs soufflé, salées
+bls-C534100: Céréales extrudées sucrées à la cannelle
+bls-C534200: Céréales extrudées sucrées à la cannelle, enrichies en vitamines et minéraux
+bls-C534300: Céréales extrudées sucrées, goût fruits, miel, caramel ou chocolat
+bls-C534400: Céréales extrudées sucrées, goût fruits, miel, caramel ou chocolat, enrichies en vitamines et minéraux
+bls-C534500: Céréales fourrées sucrées
+bls-C534600: Céréales fourrées sucrées, enrichies en vitamines et minéraux
+bls-C537000: Blé soufflé sucré
+bls-C538000: Muesli aux fruits secs, sucré
+bls-C539100: Céréales de blé complet sucrées, nature, fruits ou chocolat
+bls-C539200: Céréales de blé complet sucrées, nature, fruits ou chocolat, enrichies en vitamines et minéraux
+bls-C546000: Tortilla chips/Nachos
+bls-C549000: Extrait de malt d'orge
+bls-C551000: Gluten de blé
+bls-C552000: Flocons multicéréales
+bls-C556000: Préparation au gluten de blé, déshydratée
+bls-C557000: Substitut de viande au gluten, au lait et au soja
+bls-C558000: Seitan
+bls-C559000: Nouilles de riz
+bls-C650000: Boisson au riz nature
+bls-C650200: Boisson au riz nature, enrichie en vitamines et calcium
+bls-C660000: Boisson à l'avoine nature
+bls-C660200: Boisson à l'avoine nature, enrichie en vitamines, calcium et iode
+bls-C660300: Boisson à l'avoine sucrée, aromatisée
+bls-C660500: Boisson à l'avoine sucrée, aromatisée, enrichie en vitamines, calcium et iode
+bls-D011000: Perles à potage
+bls-D024000: Biscotte d'épeautre nature
+bls-D025000: Biscotte complète nature
+bls-D026000: Biscotte complète
+bls-D032000: Biscotte enrichie
+bls-D034000: Biscotte au chocolat
+bls-D035000: Biscotte à la noix de coco
+bls-D036000: Biscotte au beurre
+bls-D038000: Biscotte sans œuf
+bls-D039000: Biscotte sans gluten
+bls-D041000: Soufflés à la cacahuète
+bls-D050000: Crackers
+bls-D064000: Bretzels apéritif/Sticks salés
+bls-D071000: Pâte à beignets au lait, sucrée
+bls-D072000: Pâte feuilletée sans œuf
+bls-D073000: Pâte à choux
+bls-D076000: Pâte à beignets à la bière
+bls-D077002: Fond de génoise
+bls-D079000: Pâte à pizza
+bls-D083000: Fond de gâteau Sacher
+bls-D085000: Fond de génoise viennoise
+bls-D086000: Biscuit roulé nature
+bls-D087000: Fond de génoise au chocolat
+bls-D088000: Fond de génoise viennoise au cacao
+bls-D089000: Biscuit roulé au chocolat, nature
+bls-D096000: Tarte à l'oignon et aux lardons, pâte levée
+bls-D0A1000: Fond de génoise au sarrasin, à l'eau
+bls-D0A2000: Fond de génoise aux amandes
+bls-D0A2100: Fond de génoise chocolat-amandes
+bls-D0A2200: Fond aux amandes et blancs d'œufs
+bls-D0A3000: Fond de génoise aux noisettes
+bls-D0A3100: Fond de génoise aux noisettes, à l'eau
+bls-D0A3200: Fond aux noisettes et blancs d'œufs
+bls-D0A4000: Fond de génoise à l'eau
+bls-D0A4100: Fond de génoise au chocolat, à l'eau
+bls-D0A5000: Pâte levée simple
+bls-D0A5100: Pâte levée fine
+bls-D0A6000: Fond de tarte, pâte sablée simple
+bls-D0A6100: Fond de tarte au cacao, pâte sablée simple
+bls-D0A7000: Fond de gâteau, pâte à cake
+bls-D0A8000: Fond de quiche, pâte brisée
+bls-D130100: Gâteau aux pommes, pâte à quatre-quarts
+bls-D131200: Gâteau aux pommes, pâte à cake
+bls-D132100: Gâteau oeufs au plat à l'abricot
+bls-D181300: Tourte aux pommes, pâte sablée
+bls-D187200: Crumble aux pommes, pâte sablée
+bls-D187300: Crumble aux pommes, pâte à cake
+bls-D188400: Tourte aux pommes aux amandes, pâte sablée
+bls-D1A1000: Crumble aux pommes, pâte levée
+bls-D1A1100: Gâteau aux pommes et à la crème pâtissière, pâte levée
+bls-D1A1200: Crumble à la rhubarbe, pâte levée
+bls-D1A1300: Crumble aux quetsches, pâte levée
+bls-D1A2000: Tarte aux abricots à la crème, pâte sablée
+bls-D1A2100: Crumble aux cerises, pâte sablée
+bls-D1A2200: Tarte aux fruits, crème pâtissière et nappage, pâte sablée
+bls-D1A2300: Crumble à la rhubarbe, pâte sablée
+bls-D1A3000: Gâteau aux pommes, pâte au fromage blanc et à l'huile
+bls-D1A3100: Tarte aux quetsches, pâte au fromage blanc et à l'huile
+bls-D1A4000: Gâteau aux pommes végétalien
+bls-D1A4100: Gâteau aux fruits, crème pâtissière et nappage, pâte à cake
+bls-D1A4200: Gâteau aux groseilles à maquereau meringué
+bls-D200300: Gâteau aux fraises nappé
+bls-D208700: Gâteau au fromage blanc et aux pommes, sans fond
+bls-D237100: Gâteau à la rhubarbe meringué
+bls-D238500: Gâteau abricot-noisettes
+bls-D281100: Gâteau aux cerises, pâte sablée et pâte à cake
+bls-D283000: Tartelette aux pêches, nappage et chantilly
+bls-D288100: Tarte aux pêches nappée, pâte sablée
+bls-D288200: Tourte aux pommes
+bls-D288300: Gâteau aux pommes et au pavot, pâte sablée
+bls-D2A1000: Tartelette aux framboises, chantilly et amandes effilées
+bls-D2A2000: Tarte aux groseilles meringuée
+bls-D300200: Sachertorte
+bls-D300400: Gâteau à la crème et aux noisettes, génoise
+bls-D300500: Linzertorte
+bls-D300600: Forêt-noire
+bls-D301000: Gâteau à la crème, massepain et noix
+bls-D301300: Gâteau au chocolat à la française
+bls-D302100: Gâteau aux macarons, pâte sablée
+bls-D302200: Gâteau meringué à la crème au chocolat
+bls-D305000: Gâteau hollandais crème et cerises, pâte feuilletée
+bls-D306000: Gâteau à la crème, pâte à choux et pâte sablée
+bls-D307000: Herrentorte, gâteau à la crème pommes et vin
+bls-D310300: Gâteau à la crème au fromage blanc, génoise
+bls-D310400: Biscuit roulé à la confiture
+bls-D310600: Biscuit roulé à la crème au yaourt
+bls-D310700: Biscuit roulé à la crème au citron
+bls-D310800: Biscuit roulé à la crème aux fraises
+bls-D310900: Biscuit roulé à la crème à la mandarine
+bls-D311200: Gâteau à la crème au beurre, génoise
+bls-D312300: Gâteau à la crème aux abricots, génoise
+bls-D312500: Gâteau au kirsch de Zoug
+bls-D312600: Gâteau au sarrasin à la crème aux myrtilles
+bls-D312700: Gâteau aux carottes et aux noisettes, génoise
+bls-D312800: Gâteau à la crème au moka, avec alcool
+bls-D312900: Gâteau aux truffes au chocolat
+bls-D313100: Gâteau moka et massepain
+bls-D313300: Fraisier à la crème
+bls-D313400: Gâteau à la crème au chocolat, génoise au chocolat
+bls-D313500: Gâteau à la crème au citron
+bls-D313600: Gâteau à la crème à l'orange et chantilly au chocolat
+bls-D314200: Gâteau à la crème au beurre moka, avec alcool
+bls-D314300: Gâteau à la crème au beurre chocolat
+bls-D314400: Gâteau à la crème au beurre, génoise au chocolat, glaçage ganache
+bls-D314500: Gâteau au chocolat, glaçage ganache
+bls-D314600: Gâteau aux pêches nappé, sans crème
+bls-D320100: Gâteau à la crème au beurre, génoise viennoise
+bls-D321000: Gâteau à la crème au yaourt, génoise et pâte sablée
+bls-D330100: Gâteau à la crème au beurre, pâte à cake
+bls-D330300: Gâteau au chocolat, pâte à cake
+bls-D330400: Prinzregententorte
+bls-D330500: Gâteau chocolat-noisettes, pâte à cake
+bls-D340100: Gâteau à la crème au beurre, pâte à quatre-quarts
+bls-D340200: Gâteau aux raisins, crème vanille et nappage
+bls-D380200: Tarte au fromage blanc, pâte sablée
+bls-D380900: Fond de tarte, pâte sablée fine
+bls-D3A1000: Biscuit roulé à la crème aux framboises
+bls-D3A2000: Charlotte aux fraises et à la crème au yaourt
+bls-D3A3000: Gâteau crème et fraises, génoise à l'eau
+bls-D3A4000: Biscuit roulé aux noisettes, framboises et chantilly
+bls-D3A5000: Gâteau damier à la crème au beurre
+bls-D3A6000: Cheesecake sans cuisson
+bls-D3A7000: Gâteau à la liqueur aux œufs
+bls-D400400: Muffins au chocolat
+bls-D400700: Muffins anglais
+bls-D400800: Muffins aux myrtilles
+bls-D401100: Gâteau aux pommes de terre
+bls-D401400: Pain d'épices
+bls-D410100: Génoise à la crème au beurre vanille
+bls-D410300: Bûche à la crème au beurre moka, génoise
+bls-D411100: Omelettes norvégiennes à la mandarine et à la chantilly
+bls-D411200: Rehrücken, gâteau chocolat-amandes, génoise viennoise
+bls-D420000: Pain aux fruits secs
+bls-D421000: Pâte à quatre-quarts
+bls-D422000: Pâte à cake
+bls-D422600: Cake nature
+bls-D430400: Kouglof aux raisins et au citron confit, pâte à cake
+bls-D430500: Cake aux noisettes
+bls-D430600: Cake aux raisins secs
+bls-D431100: Gâteau marbré
+bls-D431200: Cake aux amandes
+bls-D431300: Gâteau aux macarons, pâte à cake
+bls-D431400: Gâteau Donauwelle
+bls-D431500: Gâteau à la broche/Baumkuchen
+bls-D431700: Cake à l'orange
+bls-D431800: Cake ananas et massepain
+bls-D431900: Gâteau Ottilien
+bls-D432100: Rehrücken, pâte à quatre-quarts
+bls-D432200: Gaufrettes roulées
+bls-D432300: Cake aux fruits sans matière grasse
+bls-D432400: Stollen au fromage blanc
+bls-D433200: Kouglof au fromage blanc
+bls-D433300: Cake au chocolat
+bls-D433400: Cake aux épices
+bls-D433600: Bûche à la crème au beurre chocolat, pâte à cake
+bls-D440300: Quatre-quarts
+bls-D440500: Quatre-quarts aux noisettes
+bls-D440700: Cake anglais, avec alcool
+bls-D440800: Cake aux fruits confits, avec alcool
+bls-D441300: Couronne de Francfort
+bls-D441400: Gâteau sablé viennois
+bls-D461200: Gâteau au fromage blanc, pâte levée
+bls-D461300: Bienenstich, gâteau à la crème et aux amandes
+bls-D461400: Kouglof aux raisins secs
+bls-D461500: Gâteau streusel, pâte levée
+bls-D461602: Brioche
+bls-D461700: Gâteau au beurre et au sucre, pâte levée
+bls-D462700: Gâteau aux amandes, pâte levée
+bls-D462800: Brioche roulée en rosace
+bls-D463100: Stollen de Dresde, avec alcool
+bls-D463500: Stollen au pavot
+bls-D463700: Stollen au massepain
+bls-D464200: Couronne aux noisettes, pâte levée
+bls-D464300: Couronne aux amandes, pâte levée
+bls-D465300: Tarte aux fruits de Thuringe, pâte levée
+bls-D466100: Tourte aux pommes, pâte levée
+bls-D470100: Gâteau au fromage blanc, pâte au fromage blanc et à l'huile
+bls-D470200: Couronne aux noisettes, pâte au fromage blanc et à l'huile
+bls-D470300: Gâteau au beurre et au sucre, pâte au fromage blanc et à l'huile
+bls-D471600: Roulés au massepain et aux noisettes
+bls-D471700: Chaussons au fromage blanc
+bls-D477100: Croissants au jambon, pâte au fromage blanc et à l'huile
+bls-D480200: Gâteau au fromage blanc, pâte sablée
+bls-D480300: Gâteau au fromage blanc et streusel, pâte sablée
+bls-D482200: Tarte aux quetsches, pâte sablée
+bls-D483200: Tresse aux noisettes
+bls-D483400: Strudel aux pommes, pâte sablée
+bls-D490100: Pâte feuilletée au fromage blanc
+bls-D490300: Pâte feuilletée à l'œuf
+bls-D490500: Tarte fine aux pommes
+bls-D4A1000: Strudel aux pommes, pâte feuilletée
+bls-D4A1100: Strudel aux cerises, pâte feuilletée
+bls-D4A2000: Brownies
+bls-D4A3000: Gâteau au fromage blanc sans fond
+bls-D4A4000: Gâteau potiron-amandes
+bls-D4A5100: Gâteau suédois aux amandes et au massepain
+bls-D4A6000: Eierschecke, gâteau au fromage blanc et à la crème aux œufs
+bls-D4A6100: Brioche tressée aux raisins secs
+bls-D4A6200: Stollen au pavot, pâte sablée levée
+bls-D4A6300: Gâteau au pavot de Thuringe
+bls-D4A7000: Croissants jambon-fromage
+bls-D4A7100: Gâteau mandarine et crème fraîche
+bls-D4A7200: Couronne au pavot
+bls-D4A8000: Couronne à l'ananas fourrée
+bls-D4A8100: Gâteau à la noix de coco
+bls-D4A8200: Gâteau au potiron
+bls-D4A8300: Gâteau marbré aux cerises
+bls-D4A8400: Gâteau aux carottes et aux noisettes, pâte à cake
+bls-D4A8500: Gâteau aux noisettes végétalien
+bls-D4A8600: Gâteau au vin rouge
+bls-D4A8700: Gâteau au citron
+bls-D4A8800: Gâteau au citron végétalien
+bls-D540100: Strudel aux pommes viennois
+bls-D540200: Strudel aux pommes
+bls-D540300: Strudel aux cerises
+bls-D540400: Strudel au fromage blanc
+bls-D610100: Biscuits alphabet meringués
+bls-D610200: Meringue
+bls-D610300: Meringue au chocolat
+bls-D610500: Étoiles à la cannelle
+bls-D610600: Meringues aux amandes
+bls-D610700: Nids de guêpes aux amandes
+bls-D610800: Meringue fourrée chocolat-nougat
+bls-D611000: Biscuits au maïs sans gluten
+bls-D612000: Biscuits au chocolat sans gluten
+bls-D613000: Biscuits au citron sans gluten
+bls-D614000: Biscuits muesli sans gluten
+bls-D615000: Biscuits à la cuillère sans gluten
+bls-D616000: Biscuits aux noisettes sans gluten
+bls-D617000: Gaufres sans gluten
+bls-D618000: Biscuits aux épices sans gluten
+bls-D621000: Gaufres simples
+bls-D621100: Cornets de glace
+bls-D621200: Gaufrettes
+bls-D621300: Gaufrettes enrobées de chocolat
+bls-D621800: Gaufres à la crème
+bls-D623000: Gaufres marbrées
+bls-D623100: Gaufres au quatre-quarts
+bls-D623200: Gaufres aux pommes
+bls-D623400: Gaufres au jambon
+bls-D623500: Gaufres au fromage, salées
+bls-D630400: Petits-beurre/Biscuits au beurre
+bls-D630500: Petits-beurre enrobés de chocolat
+bls-D630600: Biscuits fourrés à la crème cacao
+bls-D630700: Gaufrettes fourrées au nougat
+bls-D630800: Gaufrettes fourrées à la pâte à tartiner, enrobées de chocolat
+bls-D650100: Dominosteine, bouchées au pain d'épices
+bls-D650200: Pain d'épices blanc
+bls-D650400: Pain d'épices Elisen aux amandes et noisettes
+bls-D650500: Pain d'épices fin sur hostie
+bls-D650600: Pain d'épices enrobé de chocolat
+bls-D651300: Printen, biscuits au pain d'épices
+bls-D651400: Printen aux noix, enrobés de chocolat
+bls-D651500: Printen enrobés de chocolat
+bls-D651700: Hosties à pâtisserie
+bls-D652300: Pfeffernüsse, biscuits épicés glacés
+bls-D652400: Pain d'épices de Nuremberg
+bls-D653100: Pain d'épices fourré de Liegnitz
+bls-D655100: Pain d'épices fin
+bls-D655200: Pain d'épices de Prusse-Orientale
+bls-D655400: Pain d'épices épais
+bls-D655500: Pain d'épices poivré
+bls-D655600: Gâteau au sirop
+bls-D657100: Biscuits au miel Kathrinchen
+bls-D657200: Biscuits au pain d'épices
+bls-D657300: Pavés au pain d'épices
+bls-D657400: Rochers au pain d'épices
+bls-D660100: Macarons aux amandes
+bls-D660200: Macarons au massepain
+bls-D660300: Rochers à la noix de coco
+bls-D660500: Rochers à la noix de coco enrobés de chocolat
+bls-D660600: Macarons chocolat-noisettes
+bls-D660700: Macarons aux noisettes
+bls-D660800: Macarons au chocolat
+bls-D661100: Croissants de lune au massepain
+bls-D6A1000: Leckerli de Bâle
+bls-D6A2000: Pointes de Baumkuchen
+bls-D6A3000: Pain d'épices brun sans glaçage
+bls-D6A4000: Florentins
+bls-D6A5000: Pain d'épices au miel enrobé de chocolat
+bls-D6A6000: Pain d'épices fourré aux fruits, enrobé de chocolat
+bls-D6A7000: Pain aux amandes sans matière grasse
+bls-D6A8000: Fond de génoise sans gluten
+bls-D6A9000: Cake anglais sans gluten
+bls-D701400: Biscuits citron-amandes Zedernbrot
+bls-D701500: Raspeli, meringues coco-cacao
+bls-D701600: Biscuits aux flocons d'avoine
+bls-D701700: Biscuits aux flocons d'avoine et aux noisettes
+bls-D701800: Springerle, biscuits à l'anis
+bls-D702000: Baklava
+bls-D705200: Beignets d'abricots
+bls-D705300: Beignets de pommes
+bls-D705400: Beignets de bananes
+bls-D710100: Biscuits génoise au chocolat
+bls-D710200: Biscuits à la cuillère
+bls-D710300: Petits biscuits génoise
+bls-D710500: Biscuits à l'anis
+bls-D710700: Biscuits génoise au chocolat fourrés au nougat
+bls-D710800: Cookies chocolat-noisettes
+bls-D711100: Biscuits génoise à l'orange
+bls-D712000: Biscuits pauvres en protéines
+bls-D720200: Choux à la crème
+bls-D720300: Éclairs à la crème
+bls-D720500: Choux à la crème et aux cerises
+bls-D720600: Gâteau feuilleté aux choux et à la crème
+bls-D720700: Couronne de choux à la crème, airelles et stracciatella
+bls-D720800: Gougères
+bls-D721100: Chouquettes frites d'Eberswalde
+bls-D730300: Biscuits spritz aux amandes
+bls-D730600: Spéculoos
+bls-D730700: Biscuits salés au fromage
+bls-D730800: Petits fours secs
+bls-D730900: Beignets de pâte sablée
+bls-D731200: Apple pie
+bls-D732100: Sablés à la vanille
+bls-D733100: Palets aux noisettes
+bls-D733200: Biscuits au streusel
+bls-D733500: Sablés damier
+bls-D733600: Triangles aux noisettes
+bls-D733800: Biscuits aux amandes
+bls-D734600: Sablés au beurre
+bls-D734700: Biscuits à la confiture Husarenkrapfen
+bls-D734800: Boules aux noisettes
+bls-D734900: Bâtonnets aux noisettes
+bls-D735100: Sablés fourrés à la confiture
+bls-D735200: Petits chaussons à l'orange
+bls-D735300: Tricornes aux noisettes
+bls-D736100: Croquants au fromage salés
+bls-D740100: Donuts amandes-massepain
+bls-D740400: Croissants à la pomme de terre
+bls-D740500: Croissants aux noisettes, pâte levée
+bls-D740600: Croissants viennois, pâte levée
+bls-D741000: Donut glacé au chocolat
+bls-D741400: Buchteln, petites brioches fourrées
+bls-D741600: Donut
+bls-D750100: Amerikaner, biscuits moelleux glacés
+bls-D750200: Escargots au streusel
+bls-D750300: Beignets bavarois
+bls-D750600: Sablés Heidesand
+bls-D750700: Bâtonnets au massepain
+bls-D751100: Merveilles/Bugnes
+bls-D752100: Pains aux raisins et aux amandes
+bls-D753100: Biscuits spritz aux noisettes
+bls-D753200: Carrés à la noix de coco
+bls-D753500: Croissants à la vanille
+bls-D753600: Cœurs amandes-citron sans farine ni matière grasse
+bls-D754100: Beignets rhénans Mutzen
+bls-D755200: Couronnes aux amandes
+bls-D755300: Croissants aux amandes
+bls-D770100: Escargots feuilletés au pavot
+bls-D770200: Biscuits salés au fromage, pâte sablée au fromage blanc
+bls-D770300: Palmiers
+bls-D770400: Feuilletés enrobés de chocolat
+bls-D770800: Viennoiseries au fromage blanc
+bls-D771100: Mille-feuille aux fraises et à la crème
+bls-D771200: Feuilletés aux abricots
+bls-D771300: Bouchées feuilletées à la crème aux framboises
+bls-D771400: Semelles feuilletées à la crème moka
+bls-D771500: Croissants feuilletés
+bls-D771600: Croissant
+bls-D771700: Croissant fourré à la pâte à tartiner
+bls-D771800: Croissant fourré au massepain
+bls-D771900: Petit pain feuilleté
+bls-D772100: Croissants au jambon, pâte feuilletée
+bls-D780300: Viennoiserie aux noisettes
+bls-D780500: Viennoiserie au massepain
+bls-D790100: Biscuits complets salés
+bls-D790300: Biscuits complets enrobés de chocolat
+bls-D790700: Biscuits complets
+bls-D793100: Biscuits complets au muesli
+bls-D7A1000: Biscuits génoise fourrés aux fruits, enrobés de chocolat
+bls-D7A1100: Biscuits génoise fourrés au nougat
+bls-D7A1200: Biscuits génoise enrobés de chocolat
+bls-D7A2000: Cookies aux pépites de chocolat
+bls-D7A2100: Cookies chocolat-amandes végétaliens
+bls-D7A2200: Biscuits à la cacahuète
+bls-D7A2300: Bretzels sablés au chocolat
+bls-D7A3000: Scones
+bls-D7A3100: Muffins végétaliens
+bls-D7A4000: Gougères fourrées au fromage frais
+bls-D7A5000: Chaussons aux pommes, pâte levée
+bls-D7A5100: Escargots aux noisettes
+bls-D7A5200: Escargots à la crème pâtissière
+bls-D7A5300: Roulés à la cannelle
+bls-D7A5400: Pains au lait
+bls-D7A5500: Petits pains aux raisins secs
+bls-D7A5600: Petits pains aux pépites de chocolat
+bls-D7A6000: Beignet/Boule de Berlin, nature
+bls-D7A6100: Beignet à la crème à la liqueur aux œufs
+bls-D7A6200: Beignet à la confiture
+bls-D7A6300: Beignet à la pâte à tartiner
+bls-D7A6400: Beignet à la confiture de prunes
+bls-D7A6500: Beignet à la crème pâtissière
+bls-D7A6600: Boules de beignet au fromage blanc
+bls-D7A6700: Langos
+bls-D7A7000: Pâte à viennoiserie
+bls-D7A7200: Franzbrötchen, viennoiserie à la cannelle
+bls-D7A7300: Viennoiserie au pavot
+bls-D7A7400: Viennoiserie à la crème pâtissière
+bls-D7A7410: Viennoiserie à la crème pâtissière et aux fruits
+bls-D7A7420: Viennoiserie à la crème pâtissière, aux fruits et nappage
+bls-D7A7430: Viennoiserie à la crème pâtissière, aux fruits, nappage et chantilly
+bls-D7A7500: Viennoiserie au fromage blanc
+bls-D7A7510: Viennoiserie au fromage blanc et aux fruits
+bls-D7A7600: Pain au chocolat
+bls-D7A7700: Gâteau de biscuits au chocolat sans cuisson
+bls-D7A7800: Chausson aux pommes
+bls-D7A7810: Chausson aux cerises
+bls-D7B1000: Biscuits au beurre fourrés à la crème
+bls-D7B1100: Biscuits au beurre au cacao
+bls-D7B2000: Petits-beurre fourrés au nougat
+bls-D7B2100: Petits-beurre fourrés au nougat, enrobés de chocolat
+bls-D7B3000: Petits-beurre au cacao
+bls-D7B3100: Petits-beurre au cacao fourrés au nougat
+bls-D7B3200: Petits-beurre au cacao fourrés au nougat, enrobés de chocolat
+bls-D7B4000: Sablés frisons
+bls-D7B5000: Biscuits au cacao
+bls-D7B5100: Biscuits au cacao enrobés de chocolat
+bls-D7B5200: Biscuits au cacao fourrés au nougat
+bls-D7B5300: Biscuits au cacao fourrés au nougat, enrobés de chocolat
+bls-D7B6000: Sablés enrobés de chocolat
+bls-D7B6100: Sablés fourrés au nougat
+bls-D7B6200: Sablés fourrés au nougat, enrobés de chocolat
+bls-D7B7000: Biscuits spritz aux noisettes enrobés de chocolat
+bls-D7B7100: Biscuits spritz aux noisettes fourrés au nougat
+bls-D7B7200: Biscuits spritz aux noisettes fourrés au nougat, enrobés de chocolat
+bls-D7B8000: Biscuits spritz
+bls-D7B8100: Biscuits spritz enrobés de chocolat
+bls-D7B8200: Biscuits spritz fourrés au nougat
+bls-D7B8300: Biscuits spritz fourrés au nougat, enrobés de chocolat
+bls-D9A1000: Pâte feuilletée complète sans œuf
+bls-D9A2000: Pâte levée complète sucrée
+bls-D9A2200: Crumble aux pommes, pâte levée complète
+bls-D9A2300: Gâteau au fromage blanc, pâte levée complète
+bls-D9A2400: Stollen complet
+bls-D9A2500: Brioche tressée complète
+bls-D9A3000: Pâte sablée complète sucrée
+bls-D9A3200: Tourte aux pommes, pâte sablée complète
+bls-D9A3300: Gâteau au fromage blanc, pâte sablée complète
+bls-D9A4000: Pâte à viennoiserie complète
+bls-D9A4200: Viennoiserie complète au massepain
+bls-D9A4300: Viennoiserie complète au pavot
+bls-D9A4400: Viennoiserie complète à la crème pâtissière
+bls-D9A4500: Viennoiserie complète à la crème pâtissière et aux fruits
+bls-D9A4600: Viennoiserie complète à la crème pâtissière, aux fruits et nappage
+bls-D9A4700: Viennoiserie complète au fromage blanc
+bls-D9A4800: Viennoiserie complète au fromage blanc et aux fruits
+bls-D9A4900: Croissant complet
+bls-D9A5000: Cake complet aux noisettes
+bls-D9A5100: Gâteau marbré complet
+bls-D9A5200: Quatre-quarts complet
+bls-D9A5300: Cake complet chocolat-amandes
+bls-D9B1000: Petits-beurre complets au cacao
+bls-D9B1100: Petits-beurre complets au cacao fourrés au nougat
+bls-D9B1200: Biscuits complets fourrés au nougat
+bls-D9B1300: Biscuits complets fourrés au nougat, enrobés de chocolat
+bls-D9B1400: Biscuits complets au muesli enrobés de chocolat
+bls-D9B1500: Biscuits complets au muesli et au chocolat
+bls-E106100: Œuf de caille
+bls-E111100: Œuf de poule
+bls-E111500: Œuf entier en poudre
+bls-E112100: Jaune d'œuf
+bls-E112400: Jaune d'œuf séché
+bls-E112500: Jaune d'œuf en poudre
+bls-E113100: Blanc d'œuf
+bls-E113400: Blanc d'œuf séché
+bls-E113500: Blanc d'œuf en poudre
+bls-E131100: Œuf de cane
+bls-E141100: Œuf d'oie
+bls-E151100: Œuf de dinde
+bls-E401000: Pâtes sans œuf
+bls-E432000: Pâtes aux œufs
+bls-E438000: Pâtes fraîches aux œufs
+bls-E470000: Raviolis frais aux légumes
+bls-E510000: Pâtes complètes sans œuf
+bls-E530000: Pâtes complètes aux œufs
+bls-E603000: Raviolis frais à la viande
+bls-E604300: Pâtes aux œufs et au germe de blé
+bls-E605000: Quenelles de pomme de terre Schupfnudeln
+bls-E605200: Schupfnudeln souabes
+bls-E605300: Schupfnudeln sans œuf
+bls-E606000: Knödel de pain
+bls-E606200: Knödel de pain déshydratés
+bls-E607000: Quenelles de semoule
+bls-E607100: Quenelles de semoule déshydratées
+bls-E608000: Knödel bohémiens
+bls-E609100: Tortelloni ricotta-épinards
+bls-E609200: Tortellini à la viande
+bls-E612000: Pâtes sans œuf, sans gluten
+bls-E612100: Pâtes aux œufs sans gluten
+bls-E632000: Pâtes d'épeautre sans œuf
+bls-E632100: Pâtes d'épeautre aux œufs
+bls-E632200: Pâtes complètes d'épeautre sans œuf
+bls-E632300: Pâtes complètes d'épeautre aux œufs
+bls-E811000: Pâtes fraîches sans œuf
+bls-E901000: Raviolis à la viande sauce tomate, en conserve
+bls-E911000: Raviolis aux légumes sauce tomate, en conserve
+bls-F010600: Jus multifruits
+bls-F012700: Nectar multifruits
+bls-F013700: Nectar multifruits aux édulcorants
+bls-F014600: Jus multivitaminé
+bls-F016600: Jus multifruits enrichi en vitamines et minéraux
+bls-F020600: Jus multifruits rouges
+bls-F021600: Jus multivitaminé aux fruits rouges
+bls-F022700: Nectar multivitaminé
+bls-F023700: Nectar multivitaminé aux édulcorants
+bls-F032600: Smoothie aux fruits violets
+bls-F033600: Smoothie aux fruits jaunes
+bls-F034600: Smoothie vert fruits et légumes
+bls-F081100: Rhubarbe
+bls-F081600: Jus de rhubarbe
+bls-F081902: Rhubarbe au sirop, en conserve, égouttée
+bls-F083902: Rhubarbe au naturel, en conserve, égouttée
+bls-F090100: Mélange de fruits sucré
+bls-F090400: Mélange de fruits séchés
+bls-F090902: Cocktail de fruits au sirop, en conserve, égoutté
+bls-F091100: Mélange de fruits nature
+bls-F091902: Cocktail de fruits au jus, en conserve, égoutté
+bls-F092100: Mélange de baies et griottes, nature
+bls-F092902: Cocktail de fruits aux édulcorants, en conserve, égoutté
+bls-F093902: Cocktail de fruits au naturel, en conserve, égoutté
+bls-F110100: Pomme
+bls-F110400: Pomme séchée
+bls-F110600: Jus de pomme
+bls-F110700: Nectar de pomme
+bls-F112600: Jus de pomme enrichi en vitamine C
+bls-F116600: Nectar de pomme aux édulcorants
+bls-F119902: Pommes au naturel, en conserve, égouttées
+bls-F120100: Pomme pelée
+bls-F120400: Pomme pelée séchée
+bls-F130100: Poire
+bls-F130400: Poire séchée
+bls-F130600: Jus de poire
+bls-F130902: Poires au sirop, en conserve, égouttées
+bls-F131902: Poires au naturel, en conserve, égouttées
+bls-F133902: Poires aux édulcorants, en conserve, égouttées
+bls-F134902: Poires au jus, en conserve, égouttées
+bls-F140100: Coing
+bls-F140600: Jus de coing
+bls-F150100: Nèfle
+bls-F201100: Abricot
+bls-F201400: Abricot sec
+bls-F201600: Jus d'abricot
+bls-F201902: Abricots au sirop, en conserve, égouttés
+bls-F202100: Nectarine/Brugnon
+bls-F203100: Pêche
+bls-F203400: Pêche séchée
+bls-F203700: Nectar de pêche
+bls-F203902: Pêches au sirop, en conserve, égouttées
+bls-F206902: Pêches au jus, en conserve, égouttées
+bls-F207902: Pêches aux édulcorants, en conserve, égouttées
+bls-F208902: Pêches au naturel, en conserve, égouttées
+bls-F210902: Cerises au naturel, en conserve, égouttées
+bls-F211100: Cerise
+bls-F211400: Cerise séchée
+bls-F211600: Jus de cerise
+bls-F211902: Cerises au sirop, en conserve, égouttées
+bls-F212100: Griotte
+bls-F212600: Jus de griotte
+bls-F212700: Nectar de griotte
+bls-F212902: Griottes au sirop, en conserve, égouttées
+bls-F213902: Griottes au naturel, en conserve, égouttées
+bls-F217902: Griottes aux édulcorants, en conserve, égouttées
+bls-F220100: Prune
+bls-F220400: Pruneau
+bls-F220600: Jus de prune
+bls-F220902: Prunes au sirop, en conserve, égouttées
+bls-F223100: Quetsche
+bls-F224100: Mirabelle
+bls-F224902: Mirabelles au sirop, en conserve, égouttées
+bls-F225100: Reine-claude
+bls-F227902: Prunes aux édulcorants, en conserve, égouttées
+bls-F22A902: Prunes au naturel, en conserve, égouttées
+bls-F22B902: Mirabelles aux édulcorants, en conserve, égouttées
+bls-F22C902: Mirabelles au naturel, en conserve, égouttées
+bls-F240902: Cerises aux édulcorants, en conserve, égouttées
+bls-F2A1902: Abricots au jus, en conserve, égouttés
+bls-F2A2700: Nectar de griotte aux édulcorants
+bls-F2B1902: Abricots aux édulcorants, en conserve, égouttés
+bls-F2C1902: Abricots au naturel, en conserve, égouttés
+bls-F301100: Fraise
+bls-F301400: Fraise séchée
+bls-F301600: Jus de fraise
+bls-F301902: Fraises au sirop, en conserve, égouttées
+bls-F302100: Framboise
+bls-F302400: Framboise séchée
+bls-F302600: Jus de framboise
+bls-F302902: Framboises au sirop, en conserve, égouttées
+bls-F303100: Mûre
+bls-F303400: Mûre séchée
+bls-F303600: Jus de mûre
+bls-F303902: Mûres au sirop, en conserve, égouttées
+bls-F304100: Myrtille
+bls-F304600: Jus de myrtille
+bls-F304902: Myrtilles au sirop, en conserve, égouttées
+bls-F305100: Groseille à maquereau
+bls-F305902: Groseilles à maquereau au sirop, en conserve, égouttées
+bls-F306100: Mûre de Logan
+bls-F307100: Mûre de Boysen
+bls-F310100: Raisin
+bls-F310600: Jus de raisin
+bls-F311100: Raisin noir
+bls-F311600: Jus de raisin rouge
+bls-F312100: Raisin blanc
+bls-F312600: Jus de raisin blanc
+bls-F313902: Raisin blanc au naturel, en conserve, égoutté
+bls-F317600: Jus de raisin enrichi en fer
+bls-F321100: Groseille
+bls-F321600: Jus de groseille
+bls-F321902: Groseilles au sirop, en conserve, égouttées
+bls-F322100: Groseille blanche
+bls-F323100: Cassis
+bls-F323600: Jus de cassis
+bls-F323700: Nectar de cassis
+bls-F323902: Cassis au sirop, en conserve, égoutté
+bls-F324902: Groseilles au naturel, en conserve, égouttées
+bls-F331100: Mûre blanche/Fruit du mûrier
+bls-F331600: Jus de mûre blanche
+bls-F340902: Fraises au naturel, en conserve, égouttées
+bls-F341902: Fraises aux édulcorants, en conserve, égouttées
+bls-F3A2902: Framboises aux édulcorants, en conserve, égouttées
+bls-F3A3700: Nectar de cassis aux édulcorants
+bls-F3A3902: Mûres au naturel, en conserve, égouttées
+bls-F3A4902: Myrtilles aux édulcorants, en conserve, égouttées
+bls-F3A5902: Groseilles à maquereau aux édulcorants, en conserve, égouttées
+bls-F3B2902: Framboises au naturel, en conserve, égouttées
+bls-F3B4902: Myrtilles au naturel, en conserve, égouttées
+bls-F3B5902: Groseilles à maquereau au naturel, en conserve, égouttées
+bls-F401100: Airelle rouge
+bls-F401600: Jus d'airelle
+bls-F401902: Airelles au sirop, en conserve, égouttées
+bls-F402100: Cynorrhodon/Fruit d'églantier
+bls-F403100: Prunelle
+bls-F403600: Jus de prunelle
+bls-F404100: Sorbe douce
+bls-F405100: Baie d'argousier
+bls-F405600: Jus d'argousier
+bls-F406100: Baie de sureau
+bls-F406600: Jus de sureau
+bls-F407100: Canneberge sauvage
+bls-F408000: Plaquebière
+bls-F409100: Fraise des bois
+bls-F411100: Framboise sauvage
+bls-F413100: Mûre sauvage
+bls-F414400: Cranberries séchées sucrées
+bls-F4A1900: Airelles sucrées à la pectine, en conserve
+bls-F4B1900: Airelles au sucre et aux édulcorants, à la pectine, en conserve
+bls-F501100: Ananas
+bls-F501400: Ananas séché
+bls-F501600: Jus d'ananas
+bls-F501902: Ananas au sirop, en conserve, égoutté
+bls-F502100: Avocat
+bls-F503100: Banane
+bls-F503400: Banane séchée
+bls-F503700: Nectar de banane
+bls-F504100: Datte fraîche
+bls-F504400: Datte sèche
+bls-F505100: Figue
+bls-F505400: Figue sèche
+bls-F505902: Figues au sirop, en conserve, égouttées
+bls-F506100: Grenade
+bls-F507100: Kaki
+bls-F507600: Jus de kaki
+bls-F508100: Fruit de la passion/Maracuja
+bls-F508600: Jus de fruit de la passion
+bls-F508700: Nectar de fruit de la passion
+bls-F511100: Acérola
+bls-F511600: Jus d'acérola
+bls-F513100: Goyave
+bls-F514100: Kiwi
+bls-F514600: Jus de kiwi
+bls-F515100: Litchi
+bls-F515600: Jus de litchi
+bls-F515902: Litchis au sirop, en conserve, égouttés
+bls-F516100: Mangue
+bls-F516400: Mangue séchée
+bls-F516600: Jus de mangue
+bls-F516700: Nectar de mangue
+bls-F516902: Mangue au sirop, en conserve, égouttée
+bls-F517100: Papaye
+bls-F517400: Papaye séchée
+bls-F517902: Papaye au sirop, en conserve, égouttée
+bls-F522100: Lulo/Naranjilla
+bls-F523100: Fruit à pain
+bls-F524100: Chérimole
+bls-F529100: Nèfle du Japon/Bibasse
+bls-F532100: Melon cantaloup/Melon brodé
+bls-F533100: Melon miel
+bls-F533600: Jus de melon
+bls-F535100: Pastèque
+bls-F545100: Banane plantain
+bls-F545400: Banane plantain séchée
+bls-F549100: Jacquier
+bls-F552100: Physalis/Coqueret
+bls-F552600: Jus de physalis
+bls-F553100: Carambole
+bls-F556100: Figue de Barbarie
+bls-F559100: Ramboutan
+bls-F563100: Feijoa
+bls-F564100: Mangoustan
+bls-F564600: Jus de mangoustan
+bls-F572100: Tamarillo
+bls-F591902: Ananas au naturel, en conserve, égoutté
+bls-F597902: Ananas aux édulcorants, en conserve, égoutté
+bls-F5A1902: Ananas au jus, en conserve, égoutté
+bls-F601100: Citron
+bls-F601300: Jus de citron concentré
+bls-F601600: Jus de citron
+bls-F602100: Citron vert
+bls-F602300: Jus de citron vert concentré
+bls-F602600: Jus de citron vert
+bls-F603100: Orange
+bls-F603600: Jus d'orange
+bls-F603700: Nectar d'orange
+bls-F604100: Pamplemousse
+bls-F604600: Jus de pamplemousse
+bls-F605100: Pomélo
+bls-F605600: Jus de pomélo
+bls-F606100: Mandarine
+bls-F606600: Jus de mandarine
+bls-F606902: Mandarines au sirop, en conserve, égouttées
+bls-F607100: Clémentine
+bls-F607600: Jus de clémentine
+bls-F608100: Satsuma
+bls-F608600: Jus de satsuma
+bls-F609100: Tangerine
+bls-F609600: Jus de tangerine
+bls-F613100: Kumquat
+bls-F614600: Nectar d'orange aux édulcorants
+bls-F640902: Mandarines au naturel, en conserve, égouttées
+bls-F6A6902: Mandarines au jus, en conserve, égouttées
+bls-F6B6902: Mandarines aux édulcorants, en conserve, égouttées
+bls-F820000: Barre aux fruits
+bls-F840100: Raisins secs/Raisins de Smyrne
+bls-F840300: Raisins de Corinthe
+bls-F850100: Chips de banane
+bls-F900900: Gelée de fruits rouges, en conserve
+bls-F921900: Compote de pommes sucrée, en conserve
+bls-F923900: Compote de pommes sans sucre ajouté, en conserve
+bls-F928900: Compote de pommes aux édulcorants, en conserve
+bls-F957900: Compote de rhubarbe au sucre et aux édulcorants, en conserve
+bls-F960800: Purée de noix de cajou
+bls-F971900: Coulis de fruits sucré, en conserve
+bls-G012902: Câpres au vinaigre, égouttées
+bls-G061000: Basilic
+bls-G081100: Ciboulette
+bls-G081400: Ciboulette séchée
+bls-G090100: Mélange carottes, chou-fleur et brocoli
+bls-G090200: Mélange carottes, chou-fleur et brocoli, surgelé
+bls-G090600: Jus de légumes
+bls-G090802: Salade de légumes au vinaigre Puszta, égouttée
+bls-G093100: Légumes pour potage
+bls-G093200: Légumes pour potage, surgelés
+bls-G093400: Légumes pour potage séchés
+bls-G101100: Endive
+bls-G102100: Chicorée frisée/Scarole
+bls-G103100: Laitue iceberg
+bls-G104100: Mâche
+bls-G105100: Laitue
+bls-G106100: Radicchio/Trévise
+bls-G107100: Romaine/Laitue romaine
+bls-G108100: Salade à couper/Feuille de chêne
+bls-G109100: Pain de sucre
+bls-G130100: Roquette
+bls-G210600: Jus d'épinards
+bls-G210902: Épinards en conserve, égouttés
+bls-G211100: Épinards
+bls-G211200: Épinards surgelés
+bls-G212100: Amarante légume
+bls-G213100: Tétragone/Épinard de Nouvelle-Zélande
+bls-G220100: Céleri branche
+bls-G230100: Blette/Bette
+bls-G250100: Persil
+bls-G250200: Persil surgelé
+bls-G250400: Persil séché
+bls-G261100: Ortie
+bls-G262100: Pissenlit
+bls-G263100: Oseille
+bls-G280100: Cresson alénois
+bls-G311100: Chou-fleur
+bls-G311200: Chou-fleur surgelé
+bls-G311802: Chou-fleur au vinaigre, égoutté
+bls-G312100: Brocoli
+bls-G312200: Brocoli surgelé
+bls-G321100: Chou chinois
+bls-G322100: Chou kale
+bls-G322200: Chou kale surgelé
+bls-G322902: Chou kale en conserve, égoutté
+bls-G324100: Pak-choï
+bls-G331100: Chou-rave
+bls-G331902: Chou-rave en conserve, égoutté
+bls-G332100: Chou de Bruxelles
+bls-G332200: Choux de Bruxelles surgelés
+bls-G332902: Choux de Bruxelles en conserve, égouttés
+bls-G341100: Chou rouge
+bls-G341900: Chou rouge cuisiné, en conserve
+bls-G342100: Chou blanc
+bls-G343100: Chou frisé/Chou de Milan
+bls-G343902: Chou de Milan en conserve, égoutté
+bls-G344100: Chou pointu
+bls-G345100: Choucroute crue
+bls-G345600: Jus de choucroute
+bls-G345902: Choucroute en conserve, égouttée
+bls-G346100: Choucroute au vin
+bls-G350100: Chou romanesco
+bls-G410100: Artichaut
+bls-G410702: Artichauts à l'huile, en conserve, égouttés
+bls-G410902: Artichauts en conserve, égouttés
+bls-G414100: Cardon
+bls-G420100: Fanes de navet
+bls-G430100: Fenouil
+bls-G431100: Fenouil doux
+bls-G440100: Cœur de palmier
+bls-G440902: Cœurs de palmier en conserve, égouttés
+bls-G450100: Asperge
+bls-G450200: Asperges surgelées
+bls-G450902: Asperges en conserve, égouttées
+bls-G460100: Pourpier
+bls-G470100: Poireau
+bls-G470200: Poireau surgelé
+bls-G480100: Oignon
+bls-G480200: Oignon surgelé
+bls-G480400: Oignon séché
+bls-G480500: Oignon en poudre
+bls-G480600: Jus d'oignon
+bls-G482100: Oignon nouveau/Cébette
+bls-G484100: Oignon grelot
+bls-G485100: Échalote
+bls-G486100: Oignon nouveau sans fanes
+bls-G488100: Petit oignon blanc
+bls-G488802: Petits oignons blancs au vinaigre, égouttés
+bls-G490100: Ail
+bls-G490200: Ail surgelé
+bls-G490400: Ail séché
+bls-G490500: Ail en poudre
+bls-G491702: Ail à l'huile, en conserve, égoutté
+bls-G491802: Ail au vinaigre, égoutté
+bls-G492100: Ail des ours
+bls-G510100: Aubergine
+bls-G510702: Aubergines grillées à l'huile, en conserve, égouttées
+bls-G520100: Concombre
+bls-G520600: Jus de concombre
+bls-G520802: Cornichon aigre-doux, égoutté
+bls-G530100: Gombo
+bls-G530902: Gombos en conserve, égouttés
+bls-G541100: Poivron vert
+bls-G542100: Poivron jaune
+bls-G543100: Poivron rouge
+bls-G543702: Poivrons rouges grillés à l'huile, en conserve, égouttés
+bls-G543802: Poivrons rouges au vinaigre, égouttés
+bls-G550702: Piments à l'huile, en conserve, égouttés
+bls-G550802: Piments au vinaigre, égouttés
+bls-G553100: Piment vert
+bls-G554100: Piment rouge
+bls-G560400: Tomate séchée
+bls-G560600: Jus de tomate salé
+bls-G560900: Tomates en conserve
+bls-G561100: Tomate
+bls-G561500: Tomate en poudre
+bls-G561802: Tomates au vinaigre, égouttées
+bls-G567702: Tomates séchées à l'huile, en conserve, égouttées
+bls-G568900: Tomates pelées en conserve
+bls-G570100: Maïs doux
+bls-G570200: Maïs doux surgelé
+bls-G570802: Maïs doux au vinaigre, égoutté
+bls-G570902: Maïs doux en conserve, égoutté
+bls-G581000: Potimarron
+bls-G581100: Citrouille
+bls-G581802: Courge au vinaigre, égouttée
+bls-G582100: Courgette
+bls-G582802: Courgettes au vinaigre, égouttées
+bls-G583100: Chayote/Christophine
+bls-G611100: Rutabaga
+bls-G613100: Betterave rouge
+bls-G613600: Jus de betterave
+bls-G613802: Betteraves rouges au vinaigre, égouttées
+bls-G614100: Navet
+bls-G620100: Carotte
+bls-G620200: Carottes surgelées
+bls-G620600: Jus de carotte
+bls-G620802: Carottes au vinaigre, égouttées
+bls-G620902: Carottes en conserve, égouttées
+bls-G622600: Jus de carotte au miel
+bls-G630100: Raifort
+bls-G640100: Panais
+bls-G650100: Salsifis
+bls-G650200: Salsifis surgelés
+bls-G650902: Salsifis en conserve, égouttés
+bls-G660100: Céleri-rave
+bls-G660600: Jus de céleri
+bls-G660802: Céleri-rave au vinaigre, égoutté
+bls-G670100: Persil tubéreux
+bls-G670400: Persil tubéreux séché
+bls-G680100: Radis noir/Radis blanc
+bls-G691100: Radis rose
+bls-G693100: Wasabi
+bls-G710100: Haricot vert
+bls-G710200: Haricots verts surgelés
+bls-G710802: Haricots verts au vinaigre, égouttés
+bls-G710902: Haricots verts en conserve, égouttés
+bls-G720100: Haricot beurre
+bls-G720200: Haricots beurre surgelés
+bls-G720802: Haricots beurre au vinaigre, égouttés
+bls-G720902: Haricots beurre en conserve, égouttés
+bls-G730100: Fève
+bls-G730200: Fèves surgelées
+bls-G730902: Fèves en conserve, égouttées
+bls-G750100: Edamame/Fève de soja
+bls-G750400: Graines de soja
+bls-G750902: Edamame en conserve, égouttés
+bls-G760100: Petits pois
+bls-G760200: Petits pois surgelés
+bls-G760400: Pois secs
+bls-G760902: Petits pois en conserve, égouttés
+bls-G761100: Pois gourmand/Mange-tout
+bls-G761200: Pois gourmands surgelés
+bls-G770400: Pois chiche sec
+bls-G780400: Haricot de Lima
+bls-G850100: Velouté de légumes instantané en poudre
+bls-G860192: Oignons frits
+bls-G880402: Haricots verts lactofermentés, égouttés
+bls-G880602: Pickles de légumes, égouttés
+bls-G890702: Cornichon malossol/Cornichon à l'aneth
+bls-G890902: Cornichons au vinaigre, égouttés
+bls-G891102: Cornichons au miel, égouttés
+bls-G891202: Cornichons à la moutarde, égouttés
+bls-G898100: Raifort râpé non salé, en conserve
+bls-G898200: Raifort à la crème
+bls-G898300: Raifort de table
+bls-G898400: Ajvar
+bls-G920200: Jardinière de légumes, surgelée
+bls-G920902: Jardinière de légumes en conserve, égouttée
+bls-G940100: Tartinade de légumes
+bls-G950900: Goulash végétarien, en conserve
+bls-G991902: Légumes à l'asiatique en conserve, égouttés
+bls-G992100: Petits pois carottes
+bls-G992200: Petits pois carottes surgelés
+bls-G992902: Petits pois carottes en conserve, égouttés
+bls-G993100: Légumes à la mexicaine
+bls-G993200: Légumes à la mexicaine surgelés
+bls-G993902: Légumes à la mexicaine en conserve, égouttés
+bls-G994100: Légumes à l'asiatique
+bls-G994200: Légumes à l'asiatique surgelés
+bls-G995000: Algue nori
+bls-H011000: Isolat de protéines de soja
+bls-H012000: Lécithine de soja
+bls-H014900: Saucisse de soja
+bls-H030400: Vermicelles de soja/Nouilles de haricot mungo
+bls-H110600: Cacahuète grillée
+bls-H110700: Cacahuètes grillées salées
+bls-H110800: Purée de cacahuète
+bls-H120100: Noix
+bls-H120400: Noix en poudre
+bls-H130100: Noisette
+bls-H130400: Noisettes en poudre
+bls-H130800: Purée de noisette
+bls-H150100: Noix de coco fraîche
+bls-H150400: Noix de coco râpée
+bls-H151000: Eau de coco
+bls-H154000: Lait de coco
+bls-H160100: Noix de pécan
+bls-H170100: Noix de cajou
+bls-H170700: Noix de cajou grillées salées
+bls-H180100: Noix du Brésil
+bls-H190100: Noix de macadamia
+bls-H190700: Noix de macadamia grillées salées
+bls-H210100: Amande
+bls-H210400: Amandes en poudre/Poudre d'amande
+bls-H210710: Amandes grillées salées
+bls-H212800: Purée d'amande
+bls-H220100: Amande amère
+bls-H230100: Châtaigne/Marron
+bls-H230400: Farine de châtaigne
+bls-H250100: Pistache
+bls-H250700: Pistaches grillées salées
+bls-H310100: Graine de courge
+bls-H320100: Pignon de pin
+bls-H410100: Graine de lin
+bls-H410400: Graines de lin moulues
+bls-H420100: Sésame
+bls-H430100: Graine de tournesol
+bls-H450100: Graine de pavot
+bls-H450400: Pavot moulu
+bls-H480100: Graines de chia
+bls-H510802: Olives vertes, égouttées
+bls-H510900: Olives vertes farcies au poivron, égouttées
+bls-H511900: Olives vertes farcies aux amandes, égouttées
+bls-H520800: Olives noires en saumure, égouttées
+bls-H610100: Pousses de bambou
+bls-H610902: Pousses de bambou en conserve, égouttées
+bls-H620100: Pousses de soja
+bls-H620902: Pousses de soja en conserve, égouttées
+bls-H640100: Graines germées de luzerne/Alfalfa
+bls-H650100: Germes de haricot mungo
+bls-H650902: Germes de haricot mungo en conserve, égouttés
+bls-H662100: Lentilles germées
+bls-H702100: Haricot à œil noir sec/Cornille sèche
+bls-H702902: Haricots à œil noir en conserve, égouttés
+bls-H710400: Farine de pois
+bls-H720400: Farine de pois chiche
+bls-H720902: Pois chiches en conserve, égouttés
+bls-H725100: Lentille
+bls-H730000: Lentille corail
+bls-H730400: Farine de lentille
+bls-H730902: Lentilles en conserve, égouttées
+bls-H731400: Farine de lupin
+bls-H739400: Haricot blanc sec/Haricot sec
+bls-H740902: Haricots blancs en conserve, égouttés
+bls-H742100: Haricot rouge sec
+bls-H742902: Haricots rouges en conserve, égouttés
+bls-H750100: Fève sèche
+bls-H760600: Graines de soja torréfiées
+bls-H764400: Farine de soja entière
+bls-H765000: Protéines de soja texturées
+bls-H770100: Haricot mungo
+bls-H800000: Boisson à l'amande nature
+bls-H800100: Boisson à l'amande nature, enrichie en vitamines et calcium
+bls-H800200: Boisson à l'amande sucrée, aromatisée
+bls-H800300: Boisson à l'amande sucrée, aromatisée, enrichie en calcium
+bls-H800400: Boisson à l'amande sucrée, aromatisée, enrichie en vitamines et calcium
+bls-H810000: Mélange étudiant/Mélange de fruits secs et noix
+bls-H810100: Cacahuètes enrobées croustillantes
+bls-H841100: Boisson au soja nature
+bls-H841400: Boisson au soja nature, enrichie en vitamines et calcium
+bls-H842400: Boisson au soja sucrée, aromatisée
+bls-H842600: Boisson au soja sucrée, aromatisée, enrichie en vitamines et calcium
+bls-H843200: Dessert végétal
+bls-H843300: Dessert végétal enrichi en vitamines et calcium
+bls-H844000: Dessert au soja façon yaourt, nature
+bls-H844100: Dessert au soja façon yaourt, nature, enrichi en vitamines et calcium
+bls-H844400: Dessert au soja façon yaourt, sucré, aromatisé
+bls-H844500: Dessert au soja façon yaourt, sucré, aromatisé, enrichi en vitamines et calcium
+bls-H845000: Crème de soja cuisine
+bls-H861000: Tofu
+bls-H861100: Tofu soyeux
+bls-H862200: Miso/Pâte de soja
+bls-H880100: Tartinade aux graines de tournesol
+bls-H880200: Beurre de cacahuète
+bls-H882000: Alternative végétale au fromage, à base de cajou
+bls-H882100: Alternative végétale au fromage frais, à base d'amande
+bls-H900900: Haricots blancs à la sauce tomate, en conserve
+bls-H910200: Galettes de tofu
+bls-H910300: Saucisse végétarienne à griller
+bls-H910400: Escalope végétalienne
+bls-H910500: Saucisses de Francfort végétariennes
+bls-H923900: Bolognaise au soja, en conserve
+bls-H926100: Galettes de soja
+bls-H930000: Charcuterie végétalienne en tranches
+bls-H930100: Pâté végétalien au soja à tartiner
+bls-H930200: Charcuterie végétarienne en tranches, à l'œuf
+bls-H960000: Houmous
+bls-K130200: Frites surgelées
+bls-K213000: Purée de pommes de terre en flocons
+bls-K230000: Fécule de pomme de terre
+bls-K240400: Knödel de pommes de terre crues, déshydratés
+bls-K241200: Knödel mixtes de pommes de terre, surgelés
+bls-K260200: Galettes de pommes de terre surgelées
+bls-K270000: Gnocchis
+bls-K271000: Gnocchis surgelés
+bls-K280100: Chips
+bls-K280200: Allumettes de pomme de terre
+bls-K282200: Croquettes de pommes de terre surgelées
+bls-K290100: Chips allégées
+bls-K311200: Chaussons de pomme de terre au fromage frais, surgelés
+bls-K391200: Röstis surgelés
+bls-K392200: Röstis aux lardons surgelés
+bls-K410100: Manioc
+bls-K420100: Patate douce
+bls-K430100: Topinambour
+bls-K440100: Igname
+bls-K512000: Tapioca
+bls-K550000: Arrow-root
+bls-K701100: Champignon de Paris
+bls-K701200: Champignons de Paris surgelés
+bls-K701400: Champignons de Paris séchés
+bls-K701502: Champignons grillés à l'huile, en conserve, égouttés
+bls-K701902: Champignons de Paris en conserve, égouttés
+bls-K702100: Truffe noire
+bls-K702400: Truffe noire séchée
+bls-K702902: Truffe noire en conserve, égouttée
+bls-K703100: Morille
+bls-K703400: Morilles séchées
+bls-K703902: Morilles en conserve, égouttées
+bls-K704100: Bolet rude
+bls-K706100: Bolet jaune/Nonnette voilée
+bls-K706400: Bolets jaunes séchés
+bls-K707100: Lactaire délicieux
+bls-K709100: Armillaire couleur de miel
+bls-K713100: Girolle
+bls-K713400: Girolles séchées
+bls-K713902: Girolles en conserve, égouttées
+bls-K717100: Bolet orangé
+bls-K718100: Cèpe
+bls-K718400: Cèpes séchés
+bls-K718902: Cèpes en conserve, égouttés
+bls-K724100: Shiitaké
+bls-K724400: Shiitakés séchés
+bls-K724902: Shiitakés en conserve, égouttés
+bls-K740100: Pleurote
+bls-K740400: Pleurotes séchés
+bls-K750100: Mélange de champignons
+bls-K750200: Mélange de champignons surgelé
+bls-K750400: Mélange de champignons séchés
+bls-K750902: Mélange de champignons en conserve, égoutté
+bls-K762400: Levure maltée/Levure nutritionnelle
+bls-K820000: Pâté végétarien à la levure
+bls-K850500: Velouté de champignons instantané en poudre
+bls-M011000: Lait de brebis
+bls-M012100: Roquefort
+bls-M012200: Feta
+bls-M021000: Lait de chèvre
+bls-M032100: Mozzarella
+bls-M052000: Fromage en saumure au lait de vache
+bls-M053000: Fromage en saumure au lait de chèvre
+bls-M0A1000: Mozzarella allégée
+bls-M111100: Lait écrémé frais
+bls-M111200: Lait demi-écrémé frais
+bls-M111300: Lait entier frais
+bls-M112300: Lait non pasteurisé
+bls-M113100: Lait écrémé UHT
+bls-M113200: Lait demi-écrémé UHT
+bls-M113300: Lait entier UHT
+bls-M114100: Lait écrémé sans lactose
+bls-M114200: Lait demi-écrémé sans lactose
+bls-M114300: Lait entier sans lactose
+bls-M117700: Substitut de crème aux graisses végétales
+bls-M121100: Lait caillé écrémé
+bls-M121200: Lait caillé demi-écrémé
+bls-M121300: Lait caillé entier
+bls-M121500: Lait caillé à la crème
+bls-M130100: Kéfir écrémé
+bls-M130200: Kéfir demi-écrémé
+bls-M130300: Kéfir entier
+bls-M130500: Kéfir à la crème
+bls-M141100: Yaourt nature 0 %
+bls-M141200: Yaourt nature 1,5 %
+bls-M141300: Yaourt nature 3,5 %
+bls-M141500: Yaourt à la crème 10 %
+bls-M148100: Yaourt 0 % enrichi en lait en poudre
+bls-M148200: Yaourt 1,5 % enrichi en lait en poudre
+bls-M148300: Yaourt 3,5 % enrichi en lait en poudre
+bls-M148500: Yaourt à la crème 10 % enrichi en lait en poudre
+bls-M149500: Yaourt au lait de brebis
+bls-M150000: Babeurre/Lait ribot
+bls-M161000: Lactosérum doux/Petit-lait
+bls-M162000: Lactosérum acide
+bls-M171500: Crème pour café 10 %
+bls-M172500: Crème aigre 10 %
+bls-M172700: Crème aigre épaisse 20 %
+bls-M172900: Crème fraîche épaisse 40 %
+bls-M173800: Crème liquide entière 30 %
+bls-M173900: Crème liquide entière 36 %
+bls-M175800: Chantilly en bombe
+bls-M176800: Crème fraîche 30 %
+bls-M181100: Lait concentré sucré écrémé
+bls-M181400: Lait concentré sucré
+bls-M182100: Lait évaporé écrémé
+bls-M182300: Lait évaporé demi-écrémé
+bls-M182400: Lait évaporé 7,5 %
+bls-M182500: Lait évaporé 10 %
+bls-M1A3100: Lait écrémé UHT sans lactose
+bls-M1A5200: Lait demi-écrémé UHT sans lactose
+bls-M1A7300: Lait entier UHT sans lactose
+bls-M1B1100: Yaourt 0 % sans lactose
+bls-M1B2200: Yaourt 1,5 % sans lactose
+bls-M1E3300: Yaourt 3,5 % sans lactose
+bls-M200100: Boisson lactée aromatisée sucrée 1 %
+bls-M200200: Boisson lactée aromatisée sucrée 1,5 %
+bls-M200300: Boisson lactée aromatisée sucrée 3,5 %
+bls-M206100: Lait chocolaté sucré 1 %
+bls-M206200: Lait chocolaté sucré 1,5 %
+bls-M206300: Lait chocolaté sucré 3,5 %
+bls-M208000: Boisson lactée au café sucrée 3,5 %
+bls-M231200: Kéfir aux fruits sucré 1,5 %
+bls-M231500: Kéfir à la crème aux fruits sucré
+bls-M241100: Yaourt aux fruits sucré 1 %
+bls-M241200: Yaourt aux fruits sucré 1,5 %
+bls-M241300: Yaourt aux fruits sucré 3,8 %
+bls-M241500: Yaourt à la crème aux fruits sucré
+bls-M246000: Yaourt au chocolat
+bls-M248000: Yaourt au café
+bls-M252000: Boisson au babeurre et aux fruits, sucrée
+bls-M255000: Dessert au babeurre, crème et fruits, sucré
+bls-M259000: Boisson au babeurre et aux fruits, sucrée, enrichie en vitamines
+bls-M260100: Boisson au lactosérum et jus de fruits, enrichie en vitamines
+bls-M276300: Yaourt fruits et chocolat
+bls-M293300: Yaourt chocolat et céréales
+bls-M2A0100: Boisson lactée aromatisée 1 % au sucre et aux édulcorants
+bls-M2A0200: Boisson lactée aromatisée sucrée 1,5 %, enrichie en vitamines
+bls-M2A0300: Boisson lactée aromatisée sucrée 3,5 %, enrichie en vitamines
+bls-M2A1100: Boisson lactée aromatisée 1 % aux édulcorants
+bls-M2A2100: Boisson lactée probiotique 1 % au sucre et aux édulcorants, enrichie en vitamines
+bls-M2A2200: Boisson lactée probiotique sucrée, enrichie en vitamines
+bls-M2A3200: Yaourt aux fruits sucré 1,5 %, sans lactose
+bls-M2A3300: Yaourt aux fruits sucré 3,8 %, sans lactose
+bls-M2A6100: Lait chocolaté 1 % au sucre et aux édulcorants
+bls-M2A7200: Boisson lactée au café sucrée 1,5 %
+bls-M2A9200: Yaourt aux fruits 1,5 % au sucre et aux édulcorants
+bls-M2D1100: Yaourt à la vanille 0 % au sucre et aux édulcorants
+bls-M2H2300: Milk-shake aromatisé sucré
+bls-M2H7300: Milk-shake au chocolat sucré
+bls-M2I3200: Boisson lactée au café 1,5 % aux édulcorants
+bls-M2I5200: Boisson lactée au café 1,5 % sans sucre
+bls-M2J1100: Yaourt aux fruits 0 % au sucre et aux édulcorants, enrichi en vitamines
+bls-M2J2100: Yaourt aux fruits 0 % au sucre et aux édulcorants
+bls-M2J7100: Yaourt à boire aux fruits 0 %
+bls-M2K7200: Yaourt fruits et céréales 1,5 %
+bls-M2L2200: Yaourt à boire aux fruits 1,5 %
+bls-M2L2300: Yaourt à boire aux fruits 3,5 %
+bls-M2L7300: Yaourt fruits et céréales 3,5 %
+bls-M2M2400: Yaourt à la crème au chocolat
+bls-M2N1400: Yaourt à la crème à la vanille
+bls-M2N3400: Yaourt à la crème aux fruits et aux édulcorants
+bls-M2N6400: Yaourt à la crème sucré
+bls-M2Q4220: Lait chocolaté sucré 1,5 %, enrichi en vitamines
+bls-M2Q8320: Lait chocolaté sucré 3,5 %, enrichi en vitamines
+bls-M2R2200: Yaourt à la vanille 1,5 %
+bls-M2R7300: Yaourt au muesli croustillant
+bls-M2R8300: Yaourt à la vanille 3,5 %
+bls-M2R9300: Yaourt aux noix
+bls-M2S8300: Ayran
+bls-M300400: Fromage à pâte dure 30 % MG
+bls-M300600: Fromage à pâte dure 45 % MG
+bls-M300700: Fromage à pâte dure 50 % MG
+bls-M301300: Appenzeller allégé
+bls-M301700: Appenzeller
+bls-M302600: Fromage de montagne 45 % MG
+bls-M302700: Fromage de montagne 50 % MG
+bls-M303600: Cheddar 45 % MG
+bls-M303700: Cheddar 50 % MG
+bls-M304600: Emmental
+bls-M305700: Gruyère
+bls-M306400: Parmesan
+bls-M307700: Fromage à raclette
+bls-M309600: Jarlsberg
+bls-M313600: Provolone
+bls-M3A4300: Fromage en saumure au lait de brebis, allégé
+bls-M400300: Fromage à pâte pressée 20 % MG
+bls-M400400: Fromage à pâte pressée 30 % MG
+bls-M400500: Fromage à pâte pressée 40 % MG
+bls-M400600: Fromage à pâte pressée 45 % MG
+bls-M400700: Fromage à pâte pressée 50 % MG
+bls-M400800: Fromage à pâte pressée 60 % MG
+bls-M401400: Édam 30 % MG
+bls-M401500: Édam 40 % MG
+bls-M401600: Édam 45 % MG
+bls-M401700: Édam 50 % MG
+bls-M402400: Gouda 30 % MG
+bls-M402500: Gouda 40 % MG
+bls-M402600: Gouda 48 % MG
+bls-M403400: Tilsit 30 % MG
+bls-M403500: Tilsit 40 % MG
+bls-M403600: Tilsit 45 % MG
+bls-M403700: Tilsit 50 % MG
+bls-M403800: Tilsit 60 % MG
+bls-M404600: Wilstermarsch 45 % MG
+bls-M404700: Wilstermarsch 50 % MG
+bls-M406700: Fontina
+bls-M410700: Fromage à pâte pressée au lait de brebis
+bls-M500300: Fromage à pâte mi-dure 20 % MG
+bls-M500400: Fromage à pâte mi-dure 30 % MG
+bls-M500500: Fromage à pâte mi-dure 40 % MG
+bls-M500600: Fromage à pâte mi-dure 45 % MG
+bls-M500700: Fromage à pâte mi-dure 50 % MG
+bls-M500800: Fromage à pâte mi-dure 60 % MG
+bls-M501600: Butterkäse 45 % MG
+bls-M501700: Butterkäse 50 % MG
+bls-M501800: Butterkäse 60 % MG
+bls-M502600: Fromage bleu 45 % MG
+bls-M502700: Fromage bleu 50 % MG
+bls-M502800: Fromage bleu 60 % MG
+bls-M503400: Steinbuscher 30 % MG
+bls-M503600: Steinbuscher 45 % MG
+bls-M503700: Steinbuscher 50 % MG
+bls-M504500: Weisslacker 40 % MG
+bls-M504600: Weisslacker 45 % MG
+bls-M504700: Weisslacker 50 % MG
+bls-M505600: Trappiste 45 % MG
+bls-M505700: Trappiste 50 % MG
+bls-M506600: Danbo
+bls-M507600: Esrom
+bls-M508600: Havarti
+bls-M512400: Steppenkäse 30 % MG
+bls-M512600: Steppenkäse 45 % MG
+bls-M516700: Bleu danois
+bls-M524500: Halloumi
+bls-M5B1600: Gorgonzola
+bls-M600300: Fromage à pâte molle 20 % MG
+bls-M600400: Fromage à pâte molle 30 % MG
+bls-M600500: Fromage à pâte molle 40 % MG
+bls-M600600: Fromage à pâte molle 45 % MG
+bls-M600700: Fromage à pâte molle 50 % MG
+bls-M600800: Fromage à pâte molle 60 % MG
+bls-M600900: Fromage à pâte molle 70 % MG
+bls-M601600: Brie 45 % MG
+bls-M601700: Brie 50 % MG
+bls-M601800: Brie 60 % MG
+bls-M602400: Camembert 30 % MG
+bls-M602600: Camembert 45 % MG
+bls-M602700: Camembert 50 % MG
+bls-M602800: Camembert 60 % MG
+bls-M603300: Limbourg 20 % MG
+bls-M603500: Limbourg 40 % MG
+bls-M603700: Limbourg 50 % MG
+bls-M604600: Munster 45 % MG
+bls-M604700: Munster 50 % MG
+bls-M605300: Romadur 20 % MG
+bls-M605500: Romadur 40 % MG
+bls-M605700: Romadur 50 % MG
+bls-M609600: Fromage au vin 45 % MG
+bls-M609800: Fromage au vin 60 % MG
+bls-M619700: Bel Paese
+bls-M6A3700: Fromage à pâte pressée au lait de chèvre
+bls-M6A5700: Fromage à pâte molle au lait de brebis
+bls-M6A6800: Fromage en saumure au lait de brebis
+bls-M6A9600: Fromage à pâte molle au lait de chèvre
+bls-M710100: Skyr
+bls-M710700: Fromage frais à tartiner nature 50 % MG
+bls-M710800: Fromage frais à tartiner nature 60 % MG
+bls-M711100: Cottage cheese
+bls-M711300: Cottage cheese 20 % MG
+bls-M712200: Fromage blanc en couches 10 % MG
+bls-M712300: Fromage blanc en couches 20 % MG
+bls-M712500: Fromage blanc en couches 40 % MG
+bls-M713100: Fromage blanc 0 %
+bls-M713200: Fromage blanc 10 % MG
+bls-M713300: Fromage blanc 20 % MG
+bls-M713500: Fromage blanc 40 % MG
+bls-M713700: Fromage blanc à la crème 50 % MG
+bls-M715800: Pâte à tartiner aux graisses végétales, crème et yaourt
+bls-M730100: Fromage de lait caillé/Harzer
+bls-M741600: Ricotta
+bls-M771300: Fromage fondu en tranches 20 % MG
+bls-M771400: Fromage fondu en tranches 30 % MG
+bls-M771600: Fromage fondu en tranches 45 % MG
+bls-M771700: Fromage fondu en tranches 50 % MG
+bls-M772800: Fromage fondu à tartiner au fromage frais
+bls-M780100: Kochkäse 0 %
+bls-M780200: Kochkäse 10 % MG
+bls-M780300: Kochkäse 20 % MG
+bls-M780500: Kochkäse 40 % MG
+bls-M7A1600: Fromage frais de chèvre
+bls-M7A6800: Mascarpone
+bls-M7B1600: Fromage frais de brebis
+bls-M810300: Fromage fondu 20 % MG
+bls-M810400: Fromage fondu 30 % MG
+bls-M810500: Fromage fondu 40 % MG
+bls-M810600: Fromage fondu 45 % MG
+bls-M813700: Fromage fondu au jambon
+bls-M816000: Fromage fondu aux noix
+bls-M820100: Fromage frais à tartiner 0 %
+bls-M820200: Fromage frais à tartiner 10 % MG
+bls-M820500: Fromage frais à tartiner 40 % MG
+bls-M820600: Fromage frais à tartiner 45 % MG
+bls-M821300: Dessert au yaourt, fromage frais et fruits, sucré
+bls-M827100: Fromage frais aux fines herbes 0 %
+bls-M827200: Fromage frais aux fines herbes 10 % MG
+bls-M827300: Fromage frais aux fines herbes 20 % MG
+bls-M827400: Fromage frais aux fines herbes 30 % MG
+bls-M827500: Fromage frais aux fines herbes 40 % MG
+bls-M827700: Fromage frais aux fines herbes 50 % MG
+bls-M827800: Fromage frais aux fines herbes 60 % MG
+bls-M831100: Fromage blanc aux fruits 0 %, sucré
+bls-M831300: Fromage blanc aux fruits 20 % MG, sucré
+bls-M831500: Fromage blanc aux fruits 40 % MG, sucré
+bls-M832100: Fromage blanc à la vanille 0 %, sucré
+bls-M837500: Fromage blanc aux fines herbes 40 % MG
+bls-M856000: Gâteau de semoule à la crème et aux fruits
+bls-M857000: Gâteau de semoule à la crème
+bls-M861000: Mousse au chocolat
+bls-M863000: Obatzda, préparation au fromage bavaroise
+bls-M881000: Crème en poudre
+bls-M882000: Lait entier en poudre
+bls-M884000: Lait écrémé en poudre
+bls-M886000: Babeurre en poudre
+bls-M887000: Lactosérum doux en poudre
+bls-M8A1200: Fromage frais aux fruits 10 % MG, sucré, enrichi en vitamine D et calcium
+bls-M8A1300: Fromage frais aux fruits 20 % MG, sucré, enrichi en calcium
+bls-M8A4000: Fromage blanc aux fines herbes 10 % MG
+bls-M8A5000: Fromage blanc aux fines herbes 20 % MG
+bls-M8A6000: Fromage blanc aux fines herbes 30 % MG
+bls-M8B2100: Fromage blanc aux fruits 0 % au sucre et aux édulcorants
+bls-M8C3300: Fromage blanc à la vanille 20 % MG, sucré
+bls-N001000: Eau aromatisée sans sucre
+bls-N002000: Eau aromatisée sucrée
+bls-N003000: Apéritif sans alcool
+bls-N005000: Vin mousseux sans alcool
+bls-N014000: Vin sans alcool
+bls-N019000: Thé glacé citron ou pêche
+bls-N0A1000: Eau aromatisée au jus de fruits, sucrée
+bls-N0A1100: Eau aromatisée au sucre et aux édulcorants
+bls-N110000: Eau du robinet
+bls-N120000: Eau minérale naturelle
+bls-N127000: Eau minérale gazeuse
+bls-N128000: Eau minérale plate
+bls-N130000: Eau minérale faiblement minéralisée
+bls-N160000: Eau de source
+bls-N210000: Boisson aux fruits à la pomme
+bls-N220000: Boisson aux fruits à la cerise
+bls-N230000: Boisson aux fruits à la groseille
+bls-N250000: Boisson aux fruits aux agrumes
+bls-N251000: Boisson aux fruits au sucre et aux édulcorants
+bls-N252000: Boisson aux fruits enrichie en vitamines
+bls-N253000: Boisson aux fruits aux édulcorants, enrichie en vitamines
+bls-N256000: Jus de pomme pétillant
+bls-N257000: Jus d'orange pétillant
+bls-N258000: Jus de raisin pétillant
+bls-N259000: Boisson isotonique sucrée
+bls-N260000: Boisson isotonique au sucre et aux édulcorants
+bls-N261000: Nectar de cerise pétillant
+bls-N261700: Nectar pêche-passion
+bls-N262000: Jus de poire pétillant
+bls-N264000: Nectar de groseille pétillant
+bls-N265000: Boisson ACE aux fruits, enrichie en vitamines
+bls-N270000: Jus de pamplemousse pétillant
+bls-N271000: Jus multifruits pétillant
+bls-N272000: Jus de carotte pétillant
+bls-N273000: Jus d'ananas pétillant
+bls-N274000: Nectar de banane pétillant
+bls-N276000: Nectar pêche-passion pétillant
+bls-N277000: Jus multivitaminé pétillant
+bls-N310300: Soda à l'orange
+bls-N310400: Limonade au citron
+bls-N311000: Soda aux édulcorants
+bls-N312000: Soda riche en jus de fruits
+bls-N314000: Tonic
+bls-N315000: Ginger ale
+bls-N316000: Soda aux épices et aux édulcorants
+bls-N321000: Limonade pétillante au sucre et aux édulcorants
+bls-N323000: Limonade pétillante
+bls-N330000: Cola
+bls-N331000: Cola light/Cola zéro
+bls-N340000: Cola sans caféine
+bls-N352000: Cola sans caféine aux édulcorants
+bls-N390100: Cola mélangé à du soda à l'orange
+bls-N410100: Café
+bls-N410200: Café au lait
+bls-N410300: Café au lait sucré
+bls-N410400: Café au lait concentré
+bls-N410500: Café au lait concentré sucré
+bls-N410600: Café sucré
+bls-N410800: Café arrosé
+bls-N411100: Expresso
+bls-N411200: Expresso sucré
+bls-N412900: Cappuccino instantané sucré
+bls-N414000: Cappuccino
+bls-N414100: Café décaféiné au lait
+bls-N414200: Café décaféiné au lait concentré
+bls-N415000: Café décaféiné
+bls-N416000: Café pauvre en caféine
+bls-N418000: Latte macchiato
+bls-N419000: Café turc
+bls-N420100: Café soluble préparé
+bls-N420900: Café soluble en poudre
+bls-N440100: Café soluble décaféiné préparé
+bls-N440900: Café soluble décaféiné en poudre
+bls-N491000: Café mi-décaféiné au lait
+bls-N4A0000: Café à la boisson d'avoine
+bls-N4A1000: Café à la boisson d'amande
+bls-N4A2000: Café à la boisson de soja
+bls-N4A3300: Cappuccino sucré
+bls-N500100: Succédané de café
+bls-N500200: Succédané de café au lait
+bls-N500300: Succédané de café au lait sucré
+bls-N500400: Succédané de café au lait concentré
+bls-N500500: Succédané de café au lait concentré sucré
+bls-N500600: Succédané de café sucré
+bls-N500800: Succédané de café arrosé
+bls-N500900: Succédané de café en poudre
+bls-N503900: Cappuccino en poudre sucré
+bls-N540100: Chicorée
+bls-N540900: Chicorée soluble en poudre
+bls-N5A0000: Succédané de café à la boisson d'avoine
+bls-N5A1000: Succédané de café à la boisson d'amande
+bls-N5A2000: Succédané de café à la boisson de soja
+bls-N601000: Rooibos
+bls-N610100: Thé vert
+bls-N611000: Maté
+bls-N630000: Thé noir
+bls-N630200: Thé noir au lait
+bls-N630300: Thé noir au lait sucré
+bls-N630400: Thé noir à la crème
+bls-N630500: Thé noir à la crème sucré
+bls-N630600: Thé noir sucré
+bls-N630700: Thé noir au citron sucré
+bls-N630800: Thé noir arrosé
+bls-N670100: Thé noir décaféiné
+bls-N710000: Infusion aux fruits
+bls-N710600: Infusion aux fruits sucrée
+bls-N720100: Tisane
+bls-N720200: Tisane au lait
+bls-N720300: Tisane au lait sucrée
+bls-N720400: Tisane à la crème
+bls-N720500: Tisane à la crème sucrée
+bls-N720600: Tisane sucrée
+bls-N720800: Tisane arrosée
+bls-N721000: Infusion de menthe poivrée
+bls-P122000: Boisson maltée sans alcool
+bls-P150000: Bière blanche filtrée
+bls-P151100: Bière blanche non filtrée/Weizen
+bls-P151110: Bière blanche sans alcool
+bls-P151120: Bière blanche 0,0 %
+bls-P153000: Altbier
+bls-P154000: Kölsch
+bls-P161000: Bière blonde
+bls-P162000: Bière blonde export
+bls-P163000: Pils/Pilsner
+bls-P163100: Pils sans alcool
+bls-P163110: Pils 0,0 % vol.
+bls-P165000: Bière brune
+bls-P166000: Bière brune export
+bls-P167000: Bière noire
+bls-P172000: Bière bock
+bls-P174000: Bière double bock
+bls-P177000: Stout
+bls-P192000: Panaché/Radler
+bls-P194000: Punch à l'Altbier
+bls-P195000: Bière au vin mousseux
+bls-P196000: Berliner Weisse au sirop
+bls-P197000: Bière pauvre en glucides
+bls-P1A1100: Bière blanche au cola
+bls-P1A1110: Bière blanche au nectar de fruits
+bls-P1A1120: Panaché à la bière blanche sans alcool
+bls-P1A1130: Panaché à la bière blanche
+bls-P1A3000: Bière au cola
+bls-P1A3100: Panaché sans alcool
+bls-P1A3110: Bière à l'eau minérale
+bls-P1A4000: Bière légère
+bls-P210000: Vin blanc sec
+bls-P219000: Vin de glace
+bls-P220000: Vin blanc demi-sec
+bls-P230000: Vin blanc moelleux
+bls-P231000: Vin blanc doux/Vin blanc liquoreux
+bls-P232000: Vin blanc de vendanges tardives
+bls-P253000: Vin rouge demi-sec
+bls-P273000: Vin rosé sec
+bls-P273100: Rotling sec
+bls-P281000: Vin chaud
+bls-P285000: Spritz de vin blanc à l'eau gazeuse
+bls-P285100: Spritz de vin blanc à la limonade
+bls-P287000: Punch au vin et au mousseux
+bls-P288100: Punch aux fraises
+bls-P288300: Punch à l'ananas
+bls-P288600: Punch au vin rouge
+bls-P289000: Vin bourru
+bls-P2A1000: Vin rouge doux
+bls-P2A2000: Vin rouge moelleux
+bls-P2A3000: Vin rouge sec
+bls-P2A6000: Vin mousseux sec
+bls-P2A6100: Vin mousseux extra-sec
+bls-P2A6110: Vin mousseux brut
+bls-P2A7000: Vin mousseux doux
+bls-P2A7100: Vin mousseux demi-sec
+bls-P2B1000: Vin rosé doux
+bls-P2B1100: Vin rosé moelleux
+bls-P2B1200: Vin rosé demi-sec
+bls-P330000: Vin pétillant sec
+bls-P341300: Vermouth sec
+bls-P341600: Vermouth doux
+bls-P350000: Vin de fruits
+bls-P353100: Cidre
+bls-P355000: Moût de pomme
+bls-P3A2000: Mimosa/Vin mousseux au jus d'orange
+bls-P431000: Porto
+bls-P432000: Madère
+bls-P461000: Xérès sec
+bls-P462000: Xérès demi-sec
+bls-P463000: Xérès crème
+bls-P464000: Xérès doux
+bls-P510000: Liqueur de jus de fruits
+bls-P530000: Liqueur aromatisée aux fruits
+bls-P540100: Liqueur d'amande/Amaretto
+bls-P546000: Liqueur aux œufs
+bls-P550000: Liqueur de café ou de cacao
+bls-P560000: Liqueur amère/Liqueur aux herbes
+bls-P560100: Liqueur amère 11 %
+bls-P571000: Liqueur de pomme Apfelkorn
+bls-P5A1000: Liqueur à la crème
+bls-P5A2000: Liqueur crème aux fruits
+bls-P5A5000: Liqueur crème café ou chocolat
+bls-P610000: Cognac
+bls-P620000: Brandy/Eau-de-vie de vin
+bls-P640000: Calvados
+bls-P712000: Vodka
+bls-P721000: Eau-de-vie au genièvre
+bls-P722000: Gin
+bls-P730000: Eau-de-vie de grain
+bls-P733000: Whisky
+bls-P740000: Cachaça
+bls-P741000: Rhum
+bls-P742000: Arak
+bls-P743000: Rhum 80 %
+bls-P752100: Eau-de-vie de fruits
+bls-P754100: Alcool blanc de fruits
+bls-P7A1000: Pastis/Anisette
+bls-P7A1100: Pastis allongé d'eau
+bls-P7A2000: Bitter
+bls-P7A3000: Aquavit/Eau-de-vie au carvi
+bls-P7A4000: Tequila/Mezcal
+bls-P8A2000: Prémix alcoolisé
+bls-P8A3000: Lait de poule
+bls-P9A4000: Gin tonic
+bls-P9A5000: Cocktail Touch Down
+bls-P9A5100: Bloody Mary
+bls-P9A5110: Sex on the Beach
+bls-P9A6000: Tequila Sunrise
+bls-P9A7000: Piña colada
+bls-P9A7100: Cuba libre
+bls-P9A7110: Mojito
+bls-P9A8000: Kir royal
+bls-P9A8100: Hugo
+bls-P9A9000: Caïpirinha
+bls-P9B1000: Campari orange
+bls-P9B2000: Campari soda
+bls-P9B3000: Campari tonic
+bls-P9B4000: Margarita
+bls-Q120000: Huile d'olive
+bls-Q140000: Huile de noisette
+bls-Q150000: Huile de palme
+bls-Q150100: Graisse de palme hydrogénée
+bls-Q160000: Huile de lin
+bls-Q170000: Huile de chanvre
+bls-Q180000: Huile de colza
+bls-Q190000: Huile d'amande
+bls-Q210000: Huile d'arachide
+bls-Q220000: Huile de germe de blé
+bls-Q230000: Huile de sésame
+bls-Q250000: Huile de pépins de courge
+bls-Q260000: Huile de maïs
+bls-Q270000: Huile de soja
+bls-Q310000: Huile de noix
+bls-Q320000: Huile de tournesol
+bls-Q330000: Huile de pépins de raisin
+bls-Q340000: Huile de carthame
+bls-Q350000: Huile de pavot
+bls-Q400000: Margarine végétale
+bls-Q440000: Margarine allégée
+bls-Q481000: Margarine pour pâtisserie
+bls-Q482000: Margarine pour pâte feuilletée
+bls-Q4A1000: Margarine trois quarts de matière grasse
+bls-Q4A4000: Margarine au tournesol
+bls-Q4B1000: Crème végétale de cuisson
+bls-Q4C1000: Matière grasse végétale à tartiner 70 %
+bls-Q4C2000: Matière grasse végétale à tartiner 50 %
+bls-Q4C3000: Matière grasse végétale à tartiner allégée
+bls-Q4C4000: Margarine au colza
+bls-Q4C5000: Mélange de matières grasses végétales doux
+bls-Q4C5100: Mélange de matières grasses végétales salé
+bls-Q520000: Beurre de karité
+bls-Q530000: Beurre de cacao
+bls-Q550000: Huile de coco
+bls-Q550100: Huile de coco désodorisée
+bls-Q550200: Graisse de coco hydrogénée
+bls-Q570000: Huile de palmiste
+bls-Q590000: Alternative végétale au fromage à base de graisse végétale
+bls-Q590100: Alternative végétale au fromage, enrichie en vitamine B12 et calcium
+bls-Q611000: Beurre légèrement acidifié
+bls-Q620000: Beurre de crème fermentée
+bls-Q630000: Beurre doux
+bls-Q640000: Beurre allégé
+bls-Q656000: Beurre à l'ail/Beurre aux fines herbes
+bls-Q683000: Beurre clarifié
+bls-Q6A4000: Beurre salé
+bls-Q6A6000: Beurre au yaourt
+bls-Q6A7000: Mélange de matières grasses à base de beurre, doux
+bls-Q6A7100: Mélange de matières grasses à base de beurre, salé
+bls-Q730000: Huile de foie de morue
+bls-Q810000: Graisse de canard
+bls-Q820000: Graisse d'oie
+bls-Q830000: Graisse de poulet
+bls-Q860000: Saindoux
+bls-Q880000: Graisse de mouton
+bls-Q890000: Graisse de bœuf/Suif
+bls-Q901000: Tahini/Purée de sésame
+bls-Q902000: Graisse végétale façon saindoux
+bls-Q940000: Huile de friture
+bls-Q960000: Graisse de friture végétale
+bls-Q991000: Mayonnaise
+bls-Q993000: Mayonnaise allégée pour salade
+bls-Q998000: Sauce crémeuse pour salade
+bls-Q999000: Rémoulade
+bls-R111000: Sel/Sel fin/Sel de table
+bls-R111100: Sel gemme
+bls-R112000: Sel de mer
+bls-R113000: Sel iodé fluoré
+bls-R113100: Sel iodé fluoré à l'acide folique
+bls-R114000: Sel iodé
+bls-R115000: Sel aux herbes
+bls-R118000: Sel nitrité
+bls-R118100: Sel nitrité iodé
+bls-R121000: Vinaigre de vin
+bls-R122000: Vinaigre blanc/Vinaigre d'alcool
+bls-R123100: Vinaigre de cidre
+bls-R124000: Vinaigre aux herbes
+bls-R125000: Vinaigre balsamique
+bls-R132000: Moutarde mi-forte
+bls-R133000: Moutarde forte
+bls-R134000: Moutarde extra-forte
+bls-R135000: Moutarde douce
+bls-R141100: Ketchup
+bls-R141200: Ketchup au curry
+bls-R143000: Sauce soja
+bls-R144100: Chutney de fruits
+bls-R146100: Sambal oelek
+bls-R148200: Sauce barbecue
+bls-R148600: Sauce cocktail/Sauce burger
+bls-R160000: Concentré de tomate
+bls-R161200: Coulis de tomate/Passata
+bls-R211200: Gingembre
+bls-R231000: Basilic séché
+bls-R258100: Poivre noir
+bls-R381100: Écorce d'orange confite/Orangeat
+bls-R381200: Écorce de citron confite/Cédrat confit
+bls-R421100: Levure chimique
+bls-R421200: Bicarbonate d'ammonium
+bls-R434000: Fixe-chantilly
+bls-R452000: Sucre vanilliné
+bls-R458000: Levure de boulanger sèche
+bls-R459000: Levure de boulanger fraîche
+bls-R466000: Pectine de pomme
+bls-R468000: Gélatine
+bls-R481100: Préparation pour flan à la vanille
+bls-R481200: Préparation pour flan au chocolat
+bls-R551000: Acide lactique
+bls-R552000: Acide citrique
+bls-R553000: Acide ascorbique
+bls-R554000: Acide acétique
+bls-R810000: Bouillon instantané
+bls-R811000: Bouillon de bœuf instantané
+bls-R821000: Bouillon de légumes instantané
+bls-R822000: Bouillon de volaille instantané
+bls-R910000: Jus de rôti instantané
+bls-R911000: Sauce blanche instantanée
+bls-R912000: Gingembre mariné pour sushi/Gari
+bls-R913000: Pâte de wasabi
+bls-R921000: Chantilly à la gélatine pour pâtisserie
+bls-R922000: Crème au yaourt pour pâtisserie
+bls-R923000: Crème au citron pour pâtisserie
+bls-R924000: Crème moka pour pâtisserie
+bls-R930000: Crème au beurre vanille aux œufs pour pâtisserie
+bls-R931000: Crème au beurre chocolat aux œufs pour pâtisserie
+bls-R940000: Crème vanille aux œufs pour pâtisserie
+bls-R941000: Garniture aux cerises pour pâtisserie
+bls-R942000: Nappage pour tarte
+bls-R943000: Ganache
+bls-R944000: Crème truffée pour pâtisserie
+bls-R963000: Tartinade œuf et fines herbes
+bls-R963100: Tartinade tomate-mozzarella
+bls-R9A1000: Crème aux fraises pour pâtisserie
+bls-R9A1100: Crème aux framboises pour pâtisserie
+bls-R9A1200: Crème au fromage blanc pour pâtisserie
+bls-R9A1300: Crème à la mandarine pour pâtisserie
+bls-R9A1400: Crème citron à l'amidon pour pâtisserie
+bls-R9A2000: Crème ananas-yaourt pour pâtisserie
+bls-R9A2100: Crème aux noisettes pour pâtisserie
+bls-R9A2200: Crème au chocolat pour pâtisserie
+bls-R9A3000: Garniture au massepain pour pâtisserie
+bls-R9A3100: Garniture au pavot pour pâtisserie
+bls-R9A3200: Garniture aux noisettes pour pâtisserie
+bls-R9A3300: Garniture à la crème pâtissière
+bls-R9A3400: Garniture au fromage blanc pour pâtisserie
+bls-R9A3500: Garniture sucre, beurre et cannelle pour pâtisserie
+bls-R9A4000: Crème au beurre moka sans œuf pour pâtisserie
+bls-R9A4100: Crème au beurre chocolat sans œuf pour pâtisserie
+bls-R9A4200: Crème au beurre vanille sans œuf pour pâtisserie
+bls-R9A5000: Nappage à l'abricot
+bls-R9A5100: Glaçage au chocolat
+bls-R9A5200: Glaçage chocolaté pour pâtisserie
+bls-R9A6000: Crème pommes et vin aux œufs pour pâtisserie
+bls-R9A6100: Flan moka à la liqueur pour pâtisserie
+bls-R9A6200: Flan à l'orange à la liqueur pour pâtisserie
+bls-S111000: Sucre blanc/Sucre semoule
+bls-S111100: Sucre glace
+bls-S112000: Sucre roux/Cassonade
+bls-S114000: Sucre vanillé
+bls-S115100: Dextrose/Glucose
+bls-S116000: Lactose
+bls-S117000: Maltose
+bls-S118000: Fructose
+bls-S120000: Miel
+bls-S121000: Miel de fleurs
+bls-S122000: Miel de forêt/Miel de miellat
+bls-S124000: Sucre inverti
+bls-S131100: Préparation de fruits à tartiner
+bls-S132000: Confiture extra
+bls-S132100: Confiture extra au fructose et aux édulcorants
+bls-S134000: Gelée extra
+bls-S135000: Marmelade d'agrumes
+bls-S141000: Crème chocolat-noisettes
+bls-S142100: Gelée épaisse de pommes sans sucre ajouté
+bls-S142200: Gelée épaisse de pommes
+bls-S142300: Gelée épaisse de poires sans sucre ajouté
+bls-S142400: Gelée épaisse de poires
+bls-S143000: Crème de marrons
+bls-S145000: Pâte à tartiner aux noisettes
+bls-S151000: Sirop de glucose
+bls-S151100: Sirop d'érable
+bls-S152000: Mélasse
+bls-S154000: Sirop de fruits
+bls-S155000: Sirop de pomme
+bls-S156000: Sirop de poire
+bls-S157000: Sirop de raisin
+bls-S161000: Confiture de quetsches/Powidl
+bls-S162000: Sorbitol
+bls-S163000: Xylitol
+bls-S164000: Mannitol
+bls-S170000: Édulcorant en comprimés
+bls-S171000: Édulcorant liquide
+bls-S201000: Sorbet aux fruits
+bls-S201300: Cornet de glace noisette-chocolat
+bls-S201400: Cornet de glace fruits-chocolat
+bls-S201500: Cornet de glace au café
+bls-S201600: Cornet de glace au caramel
+bls-S202200: Glace chocolat-vanille à la liqueur aux œufs
+bls-S210000: Glace aux œufs/Crème glacée
+bls-S210100: Cornet de glace fruits-vanille
+bls-S210300: Cornet de glace caramel-vanille
+bls-S210400: Cornet de glace noisette-chocolat-vanille
+bls-S210600: Cornet de glace fruits-chocolat-vanille
+bls-S210700: Cornet de glace chocolat-vanille
+bls-S210800: Cornet de glace à la noisette
+bls-S210900: Cornet de glace au chocolat
+bls-S211000: Barre glacée au caramel enrobée de chocolat
+bls-S211100: Cornet de glace noisette-vanille
+bls-S211400: Cornet de glace fruits-café
+bls-S211500: Cornet de glace à la vanille
+bls-S211700: Cornet de glace aux fruits
+bls-S211800: Cornet de glace fruits-caramel
+bls-S211900: Cornet de glace fruits-noisette
+bls-S220000: Glace aux fruits
+bls-S220200: Glace au café
+bls-S220400: Glace café-chocolat-vanille
+bls-S220500: Glace fruits-noisette
+bls-S220700: Glace caramel-noisette
+bls-S220800: Glace noisette-vanille
+bls-S220900: Glace café-vanille
+bls-S221000: Glace fruits-caramel-vanille
+bls-S221200: Glace caramel-chocolat
+bls-S221700: Glace au yaourt
+bls-S221800: Glace au yaourt et aux fruits
+bls-S222000: Glace au yaourt nature et aux fruits
+bls-S229000: Parfait glacé
+bls-S230000: Glace à la crème
+bls-S231000: Glace aux fruits enrobée de chocolat
+bls-S231200: Glace stracciatella
+bls-S241000: Glace à la vanille
+bls-S241300: Glace fruits-noisette-chocolat à la liqueur aux œufs
+bls-S241400: Glace fruits-café-noisette à la liqueur aux œufs
+bls-S241500: Esquimau vanille-chocolat
+bls-S241600: Esquimau vanille-chocolat aux amandes
+bls-S241700: Esquimau au chocolat
+bls-S241800: Esquimau chocolat, caramel et amandes
+bls-S241900: Esquimau vanille, chocolat et caramel
+bls-S242000: Glace au chocolat
+bls-S242200: Glace au caramel
+bls-S242300: Glace aux noix
+bls-S242400: Glace fruits-chocolat-vanille
+bls-S242500: Glace noisette-chocolat-vanille
+bls-S242600: Glace noisette-chocolat
+bls-S242700: Glace caramel-vanille
+bls-S242800: Glace vanille à la liqueur aux œufs
+bls-S242900: Glace fruits-café-chocolat
+bls-S243000: Glace chocolat-vanille
+bls-S243200: Glace noisette-chocolat-vanille à la liqueur aux œufs
+bls-S243300: Glace café-caramel-chocolat-vanille
+bls-S243400: Glace caramel-chocolat-vanille
+bls-S243600: Glace fruits-noisette-chocolat
+bls-S243800: Glace caramel-noisette-vanille
+bls-S243900: Glace fruits-vanille à la liqueur aux œufs
+bls-S244000: Glace fruits-vanille
+bls-S244100: Glace fruits-chocolat-vanille à la liqueur aux œufs
+bls-S244200: Glace fruits-café-chocolat-vanille
+bls-S244300: Glace fruits-chocolat
+bls-S244400: Glace fruits-noisette-vanille
+bls-S244500: Glace fruits-noisette-chocolat-vanille
+bls-S244600: Glace fruits-caramel-noisette-vanille
+bls-S244800: Glace café-chocolat
+bls-S311000: Bonbon dur
+bls-S320000: Bonbon dur fourré
+bls-S330000: Caramel mou
+bls-S331000: Toffee
+bls-S332000: Caramel à la crème
+bls-S340000: Caramel mou fourré
+bls-S341000: Bonbon au caramel sans sucre
+bls-S342000: Bonbons gélifiés sans sucre
+bls-S351000: Fondant pâtissier
+bls-S352000: Bonbons fondants enrobés de chocolat noir
+bls-S353000: Bonbons fondants à la menthe
+bls-S354000: Flocons de noix de coco au fondant
+bls-S355000: Bonbons fondants
+bls-S356000: Crème fondante
+bls-S358100: Fondant au chocolat
+bls-S358300: Fondant à la vanille
+bls-S361000: Bonbons gélifiés/Gommes aux fruits
+bls-S372000: Guimauve/Marshmallow
+bls-S380000: Pastilles
+bls-S410000: Réglisse
+bls-S420000: Massepain/Pâte d'amande
+bls-S421000: Pâte d'amande crue
+bls-S440000: Pâtes de fruits
+bls-S450000: Gianduja/Nougat au chocolat
+bls-S451000: Pâte de gianduja
+bls-S461000: Nonpareilles
+bls-S462000: Perles de sucre
+bls-S463000: Vermicelles multicolores
+bls-S464000: Dragées au chocolat
+bls-S465000: Amandes caramélisées
+bls-S466000: Noisettes caramélisées
+bls-S467000: Cacahuètes caramélisées/Chouchous
+bls-S472200: Cerise confite/Bigarreau confit
+bls-S475100: Ananas confit
+bls-S478100: Gingembre confit
+bls-S491000: Croquant au sésame
+bls-S492000: Croquant aux cacahuètes
+bls-S493000: Nougatine aux noisettes
+bls-S500000: Chocolat
+bls-S530000: Chocolat au lait
+bls-S530300: Chocolat au lait fourré au caramel
+bls-S530700: Chocolat au lait fourré aux fruits
+bls-S530800: Chocolat au lait fourré à la truffe, avec alcool
+bls-S531200: Chocolat au lait fourré amandes-caramel
+bls-S532000: Chocolat au lait au riz croustillant
+bls-S533000: Croquant feuilleté enrobé de chocolat au lait
+bls-S535000: Chocolat au lait fourré au gianduja
+bls-S536000: Chocolat au lait entier aux noisettes
+bls-S537000: Chocolat au lait entier aux amandes
+bls-S538000: Chocolat au lait aux cacahuètes
+bls-S538300: Chocolat au lait entier fourré fruits-vanille
+bls-S538400: Chocolat au lait entier raisins-noisettes, avec alcool
+bls-S538500: Chocolat au lait entier aux céréales
+bls-S538600: Chocolat au lait fourré au caramel, avec alcool
+bls-S538700: Chocolat au lait entier fourré à la truffe, avec alcool
+bls-S538800: Chocolat au lait entier fourré à la noix de coco
+bls-S538900: Chocolat au lait entier fourré à l'alcool
+bls-S539000: Chocolat au lait entier fourré au café
+bls-S539100: Chocolat au lait entier fourré au caramel
+bls-S539200: Chocolat au lait entier fourré aux fruits
+bls-S539300: Chocolat au lait entier fourré noisettes-épices
+bls-S539700: Chocolat au lait entier raisins-noisettes
+bls-S539900: Chocolat au lait entier
+bls-S541000: Chocolat au lait entier aux noisettes et corn flakes
+bls-S541600: Chocolat au lait entier fourré au gianduja
+bls-S550000: Chocolat à la crème
+bls-S551000: Chocolat à la crème au café
+bls-S551200: Chocolat à la crème fourré au caramel
+bls-S560000: Chocolat noir
+bls-S560400: Chocolat noir aux noisettes
+bls-S560500: Chocolat noir au café
+bls-S560600: Chocolat noir fourré à la noix de coco
+bls-S560700: Chocolat noir fourré à la menthe
+bls-S561500: Chocolat noir fourré au massepain
+bls-S570000: Chocolat noir intense/Chocolat amer
+bls-S570100: Chocolat amer fourré au massepain, avec alcool
+bls-S570300: Chocolat amer aux noisettes
+bls-S570500: Chocolat amer fourré aux épices
+bls-S570700: Chocolat amer fourré aux fruits
+bls-S570800: Chocolat amer fourré à la menthe
+bls-S570900: Chocolat amer au café
+bls-S571000: Chocolat amer fourré au caramel
+bls-S571300: Chocolat amer fourré aux fruits, avec alcool
+bls-S571400: Chocolat amer fourré à la truffe
+bls-S580000: Chocolat blanc
+bls-S580200: Chocolat blanc au café
+bls-S580300: Chocolat blanc à la noix de coco
+bls-S580600: Chocolat blanc aux céréales
+bls-S580700: Chocolat blanc aux noisettes
+bls-S581000: Barre chocolatée gaufrette et crème au gianduja
+bls-S581100: Barre chocolatée caramel, cacahuètes et nougat
+bls-S581200: Barre chocolatée caramel et noisettes
+bls-S581300: Barre chocolatée au biscuit complet
+bls-S581400: Barre chocolatée caramel et biscuit
+bls-S581500: Barre chocolatée à la gaufrette
+bls-S581600: Barre chocolatée yaourt-fraise
+bls-S581700: Caramel fourré au nougat, chocolat et noisette
+bls-S581800: Barre chocolatée gaufrette, caramel et céréales
+bls-S581900: Bouchée coco fourrée à l'amande
+bls-S582000: Rocher croustillant au chocolat au lait et aux amandes
+bls-S582100: Gaufrette fourrée cacao-noisettes
+bls-S582200: Tête au choco
+bls-S582300: Chocolat au lait au nougat d'amande
+bls-S582400: Génoise fourrée à la crème au lait
+bls-S582500: Barre chocolatée nougat et caramel
+bls-S582600: Barre chocolatée fourrée au lait
+bls-S610000: Bonbons de chocolat
+bls-S620000: Bonbons de chocolat fourrés
+bls-S621000: Bonbons de chocolat à la liqueur
+bls-S621100: Griottes au brandy enrobées de chocolat
+bls-S621200: Chocolats fourrés au brandy
+bls-S622000: Bonbons de chocolat au massepain
+bls-S622100: Bonbons de chocolat amandes-caramel
+bls-S622300: Bonbons de chocolat à la menthe
+bls-S622400: Bonbons de chocolat à la noix de coco
+bls-S622500: Bonbons de chocolat aux noisettes, avec alcool
+bls-S622600: Bonbons de chocolat au caramel
+bls-S622800: Bonbons de chocolat aux épices
+bls-S622900: Bonbons de chocolat à la crème
+bls-S623000: Bonbons de chocolat aux noisettes
+bls-S623100: Bonbons de chocolat fruits-noisettes, avec alcool
+bls-S623200: Truffes aux noisettes, avec alcool
+bls-S623400: Bonbons de chocolat aux fruits, avec alcool
+bls-S623600: Bonbons de chocolat à la vanille
+bls-S623700: Truffes au chocolat, avec alcool
+bls-S624000: Bonbons de chocolat aux fruits
+bls-S625000: Truffes au chocolat
+bls-S627000: Bonbons de chocolat au café
+bls-S628000: Bonbons de chocolat au lait ou au yaourt
+bls-S640000: Truffes au rhum
+bls-S660000: Vermicelles au chocolat
+bls-S671000: Chocolat de couverture noir
+bls-S672000: Décors en chocolat
+bls-S680000: Confiserie glacée au chocolat
+bls-S691000: Pain suédois enrobé de chocolat au lait
+bls-S692000: Chips de céréales enrobées de chocolat au lait
+bls-S693000: Fruits à coque enrobés de chocolat au lait
+bls-S694000: Fruits secs enrobés de chocolat au lait
+bls-S711000: Cacao en poudre
+bls-S713000: Cacao en poudre dégraissé
+bls-S723000: Poudre chocolatée pour boisson
+bls-S730000: Poudre maltée pour boisson, enrichie en vitamines et minéraux
+bls-S740000: Chocolat en poudre pour boisson
+bls-S790000: Pâte de cacao
+bls-S820000: Barre énergétique à la crème de noisette
+bls-S820100: Barre énergétique enrichie en vitamines et minéraux
+bls-S830000: Barre de céréales
+bls-T020100: Seiche
+bls-T020200: Seiche surgelée
+bls-T020702: Seiche à l'huile, en conserve, égouttée
+bls-T033000: Ventre d'aiguillat fumé
+bls-T033100: Aiguillat
+bls-T033600: Aiguillat fumé
+bls-T041100: Anguille
+bls-T041600: Anguille fumée
+bls-T045100: Foie de morue
+bls-T045900: Foie de morue en conserve
+bls-T061100: Orphie
+bls-T064100: Brochet
+bls-T070100: Lotte/Baudroie
+bls-T091100: Œufs de hareng
+bls-T091400: Œufs de hareng salés
+bls-T093100: Œufs de cabillaud
+bls-T093400: Œufs de cabillaud salés
+bls-T094100: Œufs de saumon
+bls-T094400: Œufs de saumon salés
+bls-T102100: Hareng
+bls-T102400: Hareng salé
+bls-T102600: Hareng fumé/Hareng saur
+bls-T102702: Hareng à l'huile, en conserve, égoutté
+bls-T103100: Hareng matjes
+bls-T103600: Hareng matjes fumé
+bls-T103802: Hareng matjes à l'huile, égoutté
+bls-T104100: Anchois frais
+bls-T104400: Anchois salés
+bls-T104702: Anchois à l'huile, en conserve, égouttés
+bls-T105100: Sardine
+bls-T105702: Sardines à l'huile, en conserve, égouttées
+bls-T106100: Sprat
+bls-T106600: Sprat fumé
+bls-T106702: Sprats à l'huile, en conserve, égouttés
+bls-T107100: Maquereau
+bls-T107600: Maquereau fumé
+bls-T107702: Maquereau à l'huile, en conserve, égoutté
+bls-T113902: Rollmops, égouttés
+bls-T118100: Chinchard
+bls-T120100: Bonite
+bls-T121100: Thon
+bls-T121200: Thon surgelé
+bls-T121702: Thon à l'huile, en conserve, égoutté
+bls-T121902: Thon au naturel, en conserve, égoutté
+bls-T122100: Thon blanc/Germon
+bls-T122200: Thon blanc surgelé
+bls-T124100: Thon albacore
+bls-T124200: Thon albacore surgelé
+bls-T200100: Grenadier
+bls-T201100: Brosme
+bls-T202100: Lingue
+bls-T204100: Cabillaud/Morue fraîche
+bls-T204200: Cabillaud surgelé
+bls-T204582: Cabillaud pané
+bls-T206100: Églefin
+bls-T206600: Églefin fumé/Haddock
+bls-T207100: Lieu noir
+bls-T207200: Lieu noir surgelé
+bls-T207600: Lieu noir fumé
+bls-T208100: Merlan
+bls-T209100: Merlu
+bls-T209200: Merlu surgelé
+bls-T213100: Colin d'Alaska
+bls-T213200: Colin d'Alaska surgelé
+bls-T213802: Colin d'Alaska à l'huile, égoutté
+bls-T302100: Turbot
+bls-T302200: Turbot surgelé
+bls-T305100: Plie/Carrelet
+bls-T305200: Plie surgelée
+bls-T306100: Flétan
+bls-T306200: Flétan surgelé
+bls-T307100: Flétan noir
+bls-T307200: Flétan noir surgelé
+bls-T307600: Flétan noir fumé
+bls-T309100: Sole
+bls-T309200: Sole surgelée
+bls-T311100: Flet
+bls-T311600: Flet fumé
+bls-T313100: Plie grise
+bls-T313200: Plie grise surgelée
+bls-T402100: Éperlan
+bls-T402200: Éperlan surgelé
+bls-T403100: Omble de fontaine
+bls-T403600: Omble de fontaine fumé
+bls-T406100: Corégone/Féra
+bls-T406200: Corégone surgelé
+bls-T406600: Corégone fumé
+bls-T410100: Saumon
+bls-T410200: Saumon surgelé
+bls-T410600: Saumon fumé
+bls-T410702: Saumon à l'huile, en conserve, égoutté
+bls-T410902: Saumon en conserve, égoutté
+bls-T411700: Saumon salé
+bls-T411800: Gravlax
+bls-T412100: Saumon rose
+bls-T412200: Saumon rose surgelé
+bls-T412902: Saumon rose à l'huile, en conserve, égoutté
+bls-T415100: Saumon royal/Saumon chinook
+bls-T415200: Saumon royal surgelé
+bls-T415600: Saumon royal fumé
+bls-T417100: Saumon sauvage du Pacifique
+bls-T417200: Saumon sauvage surgelé
+bls-T417400: Saumon sauvage salé
+bls-T417600: Saumon sauvage fumé
+bls-T417902: Saumon sauvage en conserve, égoutté
+bls-T422200: Truite surgelée
+bls-T422400: Truite salée
+bls-T422600: Truite fumée
+bls-T424100: Truite de mer
+bls-T424200: Truite de mer surgelée
+bls-T501100: Carpe
+bls-T501200: Carpe surgelée
+bls-T501400: Carpe salée
+bls-T501600: Carpe fumée
+bls-T502100: Brème
+bls-T502200: Brème surgelée
+bls-T502400: Brème salée
+bls-T502600: Brème fumée
+bls-T506100: Silure
+bls-T506200: Silure surgelé
+bls-T506400: Silure salé
+bls-T506600: Silure fumé
+bls-T507100: Pangasius
+bls-T512100: Tanche
+bls-T512200: Tanche surgelée
+bls-T512400: Tanche salée
+bls-T512600: Tanche fumée
+bls-T600100: Rouget
+bls-T601100: Perche
+bls-T601200: Perche surgelée
+bls-T601400: Perche salée
+bls-T601600: Perche fumée
+bls-T603100: Sandre
+bls-T603200: Sandre surgelé
+bls-T603400: Sandre salé
+bls-T603600: Sandre fumé
+bls-T604100: Loup de l'Atlantique
+bls-T604200: Loup de l'Atlantique surgelé
+bls-T604600: Loup de l'Atlantique fumé
+bls-T612100: Espadon
+bls-T612200: Espadon surgelé
+bls-T615100: Sébaste/Rascasse du Nord
+bls-T615200: Sébaste surgelé
+bls-T615600: Sébaste fumé
+bls-T617100: Sar
+bls-T617200: Sar surgelé
+bls-T633100: Mulet
+bls-T633200: Mulet surgelé
+bls-T710100: Écrevisse
+bls-T710200: Écrevisses surgelées
+bls-T710400: Écrevisses salées
+bls-T710800: Écrevisses en bocal
+bls-T710902: Écrevisses en conserve, égouttées
+bls-T720100: Langouste
+bls-T720200: Langouste surgelée
+bls-T730100: Homard
+bls-T730200: Homard surgelé
+bls-T753100: Crevette/Crevette grise
+bls-T753200: Crevettes surgelées
+bls-T753800: Crevettes en bocal
+bls-T780100: Huître
+bls-T780200: Huîtres surgelées
+bls-T780702: Huîtres à l'huile, en conserve, égouttées
+bls-T791100: Mye
+bls-T791200: Myes surgelées
+bls-T792100: Moule
+bls-T792200: Moules surgelées
+bls-T792702: Moules à l'huile, en conserve, égouttées
+bls-T793100: Coquille Saint-Jacques/Noix de Saint-Jacques
+bls-T793200: Noix de Saint-Jacques surgelées
+bls-T797100: Palourde
+bls-T797200: Palourdes surgelées
+bls-T797902: Palourdes en conserve, égouttées
+bls-T800100: Morue salée séchée
+bls-T800200: Stockfisch/Morue séchée
+bls-T811100: Filet de hareng matjes
+bls-T812702: Fruits de mer à l'huile, en conserve, égouttés
+bls-T813900: Thon à la tomate, en conserve
+bls-T815900: Crevettes à la crème à l'aneth
+bls-T817900: Sardines à la tomate, en conserve
+bls-T820802: Hareng mariné Bismarck, égoutté
+bls-T822100: Filets de hareng à la crème à l'aneth
+bls-T822400: Filets de hareng à la crème au raifort
+bls-T822500: Filets de hareng à la crème moutardée
+bls-T824900: Saumon à la tomate, en conserve
+bls-T830102: Hareng frit mariné, égoutté
+bls-T831900: Maquereau à la tomate, en conserve
+bls-T832900: Moules à la tomate, en conserve
+bls-T840000: Hareng en gelée
+bls-T860000: Crème de caviar/Tarama
+bls-T860100: Pâte d'anchois/Crème d'anchois
+bls-T861100: Caviar
+bls-T861700: Œufs de lompe
+bls-T890100: Surimi
+bls-T900262: Calamars panés/Anneaux d'encornet panés
+bls-T900300: Fruits de mer
+bls-T930100: Bâtonnets de poisson panés
+bls-T930700: Colin d'Alaska en beignet, surgelé
+bls-T930800: Croquettes de poisson panées
+bls-T931200: Lieu noir pané surgelé
+bls-T932200: Lieu noir en beignet, surgelé
+bls-T933100: Carpe en beignet
+bls-T934200: Colin d'Alaska pané surgelé
+bls-T935200: Filet de poisson gratiné à la bordelaise, surgelé
+bls-T936100: Crevettes panées surgelées
+bls-T940200: Cabillaud en beignet, surgelé
+bls-U010100: Bœuf haché
+bls-U010200: Bœuf haché surgelé
+bls-U013100: Boulette de bœuf
+bls-U020100: Porc haché
+bls-U020200: Porc haché surgelé
+bls-U025100: Boulette de porc
+bls-U030100: Veau haché
+bls-U051100: Boulette bœuf-porc
+bls-U063100: Steak haché bœuf-porc
+bls-U063200: Steak haché bœuf-porc surgelé
+bls-U065100: Chair à saucisse
+bls-U065200: Chair à saucisse surgelée
+bls-U067100: Farce de veau et porc pour Leberkäse
+bls-U070100: Bœuf tartare/Steak tartare
+bls-U070200: Bœuf tartare surgelé
+bls-U080100: Foie de bœuf haché
+bls-U080200: Foie de bœuf haché surgelé
+bls-U101400: Viande de bœuf séchée/Viande des Grisons
+bls-U104100: Bœuf détaché de l'os
+bls-U109100: Queue de bœuf
+bls-U111700: Filet de bœuf saumuré cru, fumé
+bls-U121100: Côte de bœuf
+bls-U121200: Côte de bœuf surgelée
+bls-U131100: Faux-filet
+bls-U131200: Faux-filet surgelé
+bls-U133100: Faux-filet mariné
+bls-U151100: Bœuf pour goulash/Bœuf bourguignon
+bls-U151200: Bœuf pour goulash surgelé
+bls-U163100: Tranche de bœuf pour paupiettes
+bls-U171100: Bœuf à rôtir dans l'épaule
+bls-U171200: Bœuf à rôtir dans l'épaule, surgelé
+bls-U171942: Bœuf braisé mariné
+bls-U175100: Rumsteck à rôtir
+bls-U184100: Bœuf à bouillir dans l'épaule
+bls-U185100: Bœuf à bouillir dans la culotte
+bls-U201000: Viande de bœuf maigre, muscle
+bls-U202000: Viande de bœuf sans gras ni tendons, R I
+bls-U203000: Viande de bœuf parée, 5 % de gras visible, R II
+bls-U204000: Viande de bœuf parée, 10 % de gras visible, R III
+bls-U205000: Gras de bœuf sous-cutané
+bls-U205300: Moelle de bœuf
+bls-U205800: Gras de bœuf intermusculaire
+bls-U207000: Tissu conjonctif de bœuf
+bls-U209100: Sang de bœuf
+bls-U211100: Filet de bœuf
+bls-U211200: Filet de bœuf surgelé
+bls-U216100: Tournedos/Steak dans le filet
+bls-U221100: Rosbif/Contre-filet
+bls-U221200: Contre-filet surgelé
+bls-U221700: Contre-filet saumuré cru, fumé
+bls-U221800: Contre-filet saumuré cru
+bls-U223000: Contre-filet mariné
+bls-U231100: Collier de bœuf/Basses côtes
+bls-U231200: Collier de bœuf surgelé
+bls-U235100: Train de côtes de bœuf
+bls-U255100: Poitrine de bœuf
+bls-U255700: Poitrine de bœuf saumurée crue, fumée
+bls-U255800: Poitrine de bœuf saumurée crue
+bls-U261100: Épaule de bœuf/Paleron
+bls-U261200: Épaule de bœuf surgelée
+bls-U271100: Jarret avant de bœuf
+bls-U271200: Jarret avant de bœuf surgelé
+bls-U281100: Cuisse de bœuf/Gîte
+bls-U281200: Cuisse de bœuf surgelée
+bls-U284100: Rumsteck
+bls-U287100: Tende de tranche
+bls-U291100: Jarret arrière de bœuf
+bls-U291200: Jarret arrière de bœuf surgelé
+bls-U304100: Veau détaché de l'os
+bls-U323100: Côte de veau
+bls-U331100: Steak de veau dans la longe
+bls-U331200: Steak de veau surgelé
+bls-U333100: Médaillon de veau dans le filet
+bls-U342100: Escalope de veau
+bls-U342200: Escalope de veau surgelée
+bls-U351100: Sauté de veau/Veau pour goulash
+bls-U362100: Tranche de veau pour paupiettes
+bls-U362200: Tranche de veau pour paupiettes, surgelée
+bls-U371100: Rôti de veau dans l'épaule
+bls-U371200: Rôti de veau dans l'épaule, surgelé
+bls-U382100: Poitrine de veau à bouillir/Tendron
+bls-U382200: Poitrine de veau à bouillir, surgelée
+bls-U401000: Viande de veau maigre, muscle
+bls-U402000: Viande de veau sans gras ni tendons, KA I
+bls-U403100: Viande de veau parée, 5 % de gras visible, KA II
+bls-U404000: Viande de veau grasse, plus de 20 % de gras visible, KA IV
+bls-U405000: Gras de veau sous-cutané
+bls-U405200: Graisse de rognon de veau surgelée
+bls-U405800: Gras de veau intermusculaire
+bls-U411100: Filet de veau
+bls-U411200: Filet de veau surgelé
+bls-U421100: Longe de veau/Carré de veau
+bls-U421200: Longe de veau surgelée
+bls-U432100: Collier de veau
+bls-U432200: Collier de veau surgelé
+bls-U452100: Poitrine de veau
+bls-U452200: Poitrine de veau surgelée
+bls-U452700: Poitrine de veau saumurée crue, fumée
+bls-U452800: Poitrine de veau saumurée crue
+bls-U461100: Épaule de veau
+bls-U461200: Épaule de veau surgelée
+bls-U471100: Jarret de veau
+bls-U471200: Jarret de veau surgelé
+bls-U482100: Cuisseau de veau
+bls-U482200: Cuisseau de veau surgelé
+bls-U485100: Noix pâtissière de veau
+bls-U486100: Sous-noix de veau
+bls-U4A3100: Viande de veau, 15 % de gras visible, KA III
+bls-U504100: Porc détaché de l'os
+bls-U505100: Gras de poitrine de porc sans couenne, S XI
+bls-U507100: Bajoue de porc sans couenne, S VI
+bls-U508100: Masque de porc, S XII
+bls-U511082: Médaillon de porc pané
+bls-U511100: Médaillon de filet mignon de porc
+bls-U511200: Médaillon de porc surgelé
+bls-U512100: Médaillon de porc mariné
+bls-U522100: Côte de porc
+bls-U522200: Côte de porc surgelée
+bls-U522700: Côte de porc salée cuite et fumée/Kassler
+bls-U522800: Côte de porc salée cuite
+bls-U532072: Steak d'échine mariné
+bls-U532100: Steak d'échine de porc
+bls-U532200: Steak d'échine de porc surgelé
+bls-U533100: Steak papillon de porc
+bls-U541072: Escalope de porc marinée grillée
+bls-U541100: Escalope de porc
+bls-U541200: Escalope de porc surgelée
+bls-U543100: Escalope de porc dans la noix
+bls-U554100: Sauté de porc/Porc pour goulash
+bls-U563100: Tranche de porc pour paupiettes
+bls-U564100: Tendron de porc
+bls-U571100: Rôti d'épaule de porc avec couenne
+bls-U574100: Rôti d'épaule de porc sans couenne
+bls-U575100: Rôti de porc dans la noix
+bls-U576100: Rôti de porc dans la pointe
+bls-U577100: Rôti d'échine de porc
+bls-U578100: Rôti de longe de porc
+bls-U579100: Rôti de porc avec couenne croustillante
+bls-U57A100: Poitrine de porc à griller
+bls-U57B100: Poitrine de porc à rôtir
+bls-U583100: Poitrine de porc à bouillir
+bls-U583200: Poitrine de porc à bouillir, surgelée
+bls-U601000: Viande de porc maigre, muscle
+bls-U602000: Viande de porc sans gras ni tendons, S I
+bls-U602100: Viande de porc parée, 5 % de gras visible, S II
+bls-U602200: Viande de porc parée, 3 à 5 % de gras visible, S II/III
+bls-U603000: Viande de porc, 7 à 10 % de gras visible, S III
+bls-U603100: Poitrine de porc maigre, S IV
+bls-U604000: Poitrine de porc grasse, S V
+bls-U605000: Lard dorsal sans couenne, S VIII
+bls-U605700: Lard gras sans couenne, S VII
+bls-U605800: Chutes de gras de porc, S IX
+bls-U605900: Hampe de porc mi-grasse, S X
+bls-U608300: Couenne de porc
+bls-U609100: Sang de porc
+bls-U611100: Filet mignon de porc
+bls-U611200: Filet mignon de porc surgelé
+bls-U622100: Carré de porc, côtes premières
+bls-U622200: Carré de porc surgelé
+bls-U622700: Carré de porc salé cuit et fumé
+bls-U622800: Carré de porc salé cuit
+bls-U623172: Carré de porc mariné grillé
+bls-U624100: Carré de porc, côtes filet
+bls-U632072: Échine marinée grillée
+bls-U632100: Échine de porc
+bls-U632200: Échine de porc surgelée
+bls-U632800: Échine de porc saumurée crue
+bls-U642100: Poitrine de porc
+bls-U642200: Poitrine de porc surgelée
+bls-U642300: Poitrine de porc marinée
+bls-U642700: Poitrine de porc saumurée crue, fumée
+bls-U642800: Poitrine de porc salée/Petit salé
+bls-U651100: Pointe de poitrine de porc
+bls-U664100: Épaule de porc avec couenne
+bls-U665100: Épaule de porc dégraissée
+bls-U666100: Morceaux d'épaule de porc
+bls-U672100: Jarret avant de porc
+bls-U672200: Jarret avant de porc surgelé
+bls-U672700: Jarret avant de porc salé cuit et fumé
+bls-U672800: Jarret avant de porc salé cuit
+bls-U681700: Jambon cru fumé maigre
+bls-U682700: Jambon cru fumé avec gras
+bls-U684100: Noix de jambon de porc
+bls-U685100: Pointe de jambon de porc
+bls-U686100: Sous-noix de porc
+bls-U687000: Noix de porc
+bls-U693100: Jarret arrière de porc
+bls-U693200: Jarret arrière de porc surgelé
+bls-U693700: Jarret arrière de porc salé cuit et fumé
+bls-U693800: Jarret arrière de porc salé cuit
+bls-U711100: Médaillon de mouton
+bls-U711200: Médaillon de mouton surgelé
+bls-U721100: Côtelette de mouton
+bls-U721200: Côtelette de mouton surgelée
+bls-U724000: Côtelette de mouton marinée
+bls-U726100: Côtelette de mouton adulte
+bls-U727100: Côtelette d'agneau
+bls-U733100: Steak de filet de mouton
+bls-U733200: Steak de filet de mouton surgelé
+bls-U741100: Escalope de gigot de mouton maigre
+bls-U741200: Escalope de gigot de mouton surgelée
+bls-U742100: Escalope de gigot de mouton mi-grasse
+bls-U751100: Mouton pour ragoût, épaule maigre
+bls-U753100: Mouton pour ragoût, épaule grasse
+bls-U754100: Mouton pour ragoût, collier
+bls-U771100: Rôti d'épaule de mouton maigre
+bls-U773100: Rôti d'épaule de mouton gras
+bls-U783100: Poitrine de mouton à bouillir
+bls-U801000: Viande de mouton maigre, muscle
+bls-U802000: Viande de mouton peu grasse
+bls-U803000: Viande de mouton parée
+bls-U805800: Gras de mouton intermusculaire
+bls-U806000: Viande de mouton adulte, muscle
+bls-U807000: Viande d'agneau, muscle
+bls-U807100: Gras d'agneau intermusculaire
+bls-U811100: Filet de mouton
+bls-U811200: Filet de mouton surgelé
+bls-U816100: Filet de mouton adulte
+bls-U817100: Noix d'agneau
+bls-U821100: Carré de mouton
+bls-U831100: Collier de mouton
+bls-U837100: Collier d'agneau
+bls-U852100: Poitrine de mouton mi-grasse
+bls-U852200: Poitrine de mouton mi-grasse, surgelée
+bls-U853100: Poitrine de mouton grasse
+bls-U856100: Poitrine de mouton adulte
+bls-U857100: Poitrine d'agneau
+bls-U861100: Épaule de mouton maigre
+bls-U861200: Épaule de mouton maigre, surgelée
+bls-U863100: Épaule de mouton grasse
+bls-U863200: Épaule de mouton grasse, surgelée
+bls-U866100: Épaule de mouton adulte
+bls-U867100: Épaule d'agneau
+bls-U871100: Souris de mouton avant, maigre
+bls-U872100: Souris de mouton avant, mi-grasse
+bls-U872200: Souris de mouton avant, surgelée
+bls-U881100: Gigot de mouton maigre
+bls-U881200: Gigot de mouton maigre, surgelé
+bls-U882100: Gigot de mouton mi-gras
+bls-U882200: Gigot de mouton mi-gras, surgelé
+bls-U883100: Gigot de mouton gras
+bls-U883200: Gigot de mouton gras, surgelé
+bls-U884000: Gigot de mouton mariné
+bls-U886100: Gigot de mouton adulte
+bls-U891100: Souris de mouton arrière, maigre
+bls-U891200: Souris de mouton arrière, maigre, surgelée
+bls-U892100: Souris de mouton arrière, mi-grasse
+bls-U892200: Souris de mouton arrière, mi-grasse, surgelée
+bls-U912000: Bœuf en gelée, en conserve
+bls-U931100: Bœuf dans son jus, en conserve
+bls-U931600: Paupiettes de bœuf, en conserve
+bls-U931900: Corned-beef allemand à la couenne, en conserve
+bls-U941100: Boulettes de Königsberg, en conserve
+bls-U950100: Porc dans son jus, en conserve
+bls-U950200: Porc effiloché, en conserve
+bls-U951800: Corned pork, en conserve
+bls-U952000: Escalope de porc panée
+bls-U980200: Soupe à la queue de bœuf, en conserve
+bls-U980400: Soupe goulash, en conserve
+bls-U981700: Fond de viande
+bls-U984100: Quenelles à la moelle, en conserve
+bls-U985200: Bouillon de bœuf
+bls-U990100: Sauce brune/Jus de viande, en conserve
+bls-U990200: Sauce au raifort
+bls-U990400: Sauce hollandaise
+bls-V050100: Escargots
+bls-V050200: Escargots surgelés
+bls-V111200: Viande de cheval surgelée
+bls-V112100: Viande de cheval
+bls-V122100: Viande de chèvre
+bls-V132100: Lapin
+bls-V132200: Lapin surgelé
+bls-V212100: Viande de cerf
+bls-V212200: Viande de cerf surgelée
+bls-V217100: Selle de cerf
+bls-V217200: Selle de cerf surgelée
+bls-V221100: Cuissot de chevreuil
+bls-V222100: Selle de chevreuil
+bls-V222200: Selle de chevreuil surgelée
+bls-V224100: Selle de chevreuil marinée
+bls-V232100: Lièvre
+bls-V232200: Lièvre surgelé
+bls-V242100: Lapin de garenne
+bls-V250100: Sanglier
+bls-V250200: Sanglier surgelé
+bls-V272100: Viande de renne
+bls-V311100: Faisan
+bls-V311200: Faisan surgelé
+bls-V320100: Perdrix
+bls-V320200: Perdrix surgelée
+bls-V330200: Canard sauvage surgelé
+bls-V334100: Canard sauvage
+bls-V335100: Cuisse de canard sauvage
+bls-V351200: Caille surgelée
+bls-V354100: Caille
+bls-V402100: Jeune dinde
+bls-V413000: Viande de poulet sans peau
+bls-V413200: Viande de poulet sans peau, surgelée
+bls-V414100: Poulet entier désossé
+bls-V414200: Poulet entier désossé, surgelé
+bls-V416100: Blanc de poulet/Filet de poulet
+bls-V416200: Filets de poulet surgelés
+bls-V417100: Ailes de poulet
+bls-V417200: Ailes de poulet surgelées
+bls-V419000: Ailes de poulet marinées
+bls-V420000: Pilons de poulet marinés
+bls-V421000: Filets de poulet marinés
+bls-V422072: Viande de volaille pour kebab
+bls-V432200: Poule à bouillir surgelée
+bls-V434100: Poule à bouillir
+bls-V435100: Cuisse de poule à bouillir
+bls-V435200: Cuisse de poule à bouillir, surgelée
+bls-V438100: Abats de poule
+bls-V438200: Abats de poule surgelés
+bls-V444100: Poularde
+bls-V444200: Poularde surgelée
+bls-V454100: Pintade
+bls-V454200: Pintade surgelée
+bls-V463000: Viande de canard sans peau
+bls-V464100: Canard
+bls-V464200: Canard surgelé
+bls-V465100: Cuisse de canard
+bls-V465200: Cuisse de canard surgelée
+bls-V466162: Magret de canard
+bls-V468100: Abats de canard
+bls-V468200: Abats de canard surgelés
+bls-V469000: Canard mariné
+bls-V471100: Viande d'oie sans peau
+bls-V474100: Oie
+bls-V474200: Oie surgelée
+bls-V475100: Cuisse d'oie
+bls-V475200: Cuisse d'oie surgelée
+bls-V478100: Abats d'oie
+bls-V478200: Abats d'oie surgelés
+bls-V481000: Viande de dinde sans peau
+bls-V481200: Viande de dinde sans peau, surgelée
+bls-V484100: Dinde
+bls-V484200: Dinde surgelée
+bls-V485100: Cuisse de dinde sans peau
+bls-V485200: Cuisse de dinde sans peau, surgelée
+bls-V486100: Blanc de dinde/Escalope de dinde
+bls-V486200: Blanc de dinde surgelé
+bls-V487100: Ailes de dinde
+bls-V487200: Ailes de dinde surgelées
+bls-V488100: Abats de dinde
+bls-V488200: Abats de dinde surgelés
+bls-V489000: Blanc de dinde mariné
+bls-V494100: Pigeon
+bls-V494200: Pigeon surgelé
+bls-V4A5100: Haut de cuisse de poulet
+bls-V4A6100: Poitrine de poulet sans peau
+bls-V4B5100: Pilon de poulet
+bls-V511100: Cœur de bœuf
+bls-V511200: Cœur de bœuf surgelé
+bls-V512100: Cœur de veau
+bls-V512200: Cœur de veau surgelé
+bls-V513100: Cœur de porc
+bls-V513200: Cœur de porc surgelé
+bls-V513800: Cœur de porc salé cuit
+bls-V514100: Cœur de mouton
+bls-V515100: Cœur d'agneau
+bls-V516100: Cœur de mouton adulte
+bls-V522100: Cervelle de veau
+bls-V523100: Cervelle de porc
+bls-V524100: Cervelle de mouton
+bls-V526100: Cervelle de mouton adulte
+bls-V531100: Foie de bœuf
+bls-V531200: Foie de bœuf surgelé
+bls-V532100: Foie de veau
+bls-V532200: Foie de veau surgelé
+bls-V533100: Foie de porc
+bls-V533200: Foie de porc surgelé
+bls-V534100: Foie de mouton
+bls-V535100: Foie d'agneau
+bls-V536100: Foie de mouton adulte
+bls-V541100: Mou de bœuf
+bls-V542100: Mou de veau
+bls-V543100: Mou de porc
+bls-V544100: Mou de mouton
+bls-V546100: Mou de mouton adulte
+bls-V551100: Tripes de bœuf/Gras-double
+bls-V552100: Fraise de veau
+bls-V553100: Estomac de porc
+bls-V561100: Rate de bœuf
+bls-V562100: Rate de veau
+bls-V563100: Rate de porc
+bls-V564100: Rate de mouton
+bls-V565100: Rate d'agneau
+bls-V566100: Rate de mouton adulte
+bls-V571100: Rognon de bœuf
+bls-V572100: Rognon de veau
+bls-V573100: Rognon de porc
+bls-V574100: Rognon de mouton
+bls-V575100: Rognon d'agneau
+bls-V576100: Rognon de mouton adulte
+bls-V582100: Ris de veau
+bls-V584100: Ris de mouton
+bls-V585100: Ris d'agneau
+bls-V591100: Langue de bœuf
+bls-V591800: Langue de bœuf salée cuite
+bls-V592100: Langue de veau
+bls-V592800: Langue de veau salée cuite
+bls-V593100: Langue de porc
+bls-V593800: Langue de porc salée cuite
+bls-V594100: Langue de mouton
+bls-V595100: Langue d'agneau
+bls-V596100: Langue de mouton adulte
+bls-V604100: Abats de poulet
+bls-V614100: Cœurs de poulet
+bls-V614200: Cœurs de poulet surgelés
+bls-V634100: Foies de volaille/Foies de poulet
+bls-V634200: Foies de poulet surgelés
+bls-V635100: Foie de canard
+bls-V635200: Foie de canard surgelé
+bls-V636100: Foie d'oie
+bls-V654100: Gésiers de poulet
+bls-V654200: Gésiers de poulet surgelés
+bls-V880100: Pâté de gibier à tartiner
+bls-V880300: Crème de poulet à tartiner
+bls-V913200: Pâté de lièvre
+bls-V913300: Pâté en croûte façon sanglier
+bls-V913400: Pâté de canard
+bls-V913500: Foie gras truffé en croûte
+bls-V913600: Pâté de poulet
+bls-V988100: Quenelles de foie, en conserve
+bls-V990100: Boulette de volaille
+bls-V997100: Blanc de poulet dans son jus, en conserve
+bls-W002000: Farce de base pour charcuterie de dinde au porc
+bls-W003000: Farce de base pour charcuterie, allégée
+bls-W004000: Farce de base pour charcuterie
+bls-W005000: Farce de base de bœuf pour charcuterie
+bls-W006000: Bloc de farce clair pour roulades
+bls-W007000: Bloc de farce moyen pour roulades
+bls-W008000: Bloc de farce foncé pour roulades
+bls-W009000: Bordure mosaïque pour roulades
+bls-W010000: Pâte brisée pour pâtés en croûte
+bls-W110000: Mettwurst de Brunswick, saucisse crue à tartiner
+bls-W112200: Mettwurst à tartiner/Mettwurst aux oignons
+bls-W112300: Mettwurst de Brunswick allégée
+bls-W114000: Mettwurst grossière à tartiner
+bls-W114100: Mettwurst grossière à tartiner, allégée
+bls-W115200: Mettwurst grossière de Westphalie
+bls-W116000: Saucisse crue à tartiner grasse
+bls-W117000: Mettwurst simple à tartiner
+bls-W121100: Teewurst, saucisse fumée à tartiner
+bls-W121400: Teewurst de volaille au porc
+bls-W121500: Teewurst allégée
+bls-W131000: Cervelas sec supérieur/Zervelatwurst
+bls-W132000: Cervelas sec
+bls-W133000: Schlackwurst, saucisson sec
+bls-W134000: Cervelas sec allégé
+bls-W138100: Cervelas sec d'oie au porc
+bls-W139100: Cervelas sec d'agneau
+bls-W140000: Salami
+bls-W141100: Salami allemand/Salami au jambon
+bls-W141200: Salami supérieur allégé
+bls-W142000: Salami supérieur
+bls-W143000: Salami hongrois
+bls-W144000: Salami italien à l'agneau
+bls-W145000: Salami de bœuf
+bls-W146000: Saucisson fumé à l'ancienne
+bls-W147000: Salami de volaille à la graisse végétale
+bls-W149100: Salami d'agneau
+bls-W149200: Salami de cerf au porc
+bls-W149300: Salami pur porc
+bls-W151000: Mettwurst ferme
+bls-W153000: Mettwurst séchée à l'air
+bls-W153100: Mettwurst séchée à l'air, allégée
+bls-W154000: Mettwurst au jambon
+bls-W154500: Salami croate
+bls-W155000: Mettwurst fumée façon anguille
+bls-W156000: Mettwurst de campagne
+bls-W161000: Plockwurst, saucisson fumé
+bls-W162000: Plockwurst simple
+bls-W163100: Plockwurst au jambon séchée à l'air
+bls-W164000: Saucisson au jambon cru
+bls-W164100: Saucisson au jambon façon Cracovie
+bls-W164200: Saucisson au jambon de Göttingen
+bls-W171100: Saucisson à l'ail cru
+bls-W171200: Saucisse de Cracovie crue
+bls-W171300: Saucisson du randonneur
+bls-W171600: Kolbász
+bls-W171700: Saucisson au carvi
+bls-W172100: Saucisson à l'ail simple
+bls-W181000: Saucisse polonaise crue
+bls-W182000: Knacker de Berlin
+bls-W183000: Saucisse paysanne fumée
+bls-W184000: Saucisse à griller fumée
+bls-W185000: Saucisse de Debrecen sèche
+bls-W189000: Saucisse paysanne de la Forêt-Noire
+bls-W191000: Landjäger
+bls-W193000: Kabanos/Saucisse sèche pimentée
+bls-W202000: Saucisson de volaille au porc façon chasseur
+bls-W203000: Saucisson du chasseur allégé
+bls-W205000: Saucisses fumées allégées
+bls-W206000: Mortadelle allégée
+bls-W207000: Saucisse de volaille au porc à pocher
+bls-W211100: Bockwurst/Grosse saucisse de Francfort
+bls-W211200: Saucisse de Vienne/Knacki
+bls-W211300: Saucisse de Vienne au fromage
+bls-W211400: Saucisse de Berne au fromage et au lard
+bls-W212000: Saucisse de Vienne de volaille
+bls-W213000: Saucisse de Francfort
+bls-W214000: Saucisse fine supérieure
+bls-W215000: Saucisse fumée/Cervelas
+bls-W216100: Saucisse de bœuf de Francfort
+bls-W217000: Cervelas simple
+bls-W218000: Saucisse de Ratisbonne
+bls-W218100: Petites saucisses Kabanos
+bls-W218600: Saucisse fumée autrichienne
+bls-W219100: Saucisse de Debrecen échaudée
+bls-W219500: Salami échaudé
+bls-W221000: Saucisse à griller rhénane
+bls-W221100: Chair à saucisse à griller
+bls-W221300: Saucisse au curry/Currywurst
+bls-W222100: Saucisse à griller mi-fine
+bls-W222600: Saucisse de Thuringe
+bls-W222700: Saucisse à griller de bœuf
+bls-W223100: Saucisse à griller de volaille
+bls-W224000: Saucisse blanche de Munich/Weisswurst
+bls-W225000: Stockwurst de Munich
+bls-W226000: Saucisse sans boyau Wollwurst
+bls-W231100: Saucisse de Lyon/Lyoner
+bls-W231200: Mortadelle
+bls-W231700: Saucisson de veau au porc
+bls-W231800: Pain de viande de veau au porc
+bls-W233000: Leberkäse/Pain de viande bavarois
+bls-W234000: Fleischwurst
+bls-W234100: Fleischwurst allégée
+bls-W236000: Saucisson pour salade de cervelas
+bls-W237000: Pain de viande allégé
+bls-W238000: Pain de viande de volaille au porc
+bls-W241000: Gelbwurst, saucisson non saumuré
+bls-W243000: Pain de veau au porc
+bls-W244000: Pain de viande blanc
+bls-W245000: Lyoner blanche
+bls-W251000: Bierwurst bavaroise
+bls-W251200: Kochmettwurst d'Allemagne du Nord
+bls-W251300: Saucisson au jambon fumé
+bls-W252000: Bierwurst de Göttingen
+bls-W252500: Saucisson au jambon de Cracovie
+bls-W253200: Saucisson au jambon tyrolien
+bls-W254000: Saucisson du chasseur/Jagdwurst
+bls-W254200: Saucisson au jambon et au fromage
+bls-W255100: Lyoner grossière
+bls-W255200: Bierwurst de volaille au porc
+bls-W255300: Saucisse au fromage/Käsekrainer
+bls-W255400: Bierwurst/Saucisson à la bière
+bls-W255600: Viande de porc en conserve/Luncheon meat
+bls-W255700: Leberkäse de Stuttgart
+bls-W256000: Leberkäse allégé
+bls-W256100: Leberkäse au foie
+bls-W256200: Pain de viande grossier
+bls-W257000: Kabanos échaudé
+bls-W258000: Saucisson du randonneur échaudé
+bls-W259000: Fromage de tête/Hure de porc
+bls-W261000: Pain de porc blanc
+bls-W269200: Pain de foie d'oie truffé au porc
+bls-W271000: Jambon à la bière
+bls-W271200: Jambon farci
+bls-W272100: Roulade mosaïque
+bls-W272200: Pâté à l'étoile
+bls-W272300: Pâté en damier
+bls-W272400: Pâté mosaïque truffé
+bls-W273100: Jambon à la bière de bœuf
+bls-W273500: Roulade au jambon
+bls-W273600: Roulade de porc
+bls-W274500: Fromage de tête Presssäckel
+bls-W274600: Fromage de tête blanc
+bls-W275000: Mortadelle d'Allemagne du Sud
+bls-W275100: Saucisson au cœur
+bls-W275200: Saucisson à la langue clair
+bls-W275300: Boudin à la langue allégé
+bls-W277000: Saucisson au lard et au paprika
+bls-W278000: Roulade de veau au porc
+bls-W278200: Roulade de veau au jambon de longe
+bls-W278400: Pâté de foie suédois aux anchois
+bls-W278600: Poitrine de veau farcie
+bls-W281000: Saucisson à la rate
+bls-W288100: Mortadelle de volaille
+bls-W288200: Fromage de tête d'oie au porc
+bls-W291100: Pâté jambon-fromage
+bls-W291200: Pâté aux œufs
+bls-W293100: Pâté aux noisettes
+bls-W295100: Pâté aux champignons
+bls-W295200: Pâté printanier
+bls-W298100: Pâté aux olives
+bls-W302000: Saucisse de foie de volaille
+bls-W308000: Saucisse de foie fine allégée
+bls-W309000: Boudin de Thuringe allégé
+bls-W310000: Saucisse de foie fine/Leberwurst
+bls-W313000: Saucisse de foie de Francfort
+bls-W314000: Saucisse de foie de veau
+bls-W317100: Fromage de tête au foie simple
+bls-W318100: Saucisse de foie d'oie truffée au porc
+bls-W318300: Saucisse de foie d'oie de Strasbourg au porc
+bls-W319000: Saucisse de foie truffée
+bls-W319200: Saucisse de foie aux champignons
+bls-W320000: Saucisse de foie grossière de Brunswick
+bls-W320100: Rouleau de foie
+bls-W323000: Saucisse de foie paysanne
+bls-W324000: Saucisse de foie de veau grossière au porc
+bls-W327000: Saucisse de foie simple
+bls-W329000: Saucisse de foie aux herbes
+bls-W332000: Saucisse aux oignons
+bls-W333000: Saucisse blanche de Hanovre
+bls-W335000: Boudin à la cervelle
+bls-W340000: Boudin de Thuringe
+bls-W342000: Boudin de campagne de Hesse
+bls-W342100: Boudin au foie
+bls-W343000: Farce à boudin
+bls-W343400: Boudin noir maison
+bls-W348000: Fromage de tête au sang
+bls-W349000: Fromage de tête rouge
+bls-W350000: Boudin au filet
+bls-W352000: Boudin à la langue
+bls-W361000: Saucisse en gelée
+bls-W362000: Fromage de tête pressé
+bls-W363000: Panse de porc farcie Schwartenmagen
+bls-W364000: Fromage de tête de Franconie
+bls-W364400: Fromage de tête à la langue
+bls-W364500: Fromage de tête au jambon
+bls-W365100: Panse de porc farcie au carvi
+bls-W368000: Fromage de tête au foie d'Ansbach
+bls-W371000: Veau en gelée
+bls-W372000: Bœuf en gelée à la couenne
+bls-W373000: Légumes en aspic
+bls-W378100: Foie d'oie en aspic
+bls-W380200: Saucisse au riz
+bls-W380300: Saucisse aux pommes de terre
+bls-W380400: Saucisse à la farine de pois
+bls-W381200: Panhas de Westphalie
+bls-W383100: Boudin aux gruaux d'avoine
+bls-W383700: Pinkel de Brême
+bls-W384100: Petits boudins à l'orge perlé
+bls-W384200: Boudin à l'orge perlé
+bls-W384300: Saucisse blanche à l'orge perlé
+bls-W386000: Estomac de porc farci du Palatinat/Saumagen
+bls-W391200: Pâté de gibier au cerf
+bls-W391400: Pâté de gibier au lièvre
+bls-W395000: Pâté de foie
+bls-W395100: Pâté de foie aux champignons
+bls-W396000: Pâté de cerf à l'alcool
+bls-W397300: Pâté de foie d'oie au porc
+bls-W398000: Pâté de veau au porc
+bls-W399100: Pâté au jambon de longe
+bls-W399300: Terrine de jambon à l'alcool
+bls-W399400: Terrine de campagne
+bls-W410400: Lard de jambon fumé
+bls-W411000: Lard dorsal fumé
+bls-W411300: Poitrine fumée/Lardons fumés/Lard fumé
+bls-W412000: Lard frais
+bls-W415000: Bacon
+bls-W423000: Jambon blanc fumé
+bls-W424000: Jambon blanc/Jambon de Paris
+bls-W440000: Jambon blanc en conserve
+bls-W441000: Jambon de Parme
+bls-W442000: Jambon de la Forêt-Noire
+bls-W443000: Jambon de longe fumé/Lachsschinken
+bls-W510000: Kassler cru fumé
+bls-W512000: Travers de porc salé fumé
+bls-W520000: Corned-beef
+bls-W531000: Kassler pané
+bls-W540000: Bœuf fumé de Hambourg
+bls-W561000: Blanc de dinde fumé
+bls-W610000: Travers de porc salés
+bls-W620000: Jarret de porc salé/Eisbein
+bls-W641100: Poitrine de bœuf salée fumée
+bls-W811000: Poitrine de porc farcie
+bls-W812000: Échine de porc farcie
+bls-W841000: Galantine de veau
+bls-W844200: Galantine d'oie au veau et au porc
+bls-W845000: Galantine de gibier
+bls-W850100: Tourte au jambon
+bls-W850200: Jambon et fromage en gelée
+bls-W850300: Roulés de jambon en aspic
+bls-W850400: Jambon de Bourgogne en aspic/Jambon persillé
+bls-W850500: Charcuterie en gelée
+bls-W851000: Porc en gelée
+bls-W854000: Côte de porc en gelée
+bls-W855000: Poitrine de porc en aspic
+bls-W858000: Langue de porc en gelée
+bls-W862000: Poitrine de veau en aspic
+bls-W863000: Langue de veau en aspic au vin blanc
+bls-W864000: Poitrine de bœuf en aspic au vin blanc
+bls-W865000: Pain de viande en gelée
+bls-W866000: Queue de bœuf en gelée
+bls-W870200: Mortadelle en conserve
+bls-W870400: Lyoner en conserve
+bls-W870500: Saucisson de veau au porc, en conserve
+bls-W870600: Fleischwurst en conserve
+bls-W871700: Bierwurst en conserve
+bls-W871800: Saucisse de Cracovie en conserve
+bls-W872100: Saucisson au jambon de Cracovie, en conserve
+bls-W872500: Saucisson du chasseur, en conserve
+bls-W872800: Luncheon meat en conserve
+bls-W873100: Jambon à la bière, en conserve
+bls-W873500: Saucisson à la langue clair, en conserve
+bls-W873600: Saucisson au cœur, en conserve
+bls-W874100: Saucisses de Francfort en conserve
+bls-W874200: Saucisses cocktail en conserve
+bls-W874300: Saucisses de Vienne en conserve
+bls-W874600: Saucisses de Debrecen en conserve
+bls-W875100: Saucisse de bœuf de Francfort, en conserve
+bls-W880100: Saucisse de foie en conserve
+bls-W880200: Saucisse de foie de veau, en conserve
+bls-W880300: Saucisse de foie truffée, en conserve
+bls-W880400: Saucisse de foie maison, en conserve
+bls-W881300: Boudin noir maison, en conserve
+bls-W881400: Saucisson à la langue en dés, en conserve
+bls-W881500: Boudin de Thuringe, en conserve
+bls-W882100: Fromage de tête maison, en conserve
+bls-W882200: Veau en gelée, en conserve
+bls-W882300: Fromage de tête de Saxe, en conserve
+bls-W980100: Fleischwurst en croûte feuilletée
+bls-W981100: Tourte à la charcuterie à l'alcool
+bls-W981200: Tourte au jambon, pâte brisée
+bls-W981300: Pain de viande en beignet à la bière
+bls-W981500: Pâté en croûte de longe de porc
+bls-W981600: Pâté en croûte aux champignons
+bls-W981700: Pâté en croûte aux noisettes
+bls-W982100: Pâté en croûte au jambon à la bière
+bls-W982200: Pâté en croûte fin
+bls-W982300: Pâté en croûte au saucisson du chasseur
+bls-W982600: Pâté en croûte de langue truffée aux champignons
+bls-W982700: Pâté en croûte de pain
+bls-W982900: Pâté en croûte parisien
+bls-W984100: Pâté en croûte de veau au porc
+bls-W985000: Salade de cervelas à la mayonnaise

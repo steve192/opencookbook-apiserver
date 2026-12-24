@@ -42,6 +42,17 @@ class TestSeasonCuration:
         assert loaded.seasons["AT"]["bls-X"] == Season(category="SALAD", months={6: ("FIELD",)})
 
 
+class TestDescriptionCuration:
+
+    def test_the_language_comes_from_the_file_name(self, curation_dir):
+        loaded = load_with(curation_dir, "descriptions/fr.yaml", "bls-G620100: Carotte\n")
+        assert loaded.descriptions["fr"] == {"bls-G620100": "Carotte"}
+
+    def test_every_key_needs_a_description(self, curation_dir):
+        with pytest.raises(InvalidCuration, match="every key needs a description"):
+            load_with(curation_dir, "descriptions/fr.yaml", "bls-G620100:\n")
+
+
 class TestStorageAndSoakingCuration:
 
     def test_a_storage_place_must_be_known(self, curation_dir):
@@ -84,12 +95,14 @@ class TestFeatureFacts:
         facts = facts_of([RICE], shopping_tiles=frozenset({"bls-C352000"}),
                          synonyms={"bls-C352000": {"de": ["Reis", "Milchreis"], "en": ["rice"]}})
 
-        assert facts.shopping_tiles == {"bls-C352000": {"de": "Reis", "en": "Rice"}}
+        tile = facts.shopping_tiles["bls-C352000"]
+        assert (tile["de"], tile["en"]) == ("Reis", "Rice")
 
     def test_a_tile_without_synonyms_shows_the_display_name(self):
         facts = facts_of([RICE], shopping_tiles=frozenset({"bls-C352000"}))
 
-        assert facts.shopping_tiles == {"bls-C352000": {"de": "Reis poliert", "en": "Rice polished"}}
+        tile = facts.shopping_tiles["bls-C352000"]
+        assert (tile["de"], tile["en"]) == ("Reis poliert", "Rice polished")
 
     def test_the_food_record_carries_no_feature_facts(self):
         foods, _ = build([ASPARAGUS], seasons={"DE": {"bls-G450100": SPRING}}, soaking={"bls-G450100": 1.5},

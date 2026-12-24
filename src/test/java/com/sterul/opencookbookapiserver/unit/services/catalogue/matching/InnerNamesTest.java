@@ -94,6 +94,13 @@ class InnerNamesTest {
     }
 
     @Test
+    void anElidedWordIsAskedAboutWithItsApostrophe() {
+        Predicate<String> known = Set.of("poudre", "d'amande")::contains;
+
+        assertEquals("poudre d'amande", InnerNames.of("Poudre d’amande", known).name());
+    }
+
+    @Test
     void aNameWithNothingKnownKeepsNothing() {
         var inner = InnerNames.of("Zauberpulver", KNOWN);
 

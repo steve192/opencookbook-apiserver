@@ -1,0 +1,2 @@
+# A made-up language for tests: "ka" means "some".
+ka

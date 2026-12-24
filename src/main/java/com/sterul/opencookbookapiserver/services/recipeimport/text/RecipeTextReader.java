@@ -11,7 +11,9 @@ import java.util.stream.Stream;
 
 import org.springframework.stereotype.Component;
 
-/** Reads a recipe from a caption, a note or a message, by fixed German and English rules. */
+import com.sterul.opencookbookapiserver.services.catalogue.UnitLexicon;
+
+/** Reads a recipe from a caption, a note or a message, by fixed rules and the words of every language. */
 @Component
 public class RecipeTextReader {
 
@@ -21,12 +23,18 @@ public class RecipeTextReader {
     private static final Pattern TRAILING_PUNCTUATION = Pattern.compile("[\\s.,;]+$");
     private static final Pattern LOWER_CASE = Pattern.compile("\\p{Ll}");
 
+    private final UnitLexicon unitLexicon;
+
+    public RecipeTextReader(UnitLexicon unitLexicon) {
+        this.unitLexicon = unitLexicon;
+    }
+
     public RecipeText read(String text) {
         var cleaned = NoiseFilter.clean(TextNormalizer.lines(text));
         var lines = cleaned.lines();
         var block = IngredientBlock.find(lines).orElse(null);
         var ingredients = block == null ? List.<String>of() : block.lines().stream()
-                .flatMap(line -> IngredientLines.clean(line).stream())
+                .flatMap(line -> IngredientLines.clean(line, unitLexicon::isKnownUnit).stream())
                 .toList();
         if (ingredients.isEmpty()) {
             return RecipeText.none(cleaned.link());
@@ -72,7 +80,7 @@ public class RecipeTextReader {
         if (segment.isEmpty()) {
             return Optional.empty();
         }
-        var title = Lines.numbered(segment.get()).orElse(segment.get());
+        var title = RecipeTextLexicon.numbered(segment.get()).orElse(segment.get());
         title = TEASER_SEPARATOR.split(title, 2)[0];
         if (title.endsWith(":") || title.contains("?")) {
             return Optional.empty();

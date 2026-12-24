@@ -18,7 +18,7 @@ import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.services.IngredientService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.CatalogueSearchService;
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
@@ -33,11 +33,11 @@ public class IngredientsController extends BaseController {
 
     private final IngredientService ingredientService;
     private final CatalogueSearchService catalogueSearch;
-    private final MailLanguages languages;
+    private final UserLanguages languages;
     private final AuditContext audit;
 
     public IngredientsController(IngredientService ingredientService, CatalogueSearchService catalogueSearch,
-            MailLanguages languages, SignedInUserService signedInUser, AuditContext audit) {
+            UserLanguages languages, SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.ingredientService = ingredientService;
         this.catalogueSearch = catalogueSearch;

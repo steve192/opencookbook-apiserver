@@ -40,7 +40,7 @@ class CatalogueMatcherCalibrationTest {
     private static final List<ToDoubleFunction<MatchFeatures>> RANKING = List.of(
             MatchFeatures::queryCoverage, MatchFeatures::candidateCoverage, MatchFeatures::exact, MatchFeatures::fuzzyShare,
             MatchFeatures::unexplainedWords, MatchFeatures::conflictingFoodWords, MatchFeatures::otherFoodWords,
-            MatchFeatures::missingStates, MatchFeatures::extraStates, MatchFeatures::otherLanguage);
+            MatchFeatures::missingStates, MatchFeatures::extraStates);
 
     /** A gold name's candidates: their ranking features, and which of them are right. */
     private record Competition(List<double[]> features, List<Boolean> right, int weight) {
@@ -256,17 +256,17 @@ class CatalogueMatcherCalibrationTest {
 
     private static double[] rankingWeights(MatcherWeights w) {
         return new double[] {w.queryCoverage(), w.candidateCoverage(), w.exact(), w.fuzzyShare(), w.unexplainedWords(),
-                w.conflictingFoodWords(), w.otherFoodWords(), w.missingStates(), w.extraStates(), w.otherLanguage()};
+                w.conflictingFoodWords(), w.otherFoodWords(), w.missingStates(), w.extraStates()};
     }
 
     private static MatcherWeights weights(double[] c) {
-        return new MatcherWeights(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10], c[11]);
+        return new MatcherWeights(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10]);
     }
 
     private static MatcherWeights rounded(MatcherWeights w) {
         var c = new double[] {w.bias(), w.queryCoverage(), w.candidateCoverage(), w.exact(), w.fuzzyShare(),
-                w.unexplainedWords(), w.conflictingFoodWords(), w.otherFoodWords(), w.missingStates(), w.extraStates(),
-                w.otherLanguage(), w.margin()};
+                w.unexplainedWords(), w.conflictingFoodWords(), w.otherFoodWords(), w.missingStates(),
+                w.extraStates(), w.margin()};
         for (var i = 0; i < c.length; i++) {
             c[i] = Math.round(c[i] * 1000) / 1000.0;
         }

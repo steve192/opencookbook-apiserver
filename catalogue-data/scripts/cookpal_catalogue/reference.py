@@ -1,6 +1,6 @@
 """Units, states and the per-language lexicons: fixed reference data shipped next to the catalogue."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -20,6 +20,8 @@ class Unit:
     # COUNT units of containers: what one usually holds, for foods without a portion of their own.
     typical_grams: float | None = None
     typical_millilitres: float | None = None
+    # What a food is sold in: a size stated beside it is one package's.
+    packaging: bool = False
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,20 @@ class Lexicon:
     sparing_uses: tuple[str, ...] = ()
     # Words saying how a food is cut, served or used ("gehackt", "lauwarm"), not what it is.
     descriptions: tuple[str, ...] = ()
+    # Endings an adjective takes, so that a state word is found inflected ("gekochte"); build only, not shipped.
+    inflections: tuple[str, ...] = ("",)
+    # Words between a line's amount or unit and its name, not part of the name ("de" in "200 g de farine").
+    connectors: tuple[str, ...] = ()
+    # Number words a line may start with ("une gousse d'ail").
+    numbers: dict[str, float] = field(default_factory=dict)
+    # Words joining the ends of an amount range ("2 à 3").
+    range_words: tuple[str, ...] = ()
+    # Words starting an alternative with its own amount ("or 1 cup cheddar"): the line's first food counts.
+    alternative_words: tuple[str, ...] = ()
+    # Words adding to a line's amount ("1/2 cup plus 2 tbsp") or starting a note ("plus extra to serve").
+    addition_words: tuple[str, ...] = ()
+    # Words saying a stated size is per piece ("je 150 g"), as a container's is; else it is the whole line's.
+    per_piece_words: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -91,7 +107,8 @@ def load(curation: Path) -> Reference:
 def _units(document: dict) -> dict[str, Unit]:
     units = {key: Unit(key=key, kind=spec["kind"], grams=spec.get("grams"), millilitres=spec.get("millilitres"),
                        size_of=spec.get("sizeOf"), factor=spec.get("factor"),
-                       typical_grams=spec.get("typicalGrams"), typical_millilitres=spec.get("typicalMillilitres"))
+                       typical_grams=spec.get("typicalGrams"), typical_millilitres=spec.get("typicalMillilitres"),
+                       packaging=bool(spec.get("packaging", False)))
              for key, spec in document.items()}
     for unit in units.values():
         if unit.kind not in UNIT_KINDS:
@@ -102,6 +119,8 @@ def _units(document: dict) -> dict[str, Unit]:
         typical = [size for size in (unit.typical_grams, unit.typical_millilitres) if size is not None]
         if typical and (unit.kind != "COUNT" or unit.size_of is not None or len(typical) > 1 or typical[0] <= 0):
             raise InvalidReference(f"unit {unit.key}: a typical size belongs to a plain COUNT unit, in grams or millilitres")
+        if unit.packaging and (unit.kind != "COUNT" or unit.size_of is not None):
+            raise InvalidReference(f"unit {unit.key}: packaging is a plain COUNT unit; its sizes are packaging too")
         if unit.size_of is not None:
             base = units.get(unit.size_of)
             if unit.kind != "COUNT" or base is None or base.kind != "COUNT" or base.size_of or not unit.factor:
@@ -126,7 +145,20 @@ def _lexicon(document: dict) -> Lexicon:
         preparation_context=tuple(str(phrase) for phrase in document.get("preparationContext") or ()),
         sparing_uses=tuple(str(phrase) for phrase in document.get("sparingUses") or ()),
         descriptions=tuple(str(word) for word in document.get("descriptions") or ()),
+        inflections=tuple(str(ending) for ending in document.get("inflections") or ("",)),
+        connectors=tuple(str(word) for word in document.get("connectors") or ()),
+        numbers=_numbers(document.get("numbers") or {}, document["language"]),
+        range_words=tuple(str(word) for word in document.get("rangeWords") or ()),
+        alternative_words=tuple(str(word) for word in document.get("alternativeWords") or ()),
+        addition_words=tuple(str(word) for word in document.get("additionWords") or ()),
+        per_piece_words=tuple(str(word) for word in document.get("perPieceWords") or ()),
     )
+
+
+def _numbers(document: dict, language: str) -> dict[str, float]:
+    if not all(isinstance(value, (int, float)) and value > 0 for value in document.values()):
+        raise InvalidReference(f"number words in {language}.yaml need a positive value")
+    return {str(word): float(value) for word, value in document.items()}
 
 
 def _require_known(keys, known: dict, what: str) -> None:

@@ -36,6 +36,7 @@ class AdminIngredientCleanupApiIntegrationTest extends IntegrationTestBase {
 
     private static final String OPERATOR = "cleanup-operator@example.com";
     private static final String COOK = "cleanup-cook@example.com";
+    private static final String FRENCH_COOK = "cleanup-cuisinier@example.com";
     private static final String RECIPE = """
             { "title": "Zimtkuchen", "servings": 4,
               "neededIngredients": [
@@ -82,6 +83,20 @@ class AdminIngredientCleanupApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$[?(@.name=='200g Schmelzkäse')].lines[0].newAmount").value(200.0))
                 .andExpect(jsonPath("$[?(@.name=='200g Schmelzkäse')].lines[0].newUnit").value("g"))
                 .andExpect(jsonPath("$[?(@.name=='EL Zucker')].mergesIntoIngredientId").value(ingredientId("Zucker").intValue()));
+    }
+
+    @Test
+    void aNameIsReadInItsOwnersLanguage() throws Exception {
+        var frenchCook = TestAccounts.ensure(userRepository, FRENCH_COOK);
+        frenchCook.setLanguage("fr");
+        userRepository.save(frenchCook);
+        mockMvc.perform(post("/api/v1/recipes").with(user(FRENCH_COOK)).contentType(MediaType.APPLICATION_JSON).content("""
+                { "title": "Soupe", "servings": 2,
+                  "neededIngredients": [ { "amount": 1, "unit": "", "ingredient": { "name": "2 à 3 oignons" } } ] }
+                """)).andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/admin/ingredients/name-cleanup").with(operator()))
+                .andExpect(jsonPath("$[?(@.name=='2 à 3 oignons')].proposedName").value("oignons"));
     }
 
     @Test
