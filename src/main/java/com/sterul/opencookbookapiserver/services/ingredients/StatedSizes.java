@@ -52,13 +52,14 @@ public class StatedSizes {
     }
 
     private Optional<StatedSize> of(String part) {
-        var match = SIZE.matcher(IngredientNames.withoutEnclosingBrackets(IngredientNames.tidy(part)));
+        var text = IngredientNames.withoutEnclosingBrackets(IngredientNames.tidy(part));
+        var match = SIZE.matcher(text);
         if (!match.matches()) {
             return Optional.empty();
         }
         var amount = match.group("amount");
         var before = match.group("before");
-        var words = match.group("unit");
+        var words = text.substring(match.start("unit"));
         var whole = measure(words);
         if (whole.isPresent()) {
             return Optional.of(size(amount, whole.get(), isPerPieceWord(before)));

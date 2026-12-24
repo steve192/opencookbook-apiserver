@@ -27,6 +27,8 @@ import com.sterul.opencookbookapiserver.services.catalogue.matching.MatchCandida
 @Component
 public class IngredientLineReader {
 
+    /** The group every amount pattern names. */
+    private static final String AMOUNT = "amount";
     private static final Pattern BULLET = Pattern.compile("^[-\\u2013\\u2022*]+\\s*");
     /** "Mehl (ca. 200 g)" */
     private static final Pattern AMOUNT_IN_BRACKETS = Pattern.compile(
@@ -220,7 +222,7 @@ public class IngredientLineReader {
             var end = unitStart + unit.length();
             var written = text.substring(0, end).trim();
             var size = sizeAfterUnit(text.substring(end));
-            return new Addition(lineWords.parse(match.group("amount"), countsInThousands(unit)), withoutComma(unit), written,
+            return new Addition(lineWords.parse(match.group(AMOUNT), countsInThousands(unit)), withoutComma(unit), written,
                     size.map(stated -> end + stated.end()).orElse(end));
         });
     }
@@ -255,7 +257,7 @@ public class IngredientLineReader {
             return Optional.empty();
         }
         return unitAt(text.substring(match.end()))
-                .map(unit -> new Size(text.substring(match.start("amount"), match.end() + unit.length()),
+                .map(unit -> new Size(text.substring(match.start(AMOUNT), match.end() + unit.length()),
                         match.end() + unit.length()))
                 .filter(size -> statedSizes.isSize(size.written()));
     }
@@ -273,7 +275,7 @@ public class IngredientLineReader {
         }
         var unit = match.group("unit").trim();
         return unitLexicon.isKnownUnit(unit)
-                ? Optional.of(new Quantity(Amounts.parse(match.group("amount"), countsInThousands(unit)), unit,
+                ? Optional.of(new Quantity(Amounts.parse(match.group(AMOUNT), countsInThousands(unit)), unit,
                         text.substring(0, match.start())))
                 : Optional.empty();
     }
@@ -289,7 +291,7 @@ public class IngredientLineReader {
         if (!isAmount) {
             return Optional.empty();
         }
-        return Optional.of(new Quantity(Amounts.parse(match.group("amount"), unit != null && countsInThousands(unit)), unit == null ? "" : unit,
+        return Optional.of(new Quantity(Amounts.parse(match.group(AMOUNT), unit != null && countsInThousands(unit)), unit == null ? "" : unit,
                 text.substring(0, match.start())));
     }
 

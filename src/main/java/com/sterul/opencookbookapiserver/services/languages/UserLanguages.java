@@ -79,7 +79,7 @@ public class UserLanguages {
         try {
             var ranges = Locale.LanguageRange.parse(header);
             return Optional.ofNullable(Locale.lookup(ranges, supported));
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
             // A malformed header is a client's problem, not a reason to fail the request.
             log.debug("Ignoring unparseable Accept-Language header '{}'", header);
             return Optional.empty();

@@ -39,7 +39,7 @@ final class TextAnalysis {
     private static final Pattern BRACKETS = Pattern.compile("\\(([^)]*)\\)|\\[([^]]*)]");
     private static final Pattern APOSTROPHES = Pattern.compile("['’]");
     /** Letters-only words; an apostrophe inside one stays for the languages that elide ("d'amande"). */
-    private static final Pattern WORD_AS_WRITTEN = Pattern.compile("\\p{L}+(?:['’]\\p{L}+)*");
+    private static final Pattern WORD_AS_WRITTEN = Pattern.compile("\\p{L}++(?:['’]\\p{L}++)*+");
     /** Apostrophes stay inside words until the word filters ran, which may need them ("l'huile"). */
     private static final Pattern TOKENS = Pattern.compile(WORD_AS_WRITTEN.pattern() + "|\\d+(?:[.,]\\d+)?");
     /** "Zwiebel(n)", "Ei(er)", "Tomate/n". */

@@ -40,7 +40,7 @@ public class LineWords {
         var byWord = new HashMap<String, Float>();
         lexicons.forEach(lexicon -> lexicon.numbers().forEach((word, value) -> byWord.put(lower(word), value.floatValue())));
         numbers = Map.copyOf(byWord);
-        amount = "(?:" + Amounts.REGEX + "|(?iu:" + anyOf(numbers.keySet().stream()) + ")(?!\\p{L}))";
+        amount = "(?:" + Amounts.REGEX + "|" + anyOf(numbers.keySet().stream()) + "(?!\\p{L}))";
         var rangeWords = lowered(lexicons.stream().flatMap(lexicon -> lexicon.rangeWords().stream()));
         perPieceWords = lowered(lexicons.stream().flatMap(lexicon -> lexicon.perPieceWords().stream()));
         optionalRangeEndByLanguage = lexicons.stream().collect(Collectors.toUnmodifiableMap(CatalogueDataset.Lexicon::language,
@@ -48,9 +48,9 @@ public class LineWords {
         optionalRangeEndOfAnyLanguage = optionalRangeEnd(rangeWords, perPieceWords);
         connector = connectorPattern(lexicons.stream().flatMap(lexicon -> lexicon.connectors().stream()));
         var additionWords = anyOf(lexicons.stream().flatMap(lexicon -> lexicon.additionWords().stream()));
-        var plus = "(?:" + PLUS_SIGN + "|(?iu:" + additionWords + ")(?=\\s))";
+        var plus = "(?:" + PLUS_SIGN + "|" + additionWords + "(?=\\s))";
         addition = Pattern.compile("^\\s*+" + plus + "\\s*+(?<amount>" + amount + ")\\s*+");
-        var alternativeWords = "(?iu:" + anyOf(lexicons.stream().flatMap(lexicon -> lexicon.alternativeWords().stream())) + ")";
+        var alternativeWords = anyOf(lexicons.stream().flatMap(lexicon -> lexicon.alternativeWords().stream()));
         extraStart = Pattern.compile("\\s++(?=" + plus + "|" + alternativeWords + "\\s++" + amount + "(?=[\\s\\p{L}]))");
         alternative = Pattern.compile("^[\\s(]*+" + alternativeWords + "\\s");
     }
@@ -112,16 +112,16 @@ public class LineWords {
 
     private String optionalRangeEnd(Set<String> rangeWords, Set<String> perPieceWords) {
         var joiningWords = anyOf(rangeWords.stream().filter(word -> !perPieceWords.contains(word)));
-        return "(?:\\s*+(?:" + DASHES + "|(?iu:" + joiningWords + ")(?=\\s))\\s*+" + amount + ")?+";
+        return "(?:\\s*+(?:" + DASHES + "|" + joiningWords + "(?=\\s))\\s*+" + amount + ")?+";
     }
 
     private static Set<String> lowered(Stream<String> words) {
         return words.map(LineWords::lower).collect(Collectors.toUnmodifiableSet());
     }
 
-    /** An alternation in no order: what follows it must end the word, or "une" is read as "un". */
+    /** An alternation in any case and in no order: what follows it must end the word, or "une" is read as "un". */
     private static String anyOf(Stream<String> words) {
-        return lowered(words).stream().map(Pattern::quote).collect(Collectors.joining("|"));
+        return lowered(words).stream().map(Pattern::quote).collect(Collectors.joining("|", "(?iu:", ")"));
     }
 
     /** A connector ending in an apostrophe joins the next word ("d'huile"); any other is a word of its own. */
