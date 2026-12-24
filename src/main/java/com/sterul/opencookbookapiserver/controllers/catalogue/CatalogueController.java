@@ -2,6 +2,7 @@ package com.sterul.opencookbookapiserver.controllers.catalogue;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,8 +11,9 @@ import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimited;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
+import com.sterul.opencookbookapiserver.services.catalogue.UnitLexicon;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.CatalogueSearchService;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,13 +29,15 @@ public class CatalogueController extends BaseController {
     private static final String DEFAULT_RESULTS = "20";
 
     private final CatalogueSearchService searchService;
-    private final MailLanguages languages;
+    private final UserLanguages languages;
+    private final UnitLexicon unitLexicon;
 
-    public CatalogueController(CatalogueSearchService searchService, MailLanguages languages,
+    public CatalogueController(CatalogueSearchService searchService, UserLanguages languages, UnitLexicon unitLexicon,
             SignedInUserService signedInUser) {
         super(signedInUser);
         this.searchService = searchService;
         this.languages = languages;
+        this.unitLexicon = unitLexicon;
     }
 
     @Operation(summary = "Search the catalogue",
@@ -48,5 +52,15 @@ public class CatalogueController extends BaseController {
         return searchService.search(q, language, limit).stream()
                 .map(found -> CatalogueFoodResponse.of(found.food(), language, found.confidence()))
                 .toList();
+    }
+
+    @Operation(summary = "Unit words for the recipe editor",
+            description = "One word per unit the catalogue knows in lang, in alphabetical order; none for a language it lacks.")
+    @RateLimited(RateLimitTier.CHEAP)
+    @GetMapping(CataloguePaths.UNITS)
+    public ResponseEntity<UnitWordsResponse> units(
+            @RequestParam @Pattern(regexp = CatalogueResponses.LANGUAGE) String lang) {
+        return ResponseEntity.ok().cacheControl(CatalogueResponses.RELEASE_CACHE)
+                .body(new UnitWordsResponse(unitLexicon.wordsIn(lang)));
     }
 }

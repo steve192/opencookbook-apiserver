@@ -24,8 +24,8 @@ final class Steps {
 
     static List<String> read(List<String> region) {
         var lines = withoutCommentary(region);
-        if (lines.stream().anyMatch(line -> Lines.numbered(line).isPresent())) {
-            return items(lines, Lines::numbered);
+        if (lines.stream().anyMatch(line -> RecipeTextLexicon.numbered(line).isPresent())) {
+            return items(lines, RecipeTextLexicon::numbered);
         }
         if (lines.stream().anyMatch(Lines::hasBullet)) {
             return items(lines, line -> Lines.hasBullet(line) ? Optional.of(Lines.withoutBullet(line)) : Optional.empty());

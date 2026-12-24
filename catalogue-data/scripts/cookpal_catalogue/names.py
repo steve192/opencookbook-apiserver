@@ -7,10 +7,6 @@ A bracketed word is a synonym when it shares a word's start or end ("Lachs gerä
 
 import re
 
-# German adjective endings, so "gekochte" is found as "gekocht". Mirrors the light stemming the
-# runtime matcher applies to state words.
-_INFLECTIONS = ("", "e", "er", "es", "en", "em")
-
 _WORD = re.compile(r"[\w'-]+", re.UNICODE)
 _BRACKETED = re.compile(r"\(([^()]*)\)")
 _LETTERS = re.compile(r"[^\W\d_]+(-[^\W\d_]+)*", re.UNICODE)
@@ -18,12 +14,14 @@ _LETTERS = re.compile(r"[^\W\d_]+(-[^\W\d_]+)*", re.UNICODE)
 _SHARED_EDGE = 4
 
 
-def derive(description: str, preparation_words: set[str], context_phrases: set[str] = frozenset()) -> list[str]:
+def derive(description: str, preparation_words: set[str], inflections: tuple[str, ...],
+           context_phrases: set[str] = frozenset()) -> list[str]:
     """Most complete first; empty when only preparation is left.
 
+    Inflections are the endings the words may take in the description's language ("gekochte" for "gekocht").
     Pass context phrases ("ohne Fett") only for prepared foods: for unprepared ones they describe the food.
     """
-    name = _tidy(_without_words(_without_phrases(description, context_phrases), preparation_words))
+    name = _tidy(_without_words(_without_phrases(description, context_phrases), preparation_words, inflections))
     lead, separator, rest = name.partition(",")
     if "/" in lead and "(" not in lead:
         names = [_tidy(alternative + separator + rest) for alternative in lead.split("/")]
@@ -48,8 +46,8 @@ def _shares_edge(first: str, second: str) -> bool:
     return first[:_SHARED_EDGE] == second[:_SHARED_EDGE] or first[-_SHARED_EDGE:] == second[-_SHARED_EDGE:]
 
 
-def contains_word(description: str, words: set[str]) -> bool:
-    return any(_is_one_of(match.group(0), words) for match in _WORD.finditer(description))
+def contains_word(description: str, words: set[str], inflections: tuple[str, ...]) -> bool:
+    return any(_is_one_of(match.group(0), words, inflections) for match in _WORD.finditer(description))
 
 
 def _without_phrases(description: str, phrases: set[str]) -> str:
@@ -58,13 +56,13 @@ def _without_phrases(description: str, phrases: set[str]) -> str:
     return description
 
 
-def _without_words(description: str, words: set[str]) -> str:
-    return _WORD.sub(lambda match: "" if _is_one_of(match.group(0), words) else match.group(0), description)
+def _without_words(description: str, words: set[str], inflections: tuple[str, ...]) -> str:
+    return _WORD.sub(lambda match: "" if _is_one_of(match.group(0), words, inflections) else match.group(0), description)
 
 
-def _is_one_of(word: str, words: set[str]) -> bool:
+def _is_one_of(word: str, words: set[str], inflections: tuple[str, ...]) -> bool:
     lower = word.lower()
-    return any(lower == candidate + ending for candidate in words for ending in _INFLECTIONS)
+    return any(lower == candidate + ending for candidate in words for ending in inflections)
 
 
 def _tidy(text: str) -> str:

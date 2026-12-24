@@ -137,8 +137,8 @@ export interface CatalogueFoodSummary {
   origin: CatalogueOrigin;
   sourceType: CatalogueSourceType | null;
   sourceName: string | null;
-  displayNameDe: string | null;
-  displayNameEn: string | null;
+  /** Per language its display name. */
+  displayNames: Record<string, string>;
   variantOfKey: string | null;
   energyKcal: number | null;
   dietClass: RecipeDiet | null;
@@ -196,6 +196,8 @@ export type DatasetImportStatus = 'RUNNING' | 'DONE' | 'FAILED';
 export interface NutritionDataset {
   label: string;
   checksum: string;
+  /** The server's languages. */
+  languages: string[];
   foods: number;
   attributions: {source: string, text: string, license: string, licenseUrl: string}[];
   sources: {source: string, release: string, file: string, sha256: string}[];
@@ -212,8 +214,8 @@ export interface NutritionDataset {
 export interface FoodReference {
   id: number;
   catalogueKey: string;
-  displayNameDe: string;
-  displayNameEn: string;
+  /** Per language its display name. */
+  displayNames: Record<string, string>;
   energyKcal: number | null;
   retired: boolean;
 }
@@ -564,7 +566,7 @@ export interface Count {
 export const AUDIT_ACTIONS = [
   'INSTANCE_SET_UP', 'SIGNED_UP', 'SIGNED_IN', 'SIGNED_IN_WITH_GOOGLE', 'SIGNED_OUT',
   'PASSWORD_RESET_REQUESTED', 'PASSWORD_RESET', 'PASSWORD_CHANGED', 'ACTIVATION_LINK_RESENT', 'DISPLAY_NAME_CHANGED',
-  'SHOPPING_SETTINGS_CHANGED', 'ONBOARDING_COMPLETED', 'ACCOUNT_DELETED', 'API_KEY_CREATED', 'API_KEY_REVOKED',
+  'SHOPPING_SETTINGS_CHANGED', 'LANGUAGE_CHANGED', 'ONBOARDING_COMPLETED', 'ACCOUNT_DELETED', 'API_KEY_CREATED', 'API_KEY_REVOKED',
   'RECIPE_CREATED', 'RECIPE_UPDATED', 'RECIPE_DELETED', 'RECIPE_IMPORTED', 'RECIPE_COPIED', 'RECIPE_SHARED',
   'RECIPE_SHARE_REVOKED', 'SHARED_RECIPE_IMPORTED', 'RECIPE_GROUP_CREATED', 'RECIPE_GROUP_UPDATED',
   'RECIPE_GROUP_DELETED', 'RECIPE_IMAGE_UPLOADED', 'RECIPE_IMAGE_DELETED', 'INGREDIENT_CREATED', 'INGREDIENT_LINKED',

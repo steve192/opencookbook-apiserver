@@ -3,6 +3,9 @@ package com.sterul.opencookbookapiserver.integration;
 import static com.sterul.opencookbookapiserver.integration.TestCatalogue.name;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasItems;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -149,6 +152,22 @@ class KitchenToolsIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isBadRequest());
         mockMvc.perform(from("10.0.0.6", get("/api/v1/catalogue/seasons")))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void theEditorsUnitWordsStayPrivateAndComeInTheAskedLanguage() throws Exception {
+        mockMvc.perform(from("10.0.0.8", get("/api/v1/catalogue/units").param("lang", "fr")))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(from("10.0.0.8", get("/api/v1/catalogue/units").param("lang", "fr")
+                        .with(user("tools-editor@example.invalid"))))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("max-age=86400")))
+                .andExpect(jsonPath("$").value(hasItems("c. à soupe", "gousse", "pincée")))
+                .andExpect(jsonPath("$").value(not(hasItem("EL"))));
+        mockMvc.perform(from("10.0.0.8", get("/api/v1/catalogue/units").param("lang", "xx")
+                        .with(user("tools-editor@example.invalid"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
     }
 
     @Test

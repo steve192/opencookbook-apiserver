@@ -197,6 +197,7 @@
   {
    "key": "can",
    "kind": "COUNT",
+   "packaging": true,
    "typicalGrams": 400
   },
   {
@@ -214,6 +215,7 @@
   {
    "key": "jar",
    "kind": "COUNT",
+   "packaging": true,
    "typicalGrams": 350
   },
   {
@@ -231,6 +233,7 @@
   {
    "key": "bottle",
    "kind": "COUNT",
+   "packaging": true,
    "typicalMillilitres": 700
   },
   {
@@ -248,15 +251,18 @@
   {
    "key": "container",
    "kind": "COUNT",
+   "packaging": true,
    "typicalGrams": 200
   },
   {
    "key": "pack",
-   "kind": "COUNT"
+   "kind": "COUNT",
+   "packaging": true
   },
   {
    "key": "bag",
-   "kind": "COUNT"
+   "kind": "COUNT",
+   "packaging": true
   },
   {
    "key": "cube",
@@ -265,11 +271,13 @@
   {
    "key": "bar",
    "kind": "COUNT",
+   "packaging": true,
    "typicalGrams": 100
   },
   {
    "key": "roll",
-   "kind": "COUNT"
+   "kind": "COUNT",
+   "packaging": true
   },
   {
    "key": "sheet",
@@ -278,11 +286,13 @@
   {
    "key": "tube",
    "kind": "COUNT",
+   "packaging": true,
    "typicalGrams": 150
   },
   {
    "key": "pot",
-   "kind": "COUNT"
+   "kind": "COUNT",
+   "packaging": true
   },
   {
    "key": "wedge",
@@ -320,11 +330,13 @@
   },
   {
    "key": "crate",
-   "kind": "COUNT"
+   "kind": "COUNT",
+   "packaging": true
   },
   {
    "key": "net",
-   "kind": "COUNT"
+   "kind": "COUNT",
+   "packaging": true
   },
   {
    "key": "handful",

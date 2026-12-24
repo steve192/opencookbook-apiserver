@@ -1,0 +1,25 @@
+{
+  "ingredientHeadings": ["ingrédients?"],
+  "forWords": ["pour"],
+  "needPhrases": ["il (?:te|vous) faut", "ce qu'il (?:te|vous) faut", "tu auras besoin", "vous aurez besoin"],
+  "stepHeadings": ["préparation", "instructions", "étapes", "réalisation", "recette"],
+  "stepWords": ["étape"],
+  "groupStarts": ["pour"],
+  "callsToAction": [
+    "commente", "commentaire",
+    "\\babonne(?:-toi|z-vous)?\\b", "\\bsui(?:s|vez)(?:-| )(?:moi|nous)\\b",
+    "\\benregistre(?:-la|-le|z-la|z-le)?\\b", "lien (?:dans|en) (?:ma |la )?bio",
+    "\\bsponsoris", "\\ben partenariat\\b", "\\bconcours\\b", "code promo", "code de réduction", "\\bcode\\s*:",
+    "\\btague?(?:z)? (?:un|une|ton|ta|tes|vos)\\b", "\\b(?:par|via)\\s*@"
+  ],
+  "closers": ["bon app[eé]tit", "bonne dégustation", "régalez-vous", "régale-toi"],
+  "greetings": ["salut", "coucou", "bonjour"],
+  "teasers": ["recette (?:ci-dessous|en commentaires?)", "voici la recette"],
+  "nutrients": ["calories", "protéines", "glucides", "lipides", "matières grasses", "fibres", "sucres"],
+  "energyWords": ["calories"],
+  "nutritionHeadings": ["valeurs nutritionnelles", "infos nutritionnelles", "macros"],
+  "approximately": ["env\\.?", "environ"],
+  "servingWords": ["personnes", "portions", "parts"],
+  "yieldWords": ["donne"],
+  "lengthUnits": ["pouces?"]
+}

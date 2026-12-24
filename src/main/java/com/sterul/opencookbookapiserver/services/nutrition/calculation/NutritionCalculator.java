@@ -72,7 +72,8 @@ public class NutritionCalculator {
         if (food == null) {
             return unresolved(need, LineStatus.UNLINKED, !sparing);
         }
-        var amount = gramsResolver.resolve(need.getAmount(), need.getUnit(), food, ingredient.getPortionOverrides());
+        var amount = gramsResolver.resolve(need.getAmount(), need.getUnit(), need.getNote(), food,
+                ingredient.getPortionOverrides());
         return switch (amount.status()) {
             case RESOLVED -> {
                 var flags = EnumSet.noneOf(LineFlag.class);

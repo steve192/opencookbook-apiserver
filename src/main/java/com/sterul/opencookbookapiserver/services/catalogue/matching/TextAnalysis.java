@@ -4,74 +4,105 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
-import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.apache.lucene.analysis.Analyzer;
-import org.apache.lucene.analysis.CharArraySet;
-import org.apache.lucene.analysis.TokenStream;
-import org.apache.lucene.analysis.core.KeywordTokenizer;
-import org.apache.lucene.analysis.de.GermanAnalyzer;
-import org.apache.lucene.analysis.de.GermanLightStemFilter;
-import org.apache.lucene.analysis.de.GermanMinimalStemFilter;
-import org.apache.lucene.analysis.en.EnglishAnalyzer;
-import org.apache.lucene.analysis.en.EnglishMinimalStemFilter;
+import org.apache.lucene.analysis.core.KeywordTokenizerFactory;
+import org.apache.lucene.analysis.core.StopFilterFactory;
+import org.apache.lucene.analysis.custom.CustomAnalyzer;
 import org.apache.lucene.analysis.miscellaneous.ASCIIFoldingFilter;
 import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
+import org.apache.lucene.util.ClasspathResourceLoader;
+import org.apache.lucene.util.ResourceLoader;
+import org.springframework.core.io.ClassPathResource;
 
-/** Normalises, tokenises and stems names. Languages without a stemmer compare words as written. */
+import tools.jackson.databind.json.JsonMapper;
+
+/**
+ * Normalises, tokenises and stems the names of one language, as its {@code languages/xx/text-analysis.json}
+ * says. Adding a language adds that file; its filters are Lucene's own, by their names.
+ */
 final class TextAnalysis {
+
+    private static final String SETTINGS = "languages/{language}/text-analysis.json";
 
     private static final Pattern BRACKETS = Pattern.compile("\\(([^)]*)\\)|\\[([^]]*)]");
     private static final Pattern APOSTROPHES = Pattern.compile("['’]");
-    private static final Pattern NOT_LETTERS = Pattern.compile("[^\\p{L}]+");
-    private static final Pattern TOKENS = Pattern.compile("\\p{L}+|\\d+(?:[.,]\\d+)?");
+    /** Letters-only words; an apostrophe inside one stays for the languages that elide ("d'amande"). */
+    private static final Pattern WORD_AS_WRITTEN = Pattern.compile("\\p{L}++(?:['’]\\p{L}++)*+");
+    /** Apostrophes stay inside words until the word filters ran, which may need them ("l'huile"). */
+    private static final Pattern TOKENS = Pattern.compile(WORD_AS_WRITTEN.pattern() + "|\\d+(?:[.,]\\d+)?");
     /** "Zwiebel(n)", "Ei(er)", "Tomate/n". */
     private static final Pattern PLURAL_MARKERS = Pattern.compile("(?<=\\p{L})(?:\\(\\p{L}{1,3}\\)|/\\p{L}{1,2}(?!\\p{L}))");
     private static final int GRAM_LENGTH = 3;
     /** Shorter words are too alike to tell a typo from another word. */
     private static final int SHORTEST_TYPO_WORD = 5;
     private static final int LONGEST_WORD_WITH_ONE_TYPO = 9;
+    private static final String FILTER_NAME = "name";
+    private static final JsonMapper JSON = JsonMapper.builder().build();
+    private static final ResourceLoader LUCENE_RESOURCES = new ClasspathResourceLoader(TextAnalysis.class.getClassLoader());
 
-    // German: the light stemmer merges inflections ("gekochte"), the minimal one plurals ("Kartoffeln").
-    private static final Map<String, List<Analyzer>> STEMMERS = Map.of(
-            "de", List.of(stemmer(GermanLightStemFilter::new), stemmer(GermanMinimalStemFilter::new)),
-            "en", List.of(stemmer(EnglishMinimalStemFilter::new)));
-    /** The minimal English stemmer leaves "potatoes" as "potatoe"; food plurals in -oes drop the -es. */
-    private static final String ENGLISH_OES_PLURAL = "oes";
+    /**
+     * @param stopwords     parameters of Lucene's stop filter; without "words" its English default set
+     * @param stemmers      chains of Lucene token filters, each giving one stem of a word; none compares words as written
+     * @param wordFilters   Lucene token filters for each word as written, before its apostrophes go ("elision")
+     * @param loanwordsFrom languages whose words this one takes into its compounds ("Burgerbrötchen")
+     */
+    record Settings(Map<String, String> stopwords, List<List<Map<String, String>>> stemmers,
+            List<Map<String, String>> wordFilters, List<String> loanwordsFrom) {
+    }
 
-    private static final Map<String, CharArraySet> STOPWORDS_BY_LANGUAGE = Map.of(
-            "de", GermanAnalyzer.getDefaultStopSet(),
-            "en", EnglishAnalyzer.getDefaultStopSet());
-
-    private final List<String> languages;
+    private final String language;
     private final Set<String> stopwords;
+    private final List<Analyzer> stemmers;
+    private final Optional<Analyzer> wordFilter;
+    private final List<String> loanwordsFrom;
 
-    TextAnalysis(List<String> languages) {
-        this.languages = List.copyOf(languages);
-        this.stopwords = languages.stream()
-                .map(language -> STOPWORDS_BY_LANGUAGE.getOrDefault(language, CharArraySet.EMPTY_SET))
-                .flatMap(set -> set.stream().map(word -> fold(new String((char[]) word))))
-                .collect(Collectors.toUnmodifiableSet());
+    private TextAnalysis(String language, Settings settings) {
+        this.language = language;
+        this.loanwordsFrom = List.copyOf(settings.loanwordsFrom());
+        this.stopwords = foldedStopwords(settings.stopwords());
+        this.stemmers = settings.stemmers().stream().map(TextAnalysis::singleWordAnalyzer).toList();
+        this.wordFilter = settings.wordFilters().isEmpty() ? Optional.empty() : Optional.of(singleWordAnalyzer(settings.wordFilters()));
     }
 
-    /** Letters-only words, without brackets; hyphens separate words. */
-    List<String> words(String name) {
-        return letters(BRACKETS.matcher(normalized(name)).replaceAll(" "));
+    /** Fails for a language without settings: every catalogue language needs them. */
+    static TextAnalysis of(String language) {
+        var location = SETTINGS.replace("{language}", language);
+        var resource = new ClassPathResource(location);
+        if (!resource.exists()) {
+            throw new IllegalStateException("The catalogue language " + language + " has no " + location);
+        }
+        try (var stream = resource.getInputStream()) {
+            return new TextAnalysis(language, JSON.readValue(stream, Settings.class));
+        } catch (IOException exception) {
+            throw new UncheckedIOException(location + " cannot be read", exception);
+        }
     }
 
-    /** Lower-case letters-only words with their accents, for lookups that keep them; hyphens separate words. */
+    String language() {
+        return language;
+    }
+
+    List<String> loanwordsFrom() {
+        return loanwordsFrom;
+    }
+
+    /** Lower-case words with their accents and straight apostrophes, for lookups that keep them; hyphens separate words. */
     static List<String> wordsAsWritten(String name) {
-        return splitLetters(normalized(name).toLowerCase(Locale.ROOT));
+        return WORD_AS_WRITTEN.matcher(normalized(name).toLowerCase(Locale.ROOT)).results()
+                .map(word -> APOSTROPHES.matcher(word.group()).replaceAll("'"))
+                .toList();
     }
 
     /** Words and numbers of a typed name, brackets included, plural markers removed. */
@@ -79,7 +110,7 @@ final class TextAnalysis {
         return tokens(PLURAL_MARKERS.matcher(normalized(name)).replaceAll(""));
     }
 
-    /** Splits a catalogue name into words and qualifiers (numbers, bracketed words). */
+    /** Splits a catalogue name into words and qualifiers (numbers, bracketed words); hyphens separate words. */
     CataloguedWords cataloguedWords(String name) {
         var text = normalized(name);
         var qualifiers = new ArrayList<String>();
@@ -103,22 +134,26 @@ final class TextAnalysis {
     }
 
     private static String normalized(String name) {
-        return APOSTROPHES.matcher(Normalizer.normalize(name, Normalizer.Form.NFKC)).replaceAll("");
+        return Normalizer.normalize(name, Normalizer.Form.NFKC);
     }
 
-    private static List<String> letters(String text) {
-        return splitLetters(fold(text));
+    private static String withoutApostrophes(String text) {
+        return APOSTROPHES.matcher(text).replaceAll("");
     }
 
-    private static List<String> splitLetters(String text) {
-        return Arrays.stream(NOT_LETTERS.split(text)).filter(word -> !word.isEmpty()).toList();
-    }
-
-    private static List<String> tokens(String text) {
+    private List<String> tokens(String text) {
         var tokens = new ArrayList<String>();
         var matcher = TOKENS.matcher(fold(text));
         while (matcher.find()) {
-            tokens.add(matcher.group().replace(',', '.'));
+            var token = matcher.group();
+            if (isNumber(token)) {
+                tokens.add(token.replace(',', '.'));
+            } else {
+                var word = withoutApostrophes(wordFilter.map(filter -> analyzed(token, filter)).orElse(token));
+                if (!word.isEmpty()) {
+                    tokens.add(word);
+                }
+            }
         }
         return tokens;
     }
@@ -127,24 +162,10 @@ final class TextAnalysis {
         return stopwords.contains(word);
     }
 
-    Set<String> stems(String word, String language) {
-        var stemmers = STEMMERS.getOrDefault(language, List.of());
-        if (stemmers.isEmpty()) {
-            return Set.of(word);
-        }
-        var stems = new LinkedHashSet<String>();
-        stemmers.forEach(stemmer -> stems.add(stem(word, stemmer)));
-        if (language.equals("en") && word.endsWith(ENGLISH_OES_PLURAL)) {
-            stems.add(word.substring(0, word.length() - 2));
-        }
-        return stems;
-    }
-
-    /** Stems in every supported language, for text of unknown language. */
     Set<String> stems(String word) {
         var stems = new LinkedHashSet<String>();
-        languages.forEach(language -> stems.addAll(stems(word, language)));
-        return stems;
+        stemmers.forEach(stemmer -> stems.add(analyzed(word, stemmer)));
+        return stems.isEmpty() ? Set.of(word) : stems;
     }
 
     /** Edge-marked letter trigrams, for fuzzy lookup. */
@@ -191,15 +212,16 @@ final class TextAnalysis {
         return distances[first.length()][second.length()];
     }
 
-    private static String stem(String word, Analyzer stemmer) {
-        try (var stream = stemmer.tokenStream("", word)) {
+    /** The word through a single-word analyzer; the word itself if a filter removes it. */
+    private static String analyzed(String word, Analyzer analyzer) {
+        try (var stream = analyzer.tokenStream("", word)) {
             var term = stream.addAttribute(CharTermAttribute.class);
             stream.reset();
-            var stem = stream.incrementToken() ? term.toString() : word;
+            var result = stream.incrementToken() ? term.toString() : word;
             stream.end();
-            return stem;
+            return result;
         } catch (IOException impossible) {
-            throw new UncheckedIOException("Stemming a string cannot fail to read", impossible);
+            throw new UncheckedIOException("Analysing a string cannot fail to read", impossible);
         }
     }
 
@@ -210,14 +232,29 @@ final class TextAnalysis {
         return new String(folded, 0, length);
     }
 
-    /** Stems the whole input as one token; thread-safe, as analyzers reuse streams per thread. */
-    private static Analyzer stemmer(UnaryOperator<TokenStream> stemFilter) {
-        return new Analyzer() {
-            @Override
-            protected TokenStreamComponents createComponents(String fieldName) {
-                var word = new KeywordTokenizer();
-                return new TokenStreamComponents(word, stemFilter.apply(word));
+    /** Analyses the whole input as one token; thread-safe, as analyzers reuse streams per thread. */
+    private static Analyzer singleWordAnalyzer(List<Map<String, String>> filters) {
+        try {
+            var builder = CustomAnalyzer.builder(LUCENE_RESOURCES).withTokenizer(KeywordTokenizerFactory.NAME);
+            for (var filter : filters) {
+                var parameters = new HashMap<>(filter);
+                builder.addTokenFilter(parameters.remove(FILTER_NAME), parameters);
             }
-        };
+            return builder.build();
+        } catch (IOException exception) {
+            throw new UncheckedIOException("A text analysis filter cannot load its words: " + filters, exception);
+        }
+    }
+
+    private static Set<String> foldedStopwords(Map<String, String> parameters) {
+        var factory = new StopFilterFactory(new HashMap<>(parameters));
+        try {
+            factory.inform(LUCENE_RESOURCES);
+        } catch (IOException exception) {
+            throw new UncheckedIOException("The stopwords " + parameters + " cannot be read", exception);
+        }
+        return factory.getStopWords().stream()
+                .map(word -> fold(new String((char[]) word)))
+                .collect(Collectors.toUnmodifiableSet());
     }
 }

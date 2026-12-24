@@ -9,7 +9,7 @@ import java.util.Set;
 
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDataset;
 
-/** Single-word unit ("Zehe"), state ("getrocknet") and description ("gehackt") words of the lexicons. */
+/** Single-word unit ("Zehe"), state ("getrocknet") and description ("gehackt") words of one language's lexicon. */
 final class LexiconWords {
 
     private final TextAnalysis analysis;
@@ -18,19 +18,16 @@ final class LexiconWords {
     private final Map<String, String> statesByStem = new HashMap<>();
     private final Set<String> descriptionStems = new HashSet<>();
 
-    LexiconWords(CatalogueDataset.Lexicons lexicons, TextAnalysis analysis) {
+    LexiconWords(CatalogueDataset.Lexicon lexicon, TextAnalysis analysis) {
         this.analysis = analysis;
-        for (var lexicon : lexicons.lexicons()) {
-            lexicon.units().values().forEach(words -> words.forEach(word -> singleWord(word)
-                    .ifPresent(unitWords::add)));
-            lexicon.states().forEach((state, words) -> words.forEach(word -> singleWord(word)
-                    .ifPresent(single -> {
-                        stateWords.add(single);
-                        analysis.stems(single, lexicon.language()).forEach(stem -> statesByStem.put(stem, state));
-                    })));
-            lexicon.descriptions().forEach(word -> singleWord(word)
-                    .ifPresent(single -> descriptionStems.addAll(analysis.stems(single, lexicon.language()))));
-        }
+        lexicon.units().values().forEach(words -> words.forEach(word -> singleWord(word).ifPresent(unitWords::add)));
+        lexicon.states().forEach((state, words) -> words.forEach(word -> singleWord(word)
+                .ifPresent(single -> {
+                    stateWords.add(single);
+                    analysis.stems(single).forEach(stem -> statesByStem.put(stem, state));
+                })));
+        lexicon.descriptions().forEach(word -> singleWord(word)
+                .ifPresent(single -> descriptionStems.addAll(analysis.stems(single))));
     }
 
     boolean isUnit(String word) {
@@ -53,7 +50,7 @@ final class LexiconWords {
     }
 
     private Optional<String> singleWord(String entry) {
-        var words = analysis.words(entry);
+        var words = analysis.cataloguedWords(entry).words();
         return words.size() == 1 ? Optional.of(words.get(0)) : Optional.empty();
     }
 }

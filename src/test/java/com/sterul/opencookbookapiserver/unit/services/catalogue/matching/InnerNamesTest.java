@@ -14,6 +14,13 @@ import com.sterul.opencookbookapiserver.services.catalogue.matching.InnerNames;
 
 class InnerNamesTest {
 
+    @Test
+    void anEndlessWordIsNoFailure() {
+        var word = "l'".repeat(20_000) + "eau";
+
+        assertEquals(List.of(word), InnerNames.of(word, known -> true).parts());
+    }
+
     private static final Predicate<String> KNOWN = Set.of("rinder", "steak", "shampoo", "kartoffel", "schokolade", "hase",
             "erdbeer", "hüft")::contains;
 
@@ -91,6 +98,13 @@ class InnerNamesTest {
         assertEquals(List.of(), InnerNames.of("Eimer", known).parts());
         assertEquals(List.of(), InnerNames.of("Steak", known).parts());
         assertEquals(List.of("eier"), InnerNames.of("Eierbox", known).parts());
+    }
+
+    @Test
+    void anElidedWordIsAskedAboutWithItsApostrophe() {
+        Predicate<String> known = Set.of("poudre", "d'amande")::contains;
+
+        assertEquals("poudre d'amande", InnerNames.of("Poudre d’amande", known).name());
     }
 
     @Test

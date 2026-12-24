@@ -23,6 +23,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.accept.SemanticApiVersionParser;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 
 import com.sterul.opencookbookapiserver.controllers.UserController;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
@@ -39,6 +41,7 @@ import com.sterul.opencookbookapiserver.repositories.PasswordResetLinkRepository
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.EmailService;
 import com.sterul.opencookbookapiserver.services.SignInService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.exceptions.PasswordResetLinkNotExistingException;
 
 import jakarta.mail.MessagingException;
@@ -51,6 +54,8 @@ import jakarta.mail.MessagingException;
 })
 @ActiveProfiles("integration-test")
 class UserAPIIntegrationTest extends IntegrationTestBase{
+
+    static final Version NEWEST = new SemanticApiVersionParser().parseVersion(ApiLevel.newest().level());
 
     final String testPassword = "12345";
 
@@ -148,7 +153,7 @@ class UserAPIIntegrationTest extends IntegrationTestBase{
 
         var request = new UserLoginRequest(testUser.getEmailAddress(), testPassword);
 
-        var thrown = assertThrows(ApiException.class, () -> cut.login(request));
+        var thrown = assertThrows(ApiException.class, () -> cut.login(request, NEWEST));
 
         // The link is sent again on the way out, because somebody trying to sign in is somebody
         // who never received it or lost it.
@@ -221,7 +226,7 @@ class UserAPIIntegrationTest extends IntegrationTestBase{
     void activeUserCanLogin() {
         whenTestUserExists(true);
 
-        var response = cut.login(new UserLoginRequest(testUser.getEmailAddress(), testPassword));
+        var response = cut.login(new UserLoginRequest(testUser.getEmailAddress(), testPassword), NEWEST);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertTrue(response.getBody().toString().contains(testTokens.refreshToken()));

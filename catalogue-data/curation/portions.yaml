@@ -50,8 +50,9 @@ bls-M032100:   # Mozzarella: one ball
   piece: {grams: 125}
   ball: {grams: 125}
   pack: {grams: 125}
-bls-Q630000:   # Butter
+bls-Q630000:   # Butter: a stick is the US quarter pound
   pack: {grams: 250}
+  stalk: {grams: 113, fdc: 173410}
 bls-Q400000:   # Margarine
   pack: {grams: 250}
 

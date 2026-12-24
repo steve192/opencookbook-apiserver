@@ -133,7 +133,8 @@ class MailRendererTest {
 
     @Test
     void aLanguageWithNoBundleFallsBackToEnglishRatherThanFailing() {
-        var mail = cut.render(MailKind.ACTIVATION, Locale.FRENCH, RECIPIENT, model(MailKind.ACTIVATION));
+        // A private-use tag, so no bundle can ever exist for it.
+        var mail = cut.render(MailKind.ACTIVATION, Locale.forLanguageTag("qaa"), RECIPIENT, model(MailKind.ACTIVATION));
 
         assertEquals("Confirm your CookPal account", mail.subject());
     }

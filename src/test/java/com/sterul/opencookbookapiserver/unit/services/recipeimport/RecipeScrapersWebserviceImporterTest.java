@@ -109,9 +109,9 @@ class RecipeScrapersWebserviceImporterTest {
         assertIngredientPresent(recipe, 1F, "Pck.", "Vanillezucker", 4);
         assertIngredientPresent(recipe, 4F, "", "Ei(er)", 5);
         assertIngredientPresent(recipe, 1F, "Prise(n)", "Salz", 6);
-        // The source line offers two alternatives at once. The importer keeps the first amount
-        // and unit and leaves the rest of the line in the name, rather than inventing a split.
-        assertIngredientPresent(recipe, 0.5F, "Flasche", "Rumaroma oder 3 EL Rum", 7);
+        // The source line offers two alternatives: the first is the ingredient, the other its note.
+        assertIngredientPresent(recipe, 0.5F, "Flasche", "Rumaroma", 7);
+        assertEquals("oder 3 EL Rum", recipe.getNeededIngredients().get(7).getNote());
         assertIngredientPresent(recipe, null, "", "Salz nach Wunsch", 9);
         assertEquals("gehackt", recipe.getNeededIngredients().get(2).getNote());
     }

@@ -1,0 +1,26 @@
+{
+  "ingredientHeadings": ["ingredients?"],
+  "forWords": ["for"],
+  "needPhrases": ["you'll need", "you need", "what you need"],
+  "stepHeadings": ["instructions", "directions", "method", "steps", "preparation", "recipe"],
+  "stepWords": ["step"],
+  "groupStarts": ["for"],
+  "callsToAction": [
+    "\\bcomment\\b", "\\b(?:will|'ll|per|via) dm\\b", "\\binbox\\b",
+    "\\bfollow (?:me|us|him|her|them|his|their|my|our|along|for|@)", "\\bsubscribe\\b",
+    "\\bsave (?:this|the (?:post|video|reel|recipe)|it for later|for later)",
+    "link in (?:my |our |the )?(?:bio|profile)", "\\btap the link",
+    "\\bgiveaway\\b", "\\bsponsored\\b", "promo code", "discount code", "\\buse code\\b", "\\bcode\\s*:",
+    "\\btag (?:a|your) (?:friend|bestie|someone)", "\\b(?:by|via|credits?:?)\\s*@"
+  ],
+  "closers": ["enjoy", "happy cooking"],
+  "greetings": ["hi", "hey", "hello"],
+  "teasers": ["recipe below", "recipe in the comments", "here'?s the recipe"],
+  "nutrients": ["calories", "protein", "carbs", "carbohydrates", "fat", "fiber", "fibre", "sugar"],
+  "energyWords": ["calories"],
+  "nutritionHeadings": ["nutrition", "nutritional", "macros"],
+  "approximately": ["about"],
+  "servingWords": ["people", "persons", "servings", "portions"],
+  "yieldWords": ["serves", "makes", "yields?"],
+  "lengthUnits": ["inch"]
+}

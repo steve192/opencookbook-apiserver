@@ -203,7 +203,7 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
     void theCatalogueListsItsFoodsAndTheShippedDataset() throws Exception {
         mockMvc.perform(get("/api/v1/admin/catalogue/foods").with(operator()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].displayNameDe").value("Kartoffel"));
+                .andExpect(jsonPath("$[0].displayNames.de").value("Kartoffel"));
 
         mockMvc.perform(get("/api/v1/admin/catalogue/dataset").with(operator()))
                 .andExpect(status().isOk())

@@ -1,0 +1,8 @@
+{
+  "stopwords": { "words": "languages/xx/stopwords.txt" },
+  "stemmers": [
+    [{ "name": "patternReplace", "pattern": "i$", "replacement": "" }]
+  ],
+  "wordFilters": [{ "name": "elision", "articles": "languages/xx/articles.txt" }],
+  "loanwordsFrom": []
+}

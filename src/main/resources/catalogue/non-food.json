@@ -68,6 +68,36 @@
      "display": false,
      "language": "en",
      "name": "zip bags"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "sacs poubelle"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sacs-poubelle"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sacs congélation"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sacs de congélation"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sacs zip"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sacs à compost"
     }
    ]
   },
@@ -110,6 +140,26 @@
      "display": false,
      "language": "en",
      "name": "cupcake liners"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "papier cuisson"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "papier sulfurisé"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "caissettes à muffins"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "moules en papier"
     }
    ]
   },
@@ -162,6 +212,31 @@
      "display": false,
      "language": "en",
      "name": "aaa batteries"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "piles"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "pile"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "piles AA"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "piles AAA"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "pile bouton"
     }
    ]
   },
@@ -199,6 +274,21 @@
      "display": false,
      "language": "en",
      "name": "candle"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "bougies"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "bougie"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "bougies chauffe-plat"
     }
    ]
   },
@@ -291,6 +381,56 @@
      "display": false,
      "language": "en",
      "name": "cleaning spray"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "nettoyant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "produit ménager"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nettoyant multi-usage"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nettoyant salle de bain"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nettoyant WC"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nettoyant vitres"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "anticalcaire"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "détartrant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "crème à récurer"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "vinaigre ménager"
     }
    ]
   },
@@ -327,6 +467,26 @@
      "display": false,
      "language": "en",
      "name": "q-tips"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "cotons"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "disques de coton"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "cotons-tiges"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "coton-tige"
     }
    ]
   },
@@ -404,6 +564,36 @@
      "display": false,
      "language": "en",
      "name": "lip balm"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "lait corporel"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "crème pour les mains"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "crème hydratante"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "crème solaire"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "écran solaire"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "baume à lèvres"
     }
    ]
   },
@@ -446,6 +636,21 @@
      "display": false,
      "language": "en",
      "name": "antiperspirant"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "déodorant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "déo"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "anti-transpirant"
     }
    ]
   },
@@ -523,6 +728,36 @@
      "display": false,
      "language": "en",
      "name": "laundry pods"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "lessive"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "lessive liquide"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "lessive en poudre"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "adoucissant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "détachant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "capsules de lessive"
     }
    ]
   },
@@ -580,6 +815,26 @@
      "display": false,
      "language": "en",
      "name": "baby food"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "couches"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "couches bébé"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "lingettes bébé"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nourriture pour bébé"
     }
    ]
   },
@@ -617,6 +872,16 @@
      "display": false,
      "language": "en",
      "name": "dishwashing liquid"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "liquide vaisselle"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "produit vaisselle"
     }
    ]
   },
@@ -669,6 +934,31 @@
      "display": false,
      "language": "en",
      "name": "dishwasher salt"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "pastilles lave-vaisselle"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "tablettes lave-vaisselle"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "liquide de rinçage"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sel lave-vaisselle"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "sel régénérant"
     }
    ]
   },
@@ -711,6 +1001,16 @@
      "display": false,
      "language": "en",
      "name": "roses"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "bouquet de fleurs"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "tulipes"
     }
    ]
   },
@@ -763,6 +1063,26 @@
      "display": false,
      "language": "en",
      "name": "plastic wrap"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "papier aluminium"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "papier alu"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "film alimentaire"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "film étirable"
     }
    ]
   },
@@ -819,6 +1139,31 @@
      "display": false,
      "language": "en",
      "name": "hair dye"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "gel coiffant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "laque"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "cire coiffante"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "élastiques"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "coloration"
     }
    ]
   },
@@ -870,6 +1215,26 @@
      "display": false,
      "language": "en",
      "name": "sanitary towels"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "tampons"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "serviettes hygiéniques"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "protège-slips"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "coupe menstruelle"
     }
    ]
   },
@@ -922,6 +1287,31 @@
      "display": false,
      "language": "en",
      "name": "serviettes"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "essuie-tout"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "Sopalin"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "papier absorbant"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "serviettes"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "serviettes en papier"
     }
    ]
   },
@@ -964,6 +1354,21 @@
      "display": false,
      "language": "en",
      "name": "bulb"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "ampoule"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "ampoules"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "ampoule LED"
     }
    ]
   },
@@ -1011,6 +1416,26 @@
      "display": false,
      "language": "en",
      "name": "charcoal"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "briquet"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "boîte d'allumettes"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "allume-feu"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "charbon de bois"
     }
    ]
   },
@@ -1093,6 +1518,46 @@
      "display": false,
      "language": "en",
      "name": "supplements"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "médicaments"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "comprimés"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "antidouleurs"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "ibuprofène"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "paracétamol"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "Doliprane"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "vitamines"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "compléments alimentaires"
     }
    ]
   },
@@ -1160,6 +1625,46 @@
      "display": false,
      "language": "en",
      "name": "pet treats"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "nourriture pour chat"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nourriture pour chien"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "croquettes pour chat"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "croquettes pour chien"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "litière"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "nourriture pour animaux"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "friandises pour chat"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "friandises pour chien"
     }
    ]
   },
@@ -1202,6 +1707,21 @@
      "display": false,
      "language": "en",
      "name": "disinfectant"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "pansements"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "bandage"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "désinfectant"
     }
    ]
   },
@@ -1254,6 +1774,31 @@
      "display": false,
      "language": "en",
      "name": "shaving gel"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "rasoir"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "rasoirs"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "lames de rasoir"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "mousse à raser"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "gel à raser"
     }
    ]
   },
@@ -1301,6 +1846,26 @@
      "display": false,
      "language": "en",
      "name": "hair conditioner"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "shampoing"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "shampooing"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "après-shampoing"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "masque capillaire"
     }
    ]
   },
@@ -1338,6 +1903,16 @@
      "display": false,
      "language": "en",
      "name": "bubble bath"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "gel douche"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "bain moussant"
     }
    ]
   },
@@ -1380,6 +1955,21 @@
      "display": false,
      "language": "en",
      "name": "liquid soap"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "savon"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "savon pour les mains"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "savon liquide"
     }
    ]
   },
@@ -1447,6 +2037,36 @@
      "display": false,
      "language": "en",
      "name": "microfibre cloth"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "éponges"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "éponge"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "lavette"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "chiffon"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "chiffon microfibre"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "serpillière"
     }
    ]
   },
@@ -1484,6 +2104,21 @@
      "display": false,
      "language": "en",
      "name": "facial tissues"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "mouchoirs"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "mouchoirs en papier"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "Kleenex"
     }
    ]
   },
@@ -1531,6 +2166,31 @@
      "display": false,
      "language": "en",
      "name": "wet wipes"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "papier toilette"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "papier WC"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "PQ"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "lingettes"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "papier toilette humide"
     }
    ]
   },
@@ -1603,6 +2263,31 @@
      "display": false,
      "language": "en",
      "name": "mouthwash"
+    },
+    {
+     "display": true,
+     "language": "fr",
+     "name": "dentifrice"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "brosse à dents"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "brosses à dents"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "fil dentaire"
+    },
+    {
+     "display": false,
+     "language": "fr",
+     "name": "bain de bouche"
     }
    ]
   }

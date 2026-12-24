@@ -6,439 +6,608 @@
 # --- Dairy and eggs --------------------------------------------------------------------------------
 bls-M111300:
   de: [Milch, Vollmilch, Frischmilch]
-  en: [milk, whole milk]
+  en: [milk, whole milk, full fat milk, full-fat milk]
+  fr: [lait, lait entier]
 bls-M113300:
   de: [H-Milch, haltbare Milch]
   en: [UHT milk, long-life milk]
+  fr: [lait UHT, lait longue conservation]
 bls-M111200:
   de: [fettarme Milch, Milch 1,5 %, teilentrahmte Milch]
   en: [low-fat milk, semi-skimmed milk]
+  fr: [lait demi-écrémé]
 bls-M111100:
   de: [Magermilch]
   en: [skimmed milk, skim milk]
+  fr: [lait écrémé]
 bls-M173800:
-  de: [Sahne, Schlagsahne, süße Sahne, Schlagrahm, Rahm]
-  en: [cream, whipping cream, heavy cream, double cream]
+  de: [Sahne, Schlagsahne, süße Sahne, Schlagrahm, Rahm, Schlagobers, Obers]
+  en: [cream, whipping cream, heavy cream, double cream, thickened cream]
+  fr: [crème liquide, crème, crème entière, crème fleurette, crème fraîche liquide]
 bls-M171500:
   de: [Kaffeesahne, Kochsahne]
   en: [single cream, light cream, cooking cream]
+  fr: [crème légère, crème liquide légère]
 bls-M172500:
   de: [saure Sahne, Sauerrahm]
   en: [sour cream]
+  fr: [crème aigre]
 bls-M172700:
   de: [Schmand]
   en: [smetana, "soured cream 20 % fat"]
+  fr: [smetana]
 bls-M172900:
   de: [Crème fraîche, Creme fraiche, Crème fraiche]
   en: [crème fraîche, creme fraiche]
+  fr: [crème fraîche]
+bls-M176800:
+  fr: [crème fraîche épaisse]
 bls-M713500:
   de: [Quark, Speisequark, Sahnequark]
   en: [quark]
+  fr: [fromage blanc]
 bls-M713100:
   de: [Magerquark]
   en: [low-fat quark]
+  fr: ["fromage blanc 0 %", fromage blanc maigre]
 bls-M141300:
   de: [Joghurt, Naturjoghurt, Vollmilchjoghurt, Jogurt]
   en: [yogurt, yoghurt, natural yogurt, plain yogurt]
+  fr: [yaourt, yaourt nature, yogourt, yoghourt]
+bls-M141200:
+  de: [fettarmer Joghurt, "Joghurt 1,5 %"]
+  en: [low-fat yogurt, low-fat yoghurt]
+bls-M2R8300:
+  de: [Vanillejoghurt]
+  en: [vanilla yogurt, vanilla yoghurt]
+  fr: [yaourt à la vanille]
 bls-M820600:
   de: [Frischkäse]
   en: [cream cheese]
+  fr: [fromage frais, fromage frais à tartiner, fromage à tartiner]
 bls-M710800:
   de: [Doppelrahmfrischkäse, Frischkäse Doppelrahmstufe]
   en: [full-fat cream cheese]
+  fr: [fromage frais double crème]
 bls-M711100:
   de: [Hüttenkäse, körniger Frischkäse]
   en: [cottage cheese]
+  fr: [cottage cheese]
 bls-M7A6800:
   de: [Mascarpone]
   en: [mascarpone]
+  fr: [mascarpone]
 bls-M741600:
   de: [Ricotta]
   en: [ricotta]
+  fr: [ricotta]
 bls-M032100:
   de: [Mozzarella]
-  en: [mozzarella]
+  en: [mozzarella, mozzarella cheese]
+  fr: [mozzarella]
 bls-M306400:
   de: [Parmesan, Parmigiano, Parmesankäse, Parmigiano Reggiano]
   en: [parmesan, parmesan cheese]
+  fr: [parmesan, parmigiano, parmigiano reggiano]
 bls-M402600:
   de: [Gouda, Käse, Reibekäse, geriebener Käse]
   en: [gouda, cheese, grated cheese]
+  fr: [gouda, fromage]
 bls-M304600:
   de: [Emmentaler, Emmentaler Käse]
   en: [emmental, swiss cheese]
+  fr: [emmental, emmental râpé, fromage râpé]
 bls-M012200:
   de: [Feta, Fetakäse, Feta-Käse]
   en: [feta, feta cheese]
+  fr: [feta]
 bls-M6A6800:
   de: [Schafskäse, Schafkäse]
   en: [sheep's cheese]
+  fr: [fromage de brebis]
+bls-M6A9600:
+  fr: [chèvre, fromage de chèvre, bûche de chèvre]
+bls-M7A1600:
+  fr: [chèvre frais]
 bls-M052000:
   de: [Hirtenkäse, Weißkäse]
   en: [white brine cheese]
 bls-M303600:
   de: [Cheddar, Cheddarkäse]
   en: [cheddar, cheddar cheese]
+  fr: [cheddar]
 bls-Q630000:
   # How soft the butter should be says how to handle it, not which butter it is. A bare "Fett" is for
   # greasing the tin, which in German recipes is butter.
   de: [Butter, ungesalzene Butter, weiche Butter, zimmerwarme Butter, kalte Butter, Fett]
   en: [butter, unsalted butter]
+  fr: [beurre, beurre doux, beurre mou, beurre pommade]
 bls-Q6A4000:
   de: [gesalzene Butter, Salzbutter]
   en: [salted butter]
+  fr: [beurre salé, beurre demi-sel]
 bls-Q400000:
   de: [Margarine, Pflanzenmargarine]
   en: [margarine]
+  fr: [margarine]
 bls-Q683000:
   de: [Butterschmalz, Ghee, geklärte Butter]
   en: [ghee, clarified butter]
+  fr: [beurre clarifié, ghee]
 bls-E111100:
   de: [Eier, Ei, Hühnereier]
   en: [eggs, egg]
+  fr: [œufs, œuf]
 bls-E112100:
   de: [Eigelb, Eidotter, Dotter]
   en: [egg yolk, yolk]
+  fr: ["jaune d'œuf"]
 bls-E113100:
   de: [Eiweiß, Eiklar]
   en: [egg white]
+  fr: ["blanc d'œuf"]
 bls-M810600:
   de: [Schmelzkäse, Kräuterschmelzkäse]
   en: [processed cheese]
+  fr: [fromage fondu]
 bls-M206300:
   # Hot chocolate as a recipe means the drink, not the bar.
   de: [heiße Schokolade, heißer Kakao]
   en: [hot chocolate]
+  fr: [chocolat chaud, lait chocolaté]
+bls-M302700:
+  fr: [comté]
 
 # --- Flour, starch, grains, pasta, pulses ----------------------------------------------------------
 bls-C214100:
-  de: [Mehl, Weizenmehl, Weizenmehl Type 405, Mehl Type 405]
+  de: [Mehl, Weizenmehl, Weizenmehl Type 405, Mehl Type 405, Weissmehl, Weißmehl]
   en: [flour, plain flour, all-purpose flour, wheat flour]
+  fr: [farine, farine de blé, farine T45, farine type 45, farine blanche]
 bls-C214200:
   de: [Weizenmehl Type 550, Mehl Type 550, 550er Weizenmehl, Weizenmehl 550]
   en: [bread flour]
+  fr: [farine T55, farine type 55]
 bls-C234000:
   de: [Dinkelmehl, Dinkelmehl Type 630]
   en: [spelt flour]
+  fr: ["farine d'épeautre"]
 bls-C211000:
   de: [Vollkornmehl, Weizenvollkornmehl, Vollkorn-Weizenmehl]
   en: [wholemeal flour, whole wheat flour]
+  fr: [farine complète, farine de blé complète]
 bls-C223200:
   de: [Roggenmehl]
   en: [rye flour]
+  fr: [farine de seigle]
 bls-C446000:
   de: [Speisestärke, Maisstärke, Stärke, Stärkemehl]
   en: [cornstarch, cornflour, corn starch]
+  fr: [fécule de maïs, maïzena, amidon de maïs]
 bls-C133000:
   de: [Haferflocken, zarte Haferflocken, kernige Haferflocken]
   en: [oats, rolled oats, oat flakes, porridge oats]
+  fr: ["flocons d'avoine"]
 bls-C352000:
   de: [Reis, weißer Reis, Langkornreis, Basmatireis, Jasminreis, Risottoreis, Rundkornreis, Milchreis, Basmati]
   en: [rice, white rice, long grain rice, basmati rice, jasmine rice, risotto rice, arborio rice]
+  fr: [riz, riz blanc, riz basmati, riz thaï, riz au jasmin, riz long, riz rond, riz à risotto, riz arborio]
 bls-C351000:
   de: [Naturreis, Vollkornreis]
   en: [brown rice]
+  fr: [riz complet]
 bls-E401000:
-  de: [Nudeln, Pasta, Spaghetti, Penne, Fusilli, Farfalle, Makkaroni, Rigatoni, Linguine, Hartweizennudeln, Woknudeln, Ramennudeln, Spirelli, Kritharaki, Udon-Nudeln, Lasagneplatten]
-  en: [pasta, spaghetti, penne, noodles, macaroni, fusilli, farfalle, rigatoni, linguine, udon noodles, ramen noodles, lasagne sheets]
+  de: [Nudeln, Pasta, Spaghetti, Penne, Fusilli, Farfalle, Makkaroni, Rigatoni, Linguine, Hartweizennudeln, Woknudeln, Ramennudeln, Spirelli, Kritharaki, Udon-Nudeln, Lasagneplatten, Orecchiette]
+  en: [pasta, spaghetti, penne, noodles, macaroni, fusilli, farfalle, rigatoni, linguine, udon noodles, ramen noodles, lasagne sheets, orecchiette, pasta shells]
+  fr: [pâtes, spaghetti, spaghettis, penne, fusilli, farfalle, macaroni, coquillettes, rigatoni, linguine, tortiglioni, nouilles, nouilles udon, nouilles ramen, feuilles de lasagne, plaques de lasagne, orecchiette]
 bls-E432000:
   de: [Eiernudeln, Bandnudeln, Tagliatelle, Suppennudeln, Mie-Nudeln, Mienudeln]
   en: [egg noodles, egg pasta, tagliatelle]
+  fr: [pâtes aux œufs, tagliatelles, tagliatelle, nouilles aux œufs, nouilles chinoises]
 bls-E530000:
   de: [Vollkornnudeln, Vollkornpasta]
   en: [whole wheat pasta, wholemeal pasta]
+  fr: [pâtes complètes]
 bls-H030400:
   de: [Glasnudeln]
   en: [glass noodles]
+  fr: [vermicelles de soja, vermicelles chinois]
 bls-E438000:
   de: [frische Nudeln, frische Pasta, Spätzle, Eierspätzle, Knöpfle]
   en: [fresh pasta, spaetzle]
+  fr: [pâtes fraîches, spätzle]
 bls-C119200:
   de: [Couscous]
   en: [couscous]
+  fr: [couscous, semoule, graine de couscous]
 bls-C119100:
   de: [Bulgur]
   en: [bulgur]
+  fr: [boulgour]
 bls-C118000:
   de: [Quinoa]
   en: [quinoa]
+  fr: [quinoa]
 bls-H725100:
   de: [Linsen, Tellerlinsen, braune Linsen]
   en: [lentils, brown lentils]
+  fr: [lentilles, lentilles vertes, lentilles brunes]
 bls-H730000:
   de: [rote Linsen]
   en: [red lentils]
+  fr: [lentilles corail, lentilles rouges]
 # Recipes mean canned chickpeas and kidney beans; the dry ones keep their own names ("Kichererbse reif").
 bls-H720902:
   de: [Kichererbsen, Kichererbse]
   en: [chickpeas, garbanzo beans]
+  fr: [pois chiches]
 bls-H742902:
   de: [Kidneybohnen, rote Bohnen]
   en: [kidney beans, red kidney beans]
+  fr: [haricots rouges]
 bls-H739400:
   de: [weiße Bohnen]
   en: [white beans, haricot beans, cannellini beans]
+  fr: [haricots blancs, lingots, cannellini]
 bls-G710100:
   de: [grüne Bohnen, Brechbohnen, Buschbohnen, Prinzessbohnen]
   en: [green beans, string beans]
+  fr: [haricots verts]
 bls-G760100:
   de: [Erbsen, grüne Erbsen]
   en: [peas, green peas]
+  fr: [petits pois]
 bls-G761100:
   de: [Zuckerschoten, Kaiserschoten, Zuckererbsenschoten]
   en: [snow peas, sugar snap peas, mangetout]
+  fr: [pois gourmands, mange-tout]
 bls-G760200:
   de: [TK-Erbsen, Tiefkühlerbsen]
   en: [frozen peas]
+  fr: [petits pois surgelés]
 bls-G570100:
-  de: [Mais, Maiskörner]
-  en: [sweetcorn, corn]
+  de: [Mais, Maiskörner, Babymais, Maiskölbchen]
+  en: [sweetcorn, corn, baby corn]
+  fr: [maïs, maïs doux, grains de maïs, mini-épis de maïs]
 bls-C453000:
   de: [Reismehl]
   en: [rice flour]
+  fr: [farine de riz]
 bls-C219300:
   de: [Hartweizenmehl, Semola, Semola rimacinata]
   en: [semolina flour]
+  fr: [semoule de blé dur, semola]
 bls-B271000:
   de: [Bauernbrot, Brot]
   en: [farmhouse bread]
+  fr: [pain de campagne, pain]
 bls-E605000:
   de: [Schupfnudeln]
 bls-H765000:
   de: [Sojaschnetzel]
   en: [textured soy protein]
+  fr: [protéines de soja texturées, PST]
 bls-H861000:
   de: [Tofu, Räuchertofu]
   en: [tofu, smoked tofu]
+  fr: [tofu, tofu fumé]
 
 # --- Sugar, sweeteners, oils -----------------------------------------------------------------------
 bls-S111000:
   de: [Zucker, Kristallzucker, Haushaltszucker, weißer Zucker, Feinzucker, Gelierzucker, Gelierzucker 2:1, Gelierzucker 1:1]
   en: [sugar, white sugar, granulated sugar, caster sugar]
+  fr: [sucre, sucre en poudre, sucre semoule, sucre blanc, sucre cristallisé, sucre à confiture, sucre gélifiant]
 bls-S112000:
   de: [brauner Zucker, Rohrzucker, Rohzucker]
   en: [brown sugar, cane sugar]
+  fr: [cassonade, sucre roux, sucre de canne, vergeoise]
 bls-S111100:
   de: [Puderzucker, Staubzucker]
   en: [confectioners' sugar]
+  fr: [sucre glace]
 bls-S114000:
   de: [Vanillezucker, Bourbon-Vanillezucker]
   en: [vanilla sugar]
+  fr: [sucre vanillé]
 bls-Q180000:
   de: [Öl, Speiseöl, Pflanzenöl, neutrales Öl, Rapskernöl]
-  en: [oil, vegetable oil, cooking oil]
+  en: [oil, vegetable oil, cooking oil, cooking spray]
 bls-Q120000:
   de: [Olivenöl, natives Olivenöl extra, Olivenöl extra vergine]
   en: [olive oil, extra virgin olive oil]
+  fr: ["huile d'olive", "huile d'olive vierge extra"]
 bls-Q940000:
   de: [Frittieröl]
   en: [frying oil]
+  fr: [huile de friture]
+bls-Q320000:
+  fr: [huile, huile végétale, huile neutre, huile de tournesol]
 
 # --- Vegetables, herbs -----------------------------------------------------------------------------
 bls-K110100:
   # How a potato cooks says which variety to buy, not what it contains.
   de: [Kartoffel, festkochende Kartoffeln, mehligkochende Kartoffeln, vorwiegend festkochende Kartoffeln]
   en: [potato]
+  fr: [pommes de terre, pomme de terre, patates]
 bls-G480100:
   de: [Zwiebel, rote Zwiebel, Gemüsezwiebel, gelbe Zwiebel]
   en: [onion, red onion, yellow onion, brown onion]
+  fr: [oignons, oignon rouge, oignon jaune, oignon blanc]
 bls-G482100:
   de: [Frühlingszwiebel, Lauchzwiebel]
   en: [scallion, green onion]
+  fr: [oignons nouveaux, cébette, ciboule]
 bls-G620100:
   de: [Möhre, Mohrrübe, Gelbe Rübe, Rüebli]
   en: [carrots]
+  fr: [carottes]
 bls-G660100:
   de: [Sellerie, Sellerieknolle]
   en: [celery root]
+  fr: [céleri-rave]
 bls-G220100:
   de: [Staudensellerie, Stangensellerie]
   en: [celery, celery stalks]
+  fr: [céleri branche, céleri en branches, céleri]
 bls-G543100:
   de: [Paprika, rote Paprika, Paprikaschote, Spitzpaprika]
   en: [red pepper, red bell pepper, bell pepper]
+  fr: [poivron, poivron rouge]
 bls-G541100:
   de: [grüne Paprika, grüne Paprikaschote]
   en: [green pepper, green bell pepper]
+  fr: [poivron vert]
 bls-G542100:
   de: [gelbe Paprika, gelbe Paprikaschote]
   en: [yellow pepper, yellow bell pepper]
+  fr: [poivron jaune]
 bls-G582100:
   de: [Zucchini, Zucchino]
   en: [zucchini]
+  fr: [courgettes]
 bls-G510100:
   de: [Aubergine, Melanzani]
   en: [eggplant]
+  fr: [aubergines]
 bls-G520100:
   de: [Gurke, Salatgurke]
   en: [cucumber]
+  fr: [concombre]
 bls-G430100:
   de: [Fenchel, Fenchelknolle]
   en: [fennel bulb]
+  fr: [fenouil]
 bls-G345100:
   de: [Sauerkraut]
   en: [sauerkraut]
+  fr: [choucroute]
 bls-G520802:
   de: [Gewürzgurken, saure Gurken, Essiggurken]
-  en: [pickles, gherkins]
+  en: [pickles, gherkins, dill pickles, pickle relish]
+  fr: [cornichons]
 bls-G561100:
   de: [Tomate, Kirschtomate, Cocktailtomate, Cherrytomate, Strauchtomate, Rispentomate, Datteltomate, Fleischtomate, Romatomate]
   en: [tomatoes, cherry tomatoes]
+  fr: [tomates, tomates cerises, tomates grappe, tomates cocktail, tomates allongées]
 bls-G568900:
   de: [geschälte Tomaten, Dosentomaten, gehackte Tomaten, stückige Tomaten, Pizzatomaten]
   en: [canned tomatoes, chopped tomatoes, tinned tomatoes, peeled tomatoes]
+  fr: [tomates pelées, tomates concassées, pulpe de tomate]
 bls-R161200:
   de: [passierte Tomaten, Passata]
   en: [passata]
+  fr: [coulis de tomate, passata, purée de tomate]
 bls-G312100:
   de: [Brokkoli, Broccoli]
   en: [broccoli]
+  fr: [brocoli]
 bls-G211100:
   de: [Spinat, Blattspinat, Babyspinat]
   en: [spinach, baby spinach]
+  fr: [épinards, "pousses d'épinard", "jeunes pousses d'épinard"]
 bls-G211200:
   de: [TK-Spinat, Tiefkühlspinat]
   en: [frozen spinach]
+  fr: [épinards surgelés]
 bls-G342100:
   de: [Weißkohl, Weißkraut, Kohl]
   en: [cabbage]
+  fr: [chou blanc, chou]
 bls-G341100:
   de: [Rotkohl, Rotkraut, Blaukraut]
   en: [red cabbage]
+  fr: [chou rouge]
 bls-G322100:
-  de: [Grünkohl, Braunkohl]
-  en: [kale]
+  de: [Grünkohl, Braunkohl, Schwarzkohl, Palmkohl]
+  en: [kale, cavolo nero]
+  fr: [chou kale, kale, chou noir]
 bls-K701100:
   de: [Champignons, Pilze, braune Champignons, Egerlinge]
   en: [mushrooms, button mushrooms, white mushrooms, chestnut mushrooms, cremini mushrooms]
+  fr: [champignons, champignons de Paris, champignons bruns]
 bls-G581000:
   de: [Kürbis, Hokkaido, Hokkaidokürbis]
   en: [pumpkin, squash]
+  fr: [potiron, courge, potimarron]
 bls-G613100:
   de: [Rote Bete, Rote Beete]
   en: [beets]
+  fr: [betterave, betterave rouge]
 bls-G130100:
   de: [Rucola, Rauke]
   en: [arugula]
+  fr: [roquette]
 bls-G105100:
   de: [Salat, Blattsalat, grüner Salat]
   en: [lettuce]
+  fr: [salade, salade verte, laitue]
 bls-R211200:
   de: [Ingwer, frischer Ingwer]
   en: [ginger, fresh ginger]
+  fr: [gingembre, gingembre frais]
 bls-G554100:
   de: [Chili, Chilischote, rote Chili, Peperoni, Habanero, Vogelaugenchili, Thai-Chili]
   en: [chili, chilli, red chili, chili pepper, bird's eye chili]
+  fr: [piment, piment rouge, piment frais, piment oiseau]
 bls-K120100:
   de: [Pellkartoffeln]
   en: [jacket potatoes]
 bls-G553100:
-  de: [grüne Chili]
-  en: [green chili]
+  de: [grüne Chili, Jalapeño]
+  en: [green chili, jalapeño, jalapeños]
+  fr: [piment vert, jalapeño]
 bls-G250100:
   de: [Petersilie, glatte Petersilie, krause Petersilie]
   en: [parsley, flat-leaf parsley]
+  fr: [persil, persil plat, persil frisé]
 bls-G061000:
   de: [Basilikum, Basilikumblätter, Thai-Basilikum, Thaibasilikum]
   en: [basil, basil leaves, thai basil]
+  fr: [basilic, basilic thaï]
 bls-H510802:
   de: [Oliven, grüne Oliven]
   en: [olives, green olives]
+  fr: [olives, olives vertes]
 bls-H520800:
   de: [schwarze Oliven, Kalamata-Oliven]
   en: [black olives, kalamata olives]
+  fr: [olives noires, olives de Kalamata]
 bls-G012902:
   de: [Kapern]
   en: [capers]
+  fr: [câpres]
 
 bls-H620100:
   de: [Sojasprossen]
   en: [soybean sprouts, soy sprouts]
+  fr: [pousses de soja, germes de soja]
 
 bls-G750100:
   de: [Edamame]
   en: [edamame]
+  fr: [edamame]
 bls-G490500:
   de: [Knoblauchgranulat, Knoblauchpulver]
   en: [garlic granules, garlic powder]
+  fr: [ail en poudre, ail semoule]
 bls-G992100:
   de: [Erbsen und Karotten, Erbsen-Möhren]
   en: [peas and carrots]
+  fr: [petits pois carottes]
 bls-G107100:
   de: [Romanasalat, Römersalat, Salatherz]
   en: [romaine lettuce]
+  fr: [salade romaine, romaine, cœur de romaine]
+bls-G311100:
+  de: [Karfiol]
+bls-G670100:
+  de: [Petersilienwurzel]
+  fr: [racine de persil]
+bls-K724100:
+  de: [Shiitake, Shiitake-Pilze, Shiitakepilze]
+  en: [shiitake, shiitake mushrooms]
+  fr: [shiitakés]
+bls-G485100:
+  en: [shallot, banana shallot]
 
 # --- Fruit -----------------------------------------------------------------------------------------
 bls-F840100:
   de: [Rosinen, Sultaninen]
-  en: [raisins, sultanas]
+  en: [raisins, sultanas, golden raisins]
+  fr: [raisins secs]
 bls-F211100:
   de: [Kirsche]
   en: [cherries]
+  fr: [cerises]
 bls-F212100:
   de: [Schattenmorellen]
   en: [sour cherries]
+  fr: [griottes]
 bls-F310100:
   de: [Trauben, Weintrauben]
   en: [grapes]
+  fr: [raisin]
 bls-F304100:
   de: [Blaubeere]
   en: [blueberries]
+  fr: [myrtilles]
 
 bls-V413000:
-  de: [Hähnchenfleisch, Hühnerfleisch]
-  en: [chicken meat]
+  de: [Hähnchenfleisch, Hühnerfleisch, Hähnchen]
+  en: [chicken meat, chicken]
+  fr: [poulet, viande de poulet]
 
 bls-F407100:
   de: [Cranberry, Cranberries]
   en: [cranberry, cranberries]
+  fr: [cranberries, canneberges]
+bls-F220400:
+  de: [Backpflaumen, Trockenpflaumen]
+  en: [prunes]
+  fr: [pruneaux]
+bls-F130902:
+  fr: [poires au sirop]
 
 # --- Meat and fish ---------------------------------------------------------------------------------
 bls-U050100:
-  de: [Hackfleisch, Hack]
+  de: [Hackfleisch, Hack, Faschiertes]
   en: [mince, minced meat]
+  fr: [viande hachée, viande hachée porc et bœuf]
 bls-U010100:
-  de: [Rinderhack, Rinderhackfleisch]
+  de: [Rinderhack, Rinderhackfleisch, Rinderfaschiertes]
   en: [minced beef, ground beef, beef mince]
+  fr: [bœuf haché, steak haché]
 bls-U020100:
   de: [Schweinehack, Schweinehackfleisch]
   en: [pork mince, ground pork]
+  fr: [porc haché]
 bls-V416100:
   de: [Hähnchenbrust, Hähnchenbrustfilet, Hühnerbrust, Hühnerbrustfilet, Hähnchenfilet, Hähnchen-Innenfilet, Hähncheninnenfilet]
   en: [chicken breast]
+  fr: [blancs de poulet, filets de poulet, escalopes de poulet, aiguillettes de poulet]
 bls-V4A5100:
-  de: [Hähnchenschenkel, Hähnchenoberschenkel]
+  de: [Hähnchenschenkel, Hähnchenoberschenkel, Hähnchenkeule, Hähnchenkeulen]
   en: [chicken thighs]
+  fr: [hauts de cuisse de poulet, cuisses de poulet]
 bls-V4B5100:
   de: [Hähnchenunterschenkel, Drumsticks]
   en: [chicken drumsticks]
+  fr: [pilons de poulet]
 bls-V486100:
   de: [Putenbrust, Putenbrustfilet, Putenfilet, Putenschnitzel]
   en: [turkey breast]
+  fr: [escalopes de dinde, blanc de dinde, filet de dinde]
 bls-U541100:
   de: [Schweineschnitzel, Schnitzel]
   en: [pork schnitzel, pork cutlet]
+  fr: [escalopes de porc]
 bls-U611100:
   de: [Schweinefilet, Schweinelende]
   en: [pork fillet]
+  fr: [filet mignon de porc, filet mignon]
 bls-U642100:
   de: [Schweinebauch]
   en: [pork belly]
+  fr: [poitrine de porc]
 bls-U151100:
   de: [Rindergulasch, Gulaschfleisch, Gulasch gemischt]
   en: [beef stew meat]
+  fr: [bœuf à braiser, bœuf pour bourguignon]
 bls-U131100:
   de: [Rindersteak, Rumpsteak]
   en: [beef steak, sirloin steak]
+  fr: [steak, steak de bœuf, faux-filet]
 bls-U211100:
   de: [Rinderfilet]
   en: [beef tenderloin]
+  fr: [filet de bœuf]
 bls-U163100:
   de: [Rinderroulade, Rouladenfleisch]
   en: [beef roulade]
+  fr: [paupiettes de bœuf]
 bls-W415000:
   de: [Bacon, Frühstücksspeck, Speck, Speckwürfel]
   en: [bacon]
+  fr: [bacon]
 bls-U685100:
   de: [Schinkenwürfel]
   en: [diced ham]
@@ -446,230 +615,350 @@ bls-W222600:
   de: [Bratwurst, Rostbratwürstchen, Nürnberger Würstchen, Nürnberger Bratwürstchen, Nürnberger Rostbratwürste,
     Bratwürstchen]
   en: [bratwurst]
+  fr: [saucisses, saucisses à griller, saucisse de Nuremberg, bratwurst]
 bls-W424000:
   de: [Kochschinken, gekochter Schinken]
   en: [ham, cooked ham]
+  fr: [jambon, jambon blanc, jambon cuit, jambon de Paris]
 bls-T410100:
   de: [Lachs, Lachsfilet]
   en: [salmon fillet]
+  fr: [saumon, pavé de saumon, filet de saumon]
 bls-T121702:
   de: [Thunfisch in Öl]
   en: [canned tuna, tuna in oil]
+  fr: ["thon à l'huile"]
 bls-T121902:
   de: [Thunfisch naturell, Thunfisch im eigenen Saft, Thunfisch in Wasser]
   en: [tuna in water]
+  fr: [thon au naturel, thon en boîte]
 bls-T753100:
   de: [Garnelen, Shrimps, Crevetten, Krabben, Scampi, Riesengarnelen]
   en: [prawns, shrimp]
+  fr: [crevettes, gambas, scampi, crevettes roses]
 bls-T204100:
   de: [Kabeljau, Kabeljaufilet, Dorschfilet]
   en: [cod fillet]
+  fr: [cabillaud, dos de cabillaud, filet de cabillaud]
 
 bls-U221100:
   de: [Roastbeef]
   en: [roast beef]
+  fr: [rosbif]
 bls-U255100:
   de: [Suppenfleisch, Rinderbrust]
   en: [beef brisket]
+  fr: [poitrine de bœuf, bœuf pour pot-au-feu]
 bls-W411300:
   de: [Bauchspeck, Räucherspeck, Pancetta, Wammerl]
   en: [pancetta, smoked pork belly]
+  fr: [lardons, lardons fumés, poitrine fumée, pancetta]
 bls-U601000:
   de: [Schweinefleisch]
   en: [pork]
+  fr: [porc, viande de porc]
 bls-U201000:
   de: [Rindfleisch]
   en: [beef]
+  fr: [bœuf, viande de bœuf]
 bls-U681700:
   de: [Räucherschinken, Schwarzwälder Schinken]
   en: [smoked ham]
+  fr: [jambon cru]
+bls-T617100:
+  de: [Dorade, Doradenfilet, Meerbrasse]
+  en: [sea bream]
+  fr: [dorade]
+bls-W441000:
+  de: [Serranoschinken, Serrano-Schinken]
+  en: [prosciutto, serrano ham]
+  fr: [jambon serrano, prosciutto]
+bls-W140000:
+  en: [pepperoni]
+bls-V414100:
+  de: [Brathähnchen]
+  en: [whole chicken]
+  fr: [poulet entier]
+bls-V417100:
+  de: [Hähnchenflügel, Chicken Wings]
+bls-U065100:
+  en: [sausage meat]
+bls-W211200:
+  en: [hot dogs, frankfurters]
 
 # --- Nuts and seeds --------------------------------------------------------------------------------
 bls-H210100:
   de: [Mandeln]
   en: [almonds]
+  fr: [amandes]
 bls-H210400:
   # Nuts are grated for baking only ever ground.
   de: [gemahlene Mandeln, Mandeln gemahlen, Mandelmehl, geriebene Mandeln]
   en: [ground almonds, almond flour]
+  fr: ["poudre d'amande", amandes en poudre, amandes moulues]
 bls-H130400:
   de: [gemahlene Haselnüsse, geriebene Haselnüsse]
   en: [ground hazelnuts]
+  fr: [noisettes en poudre, poudre de noisette]
 bls-H120400:
   de: [gemahlene Walnüsse, geriebene Walnüsse]
   en: [ground walnuts]
+  fr: [noix en poudre, poudre de noix]
 bls-H130100:
   de: [Haselnüsse, Haselnusskerne]
   en: [hazelnuts]
+  fr: [noisettes]
 bls-H120100:
   de: [Walnüsse, Walnusskerne]
   en: [walnuts]
+  fr: [noix, cerneaux de noix]
 bls-H170100:
   de: [Cashewkerne, Cashewnüsse, Cashews]
   en: [cashews, cashew nuts]
+  fr: [noix de cajou]
 bls-H320100:
   de: [Pinienkerne]
   en: [pine nuts]
+  fr: [pignons de pin]
 bls-H420100:
   de: [Sesam, Sesamsaat]
   en: [sesame, sesame seeds]
+  fr: [sésame, graines de sésame]
 bls-H310100:
   de: [Kürbiskerne]
   en: [pumpkin seeds]
+  fr: [graines de courge]
 bls-H110600:
   de: [Erdnüsse, Erdnusskerne]
   en: [peanuts]
+  fr: [cacahuètes, arachides]
 bls-H150100:
   de: [Kokosnuss, Kokosnussfleisch]
   en: [coconut, coconut meat]
+  fr: [noix de coco]
 bls-H150400:
   de: [Kokosraspeln, Kokosflocken, geraspelte Kokosnuss, Kokosnuss geraspelt]
   en: [desiccated coconut, shredded coconut, coconut flakes]
+  fr: [noix de coco râpée, coco râpée]
 
 bls-M182400:
   de: [Kondensmilch, Dosenmilch]
   en: [evaporated milk]
+  fr: [lait concentré non sucré, lait évaporé]
 bls-M181400:
   de: [gezuckerte Kondensmilch]
   en: [sweetened condensed milk]
+  fr: [lait concentré sucré]
 bls-M710100:
   de: [Skyr]
   en: [skyr]
+  fr: [skyr]
+fdc-170923:
+  de: [Kreuzkümmelsaat, Kreuzkümmelsamen, Kumin]
+fdc-171319:
+  en: [chilli powder]
+fdc-170932:
+  en: [chilli flakes]
+  fr: [piment d'Espelette]
 
 # --- Baking, sweets --------------------------------------------------------------------------------
 bls-R459000:
   de: [Hefe, Frischhefe, Würfelhefe]
   en: [yeast, fresh yeast, compressed yeast]
+  fr: [levure de boulanger, levure fraîche]
 bls-R458000:
   de: [Trockenhefe]
-  en: [dry yeast, instant yeast]
+  en: [dry yeast, instant yeast, active dry yeast]
+  fr: [levure sèche, levure de boulanger sèche, levure boulangère sèche]
+bls-R421100:
+  fr: [levure chimique, levure, poudre à lever]
 bls-R434000:
   de: [Sahnesteif]
   en: [whipped cream stabilizer]
+  fr: [fixe-chantilly]
 bls-R481100:
   de: [Vanillepuddingpulver, Vanillepudding-Pulver, Puddingpulver Vanille, Vanillepudding, Vanillesaucenpulver, Vanillesoßenpulver]
   en: [vanilla pudding powder, vanilla custard powder]
+  fr: [préparation pour flan]
 bls-S171000:
   # Recipes rarely say which kind; both add next to no energy.
   de: [Süßstoff, Flüssigsüßstoff]
   en: [sweetener, liquid sweetener]
+  fr: [édulcorant]
 bls-R468000:
   de: [Gelatine, Blattgelatine]
   en: [gelatin]
+  fr: [gélatine]
 bls-S711000:
   de: [Kakao, Kakaopulver, Backkakao]
-  en: [cocoa, cocoa powder]
+  en: [cocoa, cocoa powder, baking cocoa]
+  fr: [cacao, cacao en poudre, cacao non sucré]
 bls-S560000:
   de: [Zartbitterschokolade, Zartbitterkuvertüre, Kuvertüre]
-  en: [semisweet chocolate, bittersweet chocolate]
+  en: [semisweet chocolate, bittersweet chocolate, dark chocolate, chocolate chips]
+  fr: [chocolat noir, chocolat pâtissier, chocolat à cuire, chocolat de couverture]
 bls-S570000:
   de: [dunkle Schokolade]
 bls-S132000:
   de: [Marmelade, Konfitüre, Aprikosenkonfitüre, Aprikosenmarmelade]
   en: [jam, apricot jam]
+  fr: [confiture, "confiture d'abricot"]
 bls-D072000:
   de: [Blätterteig]
   en: [puff pastry]
+  fr: [pâte feuilletée]
 bls-B821000:
   de: [Paniermehl, Panko, Pankomehl]
   en: [breadcrumbs, panko]
+  fr: [chapelure, panko]
 
 bls-D651700:
   de: [Oblaten, Backoblaten]
   en: [baking wafers]
+  fr: [papier azyme]
 bls-S660000:
   de: [Schokostreusel, Schokoraspel, Schokoladenraspel]
   en: [chocolate sprinkles]
+  fr: [vermicelles en chocolat]
 fdc-173471:
   de: [Vanilleextrakt, Vanilleessenz]
   en: [vanilla essence]
+  fr: [extrait de vanille, arôme vanille]
 bls-S145000:
   de: [Nutella, Nuss-Nougat-Aufstrich]
   en: [chocolate hazelnut spread]
+  fr: [pâte à tartiner, Nutella]
 bls-K762400:
   de: [Hefeflocken, Nährhefeflocken]
   en: [nutritional yeast]
+  fr: [levure maltée, levure nutritionnelle]
+bls-S472200:
+  de: [Belegkirschen, Cocktailkirschen]
+  en: [glacé cherries, candied cherries, maraschino cherries]
+  fr: [cerises confites, bigarreaux confits]
+bls-S671000:
+  de: [Kuchenglasur, Schokoglasur]
+bls-S580000:
+  de: [weiße Schokolade, weiße Kuvertüre]
+  en: [white chocolate]
+bls-D0A6000:
+  fr: [pâte sablée]
 
 # --- Condiments, liquids ---------------------------------------------------------------------------
 bls-R121000:
   de: [Essig, Rotweinessig, Weißweinessig]
   en: [vinegar, red wine vinegar, white wine vinegar]
+  fr: [vinaigre, vinaigre de vin, vinaigre de vin rouge, vinaigre de vin blanc]
 bls-R125000:
   de: [Balsamico, Aceto balsamico]
   en: [balsamic]
+  fr: [vinaigre balsamique, balsamique]
 bls-R132000:
   de: [Senf, Dijonsenf]
   en: [mustard, dijon mustard]
+bls-R133000:
+  fr: [moutarde, moutarde de Dijon, moutarde forte]
 bls-R141100:
   de: [Ketchup]
   en: [ketchup]
+  fr: [ketchup]
 bls-Q991000:
   de: [Mayo]
   en: [mayo]
+  fr: [mayonnaise, mayo]
 bls-R143000:
   de: [Sojasauce, helle Sojasauce, dunkle Sojasauce, Sojasoße, helle Sojasoße, dunkle Sojasoße]
   en: [soy sauce]
+  fr: [sauce soja, sauce soja claire, sauce soja foncée]
 bls-U985200:
-  de: [Brühe, Fleischbrühe, Rinderbrühe]
-  en: [stock, broth, beef stock]
+  de: [Brühe, Fleischbrühe, Rinderbrühe, Rindsuppe, Rindssuppe]
+  en: [stock, broth, beef stock, beef broth]
+  fr: [bouillon, bouillon de bœuf]
 bls-R821000:
   # The liquid broths are fdc-171583 and fdc-174536; these names say powder or cube.
   de: [Brühwürfel, Gemüsebrühwürfel, Brühpulver, gekörnte Brühe, Gemüsebrühe Pulver, Gemüsebrühpulver,
        gekörnte Gemüsebrühe, instant Gemüsebrühe]
   en: [stock cube, bouillon cube, bouillon powder, vegetable stock powder]
+  fr: [bouillon cube, cube de bouillon, bouillon de légumes en poudre, bouillon en poudre]
 bls-R822000:
   de: [Hühnerbrühe Pulver, Hühnerbrühpulver, gekörnte Hühnerbrühe, Hühnerbrühwürfel]
   en: [chicken stock powder, chicken bouillon cube]
+  fr: [bouillon de volaille en poudre, cube de bouillon de volaille, bouillon de poule en cube]
 bls-R111000:
   de: [Salz, Kochsalz]
   en: [salt, table salt]
+  fr: [sel, sel fin]
 bls-R114000:
   de: [Jodsalz]
   en: [iodised salt]
+  fr: [sel iodé]
 bls-R258100:
   de: [Pfeffer, schwarzer Pfeffer, Pfefferkörner, Pfeffer aus der Mühle, frisch gemahlener Pfeffer]
-  en: [pepper, black pepper]
+  en: [pepper, black pepper, ground black pepper, freshly ground black pepper, fresh ground black pepper, freshly ground pepper, coarsely ground pepper]
+  fr: [poivre, poivre noir, poivre du moulin, poivre en grains, poivre moulu, poivre noir du moulin]
 bls-N110000:
   de: [Wasser, Leitungswasser]
   en: [water]
+  fr: [eau, eau du robinet]
 bls-P163000:
   de: [Bier, helles Bier]
   en: [beer, lager]
+  fr: [bière]
 bls-P2A3000:
   de: [Rotwein]
   en: [red wine]
+  fr: [vin rouge]
 bls-P210000:
   de: [Weißwein]
-  en: [white wine]
+  en: [white wine, chardonnay]
+  fr: [vin blanc]
 bls-C660000:
   de: [Hafermilch]
   en: [oat milk]
+  fr: ["lait d'avoine", "boisson à l'avoine"]
+bls-H844000:
+  de: [Sojajoghurt]
+  en: [soy yogurt, soya yogurt, soy yoghurt]
+  fr: [yaourt de soja]
+bls-H845000:
+  de: [Sojacreme, Sojasahne]
+  en: [soy cream, soya cream]
+  fr: [crème de soja]
 bls-H841100:
   de: [Sojamilch]
   en: [soy milk]
+  fr: [lait de soja, boisson au soja]
 bls-H800000:
   de: [Mandelmilch]
   en: [almond milk]
+  fr: ["lait d'amande", "boisson à l'amande"]
 bls-B783012:
   de: [Tortilla, Wraps, Tortilla-Wraps]
   en: [tortilla, wraps, flour tortillas]
+  fr: [tortillas, wraps, galettes de blé]
 bls-B314000:
   de: [Toast, Toastbrot]
   en: [white toast bread]
+  fr: [pain de mie]
 bls-B511000:
   de: [Brötchen, Semmel, Schrippe]
   en: [bread roll]
+  fr: [petits pains]
 bls-F603600:
   de: [O-Saft]
   en: [orange juice]
+  fr: ["jus d'orange"]
 fdc-171316:
   de: [Sternanis]
+  fr: [anis étoilé, badiane]
 bls-H610902:
   de: [Bambusscheiben, Bambussprossen aus der Dose]
 fdc-167723:
   de: [Shaoxing-Wein, chinesischer Kochwein, Reiskochwein]
+  fr: [vin de Shaoxing, vin de riz chinois]
 bls-C235000:
   de: [Dinkelvollkornmehl]
+  fr: ["farine d'épeautre complète"]
 bls-C223300:
   de: [Roggenmehl Type 1150, 1150er Roggenmehl, Roggenmehl 1150]
 bls-C213200:
@@ -677,197 +966,274 @@ bls-C213200:
 bls-D630400:
   de: [Butterkekse, Butterkeks, Leibniz Kekse, Kekse]
   en: [biscuits]
+  fr: [petits-beurre, biscuits]
 bls-Q901000:
   de: [Tahini, Tahina, Sesampaste]
   en: [tahini]
+  fr: [tahini, tahin, crème de sésame]
 bls-U235100:
   de: [Entrecôte, Entrecote, Ribeye, Rib-Eye-Steak]
+  fr: [entrecôte]
 bls-D079000:
   de: [Pizzateig, Flammkuchenteig]
-  en: [pizza dough]
+  en: [pizza dough, pizza crust]
+  fr: [pâte à pizza, pâte à tarte flambée]
 bls-M141100:
   de: [Magerjoghurt]
+  fr: ["yaourt 0 %", yaourt maigre]
 bls-G710200:
   de: [TK-Bohnen, grüne Bohnen TK, grüne Bohnen tiefgefroren]
+  fr: [haricots verts surgelés]
 bls-P752100:
-  de: [Kirschwasser, Obstler]
+  de: [Kirschwasser, Obstler, Kirsch]
   en: [kirsch]
+  fr: [kirsch, eau-de-vie]
 bls-P540100:
   de: [Amaretto]
   en: [amaretto]
+  fr: [amaretto]
 bls-P620000:
   de: [Metaxa]
 bls-N410100:
   de: [Kaffee, Filterkaffee]
   en: [coffee]
+  fr: [café]
 bls-N330000:
   de: [Cola]
   en: [cola]
+  fr: [cola, coca]
 bls-P165000:
   de: [dunkles Bier, Dunkelbier]
   en: [dark beer]
+  fr: [bière brune]
 bls-P461000:
   de: [Sherry]
   en: [sherry]
+  fr: [xérès, sherry]
 bls-P741000:
   de: [brauner Rum]
   en: [dark rum]
+  fr: [rhum, rhum ambré, rhum brun]
 bls-Q998000:
   de: [Miracel Whip]
 fdc-171329:
   de: [Paprikapulver, scharfes Paprikapulver, Paprikapulver scharf, süßes Paprikapulver, geräuchertes Paprikapulver, Pimentón]
   en: [paprika, smoked paprika, hot paprika]
+  fr: [paprika, paprika fumé, paprika doux, paprika fort, piment doux]
 fdc-170918:
   de: [Kümmelpulver, gemahlener Kümmel]
   en: [ground caraway]
+  fr: [carvi moulu]
 fdc-171321:
   de: [Nelkenpulver]
+  fr: [clous de girofle moulus, girofle moulu]
 fdc-171323:
   de: [Fenchel gemahlen]
   en: [ground fennel]
+  fr: [fenouil moulu]
+fdc-2003594:
+  en: [cranberry juice cocktail]
+bls-G560600:
+  de: [Tomatensaft]
+  en: [tomato juice]
+  fr: [jus de tomate]
+bls-P560100:
+  de: [Aperol]
+  en: [Aperol]
+  fr: [Aperol]
+fdc-746777:
+  en: [picante sauce]
 
 # --- Words a shopping list uses for a food the catalogue names formally ---------------------------
 bls-V464100:
   de: [Ente, Entenfleisch]
   en: [duck]
+  fr: [canard]
 bls-U401000:
   de: [Kalbfleisch]
   en: [veal]
+  fr: [veau, viande de veau]
 bls-T792100:
   de: [Muscheln]
   en: [mussels]
+  fr: [moules]
 bls-H910500:
   de: [vegetarische Würstchen, vegane Würstchen]
   en: [vegetarian sausages, vegan sausages]
+  fr: [saucisses végétariennes, saucisses véganes]
 bls-K130200:
   de: [Pommes, Pommes frites]
   en: [french fries, fries]
+  fr: [frites]
 bls-T930100:
   de: [Fischstäbchen]
   en: [fish fingers, fish sticks]
+  fr: [poisson pané, bâtonnets de poisson]
 bls-C512000:
   de: [Müsli]
   en: [muesli]
+  fr: [muesli]
 bls-C515400:
   de: [Cornflakes]
   en: [cornflakes]
+  fr: [corn flakes, pétales de maïs]
 bls-C346000:
   de: [Polenta, Maisgrieß]
   en: [polenta, cornmeal]
+  fr: [polenta, semoule de maïs]
 bls-C218000:
   de: [Grieß, Weichweizengrieß]
   en: [semolina]
+  fr: [semoule fine, semoule de blé]
 bls-R942000:
   de: [Tortenguss]
   en: [cake glaze]
+  fr: [nappage, nappage pour tarte]
 bls-R481100:
   de: [Puddingpulver]
   en: [custard powder, pudding powder]
+  fr: [préparation pour flan]
 bls-R910000:
   de: [Bratensoße, Soßenpulver]
   en: [gravy, gravy granules]
+  fr: [jus de rôti, sauce pour rôti]
 bls-C533000:
   de: [Popcorn]
   en: [popcorn]
+  fr: [pop-corn, popcorn]
 bls-S830000:
   de: [Müsliriegel]
   en: [cereal bar, granola bar]
+  fr: [barres de céréales]
 bls-N630000:
   de: [Tee, Schwarztee]
   en: [tea, black tea]
+  fr: [thé, thé noir]
 bls-P2A6000:
   de: [Sekt, Prosecco]
   en: [sparkling wine, prosecco]
+  fr: [vin mousseux, prosecco, crémant]
 bls-F321100:
   de: [Johannisbeere]
   en: [currant, redcurrant]
+  fr: [groseilles]
 bls-D771600:
   de: [Croissant]
   en: [croissant]
+  fr: [croissants]
 bls-B723000:
   de: [Brezel, Laugenbrezel]
   en: [pretzel]
+  fr: [bretzel]
 bls-B782100:
-  de: [Fladenbrot]
-  en: [flatbread]
+  de: [Fladenbrot, Pita]
+  en: [flatbread, pita bread]
+  fr: [pain pita, pain plat]
 bls-B6A2100:
   de: [Knäckebrot]
   en: [crispbread]
+  fr: [pain suédois]
 bls-D032000:
   de: [Zwieback]
   en: [rusk]
+  fr: [biscottes]
 bls-M524500:
   de: [Halloumi, Grillkäse]
   en: [halloumi]
+  fr: [halloumi]
 bls-M602600:
   de: [Camembert]
   en: [camembert]
+  fr: [camembert]
 
 # --- Shop words: what a shopping list calls foods that recipes rarely name ---------------------------
 bls-T410600:
   de: [Räucherlachs]
   en: [smoked salmon]
+  fr: [saumon fumé]
 bls-S462000:
   de: [Liebesperlen]
   en: [sprinkles]
+  fr: [perles de sucre, vermicelles colorés]
 fdc-2346414:
   de: [Apfelmus]
   en: [applesauce]
+  fr: [compote de pommes, compote, purée de pommes]
 fdc-2685579:
   de: [Tomatensoße]
+  fr: [sauce tomate]
 bls-S210000:
   de: [Eis, Speiseeis, Eiscreme]
   en: [ice cream]
+  fr: [glace, crème glacée]
 bls-N120000:
   de: [Mineralwasser, Sprudel, Sprudelwasser]
   en: [mineral water, sparkling water]
+  fr: [eau gazeuse, eau pétillante, eau minérale]
 bls-K280100:
   de: [Chips, Kartoffelchips]
   en: [crisps, potato chips]
+  fr: [chips]
 bls-C546000:
-  de: [Tortillachips, Nachos]
+  de: [Tortillachips, Nachos, Tacochips]
   en: [tortilla chips, nachos]
+  fr: [tortilla chips, nachos]
 bls-S361000:
   de: [Gummibärchen, Fruchtgummi, Weingummi]
   en: [gummy bears, gummies]
+  fr: [bonbons gélifiés, oursons, bonbons]
 bls-N019000:
   de: [Eistee]
   en: [iced tea]
+  fr: [thé glacé, ice tea]
 bls-N256000:
   de: [Apfelschorle, Apfelsaftschorle]
   en: [apple spritzer]
+  fr: [jus de pomme pétillant]
 bls-W310000:
   de: [Leberwurst]
   en: [liver sausage]
+  fr: [saucisse de foie]
 bls-G898400:
   de: [Ajvar]
   en: [ajvar]
+  fr: [ajvar]
 bls-D064000:
   de: [Salzstangen, Salzbrezeln]
   en: [pretzel sticks]
+  fr: [bretzels apéritif, sticks salés]
 bls-H250100:
   de: [Pistazien]
   en: [pistachios]
+  fr: [pistaches]
 bls-F552100:
   de: [Physalis]
   en: [physalis]
+  fr: [physalis]
 bls-G560400:
   de: [getrocknete Tomaten]
   en: [sun-dried tomatoes]
+  fr: [tomates séchées]
 bls-S115100:
   de: [Traubenzucker]
   en: [dextrose]
+  fr: [dextrose]
 bls-K420100:
   de: [Süßkartoffel]
-  en: [sweet potato]
+  en: [sweet potato, sweet potatoes]
+  fr: [patates douces]
 bls-G691100:
   en: [radishes]
+  fr: [radis]
 bls-T020100:
   en: [cuttlefish]
+  fr: [seiche]
 bls-W215000:
   en: [knackwurst]
 bls-G321100:
   en: [napa cabbage]
+  fr: [chou chinois]
 fdc-171328:
   de: [Oregano]
   en: [oregano]
+  fr: [origan]

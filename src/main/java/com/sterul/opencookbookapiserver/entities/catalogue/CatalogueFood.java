@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 import com.sterul.opencookbookapiserver.entities.AuditableEntity;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
@@ -117,14 +119,19 @@ public class CatalogueFood extends AuditableEntity {
     @Column(name = "water_g_per_100g")
     private Float waterGPer100g;
 
+    /** Per language its display name, languages in alphabetical order. */
+    public SortedMap<String, String> displayNames() {
+        var displayNames = new TreeMap<String, String>();
+        names.stream().filter(CatalogueFoodName::isDisplay)
+                .forEach(name -> displayNames.putIfAbsent(name.getLanguageIsoCode(), name.getName()));
+        return displayNames;
+    }
+
     /** Falls back to any display name. */
     public Optional<String> displayName(String languageIsoCode) {
-        var displayNames = names.stream().filter(CatalogueFoodName::isDisplay).toList();
-        return displayNames.stream()
-                .filter(name -> name.getLanguageIsoCode().equals(languageIsoCode))
-                .findFirst()
-                .or(() -> displayNames.stream().findFirst())
-                .map(CatalogueFoodName::getName);
+        var displayNames = displayNames();
+        return Optional.ofNullable(languageIsoCode).map(displayNames::get)
+                .or(() -> displayNames.values().stream().findFirst());
     }
 
     /** The food itself for a base: a variant stands for it, so finding one preparation finds the others. */

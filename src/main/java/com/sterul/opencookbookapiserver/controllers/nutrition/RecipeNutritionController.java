@@ -12,7 +12,7 @@ import com.sterul.opencookbookapiserver.controllers.responses.RecipeNutritionRes
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDatasetReader;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutritionCalculator;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -26,10 +26,10 @@ public class RecipeNutritionController extends BaseController {
     private final RecipeService recipeService;
     private final NutritionCalculator calculator;
     private final CatalogueDatasetReader datasetReader;
-    private final MailLanguages languages;
+    private final UserLanguages languages;
 
     public RecipeNutritionController(RecipeService recipeService, NutritionCalculator calculator,
-            CatalogueDatasetReader datasetReader, MailLanguages languages,
+            CatalogueDatasetReader datasetReader, UserLanguages languages,
             SignedInUserService signedInUser) {
         super(signedInUser);
         this.recipeService = recipeService;

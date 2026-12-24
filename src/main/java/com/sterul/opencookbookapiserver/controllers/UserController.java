@@ -8,6 +8,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,6 +25,7 @@ import com.sterul.opencookbookapiserver.configurations.security.CurrentSignIn;
 import com.sterul.opencookbookapiserver.configurations.security.NotForDemoAccounts;
 import com.sterul.opencookbookapiserver.controllers.exceptions.UnauthorizedException;
 import com.sterul.opencookbookapiserver.controllers.requests.DisplayNameRequest;
+import com.sterul.opencookbookapiserver.controllers.requests.LanguageRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.LogoutRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.PasswordChangeRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.PasswordResetExecutionRequest;
@@ -46,6 +48,7 @@ import com.sterul.opencookbookapiserver.services.SignInService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.SignupService;
 import com.sterul.opencookbookapiserver.services.UserService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -87,12 +90,12 @@ public class UserController extends BaseController {
     @RateLimited(RateLimitTier.GUESSABLE)
     @Audited(AuditAction.SIGNED_IN)
     @PostMapping("/login")
-    public ResponseEntity<UserLoginResponse> login(@Valid @RequestBody UserLoginRequest authenticationRequest) {
+    public ResponseEntity<UserLoginResponse> login(@Valid @RequestBody UserLoginRequest authenticationRequest,
+            Version client) {
         authenticate(authenticationRequest.emailAddress(), authenticationRequest.password());
 
         var user = userService.getUserByEmail(authenticationRequest.emailAddress());
-        // Signing in is the clearest statement a client makes about which language it is in.
-        userService.rememberLanguageOfCurrentRequest(user);
+        userService.rememberLanguageOfSignIn(user, ApiLevel.atMost(client, ApiLevel.L2));
 
         return ResponseEntity.ok(UserLoginResponse.of(signIns.signInWithPassword(user)));
     }
@@ -165,6 +168,7 @@ public class UserController extends BaseController {
         response.setOnboarded(user.isOnboarded());
         response.setShoppingProvider(user.getShoppingProvider());
         response.setShoppingSuggestions(user.isShoppingSuggestions());
+        response.setLanguage(user.getLanguage());
         // The account's role, not the request's authorities, which also say how it signed in.
         response.setRoles(Stream.ofNullable(user.getRoles()).map(Role::name).toList());
         return response;
@@ -176,6 +180,16 @@ public class UserController extends BaseController {
     @PutMapping("/self/displayName")
     public UserInfoResponse setDisplayName(@Valid @RequestBody DisplayNameRequest request) {
         userService.setDisplayName(getLoggedInUser(), request.displayName());
+        return getOwnUserInfo();
+    }
+
+    @Operation(summary = "Set the account's language",
+            description = "Mails, food names and readings follow it on every device. One of the instance's "
+                    + "languages. Once it is set, only signing in from an app up to API level 2 still changes it.")
+    @Audited(AuditAction.LANGUAGE_CHANGED)
+    @PutMapping("/self/language")
+    public UserInfoResponse setLanguage(@Valid @RequestBody LanguageRequest request) {
+        userService.setLanguage(getLoggedInUser(), request.language());
         return getOwnUserInfo();
     }
 
@@ -217,12 +231,10 @@ public class UserController extends BaseController {
                     + "presenting a replaced one again ends the sign in.")
     @NotAudited
     @PostMapping("/refreshToken")
-    public RefreshTokenResponse renewToken(@Valid @RequestBody RefreshTokenRequest refreshTokenRequest) {
+    public RefreshTokenResponse renewToken(@Valid @RequestBody RefreshTokenRequest refreshTokenRequest,
+            Version client) {
         var tokens = signIns.rotate(refreshTokenRequest.getRefreshToken());
-        // The app renews its token every few minutes, which makes this the place where a change
-        // of app language is noticed without waiting for the next sign in. It only writes when
-        // the answer is different from the stored one.
-        userService.rememberLanguageOfCurrentRequest(tokens.user());
+        userService.rememberLanguageOfSignIn(tokens.user(), ApiLevel.atMost(client, ApiLevel.L2));
 
         var response = new RefreshTokenResponse();
         response.setToken(tokens.accessToken());

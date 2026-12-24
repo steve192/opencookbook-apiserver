@@ -7,7 +7,7 @@ import java.util.Set;
  * @param qualifiers numbers and bracketed words of a catalogue name: they may explain typed words but need not be
  *                   typed; empty for typed names
  */
-record AnalyzedName(String name, List<AnalyzedWord> words, List<AnalyzedWord> qualifiers, Set<String> states) {
+record AnalyzedName(List<AnalyzedWord> words, List<AnalyzedWord> qualifiers, Set<String> states) {
 
     AnalyzedName {
         words = List.copyOf(words);

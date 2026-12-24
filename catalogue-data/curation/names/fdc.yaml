@@ -4,347 +4,462 @@
 fdc-330137:
   de: ["Griechischer Joghurt, fettfrei", Griechischer Joghurt 0 %]
   en: ["Greek yogurt, nonfat", nonfat Greek yogurt, fat-free Greek yogurt]
+  fr: ["Yaourt à la grecque 0 %", "Yaourt grec 0 %"]
 fdc-2259794:
   de: [Griechischer Joghurt, Joghurt griechischer Art, Griechischer Sahnejoghurt]
   en: [Greek yogurt, Greek-style yogurt, whole milk Greek yogurt]
+  fr: [Yaourt à la grecque, Yaourt grec]
 fdc-332282:
   de: [Pastasauce Marinara, Marinara-Sauce, Tomaten-Pastasauce]
   en: [Marinara sauce, pasta sauce, spaghetti sauce]
+  fr: [Sauce marinara, Sauce tomate pour pâtes]
 fdc-2685579:
   de: [Tomatensauce aus der Dose, Tomatensoße aus der Dose, Tomatensoße, Tomatensauce]
   en: [Tomato sauce, canned tomato sauce]
+  fr: [Sauce tomate, Sauce tomate en conserve]
 fdc-746777:
   de: [Salsa, Tomatensalsa, Salsa-Dip]
   en: [Salsa, tomato salsa]
+  fr: [Salsa, Salsa de tomates, Sauce salsa]
 fdc-746765:
   de: [Queso seco]
   en: [Queso seco, dry white cheese]
+  fr: [Queso seco]
 fdc-2647442:
   de: [Queso fresco]
   en: [Queso fresco]
+  fr: [Queso fresco]
 fdc-2647443:
   de: [Cotija, Cotija-Käse]
   en: [Cotija, cotija cheese]
+  fr: [Cotija, Fromage cotija]
 fdc-746779:
   de: [Frühstückswürstchen vom Rind, Breakfast Sausage vom Rind]
   en: [Beef breakfast sausage]
+  fr: [Saucisse de bœuf pour petit-déjeuner]
 fdc-746783:
   de: [Frühstückswürstchen von der Pute, Breakfast Sausage von der Pute]
   en: [Turkey breakfast sausage]
+  fr: [Saucisse de dinde pour petit-déjeuner]
 fdc-746780:
   de: [Salsiccia, Italienische Bratwurst]
   en: [Italian sausage, Italian pork sausage]
+  fr: [Saucisse italienne, Salsiccia]
 fdc-746781:
   de: [Chorizo]
   en: [Chorizo, pork chorizo]
+  fr: [Chorizo]
 fdc-2514746:
   de: [Hähnchenhackfleisch, Hähnchenhack, Hühnerhackfleisch]
   en: [Ground chicken, chicken mince, minced chicken]
+  fr: [Poulet haché, Viande de poulet hachée]
 fdc-2514747:
   de: [Putenhackfleisch, Putenhack, Truthahnhackfleisch]
   en: [Ground turkey, turkey mince, minced turkey]
+  fr: [Dinde hachée, Viande de dinde hachée]
 fdc-2727570:
   de: [Lammhackfleisch, Lammhack, Hackfleisch vom Lamm]
   en: [Ground lamb, lamb mince, minced lamb]
+  fr: [Agneau haché, "Viande d'agneau hachée"]
 fdc-2727571:
   de: [Bisonhackfleisch, Bisonhack]
   en: [Ground bison, bison mince]
+  fr: [Bison haché]
 fdc-2644285:
   de: [Schwarze Bohnen aus der Dose, Schwarze Bohnen, Black Beans]
   en: [Black beans, canned black beans]
+  fr: [Haricots noirs, Haricots noirs en conserve]
 fdc-1104705:
   de: [Sojamehl entfettet, entöltes Sojamehl]
   en: [Defatted soy flour]
+  fr: [Farine de soja dégraissée]
 fdc-2512372:
   de: [Quinoamehl]
   en: [Quinoa flour]
+  fr: [Farine de quinoa]
 fdc-2512373:
   de: [Sorghummehl, Hirsemehl aus Sorghum]
   en: [Sorghum flour]
+  fr: [Farine de sorgho]
 fdc-2710840:
   de: ["Sorghummehl, geschält"]
   en: [Pearled sorghum flour]
+  fr: [Farine de sorgho décortiqué]
 fdc-2710841:
   de: ["Sorghum, geschält", Sorghumhirse geschält]
   en: [Pearled sorghum]
+  fr: [Sorgho décortiqué]
 fdc-2710842:
   de: [Sorghum, Sorghumhirse, Mohrenhirse]
   en: [Sorghum, whole grain sorghum]
+  fr: [Sorgho, Sorgho complet]
 fdc-2710839:
   de: [Sorghumkleie]
   en: [Sorghum bran]
+  fr: [Son de sorgho]
 fdc-2512377:
   de: [Maniokmehl, Cassavamehl]
   en: [Cassava flour, manioc flour]
+  fr: [Farine de manioc]
 fdc-2515382:
   de: [Kokosmehl]
   en: [Coconut flour]
+  fr: [Farine de coco]
 fdc-2710835:
   de: [Masa Harina, Maismehl für Tortillas]
   en: [Masa harina, corn masa flour]
+  fr: [Masa harina, Farine de maïs nixtamalisé]
 fdc-2710825:
   de: [Schwarzer Reis, Venere-Reis]
   en: [Black rice, forbidden rice]
+  fr: [Riz noir, Riz vénéré]
 fdc-2710838:
   de: [Roter Reis]
   en: [Red rice]
+  fr: [Riz rouge]
 fdc-2710829:
   de: [Fonio]
   en: [Fonio]
+  fr: [Fonio]
 fdc-2710830:
   de: [Khorasan-Weizen, Kamut]
   en: [Khorasan wheat, Kamut]
+  fr: [Blé khorasan, Kamut]
 fdc-1999626:
   de: [Igelstachelbart, Pom-Pom-Pilz]
   en: [Lion's mane mushroom]
+  fr: [Hydne hérisson, Pom-pom blanc]
 fdc-2003599:
   de: [Kräuterseitling, Königsausternpilz]
   en: [King oyster mushroom, king trumpet mushroom]
+  fr: [Pleurote du panicaut, Pleurote royale]
 fdc-2003600:
   de: [Enoki, Enokipilz, Samtfußrübling]
   en: [Enoki mushroom, enokitake]
+  fr: [Enoki, Champignon enoki]
 fdc-2003602:
   de: [Maitake, Klapperschwamm]
   en: [Maitake mushroom, hen of the woods]
+  fr: [Maitake, Poule des bois]
 fdc-2003603:
   de: [Buchenpilz, Shimeji]
   en: [Beech mushroom, shimeji]
+  fr: [Shimeji, Pleurote du hêtre]
 fdc-2003604:
   de: [Pioppino, Südlicher Ackerling]
   en: [Pioppini mushroom, pioppino]
+  fr: [Pholiote du peuplier, Pioppino]
 fdc-2685574:
   de: [Blattkohl, Collard Greens]
   en: [Collard greens, collards]
+  fr: [Chou cavalier, Chou vert non pommé]
 fdc-2747653:
   de: [Rübenblätter, Rote-Bete-Blätter]
   en: [Beet greens, beet leaves]
+  fr: [Fanes de betterave, Feuilles de betterave]
 fdc-2747660:
   de: [Pfefferoni, Bananenpaprika, Wachspaprika]
   en: [Banana pepper, Hungarian wax pepper]
+  fr: [Piment banane, Piment jaune doux]
 fdc-2747662:
   de: [Poblano, Poblano-Chili]
   en: [Poblano pepper, poblano]
+  fr: [Piment poblano, Poblano]
 fdc-2346414:
   de: [Apfelmus ungesüßt, Apfelmark ungesüßt]
   en: [Unsweetened applesauce, applesauce]
+  fr: [Compote de pommes sans sucre ajouté, Compote de pommes]
 fdc-2003594:
   de: [Cranberrysaft, Cranberry-Saft]
   en: [Cranberry juice]
+  fr: [Jus de cranberry, Jus de canneberge]
 fdc-2684442:
   de: [Tilapia, Buntbarsch]
   en: [Tilapia]
+  fr: [Tilapia]
 fdc-2684446:
   de: [Krabbenfleisch, Blaukrabbenfleisch]
   en: [Crab meat, lump crab meat, blue crab]
+  fr: [Chair de crabe, Crabe]
 fdc-2747658:
   de: [Mahi-Mahi, Goldmakrele]
   en: [Mahi mahi, dolphinfish]
+  fr: [Mahi-mahi, Coryphène]
 fdc-2747668:
   de: [Schwarzer Seehecht, Chilenischer Seebarsch]
   en: [Chilean sea bass, Patagonian toothfish]
+  fr: [Légine australe, Bar du Chili]
 fdc-2747669:
   de: [Schnapper, Red Snapper]
   en: [Snapper, red snapper]
+  fr: [Vivaneau, Vivaneau rouge]
 fdc-2747670:
   de: [Schneekrabbe, Schneekrabbenbeine]
   en: [Snow crab, snow crab legs]
+  fr: [Crabe des neiges, Pattes de crabe des neiges]
 
 # SR Legacy herbs, spices and baking ingredients BLS lacks (inclusion.yaml).
 fdc-168573:
   de: [Zitronengras]
   en: [Lemongrass, lemon grass]
+  fr: [Citronnelle]
 fdc-169997:
   de: [Koriandergrün, Koriander frisch, Koriander, frischer Koriander, Korianderblätter]
   en: [Cilantro, fresh coriander, coriander leaves]
+  fr: [Coriandre, Coriandre fraîche, Feuilles de coriandre]
 fdc-170917:
   de: [Lorbeerblatt, Lorbeerblätter, Lorbeer]
   en: [Bay leaf, bay leaves]
+  fr: [Feuille de laurier, Laurier, Feuilles de laurier]
 fdc-170918:
   de: [Kümmel, Kümmelsamen, Kümmel ganz]
   en: [Caraway seed, caraway]
+  fr: [Carvi, Graines de carvi, Cumin des prés]
 fdc-170919:
   de: [Kardamom, Kardamom gemahlen]
   en: [Cardamom]
+  fr: [Cardamome, Cardamome moulue]
 fdc-170920:
   de: [Selleriesamen, Selleriesaat]
   en: [Celery seed]
+  fr: [Graines de céleri]
 fdc-170921:
   de: [Koriandergrün getrocknet, Koriander getrocknet]
   en: ["Coriander leaf, dried", dried cilantro]
+  fr: [Coriandre séchée]
 fdc-170922:
   de: [Koriandersamen, Koriander gemahlen, Korianderpulver]
   en: [Coriander seed, ground coriander]
+  fr: [Graines de coriandre, Coriandre moulue, Coriandre en grains]
 fdc-170923:
   de: [Kreuzkümmel, Cumin, Kreuzkümmel gemahlen]
   en: [Cumin, cumin seed, ground cumin]
+  fr: [Cumin, Graines de cumin, Cumin moulu]
 fdc-170924:
   de: [Currypulver, Curry]
   en: [Curry powder]
+  fr: [Curry en poudre, Curry]
 fdc-170925:
   de: [Dillsamen]
   en: [Dill seed]
+  fr: ["Graines d'aneth"]
 fdc-170926:
   de: [Ingwer gemahlen, Ingwerpulver]
   en: ["Ginger, ground", ground ginger, ginger powder]
+  fr: [Gingembre moulu, Gingembre en poudre]
 fdc-170927:
   de: [Muskatblüte, Macis]
   en: [Mace]
+  fr: [Macis, Fleur de muscade]
 fdc-170928:
   de: [Majoran getrocknet, Majoran]
   en: ["Marjoram, dried", marjoram]
+  fr: [Marjolaine séchée, Marjolaine]
 fdc-170929:
   de: [Senfsaat gemahlen, Senfmehl, Senfpulver]
   en: ["Mustard seed, ground", mustard powder]
+  fr: [Moutarde en poudre, Graines de moutarde moulues]
 fdc-170932:
   de: [Cayennepfeffer, Chilipulver scharf, Cayenne, Chiliflocken, Chili geschrotet]
   en: [Cayenne pepper, cayenne, red pepper flakes, chili flakes]
+  fr: [Piment de Cayenne, Cayenne, Piment en flocons, Flocons de piment]
 fdc-170933:
   de: [Pfeffer weiß, weißer Pfeffer]
   en: ["Pepper, white", white pepper]
+  fr: [Poivre blanc]
 fdc-170934:
   de: [Safran]
   en: [Saffron]
+  fr: [Safran]
 fdc-170935:
   de: [Salbei getrocknet, Salbei gemahlen, Salbei]
   en: ["Sage, ground", sage]
+  fr: [Sauge séchée, Sauge]
 fdc-170936:
   de: [Bohnenkraut getrocknet, Bohnenkraut]
   en: ["Savory, ground", savory]
+  fr: [Sarriette séchée, Sarriette]
 fdc-170937:
   de: [Estragon getrocknet, Estragon]
   en: ["Tarragon, dried", tarragon]
+  fr: [Estragon séché, Estragon]
 fdc-170938:
   de: [Thymian getrocknet, getrockneter Thymian]
   en: ["Thyme, dried", dried thyme]
+  fr: [Thym séché]
 fdc-171315:
   de: [Piment, Piment gemahlen, Nelkenpfeffer]
   en: [Allspice, ground allspice]
+  fr: [Piment de la Jamaïque, Poivre de la Jamaïque]
 fdc-171316:
   de: [Anis, Anissamen]
   en: [Anise seed, aniseed]
+  fr: [Anis, "Graines d'anis", Anis vert]
 fdc-171318:
   de: [Kerbel getrocknet, Kerbel]
   en: ["Chervil, dried", chervil]
+  fr: [Cerfeuil séché, Cerfeuil]
 fdc-171319:
   de: [Chilipulver, Chiligewürz]
   en: [Chili powder]
+  fr: [Piment en poudre, Chili en poudre]
 fdc-171320:
   de: [Zimt, Zimt gemahlen, Zimtpulver]
   en: [Cinnamon, ground cinnamon]
+  fr: [Cannelle, Cannelle moulue, Cannelle en poudre]
 fdc-171321:
   de: [Gewürznelken gemahlen, Nelken gemahlen, Gewürznelken, Nelken]
   en: ["Cloves, ground", cloves]
+  fr: [Clous de girofle, Girofle, Girofle moulu]
 fdc-171322:
   de: [Dill getrocknet, Dillspitzen getrocknet]
   en: ["Dill weed, dried", dried dill]
+  fr: [Aneth séché]
 fdc-171323:
   de: [Fenchelsamen, Fenchelsaat]
   en: [Fennel seed]
+  fr: [Graines de fenouil]
 fdc-171324:
   de: [Bockshornklee, Bockshornkleesamen]
   en: [Fenugreek seed, fenugreek]
+  fr: [Fenugrec, Graines de fenugrec]
 fdc-171326:
   de: [Muskatnuss, Muskat, Muskatnuss gemahlen]
   en: [Nutmeg, ground nutmeg]
+  fr: [Noix de muscade, Muscade, Muscade moulue]
 fdc-171328:
   de: [Oregano getrocknet, Oregano]
   en: ["Oregano, dried", oregano]
+  fr: [Origan séché, Origan]
 fdc-171329:
   de: [Paprikapulver, Paprika edelsüß, Paprika rosenscharf, Paprikagewürz]
   en: [Paprika, paprika powder]
+  fr: [Paprika, Paprika en poudre, Paprika doux]
 fdc-171331:
   de: [Geflügelgewürz]
   en: [Poultry seasoning]
+  fr: [Épices pour volaille]
 fdc-171332:
   de: [Pumpkin-Pie-Gewürz, Kürbiskuchengewürz]
   en: [Pumpkin pie spice]
+  fr: [Épices pour tarte à la citrouille]
 fdc-171333:
   de: [Rosmarin getrocknet, getrockneter Rosmarin]
   en: ["Rosemary, dried", dried rosemary]
+  fr: [Romarin séché]
 fdc-171579:
   de: [Pesto, Basilikumpesto, Pesto alla Genovese, grünes Pesto]
   en: [Pesto, basil pesto, pesto sauce]
+  fr: [Pesto, Pesto au basilic, Pesto alla genovese, Pesto vert]
 fdc-172231:
   de: [Kurkuma, Kurkuma gemahlen, Gelbwurz]
   en: [Turmeric, ground turmeric]
+  fr: [Curcuma, Curcuma en poudre]
 fdc-172233:
   de: [Dill, Dill frisch, frischer Dill, Dillspitzen]
   en: [Dill, fresh dill, dill weed]
+  fr: [Aneth, Aneth frais]
 fdc-172235:
   de: ["Vanilleextrakt, künstlich, mit Alkohol"]
   en: ["Vanilla extract, imitation, alcohol"]
+  fr: [Arôme de vanille avec alcool]
 fdc-172236:
   de: ["Vanilleextrakt, künstlich, ohne Alkohol"]
   en: ["Vanilla extract, imitation, no alcohol"]
+  fr: [Arôme de vanille sans alcool]
 fdc-172239:
   de: [Minze getrocknet, Grüne Minze getrocknet]
   en: ["Spearmint, dried", dried mint]
+  fr: [Menthe séchée]
 fdc-172242:
   de: [Sazón-Gewürzmischung]
   en: ["Seasoning mix, sazon", sazon seasoning]
+  fr: [Assaisonnement sazón]
 fdc-172243:
   de: [Taco-Gewürzmischung, Tacogewürz]
   en: [Taco seasoning, taco seasoning mix]
+  fr: [Épices à tacos, Assaisonnement pour tacos]
 fdc-173471:
   de: [Vanilleextrakt, Vanille-Extrakt]
   en: [Vanilla extract]
+  fr: [Extrait de vanille]
 fdc-173470:
   de: [Thymian, Thymian frisch, frischer Thymian]
   en: [Thyme, fresh thyme]
+  fr: [Thym, Thym frais]
 fdc-173473:
   de: [Rosmarin, Rosmarin frisch, frischer Rosmarin]
   en: [Rosemary, fresh rosemary]
+  fr: [Romarin, Romarin frais]
 fdc-173474:
   de: [Pfefferminze, Pfefferminze frisch]
   en: [Peppermint, fresh peppermint]
+  fr: [Menthe poivrée, Menthe poivrée fraîche]
 fdc-173475:
   de: [Minze, Minze frisch, frische Minze, Grüne Minze]
   en: [Mint, spearmint, fresh mint]
+  fr: [Menthe, Menthe fraîche, Menthe verte]
 fdc-173476:
   de: [Chili-Gewürzmischung]
   en: [Chili seasoning mix]
+  fr: ["Mélange d'épices chili"]
 fdc-175040:
   de: [Natron, Backnatron, Speisenatron]
   en: [Baking soda, bicarbonate of soda]
+  fr: [Bicarbonate de soude, Bicarbonate alimentaire, Bicarbonate]
 fdc-174529:
   de: [Austernsauce, Austernsoße]
   en: [Oyster sauce]
+  fr: ["Sauce d'huître"]
 fdc-171610:
   de: [Worcestersauce, Worcestershiresauce, Worcestersoße]
   en: [Worcestershire sauce]
+  fr: [Sauce Worcestershire]
 fdc-172886:
   de: [Hoisinsauce, Hoisin-Sauce, Hoisinsoße]
   en: [Hoisin sauce]
+  fr: [Sauce hoisin]
 fdc-174531:
   de: [Fischsauce, Fischsoße]
   en: [Fish sauce]
+  fr: [Sauce poisson, Nuoc-mâm, Sauce nuoc-mâm]
 fdc-171186:
   de: [Sriracha, Srirachasauce, Sriracha-Sauce]
   en: [Sriracha, sriracha sauce]
+  fr: [Sriracha, Sauce sriracha]
 fdc-167723:
   de: [Sake, Reiswein]
   en: [Sake, rice wine]
+  fr: [Saké, Vin de riz]
 fdc-171583:
   de: [Gemüsebrühe, Gemüsefond]
   en: [Vegetable broth, vegetable stock]
+  fr: [Bouillon de légumes, Fond de légumes]
 fdc-174536:
   de: [Hühnerbrühe, Hühnerfond, Geflügelbrühe, Hühnersuppe]
   en: [Chicken broth, chicken stock]
+  fr: [Bouillon de volaille, Bouillon de poulet, Fond de volaille]
 fdc-174528:
   de: [Tabasco, Tabascosauce]
   en: [Tabasco, Tabasco sauce]
+  fr: [Tabasco, Sauce Tabasco]
 fdc-174278:
   de: [Tamari, Tamari-Sojasauce]
   en: [Tamari]
+  fr: [Tamari]
 fdc-171249:
   de: [Pecorino, Pecorino Romano]
   en: [Pecorino, Romano cheese]
+  fr: [Pecorino, Pecorino romano]
 fdc-174913:
   de: [Ciabatta, italienisches Weißbrot]
   en: [Ciabatta, Italian bread]
+  fr: [Ciabatta, Pain italien]
 fdc-172094:
   de: [Tortellini, Käsetortellini]
   en: [Tortellini, cheese tortellini]
+  fr: [Tortellini, Tortellini au fromage]
 fdc-173471:
   de: [Vanilleextrakt]
   en: [Vanilla extract]
+  fr: [Extrait de vanille]

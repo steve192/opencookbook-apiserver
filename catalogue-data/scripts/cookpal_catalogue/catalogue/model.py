@@ -6,8 +6,10 @@ from typing import Iterable
 
 from cookpal_catalogue.curation import InvalidCuration
 from cookpal_catalogue.nutrients import Nutrients
+from cookpal_catalogue.paths import CURATION
 
-LANGUAGES = ("de", "en")
+# A language is enabled by its lexicon file.
+LANGUAGES = tuple(sorted(path.stem for path in (CURATION / "lexicon").glob("*.yaml")))
 
 
 @dataclass(frozen=True)

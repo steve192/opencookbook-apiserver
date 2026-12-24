@@ -1,8 +1,17 @@
 # English words for the language-neutral units and states. See de.yaml for how they are matched.
 language: en
 
+# How a line joins amount, unit and name: "a pinch of salt", "2 to 3 onions".
+connectors: [of]
+numbers: {a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12}
+rangeWords: [to, or]
+alternativeWords: [or]
+additionWords: [plus]
+# Words saying a stated size is per piece, as a container's is: "2 salmon fillets (5 oz each)". Else it is the whole line's.
+perPieceWords: [each, apiece]
+
 units:
-  gram: [g, gram, grams, gramme, grammes]
+  gram: [g, g., gram, grams, gramme, grammes]
   kilogram: [kg, kilo, kilos, kilogram, kilograms]
   milligram: [mg, milligram, milligrams]
   ounce: [oz, oz., ounce, ounces]
@@ -34,7 +43,7 @@ units:
   slice-thin: [thin slice, thin slices]
   leaf: [leaf, leaves]
   sprig: [sprig, sprigs]
-  stalk: [stalk, stalks, stick of celery]
+  stalk: [stalk, stalks, stick, sticks]
   head: [head, heads]
   bulb: [bulb, bulbs]
   root: [root, roots]
@@ -45,7 +54,7 @@ units:
   pack: [pack, packs, package, packages, packet, packets, pkg, box, boxes]
   bag: [bag, bags]
   cube: [cube, cubes]
-  bar: [bar, bars, stick, sticks]
+  bar: [bar, bars]
   roll: [roll, rolls]
   sheet: [sheet, sheets]
   tube: [tube, tubes]
@@ -70,7 +79,7 @@ units:
   splash: [splash, splashes]
   drop: [drop, drops]
 
-  to-taste: [to taste, some, as needed, optional]
+  to-taste: [to taste, some, as needed, optional, a little, a few, a bit of]
 
 states:
   RAW: [raw, uncooked]
@@ -98,5 +107,5 @@ sparingUses: [for the pan, for the tin, for greasing, for dusting, for sprinklin
   for the work surface, for rolling out]
 
 # As in de.yaml: how a food is cut, served or used, not what it is.
-descriptions: [chopped, minced, diced, sliced, grated, crushed, finely, roughly, halved, seeded, deseeded, ripe,
-  lukewarm, warm, cold, garnish]
+descriptions: [chopped, minced, diced, sliced, grated, shredded, crushed, finely, roughly, coarsely, halved, seeded,
+  deseeded, ripe, lukewarm, warm, cold, garnish]

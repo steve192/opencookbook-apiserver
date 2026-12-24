@@ -1,0 +1,115 @@
+# French words for the language-neutral units and states. See de.yaml for how they are matched.
+# Single unit and state words are dropped from typed names, so a word that also names a food ("filet", "pied",
+# "côte", "petits pois") is no unit word here; size words are descriptions instead. Words are compared without
+# accents and stemmed, so "sucré" would read "sucre" as a state: sweetened has no French word. Words that also name
+# a product ("jambon cru", "rôti de porc", "huile de friture", "amandes en poudre", "concentré de tomate") are no
+# state words either. Stemmed, "beurrer", "fariner", "graisser" and "mûr" read "beurre", "farine", "graisse" and
+# "mûre", so they are no description words.
+language: fr
+
+# Endings an adjective takes in a description: "cuites" is "cuit".
+inflections: ["", e, s, es]
+
+# How a line joins amount, unit and name: "une gousse d'ail", "2 à 3 oignons", "200 g de farine".
+connectors: [de, "d'"]
+numbers: {un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, douze: 12}
+rangeWords: [à, ou]
+alternativeWords: [ou]
+# Words saying a stated size is per piece, as a container's is: "2 pavés de saumon (150 g chacun)". Else it is the whole line's.
+perPieceWords: [chacun, chacune, pièce]
+# No addition words of its own: "plus" mostly means "more" ("un peu plus de sel"). Lines read every
+# language's words, so "plus" before an amount ("plus 2 c. à soupe") still adds, as "+" does.
+
+units:
+  gram: [g, g., gr, gr., gramme, grammes]
+  kilogram: [kg, kilo, kilos, kilogramme, kilogrammes]
+  milligram: [mg, milligramme, milligrammes]
+  millilitre: [ml, millilitre, millilitres]
+  centilitre: [cl, centilitre, centilitres]
+  decilitre: [dl, décilitre, décilitres]
+  litre: [l, litre, litres]
+  tablespoon: [c. à soupe, c. à s., c.à.s., càs, cs, c à s, cuil. à soupe, cuillère à soupe, cuillères à soupe,
+    cuillerée à soupe, cuillerées à soupe, c. à table, cuillère à table, cuillères à table]
+  tablespoon-level: [c. à soupe rase, c. à soupe rases, cuillère à soupe rase, cuillères à soupe rases]
+  tablespoon-heaped: [c. à soupe bombée, c. à soupe bombées, cuillère à soupe bombée, cuillères à soupe bombées]
+  teaspoon: [c. à café, c. à c., c.à.c., càc, c à c, cuil. à café, cuillère à café, cuillères à café, cuillerée à café,
+    cuillerées à café, c. à thé, cuillère à thé, cuillères à thé]
+  teaspoon-level: [c. à café rase, c. à café rases, cuillère à café rase, cuillères à café rases]
+  teaspoon-heaped: [c. à café bombée, c. à café bombées, cuillère à café bombée, cuillères à café bombées]
+  cup-metric: [tasse, tasses]
+
+  piece: [pièce, pièces, pc, pcs, morceau, morceaux, x]
+  piece-medium: [moyen, moyenne, moyens, moyennes]
+  clove: [gousse, gousses]
+  bunch: [botte, bottes, bouquet, bouquets]
+  bunch-small: [petite botte, petit bouquet]
+  slice: [tranche, tranches, rondelle, rondelles]
+  slice-thick: [tranche épaisse, tranches épaisses]
+  slice-thin: [tranche fine, tranches fines]
+  leaf: [feuille, feuilles]
+  sprig: [brin, brins, tige, tiges]
+  stalk: [branche, branches, bâton, bâtons]
+  head: [tête, têtes]
+  bulb: [bulbe, bulbes]
+  root: [racine, racines]
+  can: [boîte, boîtes, bte]
+  can-small: [petite boîte, petites boîtes]
+  can-large: [grande boîte, grandes boîtes]
+  jar: [bocal, bocaux]
+  bottle: [bouteille, bouteilles]
+  bottle-small: [petite bouteille, petites bouteilles]
+  bottle-large: [grande bouteille, grandes bouteilles]
+  container: [barquette, barquettes, brique, briques]
+  pack: [paquet, paquets, sachet, sachets]
+  bag: [sac, sacs]
+  cube: [cube, cubes]
+  bar: [tablette, tablettes, plaquette, plaquettes]
+  roll: [rouleau, rouleaux]
+  tube: [tube, tubes]
+  pot: [pot, pots]
+  wedge: [quartier, quartiers]
+  ball: [boule, boules]
+  strip: [lanière, lanières]
+  portion: [portion, portions, part, parts]
+  pair: [paire, paires]
+  crate: [cagette, cagettes]
+  handful: [poignée, poignées]
+  grains: [grains]
+  centimetre: [cm]
+
+  pinch: [pincée, pincées]
+  knife-tip: [pointe de couteau]
+  dash: [trait, traits]
+  drop: [goutte, gouttes]
+
+  to-taste: [selon le goût, au goût, à volonté, facultatif, facultative, un peu, quelques, q.s., qs, éventuellement]
+
+states:
+  BOILED: [cuit, bouilli, poché, blanchi]
+  STEAMED: [vapeur, braisé]
+  STEWED: [étuvé]
+  BAKED: [gratiné]
+  GRILLED: [grillé, toasté]
+  PAN_FRIED: [poêlé]
+  DRIED: [séché, déshydraté]
+  CANNED: [conserve]
+  PICKLED: [mariné, saumure]
+  SMOKED: [fumé]
+  REDUCED_FAT: [allégé, écrémé, light]
+
+# Phrases that say how something was prepared without being a preparation of their own.
+preparationContext: [sans matière grasse, avec matière grasse, à la poêle, au four, au micro-ondes]
+
+# Phrases saying an ingredient is used only a little, so that a missing amount changes next to nothing:
+# "farine pour le plan de travail", "sucre glace pour saupoudrer". Not "pour la friture": frying fat counts.
+sparingUses: [pour le moule, pour les moules, pour graisser, pour beurrer le moule, pour fariner, pour saupoudrer,
+  pour parsemer, pour garnir, pour décorer, pour la décoration, pour le plan de travail, pour étaler la pâte]
+
+# As in de.yaml: how a food is cut, served or used, not what it is. Size words stand here, not as units, because
+# foods are named with them ("petits pois"): a food whose name shares the word is still preferred.
+descriptions: [cru, haché, émincé, ciselé, râpé, coupé, découpé, concassé, pressé, écrasé, battu, émietté, effeuillé,
+  épépiné, dénoyauté, finement, grossièrement, moitié, tiède, chaud, froid, décongelé, bio, nature, non traité,
+  petit, petite, petits, petites, gros, grosse, grosses, grand, grande, grands, grandes,
+  servir, garnir, décorer, dresser, saupoudrer, badigeonner, étaler,
+  # "au choix", "env. 200 g", "ou farine d'épeautre": the cook is told to choose, not which food it is.
+  choix, envie, goût, besoin, alternative, environ, env.]

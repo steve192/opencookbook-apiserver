@@ -1,0 +1,9 @@
+{
+  "stopwords": {},
+  "stemmers": [
+    [{ "name": "englishMinimalStem" }],
+    [{ "name": "patternReplace", "pattern": "oes$", "replacement": "o" }, { "name": "englishMinimalStem" }]
+  ],
+  "wordFilters": [],
+  "loanwordsFrom": []
+}

@@ -14,10 +14,12 @@ import {describeFood, formatConfidence} from '../components/foodLabels';
 import {PanelGrid} from '../components/PanelGrid';
 import {percentOf} from '../components/percent';
 import {EntityFormDialog} from '../components/form/EntityFormDialog';
+import {nameLanguageField} from '../components/form/nameLanguageField';
 import {FormFieldDefinition} from '../components/form/types';
 import {StatTiles} from '../components/StatTiles';
 import {useActionRunner} from '../hooks/useActionRunner';
 import {useCollection} from '../hooks/useAsyncData';
+import {useCatalogueLanguages} from '../hooks/useCatalogueLanguages';
 
 const OTHER_FOOD = 'other';
 
@@ -30,7 +32,7 @@ const fields: FieldDefinition<UnmatchedName>[] = [
     label: 'Most likely foods',
     width: 420,
     value: (row) => row.candidates
-        .map((candidate) => describeFood(candidate.food) + ' ' + formatConfidence(candidate.confidence))
+        .map((candidate) => describeFood(candidate.food, row.language) + ' ' + formatConfidence(candidate.confidence))
         .join(', '),
   },
   {key: 'language', label: 'Language', width: 100, importance: 'secondary', filter: 'options'},
@@ -41,6 +43,7 @@ interface FoodChoiceForm {
   food: string;
   otherFoodId: number | null;
   ingredientId: string;
+  language: string;
 }
 
 const chosenFoodId = (form: FoodChoiceForm): number | null =>
@@ -55,7 +58,7 @@ const foodChoiceFields = (name: UnmatchedName, withIngredient: boolean): FormFie
     options: [
       ...name.candidates.map((candidate) => ({
         value: String(candidate.food.id),
-        label: describeFood(candidate.food) + ', ' + formatConfidence(candidate.confidence),
+        label: describeFood(candidate.food, name.language) + ', ' + formatConfidence(candidate.confidence),
       })),
       {value: OTHER_FOOD, label: 'Another food, by its id in the catalogue'},
     ],
@@ -85,6 +88,7 @@ export const UnmatchedNamesScreen = () => {
   const runner = useActionRunner(names.reload);
   const [naming, setNaming] = useState<UnmatchedName>();
   const [linking, setLinking] = useState<UnmatchedName>();
+  const languages = useCatalogueLanguages();
 
   const stats = useMemo(() => [
     {label: 'Names', value: names.data.length},
@@ -115,7 +119,7 @@ export const UnmatchedNamesScreen = () => {
   const addName = async (form: FoodChoiceForm) => {
     const foodId = chosenFoodId(form);
     if (naming && foodId !== null && await runner.run('Added "' + naming.name + '"; preview a run to link existing ingredients',
-        () => CatalogueApi.addName(foodId, naming.language ?? 'de', naming.name))) {
+        () => CatalogueApi.addName(foodId, form.language, naming.name))) {
       setNaming(undefined);
     }
   };
@@ -132,6 +136,7 @@ export const UnmatchedNamesScreen = () => {
     food: name?.candidates[0] ? String(name.candidates[0].food.id) : OTHER_FOOD,
     otherFoodId: null,
     ingredientId: name?.ingredientIds.length === 1 ? String(name.ingredientIds[0]) : '',
+    language: name?.language ?? '',
   });
 
   return (
@@ -155,7 +160,7 @@ export const UnmatchedNamesScreen = () => {
       <EntityFormDialog<FoodChoiceForm>
         open={!!naming}
         title={'Add "' + (naming?.name ?? '') + '" as a name'}
-        fields={naming ? foodChoiceFields(naming, false) : []}
+        fields={naming ? [nameLanguageField<FoodChoiceForm>(languages), ...foodChoiceFields(naming, false)] : []}
         initialValues={initialChoice(naming)}
         submitLabel="Add name"
         onClose={() => setNaming(undefined)}

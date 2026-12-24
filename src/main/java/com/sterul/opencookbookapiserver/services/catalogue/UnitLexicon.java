@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.services.catalogue;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -20,6 +21,9 @@ public class UnitLexicon {
 
     private final Map<String, CatalogueDataset.Unit> unitsByKey;
     private final Map<String, CatalogueDataset.Unit> unitsByWord;
+    /** Per language, the word it writes each unit with, by unit key. */
+    private final Map<String, Map<String, String>> firstWords;
+    private final int longestUnitWords;
 
     public UnitLexicon(CatalogueDatasetReader reader) {
         unitsByKey = reader.units().units().stream()
@@ -29,6 +33,28 @@ public class UnitLexicon {
             lexicon.units().forEach((key, words) -> words.forEach(word -> byWord.put(IngredientNames.normalise(word), unitsByKey.get(key))));
         }
         unitsByWord = Map.copyOf(byWord);
+        longestUnitWords = unitsByWord.keySet().stream().mapToInt(word -> word.split(" ").length).max().orElse(1);
+        firstWords = reader.lexicons().lexicons().stream().collect(Collectors.toUnmodifiableMap(
+                CatalogueDataset.Lexicon::language,
+                lexicon -> lexicon.units().entrySet().stream()
+                        .filter(entry -> !entry.getValue().isEmpty())
+                        .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey,
+                                entry -> entry.getValue().getFirst()))));
+    }
+
+    /** The first word of every unit in the language, alphabetical; none for a language without a lexicon. */
+    public List<String> wordsIn(String language) {
+        return firstWords.getOrDefault(language, Map.of()).values().stream()
+                .sorted(String.CASE_INSENSITIVE_ORDER)
+                .toList();
+    }
+
+    /** The unit as the language writes it: "EL" is "c. à soupe" in French; unchanged where either is unknown. */
+    public String inLanguage(String word, String language) {
+        if (language == null) {
+            return word;
+        }
+        return resolve(word).map(unit -> firstWords.getOrDefault(language, Map.of()).get(unit.key())).orElse(word);
     }
 
     public Optional<CatalogueDataset.Unit> resolve(String word) {
@@ -47,6 +73,11 @@ public class UnitLexicon {
     /** Every unit word, normalised. */
     public Set<String> words() {
         return unitsByWord.keySet();
+    }
+
+    /** How many words the longest unit has: "c. à soupe rase" four. */
+    public int longestUnitWords() {
+        return longestUnitWords;
     }
 
     public Optional<CatalogueDataset.Unit> unit(String key) {

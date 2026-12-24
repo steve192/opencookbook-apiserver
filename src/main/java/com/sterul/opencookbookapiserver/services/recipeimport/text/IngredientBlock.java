@@ -3,7 +3,6 @@ package com.sterul.opencookbookapiserver.services.recipeimport.text;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
 
@@ -17,7 +16,6 @@ record IngredientBlock(int start, String heading, List<String> lines, int end) {
     /** Without a heading, this many quantity lines in a row are an ingredient list. */
     private static final int MIN_QUANTITY_RUN = 3;
     private static final int MAX_GROUP_HEADING_WORDS = 5;
-    private static final Pattern COMMA = Pattern.compile("\\s*,\\s*");
 
     static Optional<IngredientBlock> find(List<String> lines) {
         for (var i = 0; i < lines.size(); i++) {
@@ -59,7 +57,7 @@ record IngredientBlock(int start, String heading, List<String> lines, int end) {
     }
 
     private static boolean startsTheMethod(String line) {
-        return RecipeTextLexicon.stepHeading(line).isPresent() || Lines.numbered(line).isPresent()
+        return RecipeTextLexicon.stepHeading(line).isPresent() || RecipeTextLexicon.numbered(line).isPresent()
                 || Lines.isProse(line);
     }
 
@@ -76,7 +74,7 @@ record IngredientBlock(int start, String heading, List<String> lines, int end) {
     }
 
     private static List<String> itemsAfterColon(RecipeTextLexicon.Heading heading) {
-        return heading.inline().isBlank() ? List.of() : IngredientNames.splitOutsideBrackets(heading.inline(), COMMA);
+        return heading.inline().isBlank() ? List.of() : IngredientNames.commaParts(heading.inline());
     }
 
     private static Optional<Integer> firstQuantityRun(List<String> lines) {

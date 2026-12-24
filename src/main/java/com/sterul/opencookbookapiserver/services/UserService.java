@@ -31,7 +31,7 @@ import com.sterul.opencookbookapiserver.services.households.HouseholdService;
 import com.sterul.opencookbookapiserver.services.instance.Administrators;
 import com.sterul.opencookbookapiserver.services.mail.MailAllowance;
 import com.sterul.opencookbookapiserver.services.mail.MailAvailability;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 
 import jakarta.mail.MessagingException;
 
@@ -56,7 +56,7 @@ public class UserService {
     private final EmailService emailService;
     private final MailAvailability mail;
     private final AccountLinkFactory accountLinks;
-    private final MailLanguages mailLanguages;
+    private final UserLanguages userLanguages;
     private final Administrators administrators;
     private final MailAllowance mailAllowance;
     private final ApplicationEventPublisher events;
@@ -67,7 +67,7 @@ public class UserService {
             RecipeImageService recipeImageService, WeekplanService weekplanService, HouseholdService households,
             SignInService signInService, ActivationLinkRepository activationLinkRepository,
             PasswordResetLinkRepository passwordResetLinkRepository, EmailService emailService,
-            MailAvailability mail, AccountLinkFactory accountLinks, MailLanguages mailLanguages,
+            MailAvailability mail, AccountLinkFactory accountLinks, UserLanguages userLanguages,
             Administrators administrators, MailAllowance mailAllowance, ApplicationEventPublisher events,
             AuditContext audit) {
         this.audit = audit;
@@ -85,7 +85,7 @@ public class UserService {
         this.emailService = emailService;
         this.mail = mail;
         this.accountLinks = accountLinks;
-        this.mailLanguages = mailLanguages;
+        this.userLanguages = userLanguages;
         this.administrators = administrators;
         this.mailAllowance = mailAllowance;
         this.events = events;
@@ -115,32 +115,38 @@ public class UserService {
         createdUser.setPasswordHash(unencryptedPassword == null ? null : passwordEncoder.encode(unencryptedPassword));
         createdUser.setActivated(activated);
         createdUser.setRoles(role);
-        createdUser.setLanguage(mailLanguages.fromCurrentRequest().map(Locale::getLanguage).orElse(null));
+        createdUser.setLanguage(userLanguages.fromCurrentRequest().map(Locale::getLanguage).orElse(null));
         var created = userRepository.save(createdUser);
         audit.actorOnceCommitted(created);
         return created;
     }
 
+    /** The account's language, as its owner chose it in the app: every device and every mail follows it. */
+    public CookpalUser setLanguage(CookpalUser user, String languageTag) {
+        var language = userLanguages.supported(languageTag)
+                .orElseThrow(() -> new ApiException(ApiErrorCode.VALIDATION_FAILED, "Not a language of this instance"));
+        rememberLanguage(user, language);
+        return user;
+    }
+
     /**
-     * Keep the account's language in step with the client it is being used from, so that a mail
-     * sent months later is still in the language the app is in.
-     *
-     * Called from the few places that already know who is asking - signing up, signing in,
-     * renewing a token - rather than from a filter, and it writes only when the answer actually
-     * changed, so a client that keeps saying the same thing costs nothing.
+     * What signing in or renewing a token says about the language: an account without one takes the client's. One
+     * with a language keeps it, unless the app has no language setting on the account and chooses it this way.
      */
-    public void rememberLanguage(CookpalUser user, Locale language) {
-        if (user == null || language == null || language.getLanguage().equals(user.getLanguage())) {
+    public void rememberLanguageOfSignIn(CookpalUser user, boolean signInChoosesLanguage) {
+        if (user.getLanguage() == null || signInChoosesLanguage) {
+            userLanguages.fromCurrentRequest().ifPresent(language -> rememberLanguage(user, language));
+        }
+    }
+
+    /** Writes only when the language changed, so a client saying the same thing at every renewal costs nothing. */
+    private void rememberLanguage(CookpalUser user, Locale language) {
+        if (language.getLanguage().equals(user.getLanguage())) {
             return;
         }
         log.info("Language of user {} is now {}", user, language.getLanguage());
         user.setLanguage(language.getLanguage());
         userRepository.save(user);
-    }
-
-    /** What the client asking right now wants, if it said and if we have it. */
-    public void rememberLanguageOfCurrentRequest(CookpalUser user) {
-        mailLanguages.fromCurrentRequest().ifPresent(language -> rememberLanguage(user, language));
     }
 
     public boolean userExists(String emailAddress) {
@@ -272,7 +278,7 @@ public class UserService {
     }
 
     private void announceDeletion(CookpalUser user, boolean forInactivity) {
-        events.publishEvent(new AccountDeletedEvent(user.getEmailAddress(), mailLanguages.forUser(user), forInactivity));
+        events.publishEvent(new AccountDeletedEvent(user.getEmailAddress(), userLanguages.forUser(user), forInactivity));
     }
 
     private void delete(CookpalUser user) {

@@ -62,9 +62,23 @@ public final class CatalogueDataset {
     public record Units(List<Unit> units) {
     }
 
-    /** @param typicalGrams what a container usually holds, for foods without an own portion */
+    /**
+     * @param typicalGrams what a container usually holds, for foods without an own portion
+     * @param packaging    what a food is sold in: a size stated beside it is one package's ("3 (8 oz) packages")
+     */
     public record Unit(String key, UnitKind kind, Float grams, Float millilitres, String sizeOf, Float factor,
-            Float typicalGrams, Float typicalMillilitres) {
+            Float typicalGrams, Float typicalMillilitres, boolean packaging) {
+
+        /** Grams, milligrams and millilitres: amounts in them run into thousands, so "1.000 g" is a thousand. */
+        public boolean countsInThousands() {
+            return kind == UnitKind.MASS && grams != null && grams <= 1
+                    || kind == UnitKind.VOLUME && millilitres != null && millilitres <= 1;
+        }
+
+        /** A can, jar or bottle, whose label counts the liquid a recipe may drain off. */
+        public boolean isContainer() {
+            return typicalGrams != null || typicalMillilitres != null;
+        }
     }
 
     public enum UnitKind {
@@ -83,16 +97,29 @@ public final class CatalogueDataset {
     /**
      * @param sparingUses  phrases for ingredients used only a little ("für die Form")
      * @param descriptions words saying how a food is cut or served ("gehackt"), not what it is
+     * @param connectors   words between a line's amount or unit and its name ("de" in "200 g de farine")
+     * @param numbers      number words a line may start with ("une gousse d'ail")
+     * @param rangeWords   words joining the ends of an amount range ("2 à 3")
+     * @param alternativeWords words starting an alternative with its own amount ("or 1 cup cheddar")
+     * @param additionWords    words adding to an amount ("1/2 cup plus 2 tbsp") or starting a note ("plus extra")
+     * @param perPieceWords    words saying a stated size is per piece ("je 150 g")
      */
     public record Lexicon(String language, Map<String, List<String>> units, Map<String, List<String>> states,
-            List<String> preparationContext, List<String> sparingUses, List<String> descriptions) {
+            List<String> sparingUses, List<String> descriptions,
+            List<String> connectors, Map<String, Double> numbers, List<String> rangeWords,
+            List<String> alternativeWords, List<String> additionWords, List<String> perPieceWords) {
 
         public Lexicon {
             units = units == null ? Map.of() : units;
             states = states == null ? Map.of() : states;
-            preparationContext = preparationContext == null ? List.of() : preparationContext;
             sparingUses = sparingUses == null ? List.of() : sparingUses;
             descriptions = descriptions == null ? List.of() : descriptions;
+            connectors = connectors == null ? List.of() : connectors;
+            numbers = numbers == null ? Map.of() : numbers;
+            rangeWords = rangeWords == null ? List.of() : rangeWords;
+            alternativeWords = alternativeWords == null ? List.of() : alternativeWords;
+            additionWords = additionWords == null ? List.of() : additionWords;
+            perPieceWords = perPieceWords == null ? List.of() : perPieceWords;
         }
     }
 }

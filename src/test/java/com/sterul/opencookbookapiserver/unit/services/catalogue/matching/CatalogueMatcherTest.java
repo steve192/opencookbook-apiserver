@@ -42,7 +42,15 @@ class CatalogueMatcherTest {
                 food("almond-chopped", "Mandel gehackt", "Almond chopped"),
                 food("pepper", "Pfeffer", "Pepper"),
                 food("bell-pepper", Set.of(), new MatchableFood.Name("de", "Paprika")),
-                food("paprika-powder", Set.of(), new MatchableFood.Name("en", "Paprika"))));
+                food("paprika-powder", Set.of(), new MatchableFood.Name("en", "Paprika")),
+                food("grape", "Weintraube", "Grape"),
+                food("raisin", Set.of("DRIED"), new MatchableFood.Name("de", "Weintraube getrocknet"),
+                        new MatchableFood.Name("de", "Rosinen")),
+                food("cloves", "Gewürznelken", "Cloves"),
+                food("plum", Set.of(), new MatchableFood.Name("de", "Pflaume"), new MatchableFood.Name("fr", "prune")),
+                food("curry-paste", "Currypaste", "Curry paste"),
+                food("turkey", Set.of(), new MatchableFood.Name("de", "Pute Brust"), new MatchableFood.Name("fr", "blanc de dinde")),
+                food("beef-steak", Set.of(), new MatchableFood.Name("de", "Rind Steak"), new MatchableFood.Name("fr", "steak"))));
     }
 
     @Test
@@ -77,6 +85,17 @@ class CatalogueMatcherTest {
     }
 
     @Test
+    void aNameLeavingItsFoodsStateUnsaidMeansTheFoodInThatState() {
+        assertEquals("raisin", silentlyLinked("Rosinen"));
+        assertEquals("grape", silentlyLinked("Weintrauben"));
+    }
+
+    @Test
+    void aNameOfNothingButUnitWordsIsMatchedByThem() {
+        assertEquals("cloves", MATCHER.match("whole cloves", "en").orElseThrow().foodKey());
+    }
+
+    @Test
     void aUnitInsideATypedWordIsNoPartOfTheName() {
         assertEquals("garlic", silentlyLinked("Knoblauchzehen"));
     }
@@ -92,6 +111,29 @@ class CatalogueMatcherTest {
 
         assertEquals("potato", candidate.foodKey());
         assertTrue(candidate.confidence() < 1);
+    }
+
+    @Test
+    void aTypoIsReadOnlyInTheLanguageTheTextReadsBestIn() {
+        for (var account : Arrays.asList("de", "fr", null)) {
+            assertTrue(MATCHER.rank("grüne Currypaste", account, 5).stream().noneMatch(candidate -> candidate.foodKey().equals("plum")));
+            assertEquals("plum", MATCHER.rank("prunne", account, 1).getFirst().foodKey());
+        }
+    }
+
+    @Test
+    void aNameCountsOnlyInTheLanguagesTheTextReadsBestIn() {
+        assertEquals("turkey", MATCHER.rank("Puten Steak", "de", 1).getFirst().foodKey(), "the French steak explained a German text");
+        assertEquals("beef-steak", MATCHER.rank("steak", "fr", 1).getFirst().foodKey());
+    }
+
+    @Test
+    void aWordNamesAnotherFoodOnlyInTheLanguagesTheTextReadsBestIn() {
+        var turkey = MATCHER.rank("Puten Steak", "de", 5).stream()
+                .filter(candidate -> candidate.foodKey().equals("turkey"))
+                .findFirst().orElseThrow();
+
+        assertEquals(0, turkey.features().conflictingFoodWords(), "the French steak named another food in a German text");
     }
 
     @Test

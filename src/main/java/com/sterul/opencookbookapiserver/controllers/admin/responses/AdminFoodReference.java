@@ -1,8 +1,11 @@
 package com.sterul.opencookbookapiserver.controllers.admin.responses;
 
+import java.util.SortedMap;
+
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 
-public record AdminFoodReference(Long id, String catalogueKey, String displayNameDe, String displayNameEn, Float energyKcal,
+/** @param displayNames as {@link CatalogueFood#displayNames()} */
+public record AdminFoodReference(Long id, String catalogueKey, SortedMap<String, String> displayNames, Float energyKcal,
         boolean retired) {
 
     /** Null for no food. */
@@ -10,7 +13,7 @@ public record AdminFoodReference(Long id, String catalogueKey, String displayNam
         if (food == null) {
             return null;
         }
-        return new AdminFoodReference(food.getId(), food.getCatalogueKey(), food.displayName("de").orElse(food.getSourceName()),
-                food.displayName("en").orElse(food.getSourceName()), food.getNutrients().getEnergyKcal(), food.isRetired());
+        return new AdminFoodReference(food.getId(), food.getCatalogueKey(), food.displayNames(), food.getNutrients().getEnergyKcal(),
+                food.isRetired());
     }
 }

@@ -1,8 +1,9 @@
 """Names for every base food, in every enabled language.
 
 Curated names win, else derived ones; a derived name two foods share belongs to neither. Synonyms follow the
-names. A food left nameless in a language falls back to its source description, or to the other language's names
-(FDC is English only), with the source code appended if taken. Fallbacks are reported.
+names. Descriptions come from the sources and, for languages no source is published in, from curation/descriptions.
+A food left nameless in a language falls back to its full description, or to another language's names (FDC is
+English only), with the source code appended if taken. Fallbacks are reported.
 """
 
 import re
@@ -24,8 +25,9 @@ def assign(curation: Curation, foods: dict[str, Food], words: StateWords, report
     synonyms = _synonyms_of_bases(curation, foods, report)
     owners = _curated_owners([curated, synonyms])
     bases = [food for food in foods.values() if food.variant_of is None]
+    descriptions = _descriptions(curation, bases, report)
 
-    derived = {food.key: _derived(food, words) for food in bases if food.key not in curated}
+    derived = {food.key: _derived(food, descriptions[food.key], words) for food in bases if food.key not in curated}
     _drop_shared(derived, owners, report)
 
     chosen = {food.key: {language: list((curated.get(food.key) or derived[food.key]).get(language) or ())
@@ -35,7 +37,7 @@ def assign(curation: Curation, foods: dict[str, Food], words: StateWords, report
     taken |= owners.keys()
     for food in bases:
         texts = chosen[food.key]
-        _fill_gaps(food, texts, taken, owners, report)
+        _fill_gaps(food, descriptions[food.key], texts, taken, owners, report)
         for language, extra in synonyms.get(food.key, {}).items():
             present = {text.casefold() for text in texts[language]}
             texts[language].extend(text for text in extra if text.casefold() not in present)
@@ -88,8 +90,23 @@ def _curated_owners(curations: list[dict[str, dict[str, list[str]]]]) -> dict[tu
     return owners
 
 
-def _derived(food: Food, words: StateWords) -> dict[str, list[str]]:
-    return {language: words.names_from_description(food, language) for language in LANGUAGES if language in food.source_names}
+def _descriptions(curation: Curation, bases: list[Food], report: Report) -> dict[str, dict[str, str]]:
+    """Each base's description per language: the sources' and the curated ones."""
+    for language, curated in sorted(curation.descriptions.items()):
+        if language not in LANGUAGES:
+            raise InvalidCuration(f"descriptions in {language}, which is not enabled")
+        report.stale(f"descriptions/{language}.yaml", curated.keys() - {food.key for food in bases})
+        if published := sorted(food.key for food in bases if food.key in curated and language in food.source_names):
+            raise InvalidCuration(f"descriptions/{language}.yaml describes foods a source already names in {language}: "
+                                  + ", ".join(published))
+    return {food.key: food.source_names | {language: curated[food.key] for language, curated in curation.descriptions.items()
+                                           if food.key in curated}
+            for food in bases}
+
+
+def _derived(food: Food, descriptions: dict[str, str], words: StateWords) -> dict[str, list[str]]:
+    return {language: words.names_from_description(food, description, language)
+            for language, description in descriptions.items()}
 
 
 def _drop_shared(derived: dict[str, dict[str, list[str]]], owners: dict[tuple[str, str], str], report: Report) -> None:
@@ -110,13 +127,13 @@ def _drop_shared(derived: dict[str, dict[str, list[str]]], owners: dict[tuple[st
             derived[key][language] = [text for text in derived[key][language] if text.casefold() != folded]
 
 
-def _fill_gaps(food: Food, texts: dict[str, list[str]], taken: set[tuple[str, str]], owners: dict[tuple[str, str], str],
-               report: Report) -> None:
+def _fill_gaps(food: Food, descriptions: dict[str, str], texts: dict[str, list[str]], taken: set[tuple[str, str]],
+               owners: dict[tuple[str, str], str], report: Report) -> None:
     for language in LANGUAGES:
-        if texts[language] or language not in food.source_names:
+        if texts[language] or language not in descriptions:
             continue
-        texts[language] = [_unique(food.source_names[language], language, taken, owners, food)]
-        report.add("full source description used as name", f"{food.key} ({language}): {texts[language][0]}")
+        texts[language] = [_unique(descriptions[language], language, taken, owners, food)]
+        report.add("full description used as name", f"{food.key} ({language}): {texts[language][0]}")
     for language in LANGUAGES:
         if texts[language]:
             continue

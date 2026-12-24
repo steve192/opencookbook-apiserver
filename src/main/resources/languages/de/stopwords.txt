@@ -1,0 +1,3 @@
+ | Words recipes write that name nothing, beyond the Lucene list (snowball format).
+ | "1 Dose à 400 g": folded, "à" is "a".
+a

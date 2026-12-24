@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.controllers.BaseController;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
-import com.sterul.opencookbookapiserver.services.mail.MailLanguages;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.IngredientLinkService;
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
@@ -28,9 +28,9 @@ import jakarta.validation.constraints.Positive;
 public class IngredientLinkController extends BaseController {
 
     private final IngredientLinkService linkService;
-    private final MailLanguages languages;
+    private final UserLanguages languages;
 
-    public IngredientLinkController(IngredientLinkService linkService, MailLanguages languages,
+    public IngredientLinkController(IngredientLinkService linkService, UserLanguages languages,
             SignedInUserService signedInUser) {
         super(signedInUser);
         this.linkService = linkService;

@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
@@ -63,7 +64,7 @@ public class IngredientNameCleanupService {
                 .collect(Collectors.toMap(ingredient -> ownerAndName(ingredient.getOwner().getUserId(), ingredient.getName()),
                         Ingredient::getId, (first, second) -> first));
         var splits = ingredients.stream()
-                .flatMap(ingredient -> lineReader.quantityOf(ingredient.getName()).map(split -> Map.entry(ingredient, split)).stream())
+                .flatMap(ingredient -> quantityOf(ingredient).map(split -> Map.entry(ingredient, split)).stream())
                 .toList();
         var lines = linesByIngredient(splits.stream().map(entry -> entry.getKey().getId()).toList());
         return splits.stream()
@@ -93,7 +94,7 @@ public class IngredientNameCleanupService {
                 throw new ApiException(ApiErrorCode.VALIDATION_FAILED, "Ingredient " + decision.ingredientId() + " needs a name");
             }
             var ingredient = ingredientRepository.findById(decision.ingredientId()).orElse(null);
-            var split = ingredient == null ? null : lineReader.quantityOf(ingredient.getName()).orElse(null);
+            var split = ingredient == null ? null : quantityOf(ingredient).orElse(null);
             if (split == null || !Objects.equals(ingredient.getLastChange(), decision.lastChange())) {
                 skipped++;
                 continue;
@@ -124,6 +125,10 @@ public class IngredientNameCleanupService {
         kept.adoptLinkOf(merged);
         merged.getPortionOverrides().forEach(kept.getPortionOverrides()::putIfAbsent);
         ingredientRepository.delete(merged);
+    }
+
+    private Optional<IngredientLine> quantityOf(Ingredient ingredient) {
+        return lineReader.quantityOf(ingredient.getName(), ingredient.getOwner().getLanguage());
     }
 
     private Map<Long, List<RecipeLine>> linesByIngredient(Collection<Long> ingredientIds) {

@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.context.MessageSource;
 
 import com.sterul.opencookbookapiserver.configurations.EmailConfiguration;
+import com.sterul.opencookbookapiserver.unit.services.catalogue.ShippedCatalogueDataset;
 
 /**
  * The translations as a set, rather than one mail at a time.
@@ -27,7 +28,11 @@ import com.sterul.opencookbookapiserver.configurations.EmailConfiguration;
  */
 class MailBundlesTest {
 
-    private static final List<Locale> TRANSLATIONS = List.of(Locale.GERMAN);
+    /** Every server language but English, whose bundle is the base one. */
+    private static final List<Locale> TRANSLATIONS = ShippedCatalogueDataset.READER.manifest().languages().stream()
+            .map(Locale::forLanguageTag)
+            .filter(language -> !language.equals(Locale.ENGLISH))
+            .toList();
 
     private final MessageSource messageSource = new EmailConfiguration().mailMessageSource();
 

@@ -6,39 +6,44 @@ from cookpal_catalogue import fdc_duplicates, names, nutrients, reference
 from cookpal_catalogue.sources import bls, fdc
 
 PREPARATION = {"roh", "gekocht", "gebraten", "raw", "boiled", "fried"}
+GERMAN_INFLECTIONS = ("", "e", "er", "es", "en", "em")
+
+
+def _derive(description, preparation_words, context_phrases=frozenset()):
+    return names.derive(description, preparation_words, GERMAN_INFLECTIONS, context_phrases)
 
 
 class TestDerivedNames:
 
     def test_preparation_words_are_taken_out(self):
-        assert names.derive("Kartoffel geschält, roh", PREPARATION) == ["Kartoffel geschält"]
+        assert _derive("Kartoffel geschält, roh", PREPARATION) == ["Kartoffel geschält"]
 
     def test_inflected_preparation_words_are_taken_out(self):
-        assert names.derive("gekochte Kartoffeln", PREPARATION) == ["Kartoffeln"]
+        assert _derive("gekochte Kartoffeln", PREPARATION) == ["Kartoffeln"]
 
     def test_a_word_merely_starting_like_a_preparation_word_stays(self):
-        assert names.derive("Rohrzucker", PREPARATION) == ["Rohrzucker"]
+        assert _derive("Rohrzucker", PREPARATION) == ["Rohrzucker"]
 
     def test_leading_slash_alternatives_become_names_of_their_own(self):
-        assert names.derive("Dorsch/Kabeljau, roh", PREPARATION) == ["Dorsch", "Kabeljau"]
+        assert _derive("Dorsch/Kabeljau, roh", PREPARATION) == ["Dorsch", "Kabeljau"]
 
     def test_multi_word_alternatives_are_split_as_phrases(self):
-        assert names.derive("White bread/wheat bread", PREPARATION) == ["White bread", "wheat bread"]
+        assert _derive("White bread/wheat bread", PREPARATION) == ["White bread", "wheat bread"]
 
     def test_slashes_inside_brackets_describe_and_are_kept(self):
-        assert names.derive("Schwein Kotelett (Rücken/cranial) roh", PREPARATION) == ["Schwein Kotelett (Rücken/cranial)"]
+        assert _derive("Schwein Kotelett (Rücken/cranial) roh", PREPARATION) == ["Schwein Kotelett (Rücken/cranial)"]
 
     def test_a_bracketed_word_sharing_a_words_start_or_end_is_a_synonym(self):
-        assert names.derive("Lachs geräuchert (Räucherlachs)", PREPARATION) == ["Lachs geräuchert (Räucherlachs)", "Räucherlachs"]
-        assert names.derive("Kartoffelstärke (Kartoffelmehl)", PREPARATION) == ["Kartoffelstärke (Kartoffelmehl)", "Kartoffelmehl"]
+        assert _derive("Lachs geräuchert (Räucherlachs)", PREPARATION) == ["Lachs geräuchert (Räucherlachs)", "Räucherlachs"]
+        assert _derive("Kartoffelstärke (Kartoffelmehl)", PREPARATION) == ["Kartoffelstärke (Kartoffelmehl)", "Kartoffelmehl"]
 
     def test_bracketed_descriptions_are_no_synonyms(self):
-        assert names.derive("Butterkekse (Mürbeteig)", PREPARATION) == ["Butterkekse (Mürbeteig)"]
-        assert names.derive("Schwein Schnitzel (Oberschale)", PREPARATION) == ["Schwein Schnitzel (Oberschale)"]
+        assert _derive("Butterkekse (Mürbeteig)", PREPARATION) == ["Butterkekse (Mürbeteig)"]
+        assert _derive("Schwein Schnitzel (Oberschale)", PREPARATION) == ["Schwein Schnitzel (Oberschale)"]
 
     def test_context_phrases_are_taken_out_only_when_given(self):
-        assert names.derive("Lachs gebraten ohne Fett (Pfanne)", PREPARATION, {"ohne Fett", "Pfanne"}) == ["Lachs"]
-        assert names.derive("Schwein Bug ohne Fett, roh", PREPARATION) == ["Schwein Bug ohne Fett"]
+        assert _derive("Lachs gebraten ohne Fett (Pfanne)", PREPARATION, {"ohne Fett", "Pfanne"}) == ["Lachs"]
+        assert _derive("Schwein Bug ohne Fett, roh", PREPARATION) == ["Schwein Bug ohne Fett"]
 
 
 class TestHarmonisedNutrients:
@@ -147,6 +152,18 @@ class TestUnits:
         with pytest.raises(reference.InvalidReference):
             reference._units(spec)
 
+    def test_a_unit_may_be_packaging(self):
+        units = reference._units({"pack": {"kind": "COUNT", "packaging": True}, "slice": {"kind": "COUNT"}})
+        assert (units["pack"].packaging, units["slice"].packaging) == (True, False)
+
+    @pytest.mark.parametrize("spec", [
+        {"pack": {"kind": "MASS", "grams": 1, "packaging": True}},
+        {"can": {"kind": "COUNT"}, "can-small": {"kind": "COUNT", "sizeOf": "can", "factor": 0.5, "packaging": True}},
+    ])
+    def test_packaging_is_a_plain_count_unit(self, spec):
+        with pytest.raises(reference.InvalidReference, match="packaging"):
+            reference._units(spec)
+
 
 class TestLexicon:
 
@@ -159,3 +176,15 @@ class TestLexicon:
     def test_descriptions_are_read_from_the_lexicon(self):
         lexicon = reference._lexicon({"language": "de", "units": {}, "states": {}, "descriptions": ["gehackt"]})
         assert lexicon.descriptions == ("gehackt",)
+
+    def test_line_words_are_read_from_the_lexicon(self):
+        lexicon = reference._lexicon({"language": "fr", "units": {}, "states": {}, "connectors": ["de", "d'"],
+                                      "numbers": {"une": 1}, "rangeWords": ["à"], "alternativeWords": ["ou"],
+                                      "additionWords": ["plus"], "perPieceWords": ["chacun"]})
+        assert (lexicon.connectors, lexicon.numbers, lexicon.range_words, lexicon.alternative_words,
+                lexicon.addition_words, lexicon.per_piece_words) == (("de", "d'"), {"une": 1.0}, ("à",), ("ou",),
+                                                                      ("plus",), ("chacun",))
+
+    def test_a_number_word_needs_a_positive_value(self):
+        with pytest.raises(reference.InvalidReference, match="positive"):
+            reference._lexicon({"language": "fr", "units": {}, "states": {}, "numbers": {"zéro": 0}})

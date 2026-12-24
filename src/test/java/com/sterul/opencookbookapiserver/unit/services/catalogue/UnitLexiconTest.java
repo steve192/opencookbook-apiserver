@@ -169,6 +169,15 @@ class UnitLexiconTest {
     }
 
     @Test
+    void aUnitIsWrittenAsItsLanguageWritesIt() {
+        assertEquals("c. à soupe", lexicon.inLanguage("EL", "fr"));
+        assertEquals("EL", lexicon.inLanguage("tbsp", "de"));
+        assertEquals("Schnapsglas", lexicon.inLanguage("Schnapsglas", "fr"));
+        assertEquals("EL", lexicon.inLanguage("EL", "xx"));
+        assertEquals("EL", lexicon.inLanguage("EL", null));
+    }
+
+    @Test
     void aUnitIsFoundByItsKey() {
         assertEquals(CatalogueDataset.UnitKind.MASS, lexicon.unit("gram").orElseThrow().kind());
     }

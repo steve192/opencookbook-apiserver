@@ -163,5 +163,5 @@ def _coded_base(reference: Reference, members: list[Food]) -> Food | None:
 
 
 def _unprepared_name(food: Food, words: StateWords) -> str:
-    derived = words.names_from_description(food, "de")
+    derived = words.names_from_description(food, food.source_names["de"], "de")
     return derived[0].casefold() if derived else ""

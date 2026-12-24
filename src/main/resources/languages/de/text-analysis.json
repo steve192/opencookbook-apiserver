@@ -1,0 +1,9 @@
+{
+  "stopwords": { "words": "org/apache/lucene/analysis/snowball/german_stop.txt,languages/de/stopwords.txt", "format": "snowball" },
+  "stemmers": [
+    [{ "name": "germanLightStem" }],
+    [{ "name": "germanMinimalStem" }]
+  ],
+  "wordFilters": [],
+  "loanwordsFrom": ["en"]
+}

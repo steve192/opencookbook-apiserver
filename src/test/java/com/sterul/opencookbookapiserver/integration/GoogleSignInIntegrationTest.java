@@ -27,6 +27,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import com.jayway.jsonpath.JsonPath;
 import com.sterul.opencookbookapiserver.entities.account.Invitation;
@@ -40,6 +41,7 @@ import com.sterul.opencookbookapiserver.services.SecretTokens;
 import com.sterul.opencookbookapiserver.services.UserService;
 import com.sterul.opencookbookapiserver.services.google.GoogleIdTokens;
 import com.sterul.opencookbookapiserver.services.google.GoogleIdTokens.VerifiedAddress;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
 
 /** Signing in with Google on an instance that offers it. Google's side is stood in for. */
@@ -106,6 +108,20 @@ class GoogleSignInIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.email").value("existing@gmail.com"));
         assertEquals(existing.getUserId(), userRepository.findByEmailAddress("existing@gmail.com").getUserId());
         logInWithPassword("existing@gmail.com").andExpect(status().isOk());
+    }
+
+    @Test
+    void signingInKeepsTheAccountsLanguageUnlessTheAppSetsNoneOnTheAccount() throws Exception {
+        var account = TestAccounts.recreate(userRepository, "existing@gmail.com", null);
+        account.setLanguage("en");
+        userRepository.save(account);
+        when(idTokens.verifiedAddress(ID_TOKEN)).thenReturn(new VerifiedAddress("existing@gmail.com", true));
+
+        signInFromGermanApp(ApiLevel.newest().level());
+        assertEquals("en", userRepository.findByEmailAddress("existing@gmail.com").getLanguage());
+
+        signInFromGermanApp(ApiLevel.L2);
+        assertEquals("de", userRepository.findByEmailAddress("existing@gmail.com").getLanguage());
     }
 
     @Test
@@ -253,10 +269,19 @@ class GoogleSignInIntegrationTest extends IntegrationTestBase {
     }
 
     private ResultActions signIn(String invitation) throws Exception {
+        return mockMvc.perform(signInRequest(invitation));
+    }
+
+    private void signInFromGermanApp(String apiLevel) throws Exception {
+        mockMvc.perform(signInRequest(null).header("Accept-Language", "de-DE").header(ApiLevel.HEADER, apiLevel))
+                .andExpect(status().isOk());
+    }
+
+    private static MockHttpServletRequestBuilder signInRequest(String invitation) {
         var body = invitation == null
                 ? "{\"idToken\":\"%s\"}".formatted(ID_TOKEN)
                 : "{\"idToken\":\"%s\",\"invitation\":\"%s\"}".formatted(ID_TOKEN, invitation);
-        return mockMvc.perform(post("/api/v1/users/login/google").contentType(MediaType.APPLICATION_JSON).content(body));
+        return post("/api/v1/users/login/google").contentType(MediaType.APPLICATION_JSON).content(body);
     }
 
     private ResultActions logInWithPassword(String emailAddress) throws Exception {
