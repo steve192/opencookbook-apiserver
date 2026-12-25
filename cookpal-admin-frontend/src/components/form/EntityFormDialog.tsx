@@ -1,7 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import {Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Divider, FormControlLabel, IconButton, MenuItem, Stack, Switch, TextField, Typography, useMediaQuery, useTheme} from '@mui/material';
-import {Fragment, useEffect, useRef, useState} from 'react';
+import {Fragment, ReactNode, useEffect, useRef, useState} from 'react';
 import {FormFieldDefinition, FormValue, FormValues, PairListEntry,
   PairListFieldDefinition} from './types';
 
@@ -9,6 +9,8 @@ import {FormFieldDefinition, FormValue, FormValues, PairListEntry,
 export function EntityFormDialog<V extends FormValues<V>>(props: {
   open: boolean,
   title: string,
+  /** Shown above the fields. */
+  intro?: ReactNode,
   fields: FormFieldDefinition<V>[],
   initialValues: V,
   submitLabel?: string,
@@ -34,7 +36,8 @@ export function EntityFormDialog<V extends FormValues<V>>(props: {
   const set = (name: keyof V & string, value: FormValue) =>
     setValues((current) => ({...current, [name]: value} as V));
 
-  const missing = props.fields.filter((field) => field.required && isEmpty(values[field.name]));
+  const fields = props.fields.filter((field) => field.visible?.(values) ?? true);
+  const missing = fields.filter((field) => field.required && isEmpty(values[field.name]));
 
   const submit = async () => {
     setTouched(true);
@@ -56,7 +59,8 @@ export function EntityFormDialog<V extends FormValues<V>>(props: {
       <DialogTitle>{props.title}</DialogTitle>
       <DialogContent dividers>
         <Stack spacing={2} sx={{pt: 1}}>
-          {props.fields.map((field) => {
+          {props.intro}
+          {fields.map((field) => {
             const section = field.section !== lastSection ? field.section : undefined;
             lastSection = field.section;
             return (
@@ -145,6 +149,17 @@ function FormField<V>(props: {
           value={(value as PairListEntry[]) ?? []}
           onChange={props.onChange}
         />
+      );
+    case 'password':
+      return (
+        <TextField {...common} type="password" autoComplete="new-password" value={String(value ?? '')}
+          onChange={(event) => props.onChange(event.target.value)} />
+      );
+    case 'time':
+      return (
+        <TextField {...common} type="time" value={String(value ?? '')}
+          slotProps={{inputLabel: {shrink: true}}}
+          onChange={(event) => props.onChange(event.target.value)} />
       );
     default:
       return (

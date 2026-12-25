@@ -17,6 +17,7 @@ import {EntityFormDialog} from '../components/form/EntityFormDialog';
 import {nameLanguageField} from '../components/form/nameLanguageField';
 import {FormFieldDefinition} from '../components/form/types';
 import {StatTiles} from '../components/StatTiles';
+import {saveFile} from '../components/saveFile';
 import {useActionRunner} from '../hooks/useActionRunner';
 import {useCollection} from '../hooks/useAsyncData';
 import {useCatalogueLanguages} from '../hooks/useCatalogueLanguages';
@@ -74,14 +75,7 @@ const foodChoiceFields = (name: UnmatchedName, withIngredient: boolean): FormFie
   }] : []),
 ];
 
-const download = (fileName: string, content: string) => {
-  const url = URL.createObjectURL(new Blob([content], {type: 'text/tab-separated-values'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  URL.revokeObjectURL(url);
-};
+const TSV = {type: 'text/tab-separated-values'};
 
 export const UnmatchedNamesScreen = () => {
   const names = useCollection(NutritionReportsApi.unmatchedNames);
@@ -110,7 +104,7 @@ export const UnmatchedNamesScreen = () => {
 
   const exportNames = async () => {
     try {
-      download('names-production.tsv', await NutritionReportsApi.namesExport());
+      saveFile('names-production.tsv', new Blob([await NutritionReportsApi.namesExport()], TSV));
     } catch (cause) {
       toast.error('Export failed: ' + errorMessage(cause));
     }

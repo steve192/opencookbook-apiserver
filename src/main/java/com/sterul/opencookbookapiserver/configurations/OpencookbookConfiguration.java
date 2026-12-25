@@ -135,6 +135,9 @@ public class OpencookbookConfiguration {
     /** Deleting accounts nobody uses any more. */
     private Retention retention = new Retention();
 
+    /** Backups an administrator takes or schedules. */
+    private Backup backup = new Backup();
+
     /** The budgets of the rate limit tiers. */
     private RateLimits rateLimits = new RateLimits();
 
@@ -291,6 +294,17 @@ public class OpencookbookConfiguration {
 
         /** How many keys one account may hold. */
         private int maxPerUser = 20;
+    }
+
+    @Getter
+    @Setter
+    public static class Backup {
+
+        /** Where backups are stored. Mount it, or they go when the container is recreated. */
+        private String directory;
+
+        /** Where pg_dump and pg_restore are; empty finds them on the path. */
+        private String postgresToolsDirectory = "";
     }
 
     /** The budgets of the rate limit tiers; see docs/rate-limits.md. */

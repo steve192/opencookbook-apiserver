@@ -1,7 +1,8 @@
 FROM eclipse-temurin:25-jre-alpine
 
-# Curl for healthchecks
-RUN apk update && apk add curl jq
+# Curl and jq for healthchecks, pg_dump and pg_restore for backups. Postgres' client has to be of the server's
+# major version: an older one refuses to dump, a newer one writes dumps the server cannot restore.
+RUN apk update && apk add curl jq postgresql16-client
 
 HEALTHCHECK --interval=5m --timeout=3s \
   CMD curl -m 5 --silent --fail --request GET http://localhost:8080/actuator/health | jq --exit-status -n 'inputs | if has("status") then .status=="UP" else false end' > /dev/null || exit 1

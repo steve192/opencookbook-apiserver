@@ -13,8 +13,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Writes the error body for a failure raised outside the dispatcher servlet. Only the security
- * filter chain needs this, because it answers before {@link ApiExceptionHandler} can be reached.
+ * Writes the error body for a failure raised outside the dispatcher servlet, by a filter that answers
+ * before {@link ApiExceptionHandler} can be reached.
  * Anything inside the dispatcher, interceptors included, throws instead.
  */
 @Component

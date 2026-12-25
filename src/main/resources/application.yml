@@ -37,6 +37,9 @@ opencookbook:
   legalDirectory: /opencookbook/legal
   uploadDir: recipe-images
   thumbnailDir: recipe-images/thumbnails
+  backup:
+    # Mounted by the compose file, so that backups outlive the container
+    directory: backups
   # 10MB
   maxImageSize: 10485760 
   jwtDuration: 10m

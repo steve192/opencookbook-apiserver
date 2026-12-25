@@ -49,6 +49,26 @@ check() {
   echo "ok   $method $path -> $status ${pattern:+($pattern)}"
 }
 
+# The port docker published for the server; a restarted container gets a new one.
+find_base() {
+  base="http://127.0.0.1:$(docker port "$app" 8080/tcp | head -n 1 | sed 's/.*://')"
+}
+
+# wait_for <seconds> <path> <expected pattern> [curl arguments...]
+wait_for() {
+  local seconds=$1 path=$2 pattern=$3
+  shift 3
+  for _ in $(seq 1 "$seconds"); do
+    if curl -s "$@" "$base$path" | grep -q "$pattern"; then
+      echo "ok   GET $path -> ($pattern)"
+      return
+    fi
+    sleep 1
+  done
+  docker logs "$app" >&2
+  fail "GET $path never matched '$pattern'"
+}
+
 docker network create "$network" >/dev/null
 containers+=("$(docker run -d --network "$network" --network-alias postgres --health-cmd 'pg_isready -U cookpal' \
   --health-interval 1s -e POSTGRES_USER=cookpal -e POSTGRES_PASSWORD=smoke -e POSTGRES_DB=cookpal postgres:16-alpine)")
@@ -58,7 +78,7 @@ containers+=("$(docker run -d --network "$network" -p 127.0.0.1::8080 --health-i
   -e DB_URI=jdbc:postgresql://postgres:5432/cookpal -e DB_USERNAME=cookpal -e DB_PASSWORD=smoke \
   -e INSTANCE_URL=http://localhost "$image")")
 app=${containers[1]}
-base="http://127.0.0.1:$(docker port "$app" 8080/tcp | head -n 1 | sed 's/.*://')"
+find_base
 wait_healthy "$app" 180
 echo "ok   started: migrations applied and the schema validated against postgres"
 
@@ -80,12 +100,20 @@ check GET /api/v1/instance 200 '"setupRequired":false'
 check GET /api/v1/weekplan/2026-01-05/to/2026-01-11 200 'application/json' "${auth[@]}"
 
 # The shipped catalogue is imported in the background once the server is up.
-for _ in $(seq 1 120); do
-  if curl -s "${auth[@]}" "$base/api/v1/catalogue/search?q=Mehl" | grep -q '"id"'; then
-    echo "ok   GET /api/v1/catalogue/search?q=Mehl -> foods"
-    echo "all checks passed"
-    exit 0
-  fi
-  sleep 1
-done
-fail "the catalogue search found nothing for Mehl"
+wait_for 120 '/api/v1/catalogue/search?q=Mehl' '"id"' "${auth[@]}"
+
+echo "== backup and restore"
+backups=/api/v1/admin/backups
+check POST "$backups" 202 '' "${auth[@]}" -H 'Content-Type: application/json' \
+  -d '{"content":"DATABASE_AND_IMAGES","password":"smoke-backup-password"}'
+wait_for 60 "$backups" '"id":"cookpal-manual-' "${auth[@]}"
+backup=$(curl -s "${auth[@]}" "$base$backups" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
+check POST "$backups/$backup/restore" 202 '' "${auth[@]}" -H 'Content-Type: application/json' \
+  -d '{"password":"smoke-backup-password"}'
+timeout 120 docker wait "$app" >/dev/null || fail "the server did not stop after the restore"
+docker start "$app" >/dev/null
+find_base
+wait_healthy "$app" 180
+check GET /api/v1/weekplan/2026-01-05/to/2026-01-11 401 '' "${auth[@]}"
+check POST /api/v1/users/login 200 '"token"' "${json[@]}"
+echo "all checks passed"

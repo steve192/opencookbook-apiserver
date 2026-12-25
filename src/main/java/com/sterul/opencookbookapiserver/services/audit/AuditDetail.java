@@ -28,6 +28,7 @@ public enum AuditDetail {
     MEALS_LEFTOVER(Kind.COUNT),
     MEALS_QUICK(Kind.COUNT),
     DAYS(Kind.COUNT),
+    BACKUP_CONTENT(Kind.ENUM),
     PAGES(Kind.COUNT),
     LINES(Kind.COUNT);
 
