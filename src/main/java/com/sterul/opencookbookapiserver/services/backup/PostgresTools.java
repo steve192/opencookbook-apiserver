@@ -5,6 +5,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileAttribute;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -23,6 +25,8 @@ import com.sterul.opencookbookapiserver.services.FailureReason;
 class PostgresTools {
 
     private static final int REPORTED_OUTPUT = 500;
+    private static final FileAttribute<?> OWNER_ONLY =
+            PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------"));
 
     private final String directory;
     private final JdbcConnectionDetails connection;
@@ -68,7 +72,7 @@ class PostgresTools {
     }
 
     private void run(List<String> command, Exchange exchange) throws IOException {
-        var output = Files.createTempFile("postgres-tool", ".log");
+        var output = Files.createTempFile("postgres-tool", ".log", OWNER_ONLY);
         try {
             var process = start(command, output);
             try {
