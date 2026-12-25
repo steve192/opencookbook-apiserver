@@ -96,6 +96,17 @@
       "automerge": true
     },
     {
+      "description": "Semeru tags start with a word, so Renovate needs a pattern to read them. LTS releases only. noble stays, since its postgresql-client matches the server.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ibm-semeru-runtimes"
+      ],
+      "versioning": "regex:^open-(?<major>\\d+)-(?<compatibility>.+)$",
+      "allowedVersions": "/^open-(?:25|29)-/"
+    },
+    {
       "description": "GitHub Actions workflow dependencies",
       "matchManagers": [
         "github-actions"

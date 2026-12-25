@@ -74,7 +74,9 @@ containers+=("$(docker run -d --network "$network" --network-alias postgres --he
   --health-interval 1s -e POSTGRES_USER=cookpal -e POSTGRES_PASSWORD=smoke -e POSTGRES_DB=cookpal postgres:16-alpine)")
 wait_healthy "${containers[0]}" 60
 
+# The smallest memory limit supported, without swap to hide that it is too small.
 containers+=("$(docker run -d --network "$network" -p 127.0.0.1::8080 --health-interval 2s --health-start-period 180s \
+  --memory 384m --memory-swap 384m \
   -e DB_URI=jdbc:postgresql://postgres:5432/cookpal -e DB_USERNAME=cookpal -e DB_PASSWORD=smoke \
   -e INSTANCE_URL=http://localhost "$image")")
 app=${containers[1]}
