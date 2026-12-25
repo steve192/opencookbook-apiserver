@@ -8,6 +8,7 @@ import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 import java.util.Arrays;
 import java.util.Collection;
 
+import org.springframework.core.io.Resource;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -158,7 +159,8 @@ class AccessRuleArchitectureTest {
         var body = parameterized.getActualTypeArguments().get(0);
         // Raw content carries its own content type, which only a ResponseEntity can set.
         var isRawContent = body.toErasure().isEquivalentTo(Void.class)
-                || body.toErasure().isEquivalentTo(byte[].class) || body.toErasure().isEquivalentTo(String.class);
+                || body.toErasure().isEquivalentTo(byte[].class) || body.toErasure().isEquivalentTo(String.class)
+                || body.toErasure().isEquivalentTo(Resource.class);
         return (raw.isEquivalentTo(ResponseEntity.class) && isRawContent) || isAllowedBody(body);
     }
 }

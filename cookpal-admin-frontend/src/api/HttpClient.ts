@@ -60,6 +60,17 @@ export class HttpClient {
     return 'data:image/jpg;base64,' + Buffer.from(response.data).toString('base64');
   }
 
+  async getFile(path: string): Promise<Blob> {
+    return this.unwrap(this.client.get<Blob>(path, {responseType: 'blob'}));
+  }
+
+  async putPiece(path: string, offset: number, piece: Blob): Promise<void> {
+    return this.unwrap(this.client.put<void>(path, piece, {
+      params: {offset},
+      headers: {'Content-Type': 'application/octet-stream'},
+    }));
+  }
+
   async signIn(emailAddress: string, password: string): Promise<void> {
     const response = await this.unsigned.post('/users/login', {emailAddress, password});
     this.tokens.start(response.data.token, response.data.refreshToken);

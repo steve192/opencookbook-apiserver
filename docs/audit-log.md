@@ -11,8 +11,9 @@ side product.
 `@DeleteMapping` carries `@Audited(AuditAction.X)`, with an action of its own. `AuditInterceptor` writes the entry
 when the request completes, whatever the outcome, refusals by the rate limiter included. `AuditArchitectureTest` fails
 for a changing endpoint without it. A POST that only reads (it needs a body a GET cannot carry, like the diet preview)
-says so with `@NotAudited`, and so does the token refresh: the app sends one every few minutes, which would bury every
-real change.
+says so with `@NotAudited`, and so do the pieces of a backup upload, whose completion is audited, and the token refresh:
+the app sends one every few minutes, which would bury every real change. Downloading a backup changes nothing but is
+audited too, since it hands out the whole database.
 
 A feature adds the facts that explain its outcome to the running entry through `AuditContext`: the importer that read
 a link, how many items a sync added from a suggestion. It never writes entries itself.

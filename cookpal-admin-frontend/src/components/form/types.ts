@@ -19,11 +19,13 @@ interface CommonFieldDefinition<V> {
   required?: boolean;
   helperText?: string;
   section?: string;
+  /** Asked only while the other values call for it. */
+  visible?: (values: V) => boolean;
 }
 
 /** Everything the plain inputs cover: one value, edited as itself. */
 export interface SimpleFieldDefinition<V> extends CommonFieldDefinition<V> {
-  type: 'text' | 'multiline' | 'number' | 'switch' | 'stringList';
+  type: 'text' | 'password' | 'time' | 'multiline' | 'number' | 'switch' | 'stringList';
 }
 
 export interface SelectFieldDefinition<V> extends CommonFieldDefinition<V> {

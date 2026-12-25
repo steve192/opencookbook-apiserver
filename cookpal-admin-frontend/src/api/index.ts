@@ -5,6 +5,9 @@ import {
   AuditEntry,
   AuditSearch,
   AuditStatistics,
+  BackupSettings,
+  BackupSettingsUpdate,
+  BackupsOverview,
   BringExport,
   CatalogueFood,
   CatalogueFoodSummary,
@@ -36,6 +39,7 @@ import {
   SelfInfo,
   Household,
   ImportStatistics,
+  InstanceBackupContent,
   InstanceCheck,
   InstanceInfo,
   InstanceOverview,
@@ -184,6 +188,31 @@ export const InstanceApi = {
   measureStorage: () => http.post<void>('/admin/instance/storage/measure'),
   settings: () => http.get<InstanceSettings>('/admin/settings'),
   updateSettings: (settings: InstanceSettings) => http.put<InstanceSettings>('/admin/settings', settings),
+};
+
+// Small enough for the upload limit of any proxy in between.
+const UPLOAD_PIECE_BYTES = 5 * 1024 * 1024;
+
+export const BackupsApi = {
+  overview: () => http.get<BackupsOverview>('/admin/backups'),
+  take: (content: InstanceBackupContent, password: string | null) =>
+    http.post<void>('/admin/backups', {content, password}),
+  exportUserData: (userId: number, password: string | null) =>
+    http.post<void>('/admin/backups/user-exports', {userId, password}),
+  download: (id: string) => http.getFile('/admin/backups/' + id + '/file'),
+  delete: (id: string) => http.delete<void>('/admin/backups/' + id),
+  restore: (id: string, password: string | null) => http.post<void>('/admin/backups/' + id + '/restore', {password}),
+  settings: () => http.get<BackupSettings>('/admin/backups/settings'),
+  updateSettings: (settings: BackupSettingsUpdate) => http.put<BackupSettings>('/admin/backups/settings', settings),
+  /** @param onProgress told the share sent so far, from 0 to 1 */
+  upload: async (file: File, onProgress: (sent: number) => void) => {
+    const {id} = await http.post<{id: string}>('/admin/backups/uploads');
+    for (let offset = 0; offset < file.size; offset += UPLOAD_PIECE_BYTES) {
+      onProgress(offset / file.size);
+      await http.putPiece('/admin/backups/uploads/' + id, offset, file.slice(offset, offset + UPLOAD_PIECE_BYTES));
+    }
+    await http.post<void>('/admin/backups/uploads/' + id + '/complete');
+  },
 };
 
 export const AuditLogApi = {

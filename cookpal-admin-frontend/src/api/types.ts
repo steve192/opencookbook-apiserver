@@ -579,7 +579,9 @@ export const AUDIT_ACTIONS = [
   'SHOPPING_STAPLE_FORGOTTEN', 'BRING_EXPORT_CREATED', 'BRING_LINES_EXPORT_CREATED', 'HOUSEHOLD_CREATED',
   'HOUSEHOLD_RENAMED', 'HOUSEHOLD_SHARING_SET', 'HOUSEHOLD_MEMBER_REMOVED', 'HOUSEHOLD_INVITE_CREATED',
   'HOUSEHOLD_INVITE_REVOKED', 'HOUSEHOLD_INVITE_ACCEPTED', 'ADMIN_SETTINGS_CHANGED', 'ADMIN_TEST_MAIL_SENT',
-  'ADMIN_STORAGE_MEASURED', 'ADMIN_INVITATION_CREATED', 'ADMIN_INVITATION_REVOKED', 'ADMIN_USER_UPDATED',
+  'ADMIN_STORAGE_MEASURED', 'ADMIN_BACKUP_SETTINGS_CHANGED', 'ADMIN_BACKUP_TAKEN', 'ADMIN_USER_DATA_EXPORTED',
+  'ADMIN_BACKUP_DOWNLOADED', 'ADMIN_BACKUP_DELETED', 'ADMIN_BACKUP_UPLOADED', 'ADMIN_BACKUP_RESTORED',
+  'ADMIN_INVITATION_CREATED', 'ADMIN_INVITATION_REVOKED', 'ADMIN_USER_UPDATED',
   'ADMIN_USER_DELETED', 'ADMIN_USER_ACTIVATED', 'ADMIN_USER_DEACTIVATED', 'ADMIN_PASSWORD_RESET_CREATED',
   'ADMIN_RECIPE_UPDATED', 'ADMIN_RECIPE_DELETED', 'ADMIN_SHARE_REVOKED', 'ADMIN_HOUSEHOLD_DISSOLVED',
   'ADMIN_BRING_EXPORT_DELETED', 'ADMIN_SCAN_RESET', 'ADMIN_SCAN_DELETED', 'ADMIN_SCAN_ALLOWANCE_RESET',
@@ -765,3 +767,49 @@ export interface ApiLevels {
   /** Newest level first; a null level is sign ins that sent none: apps from before API levels, the admin panel. */
   inUse: {level: number | null, signIns: number}[];
 }
+
+export type BackupContent = 'DATABASE' | 'DATABASE_AND_IMAGES' | 'USER_DATA';
+export type InstanceBackupContent = Exclude<BackupContent, 'USER_DATA'>;
+export type BackupOrigin = 'MANUAL' | 'AUTOMATIC' | 'UPLOADED';
+export type BackupRhythm = 'OFF' | 'DAILY' | 'WEEKLY';
+export type DayOfWeek = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
+
+export interface Backup {
+  id: string;
+  origin: BackupOrigin;
+  content: BackupContent;
+  createdAt: string;
+  appVersion: string | null;
+  schemaVersion: string;
+  /** Whose data it holds; null for a backup of the instance. */
+  userId: number | null;
+  encrypted: boolean;
+  bytes: number;
+}
+
+export interface BackupJob {
+  kind: 'BACKUP' | 'RESTORE';
+  startedAt: string;
+}
+
+export interface BackupsOverview {
+  backups: Backup[];
+  running: BackupJob | null;
+  /** Null unless the last job failed. */
+  lastFailure: (BackupJob & {reason: string}) | null;
+  /** The backup folder is not mounted, so the backups go when the container is recreated. */
+  lostWithContainer: boolean;
+}
+
+export interface BackupSettings {
+  rhythm: BackupRhythm;
+  dayOfWeek: DayOfWeek;
+  timeOfDay: string;
+  timeZone: string;
+  content: InstanceBackupContent;
+  encrypted: boolean;
+  keptBackups: number;
+}
+
+/** A null password keeps the one already set. */
+export type BackupSettingsUpdate = BackupSettings & {password: string | null};

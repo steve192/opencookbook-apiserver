@@ -22,4 +22,7 @@ public interface RecipeImageRepository extends JpaRepository<RecipeImage, String
     /** Empty while the image is uploaded but not yet attached to a recipe. */
     @Query("select recipe.owner.userId from Recipe recipe join recipe.images image where image.uuid = :uuid")
     Optional<Long> findRecipeOwnerOf(@Param("uuid") String uuid);
+
+    @Query("select image.uuid from RecipeImage image")
+    List<String> findAllUuids();
 }
