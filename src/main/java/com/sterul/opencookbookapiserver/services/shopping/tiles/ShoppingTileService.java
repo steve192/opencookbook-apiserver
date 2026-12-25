@@ -29,7 +29,7 @@ public class ShoppingTileService implements CatalogueFacts {
 
     @Transactional(readOnly = true)
     public List<ShoppingTile> tiles() {
-        return repository.findAllWithNames();
+        return repository.findAllWithFoodNames();
     }
 
     @Override

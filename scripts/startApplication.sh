@@ -1,9 +1,12 @@
 #!/bin/sh
 
+# Java needs about 230 MB besides its heap, so in the smallest supported container, 384 MB, the heap gets about a third.
+# Out of memory it exits, to be restarted instead of staying up broken. OpenJ9's reports and dumps are off, as they would
+# leave passwords in the container; named one by one, because a plain "none" turns the exit off too.
 java \
-  -XX:MaxRAM=300m \
-  -Xss512k \
-  -XX:+UseSerialGC \
+  -XX:MaxRAMPercentage=35 \
+  -XX:+ExitOnOutOfMemoryError \
+  -Xdump:system+heap+java+snap:none:events=systhrow,filter=java/lang/OutOfMemoryError \
   -jar app.jar \
   --opencookbook.smtpHost="${SMTP_HOST}" \
   --opencookbook.smtpPort="${SMTP_PORT}" \

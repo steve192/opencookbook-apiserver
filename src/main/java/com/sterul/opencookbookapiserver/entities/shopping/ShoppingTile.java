@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.entities.shopping;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -45,6 +46,8 @@ public class ShoppingTile {
     @CollectionTable(name = "shopping_tile_name", joinColumns = @JoinColumn(name = "catalogue_food_id"))
     @MapKeyColumn(name = "language_iso_code")
     @Column(name = "name", nullable = false)
+    // Batched: read for all tiles at once, and fetch-joining it would multiply the rows of the food's names.
+    @BatchSize(size = 200)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @Builder.Default
     private Map<String, String> names = new HashMap<>();

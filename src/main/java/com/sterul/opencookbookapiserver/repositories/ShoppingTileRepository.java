@@ -10,7 +10,7 @@ import com.sterul.opencookbookapiserver.entities.shopping.ShoppingTile;
 
 public interface ShoppingTileRepository extends JpaRepository<ShoppingTile, Long> {
 
-    @EntityGraph(attributePaths = {"names", "food", "food.names"})
+    @EntityGraph(attributePaths = {"food", "food.names"})
     @Query("select tile from ShoppingTile tile")
-    List<ShoppingTile> findAllWithNames();
+    List<ShoppingTile> findAllWithFoodNames();
 }
