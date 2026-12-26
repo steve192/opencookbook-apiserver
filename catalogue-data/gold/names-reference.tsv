@@ -583,7 +583,7 @@ Salbei	de	fdc-170935
 Estragon	de	fdc-170937
 Zitronengras	de	fdc-168573
 Pesto	de	fdc-171579
-Vanilleschote	de	-
+Vanilleschote	de	cookpal-vanilla-bean
 Safran	de	fdc-170934
 salt	en	bls-R111000|bls-R112000|bls-R114000
 kosher salt	en	bls-R111000|bls-R112000
@@ -611,9 +611,9 @@ Zahnstocher	de	-
 Backpapier	de	-
 Küchengarn	de	-
 nach Belieben	de	-
-Garam Masala	de	-
+Garam Masala	de	cookpal-garam-masala
 Butterkekse	de	bls-D630400
-Kokosblütenzucker	de	-
+Kokosblütenzucker	de	cookpal-coconut-sugar
 Hühnerbrühe	de	fdc-174536|bls-R822000
 Hühnerbrühe Pulver	de	bls-R822000
 Pizzateig	de	bls-D079000
@@ -621,27 +621,27 @@ Tortilla-Wraps	de	bls-B783012
 Erdnussöl	de	bls-Q210000
 Kürbiskernöl	de	bls-Q250000
 Walnussöl	de	bls-Q310000
-Zitronenschale	de	-
-Orangenschale	de	-
+Zitronenschale	de	fdc-167749
+Orangenschale	de	fdc-169103
 Tomatensoße	de	fdc-2685579
 Orangenmarmelade	de	bls-S132000
 Erdbeermarmelade	de	bls-S132000
-Zimtzucker	de	bls-S111000
+Zimtzucker	de	cookpal-cinnamon-sugar
 Knoblauchsalz	de	bls-R111000|bls-R115000
 Zitronenpfeffer	de	bls-R258100
 Honigsenf	de	bls-R135000|bls-R132000
 Spinatnudeln	de	bls-E401000|bls-E432000
 Mandelmehl	de	bls-H210400
 Kräutersalz	de	bls-R115000
-Chilisauce	de	-
+Chilisauce	de	cookpal-chili-sauce
 Sesampaste	de	bls-Q901000
-Zucker und Zimt	de	-
+Zucker und Zimt	de	cookpal-cinnamon-sugar
 Essig und Öl	de	-
 Milch oder Wasser	de	-
 salt and pepper	en	-
 toothpicks	en	-
 parchment paper	en	-
-garam masala	en	-
+garam masala	en	cookpal-garam-masala
 Zwiebel, fein gehackt	de	bls-G480100
 Knoblauch, gepresst	de	bls-G490100
 gewürfelte Karotten	de	bls-G620100

@@ -116,7 +116,7 @@ export interface NameCleanupOutcome {
 }
 
 export type CatalogueOrigin = 'DATASET' | 'CUSTOM';
-export type CatalogueSourceType = 'BLS' | 'FDC';
+export type CatalogueSourceType = 'BLS' | 'FDC' | 'COOKPAL';
 
 /** Per 100 g; null when unknown. */
 export interface Nutrients {

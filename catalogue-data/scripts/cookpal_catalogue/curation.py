@@ -2,9 +2,8 @@
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
-import yaml
+from cookpal_catalogue import yaml_files
 
 FDC_NEW = "new"
 
@@ -125,6 +124,16 @@ class FdcVocabulary:
 
 
 @dataclass(frozen=True)
+class OwnFood:
+    """A food no source has; see curation/foods.yaml. Holds either published values or the parts it is mixed from."""
+    states: tuple[str, ...]
+    # Nutrient -> the published values per 100 g
+    values: dict[str, tuple[float, ...]]
+    # Catalogue key -> parts by weight
+    mixture: dict[str, float]
+
+
+@dataclass(frozen=True)
 class Curation:
     label: str
     bls: SourceInclusion
@@ -153,32 +162,35 @@ class Curation:
     storage: dict[str, Storage] = field(default_factory=dict)
     # Catalogue key -> grams of water a gram soaks up in a soaker.
     soaking: dict[str, float] = field(default_factory=dict)
+    # Code of a food of our own -> what it is made of
+    own_foods: dict[str, OwnFood] = field(default_factory=dict)
 
 
 def load(curation: Path) -> Curation:
-    inclusion = _read(curation / "inclusion.yaml")
+    inclusion = yaml_files.read(curation / "inclusion.yaml")
     return Curation(
-        label=str(_read(curation / "dataset.yaml")["label"]),
+        label=str(yaml_files.read(curation / "dataset.yaml")["label"]),
         bls=_inclusion(inclusion["bls"], "excludedGroups"),
         fdc=_inclusion(inclusion["fdc"], "excludedCategories"),
-        families=_families(_read(curation / "families.yaml")),
-        fdc_duplicates=_fdc_duplicates(_read(curation / "fdc-duplicates.yaml")),
-        fdc_vocabulary=_fdc_vocabulary(_read(curation / "fdc-vocabulary.yaml")),
+        families=_families(yaml_files.read(curation / "families.yaml")),
+        fdc_duplicates=_fdc_duplicates(yaml_files.read(curation / "fdc-duplicates.yaml")),
+        fdc_vocabulary=_fdc_vocabulary(yaml_files.read(curation / "fdc-vocabulary.yaml")),
         names=_names(sorted((curation / "names").glob("*.yaml"))),
-        diet_classes=_diet_classes(_read(curation / "diet-classes.yaml")),
-        portions=_portions(_read(curation / "portions.yaml")),
-        properties=_properties(_read(curation / "properties.yaml")),
+        diet_classes=_diet_classes(yaml_files.read(curation / "diet-classes.yaml")),
+        portions=_portions(yaml_files.read(curation / "portions.yaml")),
+        properties=_properties(yaml_files.read(curation / "properties.yaml")),
         synonyms=_names(sorted((curation / "synonyms").glob("*.yaml"))),
-        descriptions={path.stem: _descriptions(_read(path), path.name)
+        descriptions={path.stem: _descriptions(yaml_files.read(path), path.name)
                       for path in sorted((curation / "descriptions").glob("*.yaml"))},
-        aisles=_aisles(_read(curation / "aisles.yaml")),
-        shopping_tiles=frozenset(str(key) for key in _read(curation / "shopping-tiles.yaml")),
-        food_icons={str(key): str(icon) for key, icon in _read(curation / "food-icons.yaml").items()},
-        non_food=_non_food(_read(curation / "non-food.yaml")),
-        seasons={path.stem.removeprefix("seasons-").upper(): _seasons(_read(path), path.name)
+        aisles=_aisles(yaml_files.read(curation / "aisles.yaml")),
+        shopping_tiles=frozenset(str(key) for key in yaml_files.read(curation / "shopping-tiles.yaml")),
+        food_icons={str(key): str(icon) for key, icon in yaml_files.read(curation / "food-icons.yaml").items()},
+        non_food=_non_food(yaml_files.read(curation / "non-food.yaml")),
+        seasons={path.stem.removeprefix("seasons-").upper(): _seasons(yaml_files.read(path), path.name)
                  for path in sorted(curation.glob("seasons-*.yaml"))},
-        storage=_storage(_read(curation / "storage.yaml")),
-        soaking=_soaking(_read(curation / "soaking.yaml")),
+        storage=_storage(yaml_files.read(curation / "storage.yaml")),
+        soaking=_soaking(yaml_files.read(curation / "soaking.yaml")),
+        own_foods=_own_foods(yaml_files.read(curation / "foods.yaml")),
     )
 
 
@@ -218,7 +230,7 @@ def _fdc_vocabulary(document: dict) -> FdcVocabulary:
 def _names(paths: list[Path]) -> dict[str, dict[str, list[str]]]:
     names: dict[str, dict[str, list[str]]] = {}
     for path in paths:
-        for key, languages in (_read(path) or {}).items():
+        for key, languages in yaml_files.read(path).items():
             if key in names:
                 raise InvalidCuration(f"names for {key} are given twice (second time in {path.name})")
             if not isinstance(languages, dict) or not all(isinstance(words, list) and words for words in languages.values()):
@@ -328,6 +340,22 @@ def _soaking(document: dict) -> dict[str, float]:
     return soaking
 
 
+def _own_foods(document: dict) -> dict[str, OwnFood]:
+    foods = {}
+    for code, spec in document.items():
+        values = {str(nutrient): tuple(float(value) for value in (published if isinstance(published, list) else [published]))
+                  for nutrient, published in (spec.get("nutrients") or {}).items()}
+        mixture = {str(key): float(parts) for key, parts in (spec.get("mixture") or {}).items()}
+        if bool(values) == bool(mixture):
+            raise InvalidCuration(f"foods.yaml: {code} needs either nutrients or a mixture")
+        if not all(values.values()) or any(value < 0 for published in values.values() for value in published):
+            raise InvalidCuration(f"foods.yaml: {code} needs values of zero or more for each nutrient it lists")
+        if any(parts <= 0 for parts in mixture.values()):
+            raise InvalidCuration(f"foods.yaml: every part of {code} must weigh something")
+        foods[str(code)] = OwnFood(states=tuple(spec.get("states") or ()), values=values, mixture=mixture)
+    return foods
+
+
 def _one_of(value: object, allowed: tuple[str, ...], where: str) -> str:
     name = str(value).upper()
     if name not in allowed:
@@ -338,8 +366,3 @@ def _one_of(value: object, allowed: tuple[str, ...], where: str) -> str:
 def _properties(document: dict) -> dict[str, Properties]:
     return {key: Properties(density_g_per_ml=spec.get("density"), negligible=spec.get("negligible"))
             for key, spec in (document or {}).items()}
-
-
-def _read(path: Path) -> Any:
-    with path.open(encoding="utf-8") as file:
-        return yaml.safe_load(file) or {}

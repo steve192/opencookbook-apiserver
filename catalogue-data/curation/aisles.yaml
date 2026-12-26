@@ -334,3 +334,151 @@ overrides:
   fdc-2710841: PASTA_RICE_GRAINS  # Pearled sorghum
   fdc-2710839: PASTA_RICE_GRAINS  # Sorghum bran
   fdc-172094: PASTA_RICE_GRAINS  # Tortellini
+  cookpal-mirin: OILS_SPICES_SAUCES  # Mirin
+  cookpal-thai-curry-paste: OILS_SPICES_SAUCES  # Currypaste
+  cookpal-rice-vinegar: OILS_SPICES_SAUCES  # Reisessig
+  cookpal-black-vinegar: OILS_SPICES_SAUCES  # Schwarzer Reisessig
+  cookpal-pomegranate-molasses: OILS_SPICES_SAUCES  # Granatapfelsirup
+  cookpal-harissa: OILS_SPICES_SAUCES  # Harissa
+  cookpal-gochujang: OILS_SPICES_SAUCES  # Gochujang
+  cookpal-chili-bean-paste: OILS_SPICES_SAUCES  # Scharfe Bohnenpaste
+  cookpal-black-bean-sauce: OILS_SPICES_SAUCES  # Schwarze-Bohnen-Sauce
+  cookpal-sweet-chili-sauce: OILS_SPICES_SAUCES  # Süße Chilisauce
+  cookpal-chili-sauce: OILS_SPICES_SAUCES  # Chilisauce
+  cookpal-chili-oil: OILS_SPICES_SAUCES  # Chiliöl
+  cookpal-red-pepper-paste: CANNED_JARS  # Paprikamark
+  cookpal-liquid-seasoning: OILS_SPICES_SAUCES  # Speisewürze
+  cookpal-liquid-smoke: OILS_SPICES_SAUCES  # Flüssigrauch
+  cookpal-sauce-thickener: OILS_SPICES_SAUCES  # Soßenbinder
+  cookpal-coconut-cream: CANNED_JARS  # Kokoscreme
+  cookpal-coconut-sugar: BAKING  # Kokosblütenzucker
+  cookpal-sugar-beet-syrup: SWEETS_SNACKS  # Zuckerrübensirup
+  cookpal-erythritol: BAKING  # Erythrit
+  cookpal-xanthan-gum: BAKING  # Xanthan
+  cookpal-psyllium-husk: BAKING  # Flohsamenschalen
+  cookpal-cacao-nibs: BAKING  # Kakaonibs
+  cookpal-cinnamon-sugar: BAKING  # Zimtzucker
+  cookpal-wheat-sourdough: BAKING  # Weizensauerteig
+  cookpal-rye-sourdough: BAKING  # Roggensauerteig
+  cookpal-lievito-madre: BAKING  # Lievito Madre
+  cookpal-poolish: BAKING  # Poolish
+  cookpal-garam-masala: OILS_SPICES_SAUCES  # Garam Masala
+  cookpal-curry-leaves: OILS_SPICES_SAUCES  # Curryblätter
+  cookpal-mixed-herbs: OILS_SPICES_SAUCES  # Kräutermischung getrocknet
+  cookpal-five-spice: OILS_SPICES_SAUCES  # Fünf-Gewürze-Pulver
+  cookpal-bread-spice: OILS_SPICES_SAUCES  # Brotgewürz
+  cookpal-ras-el-hanout: OILS_SPICES_SAUCES  # Ras el Hanout
+  cookpal-gyros-spice: OILS_SPICES_SAUCES  # Gyrosgewürz
+  cookpal-vanilla-bean: BAKING  # Vanilleschote
+  cookpal-juniper-berries: OILS_SPICES_SAUCES  # Wacholderbeeren
+  cookpal-sichuan-pepper: OILS_SPICES_SAUCES  # Szechuanpfeffer
+  cookpal-sumac: OILS_SPICES_SAUCES  # Sumach
+  cookpal-galangal: OILS_SPICES_SAUCES  # Galgant gemahlen
+  cookpal-lovage: FRUIT_VEG  # Liebstöckel
+  cookpal-fresh-herbs: FRUIT_VEG  # Frische Kräuter
+  fdc-174278: OILS_SPICES_SAUCES  # Tamari
+  cookpal-monosodium-glutamate: OILS_SPICES_SAUCES  # Mononatriumglutamat
+  cookpal-kombu: PASTA_RICE_GRAINS  # Kombu
+  cookpal-bonito-flakes: OILS_SPICES_SAUCES  # Bonitoflocken
+  cookpal-merguez: MEAT_FISH  # Merguez
+  cookpal-taleggio: DAIRY_EGGS  # Taleggio
+  cookpal-maultaschen: DAIRY_EGGS  # Maultaschen
+  cookpal-shirataki: PASTA_RICE_GRAINS  # Shirataki-Nudeln
+  fdc-167749: FRUIT_VEG  # Lemon peel, raw
+  fdc-169103: FRUIT_VEG  # Orange peel, raw
+  fdc-169308: FRUIT_VEG  # Taro, raw
+  fdc-169250: FRUIT_VEG  # Lotus root, raw
+  fdc-170066: FRUIT_VEG  # Waterchestnuts, chinese, (matai), raw
+  fdc-168570: OILS_SPICES_SAUCES  # Peppers, hot chile, sun-dried
+  fdc-168581: PASTA_RICE_GRAINS  # Fungi, Cloud ears, dried
+  fdc-169295: FRUIT_VEG  # Squash, winter, butternut, raw
+  fdc-169298: FRUIT_VEG  # Squash, winter, spaghetti, raw
+  fdc-168472: FRUIT_VEG  # Squash, winter, acorn, raw
+  fdc-170073: FRUIT_VEG  # Yambean (jicama), raw
+  fdc-168566: FRUIT_VEG  # Tomatillos, raw
+  fdc-168571: FRUIT_VEG  # Nopales, raw
+  fdc-169393: CANNED_JARS  # Grape leaves, canned
+  fdc-170068: FRUIT_VEG  # Watercress, raw
+  fdc-169974: FRUIT_VEG  # Burdock root, raw
+  fdc-169256: FRUIT_VEG  # Mustard greens, raw
+  fdc-169222: FRUIT_VEG  # Yardlong bean, raw
+  fdc-168393: FRUIT_VEG  # Balsam-pear (bitter gourd), pods, raw
+  fdc-169301: FRUIT_VEG  # Water convolvulus,raw
+  fdc-167763: FRUIT_VEG  # Tamarinds, raw
+  fdc-169089: FRUIT_VEG  # Longans, raw
+  fdc-168152: SWEETS_SNACKS  # Jujube, Chinese, fresh, dried
+  fdc-173032: SWEETS_SNACKS  # Goji berries, dried
+  fdc-170496: FRUIT_VEG  # Seaweed, wakame, raw
+  fdc-170090: BAKING  # Seaweed, agar, dried
+  fdc-170495: BAKING  # Seaweed, spirulina, dried
+  fdc-170148: BAKING  # Seeds, hemp seed, hulled
+  fdc-168585: SWEETS_SNACKS  # Nuts, coconut meat, dried (desiccated), creamed
+  fdc-173755: BAKING  # Carob flour
+  fdc-169045: BAKING  # Gums, seed gums (includes locust bean, guar)
+  fdc-168906: PASTA_RICE_GRAINS  # Noodles, japanese, soba, dry
+  fdc-168908: PASTA_RICE_GRAINS  # Noodles, japanese, somen, dry
+  fdc-169747: PASTA_RICE_GRAINS  # Teff, uncooked
+  fdc-169701: CANNED_JARS  # Hominy, canned, white
+  fdc-172802: FROZEN  # Wonton wrappers (includes egg roll wrappers)
+  fdc-172800: PASTA_RICE_GRAINS  # Taco shells, baked
+  fdc-175036: BREAD_BAKERY  # Tortillas, ready-to-bake or -fry, corn
+  fdc-171845: BREAD_BAKERY  # Bread, naan, plain, commercially prepared, refrigerated
+  fdc-174915: BREAD_BAKERY  # Bread, pita, white, enriched
+  fdc-171844: BREAD_BAKERY  # Bread, chapati or roti, plain, commercially prepared
+  fdc-172796: BREAD_BAKERY  # Rolls, hamburger or hotdog, plain
+  fdc-172791: FROZEN  # Phyllo dough
+  fdc-167945: BREAD_BAKERY  # Focaccia, Italian flatbread, plain
+  fdc-172751: BREAD_BAKERY  # Croutons, plain
+  fdc-174899: BREAD_BAKERY  # Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)
+  fdc-173727: PASTA_RICE_GRAINS  # Beans, adzuki, mature seeds, raw
+  fdc-173734: PASTA_RICE_GRAINS  # Beans, black, mature seeds, raw
+  fdc-175199: PASTA_RICE_GRAINS  # Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)
+  fdc-174259: PASTA_RICE_GRAINS  # Mungo beans, mature seeds, raw
+  fdc-172436: PASTA_RICE_GRAINS  # Pigeon peas (red gram), mature seeds, raw
+  fdc-172443: DAIRY_EGGS  # Natto
+  fdc-174272: DAIRY_EGGS  # Tempeh
+  fdc-172455: FROZEN  # Falafel, home-prepared
+  fdc-174280: DAIRY_EGGS  # Tofu, salted and fermented (fuyu)
+  fdc-174218: MEAT_FISH  # Mollusks, octopus, common, raw
+  fdc-174223: MEAT_FISH  # Mollusks, squid, mixed species, raw
+  fdc-171962: MEAT_FISH  # Fish, grouper, mixed species, raw
+  fdc-168148: MEAT_FISH  # Frog legs, raw
+  fdc-172844: MEAT_FISH  # Ostrich, round, raw
+  fdc-167536: SWEETS_SNACKS  # Snacks, beef jerky, chopped and formed
+  fdc-170204: DELI  # Beef, cured, pastrami
+  fdc-172929: DELI  # Pate, goose liver, smoked, canned
+  fdc-173573: OILS_SPICES_SAUCES  # Oil, avocado
+  fdc-172337: OILS_SPICES_SAUCES  # Oil, mustard
+  fdc-171013: OILS_SPICES_SAUCES  # Oil, rice bran
+  fdc-170844: DAIRY_EGGS  # Cheese, monterey
+  fdc-173416: DAIRY_EGGS  # Cheese, colby
+  fdc-173461: SWEETS_SNACKS  # Dulce de Leche
+  fdc-171167: OILS_SPICES_SAUCES  # Sauce, teriyaki, ready-to-serve
+  fdc-171575: OILS_SPICES_SAUCES  # Sauce, peanut, made from coconut, water, sugar, peanuts
+  fdc-171824: OILS_SPICES_SAUCES  # Sauce, salsa, verde, ready-to-serve
+  fdc-174074: OILS_SPICES_SAUCES  # Sauce, enchilada, red, mild, ready to serve
+  fdc-172885: OILS_SPICES_SAUCES  # Soup, stock, fish, home-prepared
+  fdc-168561: CANNED_JARS  # Pickle relish, sweet
+  fdc-170392: FRUIT_VEG  # Cabbage, kimchi
+  fdc-170277: SWEETS_SNACKS  # Sweetener, syrup, agave
+  fdc-168088: BEVERAGES  # Syrups, grenadine
+  fdc-169664: SWEETS_SNACKS  # Toppings, marshmallow cream
+  fdc-173180: BAKING  # Beverages, Protein powder whey based
+  bls-X320243: OILS_SPICES_SAUCES  # Bechamelsauce
+  bls-X371143: OILS_SPICES_SAUCES  # Sauce Bearnaise/Bearner Sauce
+  bls-X361163: DAIRY_EGGS  # Vanillesauce
+  fdc-168841: SWEETS_SNACKS  # Toppings, butterscotch or caramel
+  fdc-168835: SWEETS_SNACKS  # Syrups, chocolate, fudge-type
+  bls-X327143: OILS_SPICES_SAUCES  # Käsesauce von Bechamelsauce
+  bls-Y780163: DAIRY_EGGS  # Käsefondue (mit Alkohol)
+  bls-X3A7010: OILS_SPICES_SAUCES  # Pesto rosso
+  bls-X354040: OILS_SPICES_SAUCES  # Caesar-Dressing
+  bls-X359712: OILS_SPICES_SAUCES  # French Dressing
+  bls-X359912: OILS_SPICES_SAUCES  # Italian Dressing
+  bls-X344260: OILS_SPICES_SAUCES  # Aioli
+  bls-X344360: OILS_SPICES_SAUCES  # Tatarensauce
+  bls-X634012: FROZEN  # Kartoffelpüree mit Milch 3,5 % Fett
+  bls-X1A2020: DELI  # Kartoffelsalat mit Mayonnaise
+  bls-Y771510: DAIRY_EGGS  # Kräuterquark (aus Magerquark)
+  bls-Y861653: DAIRY_EGGS  # Vanillepudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett
+  bls-Y861753: DAIRY_EGGS  # Schokoladenpudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett

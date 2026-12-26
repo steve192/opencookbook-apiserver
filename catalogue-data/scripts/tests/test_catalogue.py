@@ -84,6 +84,13 @@ def test_dishes_are_left_out():
     assert foods == {}
 
 
+def test_an_included_dish_has_no_state_from_its_recipe_number_or_ingredients():
+    foods, _ = build([bls_row("Y861653", "Vanillepudding aus Pulver, gekocht", "Vanilla pudding from powder, boiled", 100)],
+                     bls=SourceInclusion(frozenset({"Y"}), frozenset({"Y861653"}), frozenset()))
+
+    assert foods["bls-Y861653"].states == ()
+
+
 def test_a_prepared_food_nothing_explains_stays_a_food_of_its_own():
     foods, report = build([bls_row("V422072", "Geflügel Dönerfleisch, gegrillt", "Poultry kebab meat, grilled", 200),
                            bls_row("V422182", "Geflügel Dönerfleisch, gebraten", "Poultry kebab meat, fried", 210)])

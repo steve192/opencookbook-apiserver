@@ -42,10 +42,10 @@ class PublishedRecipesTest {
     private static final Path REPORT = Path.of("catalogue-data", "local", "published-recipes-report.txt");
 
     /** Ceilings at what the worst language reaches, so that no language may get worse. */
-    private static final double SILENTLY_WRONG_CEILING = 0.046;
-    private static final double MISSED_CEILING = 0.044;
+    private static final double SILENTLY_WRONG_CEILING = 0.041;
+    private static final double MISSED_CEILING = 0.034;
     /** Of the lines linked to a food and stating an amount, those the calculator cannot weigh. */
-    private static final double UNWEIGHED_CEILING = 0.095;
+    private static final double UNWEIGHED_CEILING = 0.09;
     private static final int ORDERS = 3;
     private static final int MIXED_DIFFERENCES_CEILING = 2;
 

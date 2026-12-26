@@ -36,7 +36,7 @@ class ShippedInnerNamesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"Minutensteak", "Kartoffelbrei", "Zauberpulver"})
+    @ValueSource(strings = {"Minutensteak", "Karottenbrei", "Zauberpulver"})
     void namesWithAnUnknownPartAreChanged(String typed) {
         assertTrue(innerNames(typed).changed());
     }

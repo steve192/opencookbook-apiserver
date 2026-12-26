@@ -35,3 +35,7 @@ Changes made by cookpal:
 - **Portion weights:** also used for BLS foods that FDC duplicates.
 - **Harmonisation to EU definitions:** available carbohydrates, protein as N × 6.25, salt from sodium, and energy recomputed with EU factors.
 - **Additions:** German names are added.
+
+## Foods of our own
+
+Averages of common published values, compiled by CookPal.

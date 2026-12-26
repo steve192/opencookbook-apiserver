@@ -85,6 +85,10 @@ def fdc_key(fdc_id: object) -> str:
     return f"fdc-{fdc_id}"
 
 
+def own_key(code: str) -> str:
+    return f"cookpal-{code}"
+
+
 def curated_bases(file: str, keys: Iterable[str], foods: dict[str, Food], report: Report) -> list[Food]:
     """The foods a curation file names that only bases take: unknown keys are reported, a variant is refused."""
     keys = set(keys)

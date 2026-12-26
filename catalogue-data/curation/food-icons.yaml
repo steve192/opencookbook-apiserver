@@ -382,3 +382,139 @@ fdc-174531:  sauce_bottle           # Sauce, fish, ready-to-serve
 fdc-174913: baguette_bread          # Ciabatta
 fdc-2346414: canned_food            # Apfelmus ungesüßt
 fdc-2685579: jar                    # Tomatensauce aus der Dose
+cookpal-mirin: sake  # Mirin
+cookpal-thai-curry-paste: hot_pepper  # Currypaste
+cookpal-rice-vinegar: sauce_bottle  # Reisessig
+cookpal-black-vinegar: sauce_bottle  # Schwarzer Reisessig
+cookpal-pomegranate-molasses: pomegranate  # Granatapfelsirup
+cookpal-harissa: hot_pepper  # Harissa
+cookpal-gochujang: hot_pepper  # Gochujang
+cookpal-chili-bean-paste: hot_pepper  # Scharfe Bohnenpaste
+cookpal-black-bean-sauce: sauce_bottle  # Schwarze-Bohnen-Sauce
+cookpal-sweet-chili-sauce: sauce_bottle  # Süße Chilisauce
+cookpal-chili-sauce: sauce_bottle  # Chilisauce
+cookpal-chili-oil: sauce_bottle  # Chiliöl
+cookpal-red-pepper-paste: jar  # Paprikamark
+cookpal-liquid-seasoning: sauce_bottle  # Speisewürze
+cookpal-liquid-smoke: sauce_bottle  # Flüssigrauch
+cookpal-sauce-thickener: flour  # Soßenbinder
+cookpal-coconut-cream: coconut  # Kokoscreme
+cookpal-coconut-sugar: sugar  # Kokosblütenzucker
+cookpal-sugar-beet-syrup: honey_pot  # Zuckerrübensirup
+cookpal-erythritol: sugar  # Erythrit
+cookpal-xanthan-gum: flour  # Xanthan
+cookpal-psyllium-husk: seeds  # Flohsamenschalen
+cookpal-cacao-nibs: chocolate_bar  # Kakaonibs
+cookpal-cinnamon-sugar: sugar  # Zimtzucker
+cookpal-wheat-sourdough: dough  # Weizensauerteig
+cookpal-rye-sourdough: dough  # Roggensauerteig
+cookpal-lievito-madre: dough  # Lievito Madre
+cookpal-poolish: dough  # Poolish
+cookpal-garam-masala: salt  # Garam Masala
+cookpal-curry-leaves: herb  # Curryblätter
+cookpal-mixed-herbs: herb  # Kräutermischung getrocknet
+cookpal-five-spice: salt  # Fünf-Gewürze-Pulver
+cookpal-bread-spice: salt  # Brotgewürz
+cookpal-ras-el-hanout: salt  # Ras el Hanout
+cookpal-gyros-spice: salt  # Gyrosgewürz
+cookpal-vanilla-bean: herb  # Vanilleschote
+cookpal-juniper-berries: herb  # Wacholderbeeren
+cookpal-sichuan-pepper: salt  # Szechuanpfeffer
+cookpal-sumac: salt  # Sumach
+cookpal-galangal: salt  # Galgant gemahlen
+cookpal-lovage: herb  # Liebstöckel
+cookpal-fresh-herbs: herb  # Frische Kräuter
+fdc-174278: sauce_bottle  # Tamari
+cookpal-monosodium-glutamate: salt  # Mononatriumglutamat
+cookpal-kombu: herb  # Kombu
+cookpal-bonito-flakes: fish  # Bonitoflocken
+cookpal-merguez: cut_of_meat  # Merguez
+cookpal-taleggio: cheese_wedge  # Taleggio
+cookpal-maultaschen: dumpling  # Maultaschen
+cookpal-shirataki: spaghetti  # Shirataki-Nudeln
+fdc-167749: lemon  # Lemon peel, raw
+fdc-169103: tangerine  # Orange peel, raw
+fdc-169308: roasted_sweet_potato  # Taro, raw
+fdc-168570: hot_pepper  # Peppers, hot chile, sun-dried
+fdc-168581: mushroom  # Fungi, Cloud ears, dried
+fdc-169295: pumpkin  # Squash, winter, butternut, raw
+fdc-169298: pumpkin  # Squash, winter, spaghetti, raw
+fdc-168472: pumpkin  # Squash, winter, acorn, raw
+fdc-168571: cactus  # Nopales, raw
+fdc-169393: herb  # Grape leaves, canned
+fdc-170068: leafy_green  # Watercress, raw
+fdc-169256: leafy_green  # Mustard greens, raw
+fdc-169222: green_beans  # Yardlong bean, raw
+fdc-169301: leafy_green  # Water convolvulus,raw
+fdc-170496: herb  # Seaweed, wakame, raw
+fdc-170148: seeds  # Seeds, hemp seed, hulled
+fdc-168585: coconut  # Nuts, coconut meat, dried (desiccated), creamed
+fdc-173755: flour  # Carob flour
+fdc-169045: flour  # Gums, seed gums (includes locust bean, guar)
+fdc-168906: spaghetti  # Noodles, japanese, soba, dry
+fdc-168908: spaghetti  # Noodles, japanese, somen, dry
+fdc-169747: sheaf_of_rice  # Teff, uncooked
+fdc-169701: canned_food  # Hominy, canned, white
+fdc-172802: dough  # Wonton wrappers (includes egg roll wrappers)
+fdc-172800: taco  # Taco shells, baked
+fdc-175036: flatbread  # Tortillas, ready-to-bake or -fry, corn
+fdc-171845: flatbread  # Bread, naan, plain, commercially prepared, refrigerated
+fdc-174915: flatbread  # Bread, pita, white, enriched
+fdc-171844: flatbread  # Bread, chapati or roti, plain, commercially prepared
+fdc-172796: bread  # Rolls, hamburger or hotdog, plain
+fdc-172791: dough  # Phyllo dough
+fdc-167945: flatbread  # Focaccia, Italian flatbread, plain
+fdc-172751: bread  # Croutons, plain
+fdc-174899: bagel  # Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)
+fdc-173727: beans  # Beans, adzuki, mature seeds, raw
+fdc-173734: beans  # Beans, black, mature seeds, raw
+fdc-175199: beans  # Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)
+fdc-174259: beans  # Mungo beans, mature seeds, raw
+fdc-172436: beans  # Pigeon peas (red gram), mature seeds, raw
+fdc-172443: beans  # Natto
+fdc-174272: tofu  # Tempeh
+fdc-172455: falafel  # Falafel, home-prepared
+fdc-174280: tofu  # Tofu, salted and fermented (fuyu)
+fdc-174218: octopus  # Mollusks, octopus, common, raw
+fdc-174223: squid  # Mollusks, squid, mixed species, raw
+fdc-171962: fish  # Fish, grouper, mixed species, raw
+fdc-168148: poultry_leg  # Frog legs, raw
+fdc-172844: cut_of_meat  # Ostrich, round, raw
+fdc-167536: cut_of_meat  # Snacks, beef jerky, chopped and formed
+fdc-170204: cut_of_meat  # Beef, cured, pastrami
+fdc-172929: jar  # Pate, goose liver, smoked, canned
+fdc-173573: sauce_bottle  # Oil, avocado
+fdc-172337: sauce_bottle  # Oil, mustard
+fdc-171013: sauce_bottle  # Oil, rice bran
+fdc-170844: cheese_wedge  # Cheese, monterey
+fdc-173416: cheese_wedge  # Cheese, colby
+fdc-173461: honey_pot  # Dulce de Leche
+fdc-171167: sauce_bottle  # Sauce, teriyaki, ready-to-serve
+fdc-171575: peanuts  # Sauce, peanut, made from coconut, water, sugar, peanuts
+fdc-171824: sauce_bottle  # Sauce, salsa, verde, ready-to-serve
+fdc-174074: sauce_bottle  # Sauce, enchilada, red, mild, ready to serve
+fdc-172885: pot_of_food  # Soup, stock, fish, home-prepared
+fdc-168561: jar  # Pickle relish, sweet
+fdc-170392: jar  # Cabbage, kimchi
+fdc-170277: honey_pot  # Sweetener, syrup, agave
+fdc-168088: pomegranate  # Syrups, grenadine
+fdc-169664: candy  # Toppings, marshmallow cream
+fdc-173180: flour  # Beverages, Protein powder whey based
+bls-X320243: sauce_bottle  # Bechamelsauce
+bls-X371143: sauce_bottle  # Sauce Bearnaise/Bearner Sauce
+bls-X361163: custard  # Vanillesauce
+fdc-168841: sauce_bottle  # Toppings, butterscotch or caramel
+fdc-168835: chocolate_bar  # Syrups, chocolate, fudge-type
+bls-X327143: cheese_wedge  # Käsesauce von Bechamelsauce
+bls-Y780163: fondue  # Käsefondue (mit Alkohol)
+bls-X3A7010: jar  # Pesto rosso
+bls-X354040: sauce_bottle  # Caesar-Dressing
+bls-X359712: sauce_bottle  # French Dressing
+bls-X359912: sauce_bottle  # Italian Dressing
+bls-X344260: sauce_bottle  # Aioli
+bls-X344360: sauce_bottle  # Tatarensauce
+bls-X634012: potato  # Kartoffelpüree mit Milch 3,5 % Fett
+bls-X1A2020: potato  # Kartoffelsalat mit Mayonnaise
+bls-Y771510: dairy_cup  # Kräuterquark (aus Magerquark)
+bls-Y861653: custard  # Vanillepudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett
+bls-Y861753: custard  # Schokoladenpudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett

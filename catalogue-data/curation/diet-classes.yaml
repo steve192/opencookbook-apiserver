@@ -33,7 +33,7 @@ reviewPatterns:
   VEGETARIAN: "butter|sahne|rahm|milch|käse|quark|joghurt|jogurt|molke|honig|kasein|laktose|\\bei(er|gelb|klar|weiß)?\\b|eihaltig"
 
 # The only thing that settles a food. Every nomination above, every food of a group without a
-# default, and every FDC food appears here with the description it was decided from.
+# default, and every FDC food and food of our own appears here with the description it was decided from.
 overrides:
   bls-B107300: VEGETARIAN  # Vollkornbrot mit Buttermilch
   bls-B107900: VEGETARIAN  # Vollkornbrot mit Quark
@@ -346,3 +346,152 @@ overrides:
   fdc-746780:  MEAT        # Sausage, Italian, pork, mild, cooked, pan-fried
   fdc-746781:  MEAT        # Sausage, pork, chorizo, link or ground, cooked, pan-fried
   fdc-746783:  MEAT        # Sausage, turkey, breakfast links, mild, raw
+  cookpal-mirin: VEGAN  # Mirin
+  cookpal-thai-curry-paste: VEGAN  # Currypaste: 69 of 86 products in FDC list no fish or shrimp
+  cookpal-rice-vinegar: VEGAN  # Reisessig
+  cookpal-black-vinegar: VEGAN  # Schwarzer Reisessig
+  cookpal-pomegranate-molasses: VEGAN  # Granatapfelsirup
+  cookpal-harissa: VEGAN  # Harissa
+  cookpal-gochujang: VEGAN  # Gochujang
+  cookpal-chili-bean-paste: VEGAN  # Scharfe Bohnenpaste
+  cookpal-black-bean-sauce: VEGAN  # Schwarze-Bohnen-Sauce
+  cookpal-sweet-chili-sauce: VEGAN  # Süße Chilisauce
+  cookpal-chili-sauce: VEGAN  # Chilisauce
+  cookpal-chili-oil: VEGAN  # Chiliöl
+  cookpal-red-pepper-paste: VEGAN  # Paprikamark
+  cookpal-liquid-seasoning: VEGAN  # Speisewürze
+  cookpal-liquid-smoke: VEGAN  # Flüssigrauch
+  cookpal-sauce-thickener: VEGETARIAN  # Soßenbinder
+  cookpal-coconut-cream: VEGAN  # Kokoscreme
+  cookpal-coconut-sugar: VEGAN  # Kokosblütenzucker
+  cookpal-sugar-beet-syrup: VEGAN  # Zuckerrübensirup
+  cookpal-erythritol: VEGAN  # Erythrit
+  cookpal-xanthan-gum: VEGAN  # Xanthan
+  cookpal-psyllium-husk: VEGAN  # Flohsamenschalen
+  cookpal-cacao-nibs: VEGAN  # Kakaonibs
+  cookpal-cinnamon-sugar: VEGAN  # Zimtzucker
+  cookpal-wheat-sourdough: VEGAN  # Weizensauerteig
+  cookpal-rye-sourdough: VEGAN  # Roggensauerteig
+  cookpal-lievito-madre: VEGAN  # Lievito Madre
+  cookpal-poolish: VEGAN  # Poolish
+  cookpal-garam-masala: VEGAN  # Garam Masala
+  cookpal-curry-leaves: VEGAN  # Curryblätter
+  cookpal-mixed-herbs: VEGAN  # Kräutermischung getrocknet
+  cookpal-five-spice: VEGAN  # Fünf-Gewürze-Pulver
+  cookpal-bread-spice: VEGAN  # Brotgewürz
+  cookpal-ras-el-hanout: VEGAN  # Ras el Hanout
+  cookpal-gyros-spice: VEGAN  # Gyrosgewürz
+  cookpal-vanilla-bean: VEGAN  # Vanilleschote
+  cookpal-juniper-berries: VEGAN  # Wacholderbeeren
+  cookpal-sichuan-pepper: VEGAN  # Szechuanpfeffer
+  cookpal-sumac: VEGAN  # Sumach
+  cookpal-galangal: VEGAN  # Galgant gemahlen
+  cookpal-lovage: VEGAN  # Liebstöckel
+  cookpal-fresh-herbs: VEGAN  # Frische Kräuter
+  fdc-174278: VEGAN  # Tamari
+  cookpal-monosodium-glutamate: VEGAN  # Mononatriumglutamat
+  cookpal-kombu: VEGAN  # Kombu
+  cookpal-bonito-flakes: MEAT  # Bonitoflocken
+  cookpal-merguez: MEAT  # Merguez
+  cookpal-taleggio: VEGETARIAN  # Taleggio
+  cookpal-maultaschen: MEAT  # Maultaschen
+  cookpal-shirataki: VEGAN  # Shirataki-Nudeln
+  fdc-167749: VEGAN  # Lemon peel, raw
+  fdc-169103: VEGAN  # Orange peel, raw
+  fdc-169308: VEGAN  # Taro, raw
+  fdc-169250: VEGAN  # Lotus root, raw
+  fdc-170066: VEGAN  # Waterchestnuts, chinese, (matai), raw
+  fdc-168570: VEGAN  # Peppers, hot chile, sun-dried
+  fdc-168581: VEGAN  # Fungi, Cloud ears, dried
+  fdc-169295: VEGAN  # Squash, winter, butternut, raw
+  fdc-169298: VEGAN  # Squash, winter, spaghetti, raw
+  fdc-168472: VEGAN  # Squash, winter, acorn, raw
+  fdc-170073: VEGAN  # Yambean (jicama), raw
+  fdc-168566: VEGAN  # Tomatillos, raw
+  fdc-168571: VEGAN  # Nopales, raw
+  fdc-169393: VEGAN  # Grape leaves, canned
+  fdc-170068: VEGAN  # Watercress, raw
+  fdc-169974: VEGAN  # Burdock root, raw
+  fdc-169256: VEGAN  # Mustard greens, raw
+  fdc-169222: VEGAN  # Yardlong bean, raw
+  fdc-168393: VEGAN  # Balsam-pear (bitter gourd), pods, raw
+  fdc-169301: VEGAN  # Water convolvulus,raw
+  fdc-167763: VEGAN  # Tamarinds, raw
+  fdc-169089: VEGAN  # Longans, raw
+  fdc-168152: VEGAN  # Jujube, Chinese, fresh, dried
+  fdc-173032: VEGAN  # Goji berries, dried
+  fdc-170496: VEGAN  # Seaweed, wakame, raw
+  fdc-170090: VEGAN  # Seaweed, agar, dried
+  fdc-170495: VEGAN  # Seaweed, spirulina, dried
+  fdc-170148: VEGAN  # Seeds, hemp seed, hulled
+  fdc-168585: VEGAN  # Nuts, coconut meat, dried (desiccated), creamed
+  fdc-173755: VEGAN  # Carob flour
+  fdc-169045: VEGAN  # Gums, seed gums (includes locust bean, guar)
+  fdc-168906: VEGAN  # Noodles, japanese, soba, dry
+  fdc-168908: VEGAN  # Noodles, japanese, somen, dry
+  fdc-169747: VEGAN  # Teff, uncooked
+  fdc-169701: VEGAN  # Hominy, canned, white
+  fdc-172802: VEGETARIAN  # Wonton wrappers (includes egg roll wrappers)
+  fdc-172800: VEGAN  # Taco shells, baked
+  fdc-175036: VEGAN  # Tortillas, ready-to-bake or -fry, corn
+  fdc-171845: VEGETARIAN  # Bread, naan, plain, commercially prepared, refrigerated
+  fdc-174915: VEGAN  # Bread, pita, white, enriched
+  fdc-171844: VEGAN  # Bread, chapati or roti, plain, commercially prepared
+  fdc-172796: VEGETARIAN  # Rolls, hamburger or hotdog, plain
+  fdc-172791: VEGAN  # Phyllo dough
+  fdc-167945: VEGAN  # Focaccia, Italian flatbread, plain
+  fdc-172751: VEGAN  # Croutons, plain
+  fdc-174899: VEGAN  # Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)
+  fdc-173727: VEGAN  # Beans, adzuki, mature seeds, raw
+  fdc-173734: VEGAN  # Beans, black, mature seeds, raw
+  fdc-175199: VEGAN  # Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)
+  fdc-174259: VEGAN  # Mungo beans, mature seeds, raw
+  fdc-172436: VEGAN  # Pigeon peas (red gram), mature seeds, raw
+  fdc-172443: VEGAN  # Natto
+  fdc-174272: VEGAN  # Tempeh
+  fdc-172455: VEGAN  # Falafel, home-prepared
+  fdc-174280: VEGAN  # Tofu, salted and fermented (fuyu)
+  fdc-174218: MEAT  # Mollusks, octopus, common, raw
+  fdc-174223: MEAT  # Mollusks, squid, mixed species, raw
+  fdc-171962: MEAT  # Fish, grouper, mixed species, raw
+  fdc-168148: MEAT  # Frog legs, raw
+  fdc-172844: MEAT  # Ostrich, round, raw
+  fdc-167536: MEAT  # Snacks, beef jerky, chopped and formed
+  fdc-170204: MEAT  # Beef, cured, pastrami
+  fdc-172929: MEAT  # Pate, goose liver, smoked, canned
+  fdc-173573: VEGAN  # Oil, avocado
+  fdc-172337: VEGAN  # Oil, mustard
+  fdc-171013: VEGAN  # Oil, rice bran
+  fdc-170844: VEGETARIAN  # Cheese, monterey
+  fdc-173416: VEGETARIAN  # Cheese, colby
+  fdc-173461: VEGETARIAN  # Dulce de Leche
+  fdc-171167: VEGAN  # Sauce, teriyaki, ready-to-serve
+  fdc-171575: VEGAN  # Sauce, peanut, made from coconut, water, sugar, peanuts
+  fdc-171824: VEGAN  # Sauce, salsa, verde, ready-to-serve
+  fdc-174074: VEGAN  # Sauce, enchilada, red, mild, ready to serve
+  fdc-172885: MEAT  # Soup, stock, fish, home-prepared
+  fdc-168561: VEGAN  # Pickle relish, sweet
+  fdc-170392: VEGAN  # Cabbage, kimchi: 96 of 131 products in FDC list no fish or shrimp
+  fdc-170277: VEGAN  # Sweetener, syrup, agave
+  fdc-168088: VEGAN  # Syrups, grenadine
+  fdc-169664: VEGETARIAN  # Toppings, marshmallow cream
+  fdc-173180: VEGETARIAN  # Beverages, Protein powder whey based
+  bls-X320243: VEGETARIAN  # Bechamelsauce
+  bls-X371143: VEGETARIAN  # Sauce Bearnaise/Bearner Sauce
+  bls-U990400: VEGETARIAN  # Sauce Hollandaise, Konserve
+  bls-X361163: VEGETARIAN  # Vanillesauce
+  fdc-168841: VEGETARIAN  # Toppings, butterscotch or caramel
+  fdc-168835: VEGETARIAN  # Syrups, chocolate, fudge-type
+  bls-X327143: VEGETARIAN  # Käsesauce von Bechamelsauce
+  bls-Y780163: VEGETARIAN  # Käsefondue (mit Alkohol)
+  bls-X3A7010: VEGETARIAN  # Pesto rosso
+  bls-X354040: MEAT  # Caesar-Dressing
+  bls-X359712: VEGAN  # French Dressing
+  bls-X359912: VEGAN  # Italian Dressing
+  bls-X344260: VEGETARIAN  # Aioli
+  bls-X344360: VEGETARIAN  # Tatarensauce
+  bls-X634012: VEGETARIAN  # Kartoffelpüree mit Milch 3,5 % Fett
+  bls-X1A2020: VEGETARIAN  # Kartoffelsalat mit Mayonnaise
+  bls-Y771510: VEGETARIAN  # Kräuterquark (aus Magerquark)
+  bls-Y861653: VEGETARIAN  # Vanillepudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett
+  bls-Y861753: VEGETARIAN  # Schokoladenpudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett

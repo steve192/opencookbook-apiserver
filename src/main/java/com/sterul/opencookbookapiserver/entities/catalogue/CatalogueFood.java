@@ -52,7 +52,7 @@ public class CatalogueFood extends AuditableEntity {
     @ToString.Include
     private Long id;
 
-    /** Stable across releases: "bls-K110100", "fdc-321358", "custom-...", "legacy-...". */
+    /** Stable across releases: "bls-K110100", "fdc-321358", "cookpal-mirin", "custom-...", "legacy-...". */
     @Column(nullable = false, unique = true)
     @ToString.Include
     private String catalogueKey;
@@ -173,6 +173,6 @@ public class CatalogueFood extends AuditableEntity {
     }
 
     public enum SourceType {
-        BLS, FDC
+        BLS, FDC, COOKPAL
     }
 }

@@ -36,7 +36,7 @@ class ShippedLikelyFoodsTest {
             "Minutensteak, de, bls-U131100",
             "Rinderminutensteak, de, bls-U131100",
             "minute steak, en, bls-U131100",
-            "Kartoffelbrei, de, bls-K110100",
+            "Karottenbrei, de, bls-G620100",
             "Schokocreme, de, bls-S141000",
             "Zuckerwatte, de, bls-S111000",
     })

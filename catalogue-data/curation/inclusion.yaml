@@ -4,7 +4,23 @@ bls:
   # X and Y are household dishes and industrial preparations.
   excludedGroups: [X, Y]
   # Dishes that recipes do list as an ingredient.
-  include: []
+  include:
+    - X320243   # Bechamelsauce
+    - X371143   # Sauce Bearnaise/Bearner Sauce
+    - X361163   # Vanillesauce
+    - X327143   # Käsesauce von Bechamelsauce
+    - Y780163   # Käsefondue (mit Alkohol)
+    - X3A7010   # Pesto rosso
+    - X354040   # Caesar-Dressing
+    - X359712   # French Dressing
+    - X359912   # Italian Dressing
+    - X344260   # Aioli
+    - X344360   # Tatarensauce
+    - X634012   # Kartoffelpüree mit Milch 3,5 % Fett
+    - X1A2020   # Kartoffelsalat mit Mayonnaise
+    - Y771510   # Kräuterquark (aus Magerquark)
+    - Y861653   # Vanillepudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett
+    - Y861753   # Schokoladenpudding, Flammeri, zubereitet aus Pulver und Milch 3,5 % Fett
   # Ready-made products in included groups that no recipe lists.
   exclude: []
 fdc:
@@ -32,6 +48,88 @@ fdc:
     - 174913   # Bread, Italian
     - 172094   # Tortellini, pasta with cheese filling, fresh-refrigerated
     - 173471   # Vanilla extract
+    - 167749   # Lemon peel, raw
+    - 169103   # Orange peel, raw
+    - 169308   # Taro, raw
+    - 169250   # Lotus root, raw
+    - 170066   # Waterchestnuts, chinese, (matai), raw
+    - 168570   # Peppers, hot chile, sun-dried
+    - 168581   # Fungi, Cloud ears, dried
+    - 169295   # Squash, winter, butternut, raw
+    - 169298   # Squash, winter, spaghetti, raw
+    - 168472   # Squash, winter, acorn, raw
+    - 170073   # Yambean (jicama), raw
+    - 168566   # Tomatillos, raw
+    - 168571   # Nopales, raw
+    - 169393   # Grape leaves, canned
+    - 170068   # Watercress, raw
+    - 169974   # Burdock root, raw
+    - 169256   # Mustard greens, raw
+    - 169222   # Yardlong bean, raw
+    - 168393   # Balsam-pear (bitter gourd), pods, raw
+    - 169301   # Water convolvulus,raw
+    - 167763   # Tamarinds, raw
+    - 169089   # Longans, raw
+    - 168152   # Jujube, Chinese, fresh, dried
+    - 173032   # Goji berries, dried
+    - 170496   # Seaweed, wakame, raw
+    - 170090   # Seaweed, agar, dried
+    - 170495   # Seaweed, spirulina, dried
+    - 170148   # Seeds, hemp seed, hulled
+    - 168585   # Nuts, coconut meat, dried (desiccated), creamed
+    - 173755   # Carob flour
+    - 169045   # Gums, seed gums (includes locust bean, guar)
+    - 168906   # Noodles, japanese, soba, dry
+    - 168908   # Noodles, japanese, somen, dry
+    - 169747   # Teff, uncooked
+    - 169701   # Hominy, canned, white
+    - 172802   # Wonton wrappers (includes egg roll wrappers)
+    - 172800   # Taco shells, baked
+    - 175036   # Tortillas, ready-to-bake or -fry, corn
+    - 171845   # Bread, naan, plain, commercially prepared, refrigerated
+    - 174915   # Bread, pita, white, enriched
+    - 171844   # Bread, chapati or roti, plain, commercially prepared
+    - 172796   # Rolls, hamburger or hotdog, plain
+    - 172791   # Phyllo dough
+    - 167945   # Focaccia, Italian flatbread, plain
+    - 172751   # Croutons, plain
+    - 174899   # Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)
+    - 173727   # Beans, adzuki, mature seeds, raw
+    - 173734   # Beans, black, mature seeds, raw
+    - 175199   # Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)
+    - 174259   # Mungo beans, mature seeds, raw
+    - 172436   # Pigeon peas (red gram), mature seeds, raw
+    - 172443   # Natto
+    - 174272   # Tempeh
+    - 172455   # Falafel, home-prepared
+    - 174280   # Tofu, salted and fermented (fuyu)
+    - 174218   # Mollusks, octopus, common, raw
+    - 174223   # Mollusks, squid, mixed species, raw
+    - 171962   # Fish, grouper, mixed species, raw
+    - 168148   # Frog legs, raw
+    - 172844   # Ostrich, round, raw
+    - 167536   # Snacks, beef jerky, chopped and formed
+    - 170204   # Beef, cured, pastrami
+    - 172929   # Pate, goose liver, smoked, canned
+    - 173573   # Oil, avocado
+    - 172337   # Oil, mustard
+    - 171013   # Oil, rice bran
+    - 170844   # Cheese, monterey
+    - 173416   # Cheese, colby
+    - 173461   # Dulce de Leche
+    - 171167   # Sauce, teriyaki, ready-to-serve
+    - 171575   # Sauce, peanut, made from coconut, water, sugar, peanuts
+    - 171824   # Sauce, salsa, verde, ready-to-serve
+    - 174074   # Sauce, enchilada, red, mild, ready to serve
+    - 172885   # Soup, stock, fish, home-prepared
+    - 168561   # Pickle relish, sweet
+    - 170392   # Cabbage, kimchi
+    - 170277   # Sweetener, syrup, agave
+    - 168088   # Syrups, grenadine
+    - 169664   # Toppings, marshmallow cream
+    - 173180   # Beverages, Protein powder whey based
+    - 168841   # Toppings, butterscotch or caramel
+    - 168835   # Syrups, chocolate, fudge-type
   exclude:
     - 324317   # Onion rings, breaded, par fried, frozen, prepared, heated in oven
     - 330415   # Yogurt, Greek, strawberry, nonfat

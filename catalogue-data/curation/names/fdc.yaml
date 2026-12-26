@@ -459,7 +459,333 @@ fdc-172094:
   de: [Tortellini, Käsetortellini]
   en: [Tortellini, cheese tortellini]
   fr: [Tortellini, Tortellini au fromage]
-fdc-173471:
-  de: [Vanilleextrakt]
-  en: [Vanilla extract]
-  fr: [Extrait de vanille]
+
+# SR Legacy foods included one by one, which the BLS lacks.
+fdc-167749:
+  de: [Zitronenschale, Zitronenabrieb, Zitronenzesten, abgeriebene Zitronenschale, Abrieb Zitrone, Bio-Zitronenschale, Schale einer Zitrone, Limettenschale, Limettenabrieb]
+  en: [Lemon zest, lemon peel, lemon rind, lime zest, grated lemon zest, zest of lemon]
+  fr: [Zeste de citron, Écorce de citron, Zeste de citron vert]
+fdc-169103:
+  de: [Orangenschale, Orangenabrieb, Orangenzesten, abgeriebene Orangenschale, Bio-Orangenzesten, Bio-Orangenschale, Abrieb Orange]
+  en: [Orange zest, orange peel, orange rind, grated orange zest, zest of orange]
+  fr: ["Zeste d'orange", "Écorce d'orange"]
+fdc-169308:
+  de: [Taro, Tarowurzel, Wasserbrotwurzel]
+  en: [Taro, taro root]
+  fr: [Taro, Racine de taro]
+fdc-169250:
+  de: [Lotuswurzel]
+  en: [Lotus root]
+  fr: [Racine de lotus]
+fdc-170066:
+  de: [Wasserkastanien]
+  en: [Water chestnut]
+  fr: ["Châtaigne d'eau"]
+fdc-168570:
+  de: [Chilischoten getrocknet, getrocknete Chilischote, getrocknete Chili, rote Chilischoten getrocknet]
+  en: [Dried chili peppers, dried red chillies, dried chillies, dried chiles, dried red chili]
+  fr: [Piments séchés, Piment rouge séché]
+fdc-168581:
+  de: [Mu-Err-Pilze, Mu-Err, Judasohr, Wolkenohrpilz, Mu Err Pilze getrocknet]
+  en: [Wood ear mushrooms, cloud ear mushrooms, black fungus]
+  fr: [Champignons noirs, Oreilles de Judas, Champignon noir séché]
+fdc-169295:
+  de: [Butternutkürbis, Butternuss-Kürbis, Butternut, Butternusskürbis]
+  en: [Butternut squash, butternut pumpkin]
+  fr: [Courge butternut, Butternut, Courge doubeurre]
+fdc-169298:
+  de: [Spaghettikürbis]
+  en: [Spaghetti squash]
+  fr: [Courge spaghetti]
+fdc-168472:
+  de: [Eichelkürbis]
+  en: [Acorn squash]
+  fr: [Courge poivrée, Courgeron]
+fdc-170073:
+  de: [Yambohne, Jicama]
+  en: [Jicama, yam bean]
+  fr: [Jicama, Pois patate]
+fdc-168566:
+  de: [Tomatillo]
+  en: [Tomatillo]
+  fr: [Tomatille]
+fdc-168571:
+  de: [Nopales, Kaktusblätter]
+  en: [Nopales, cactus paddles]
+  fr: [Nopales, Raquettes de nopal]
+fdc-169393:
+  de: [Weinblätter, eingelegte Weinblätter]
+  en: [Grape leaves, vine leaves, canned grape leaves]
+  fr: [Feuilles de vigne]
+fdc-170068:
+  de: [Brunnenkresse]
+  en: [Watercress]
+  fr: [Cresson de fontaine, Cresson]
+fdc-169974:
+  de: [Klettenwurzel, Gobo]
+  en: [Burdock root, gobo]
+  fr: [Racine de bardane, Bardane]
+fdc-169256:
+  de: [Senfkohl, Senfblätter, Blattsenf]
+  en: [Mustard greens]
+  fr: [Feuilles de moutarde]
+fdc-169222:
+  de: [Spargelbohne, Schlangenbohne]
+  en: [Yardlong bean, long beans, snake beans, Chinese long beans]
+  fr: [Haricot kilomètre, Dolique asperge]
+fdc-168393:
+  de: [Bittermelone, Bittergurke]
+  en: [Bitter melon, bitter gourd]
+  fr: [Margose, Melon amer, Concombre amer]
+fdc-169301:
+  de: [Wasserspinat]
+  en: [Water spinach, morning glory]
+  fr: ["Liseron d'eau", "Épinard d'eau"]
+fdc-167763:
+  de: [Tamarinde, Tamarindenpaste, Tamarindenmark, Tamarindenfruchtfleisch]
+  en: [Tamarind, tamarind paste, tamarind pulp]
+  fr: [Tamarin, Pâte de tamarin, Pulpe de tamarin]
+fdc-169089:
+  de: [Longan]
+  en: [Longan, longans]
+  fr: [Longane]
+fdc-168152:
+  de: [Jujube getrocknet, Jujube, Jujube-Dattel, chinesische Datteln, rote Datteln]
+  en: ["Jujube, dried", jujubes, red dates, Chinese dates, dried jujubes]
+  fr: [Jujube séché, Jujube, Dattes rouges, Dattes chinoises]
+fdc-173032:
+  de: [Goji-Beeren, Gojibeeren]
+  en: [Goji berries, goji berry, wolfberries]
+  fr: [Baies de goji, Baie de goji]
+fdc-170496:
+  de: [Wakame, Wakame-Algen]
+  en: [Wakame, wakame seaweed]
+  fr: [Wakamé, Algue wakamé]
+fdc-170090:
+  de: [Agar-Agar, Agar, Agarpulver, Agar-Agar-Pulver]
+  en: [Agar, agar-agar, agar powder, agar agar powder]
+  fr: [Agar-agar, Agar, Agar-agar en poudre]
+fdc-170495:
+  de: [Spirulina, Spirulinapulver]
+  en: [Spirulina, spirulina powder]
+  fr: [Spiruline, Spiruline en poudre]
+fdc-170148:
+  de: [Hanfsamen, geschälte Hanfsamen, Hanfherzen, Hanfsaat]
+  en: [Hemp seeds, hemp hearts, hulled hemp seeds]
+  fr: [Graines de chanvre, Graines de chanvre décortiquées, Chènevis]
+fdc-168585:
+  de: [Kokosmus, Kokosnussmus]
+  en: [Coconut butter, creamed coconut, coconut manna]
+  fr: [Purée de coco, Beurre de coco]
+fdc-173755:
+  de: [Johannisbrotmehl aus der Frucht, Carobpulver, Carob, Karobpulver, Karob]
+  en: [Carob powder, carob flour, carob]
+  fr: [Poudre de caroube, Caroube en poudre, Farine de caroube]
+fdc-169045:
+  de: [Guarkernmehl, Johannisbrotkernmehl, Guakernmehl, Guar]
+  en: [Guar gum, locust bean gum, carob bean gum]
+  fr: [Gomme de guar, Gomme de caroube, Farine de guar]
+fdc-168906:
+  de: [Soba-Nudeln, Soba, Buchweizennudeln]
+  en: [Soba noodles, soba, buckwheat noodles]
+  fr: [Nouilles soba, Soba]
+fdc-168908:
+  de: [Somen-Nudeln, Somen]
+  en: [Somen noodles, somen]
+  fr: [Nouilles somen, Somen]
+fdc-169747:
+  de: [Teff, Teffkörner, Zwerghirse]
+  en: [Teff, teff grain]
+  fr: [Teff, Graines de teff]
+fdc-169701:
+  de: [Hominy, "Maiskörner geschält, Konserve"]
+  en: [Hominy, canned hominy]
+  fr: [Hominy, Maïs lessivé]
+fdc-172802:
+  de: [Wan-Tan-Blätter, Wan-Tan-Teig, Wantan-Blätter, Gyoza-Teigblätter, Teigblätter für Gyoza, Wonton-Teigblätter]
+  en: [Wonton wrappers, wonton wrapper, gyoza wrappers, dumpling wrappers, egg roll wrappers]
+  fr: [Feuilles de wonton, Pâte à raviolis chinois, Feuilles à raviolis, Pâte à gyoza]
+fdc-172800:
+  de: [Tacoschalen, Taco Shells, Taco-Schalen]
+  en: [Taco shells, hard taco shells]
+  fr: [Coques à tacos, Tacos, Coquilles à tacos]
+fdc-175036:
+  de: [Maistortilla, Mais-Tortillas, Maistortillafladen]
+  en: [Corn tortilla]
+  fr: [Tortilla de maïs]
+fdc-174915:
+  de: [Pitabrot, Pita, Pitataschen]
+  en: [Pita bread, pita, pitta bread]
+  fr: [Pain pita, Pita]
+fdc-171845:
+  de: [Naan, Naan-Brot, Naanbrot]
+  en: [Naan, naan bread]
+  fr: [Naan, Pain naan]
+fdc-171844:
+  de: [Chapati, Roti-Brot]
+  en: [Chapati, roti bread]
+  fr: [Chapati]
+fdc-172796:
+  de: [Burgerbrötchen, Hamburgerbrötchen, Burger Buns, Hotdog-Brötchen, Burger-Brötchen, Hamburger-Brötchen]
+  en: [Hamburger bun, burger buns, hamburger buns, hot dog buns, burger bun, hot dog bun]
+  fr: [Pain à burger, Pains à hamburger, Pain à hot-dog, Buns]
+fdc-172791:
+  de: [Filoteig, Filoteigblätter, Yufkateig, Yufka, Filo-Teig, Strudelteig, Strudelteigblätter]
+  en: [Filo pastry, phyllo dough, filo, phyllo, phyllo pastry, filo dough]
+  fr: [Pâte filo, Feuilles de filo, Pâte phyllo, Feuilles de brick, Feuille de brick]
+fdc-167945:
+  de: [Focaccia, Foccacia]
+  en: [Focaccia, focaccia bread]
+  fr: [Focaccia]
+fdc-172751:
+  de: [Croûtons, Brotcroûtons]
+  en: [Croutons]
+  fr: [Croûtons]
+fdc-174899:
+  de: [Bagel]
+  en: [Bagel, plain bagel]
+  fr: [Bagel]
+fdc-173727:
+  de: [Adzukibohnen, Azukibohnen, Azuki]
+  en: [Adzuki beans, azuki beans, aduki beans]
+  fr: [Haricots azuki, Haricots adzuki, Azukis]
+fdc-173734:
+  de: [Schwarze Bohnen getrocknet, getrocknete schwarze Bohnen]
+  en: ["Black beans, dried", dried black beans, dry black beans]
+  fr: [Haricots noirs secs, Haricots noirs séchés]
+fdc-175199:
+  de: [Wachtelbohnen, Pintobohnen, Pinto-Bohnen]
+  en: [Pinto beans, dried pinto beans]
+  fr: [Haricots pinto]
+fdc-174259:
+  de: [Urdbohnen, Urad Dal, Urid Dal]
+  en: [Urad dal, black gram, urid beans]
+  fr: [Urad dal, Haricots urd, Lentilles urad]
+fdc-172436:
+  de: [Straucherbsen, Toor Dal]
+  en: [Pigeon peas, toor dal, gungo peas]
+  fr: ["Pois d'Angole", Pois cajan, Toor dal]
+fdc-172443:
+  de: [Natto]
+  en: [Natto]
+  fr: [Natto]
+fdc-174272:
+  de: [Tempeh]
+  en: [Tempeh]
+  fr: [Tempeh, Tempé]
+fdc-172455:
+  de: [Falafel, Falafelbällchen]
+  en: [Falafel]
+  fr: [Falafel]
+fdc-174280:
+  de: [Fermentierter Tofu, Fu Ru]
+  en: [Fermented tofu, fermented bean curd]
+  fr: [Tofu fermenté]
+fdc-174218:
+  de: [Oktopus, Krake, Pulpo]
+  en: [Octopus]
+  fr: [Poulpe, Pieuvre]
+fdc-174223:
+  de: [Kalmar, Calamari, Tintenfischtuben]
+  en: [Squid, calamari, squid tubes]
+  fr: [Calmar, Calamar, Encornet]
+fdc-171962:
+  de: [Zackenbarsch]
+  en: [Grouper]
+  fr: [Mérou]
+fdc-168148:
+  de: [Froschschenkel]
+  en: [Frog legs]
+  fr: [Cuisses de grenouille]
+fdc-172844:
+  de: [Straußenfleisch, Straußensteak]
+  en: [Ostrich, ostrich steak, ostrich meat]
+  fr: [Autruche, "Viande d'autruche", "Steak d'autruche"]
+fdc-167536:
+  de: [Beef Jerky]
+  en: [Beef jerky]
+  fr: [Beef jerky]
+fdc-170204:
+  de: [Pastrami, Rinderpastrami]
+  en: [Pastrami, beef pastrami]
+  fr: [Pastrami, Pastrami de bœuf]
+fdc-172929:
+  de: [Gänseleberpastete, Foie gras, Gänsestopfleber]
+  en: [Foie gras, goose liver pâté]
+  fr: [Foie gras, Pâté de foie gras, "Foie gras d'oie", Foie gras de canard]
+fdc-173573:
+  de: [Avocadoöl]
+  en: [Avocado oil]
+  fr: ["Huile d'avocat"]
+fdc-172337:
+  de: [Senföl]
+  en: [Mustard oil]
+  fr: [Huile de moutarde]
+fdc-171013:
+  de: [Reiskeimöl, Reiskleieöl, Reisöl]
+  en: [Rice bran oil]
+  fr: [Huile de son de riz]
+fdc-170844:
+  de: [Monterey Jack, Monterey-Jack-Käse]
+  en: [Monterey Jack, monterey jack cheese, jack cheese, pepper jack cheese, pepper jack]
+  fr: [Monterey Jack]
+fdc-173416:
+  de: [Colby, Colby-Käse]
+  en: [Colby cheese, colby, colby jack, colby jack cheese]
+  fr: [Colby, Fromage colby]
+fdc-173461:
+  de: [Dulce de Leche, Milchkaramell, Milchkonfitüre]
+  en: [Dulce de leche, caramel spread]
+  fr: [Confiture de lait, Dulce de leche]
+fdc-171167:
+  de: [Teriyakisauce, Teriyaki-Sauce, Teriyakisoße, Teriyaki]
+  en: [Teriyaki sauce, teriyaki]
+  fr: [Sauce teriyaki]
+fdc-171575:
+  de: [Erdnusssauce, Erdnusssoße, Satay-Sauce, Satésauce]
+  en: [Peanut sauce, satay sauce]
+  fr: [Sauce cacahuète, Sauce satay, Sauce aux cacahuètes]
+fdc-171824:
+  de: [Salsa verde]
+  en: [Salsa verde, green salsa, tomatillo salsa, green enchilada sauce]
+  fr: [Salsa verde, Sauce salsa verte]
+fdc-174074:
+  de: [Enchiladasauce, Enchilada-Sauce, Enchiladasoße]
+  en: [Enchilada sauce, red enchilada sauce]
+  fr: [Sauce enchilada, Sauce à enchiladas]
+fdc-172885:
+  de: [Fischfond, Fischbrühe, Fischsud]
+  en: [Fish stock, fish broth, fish fumet]
+  fr: [Fumet de poisson, Bouillon de poisson, Fond de poisson]
+fdc-168561:
+  de: [Gurkenrelish, Gurken-Relish]
+  en: [Pickle relish, sweet pickle relish, relish]
+  fr: [Relish de cornichons, Relish]
+fdc-170392:
+  de: [Kimchi, Kimtschi]
+  en: [Kimchi, kimchee]
+  fr: [Kimchi]
+fdc-170277:
+  de: [Agavendicksaft, Agavensirup]
+  en: [Agave syrup, agave nectar, agave]
+  fr: ["Sirop d'agave", "Nectar d'agave"]
+fdc-168088:
+  de: [Grenadine, Grenadinesirup]
+  en: [Grenadine, grenadine syrup]
+  fr: [Grenadine, Sirop de grenadine]
+fdc-169664:
+  de: [Marshmallowcreme, Marshmallow Fluff, Marshmallow-Creme]
+  en: [Marshmallow cream, marshmallow fluff, marshmallow creme]
+  fr: [Crème de guimauve, Pâte à tartiner à la guimauve]
+fdc-173180:
+  de: [Whey-Proteinpulver, Proteinpulver, Molkenprotein, Eiweißpulver, Baking Protein, Whey, Whey Protein]
+  en: [Whey protein powder, protein powder, whey protein]
+  fr: [Protéines en poudre, Whey, Protéine de lactosérum, Poudre de protéines]
+fdc-168841:
+  de: [Karamellsauce, Karamellsoße, Karamellsirup]
+  en: [Caramel sauce, caramel topping, caramel syrup, butterscotch sauce]
+  fr: [Sauce caramel, Caramel liquide, Coulis de caramel]
+fdc-168835:
+  de: [Schokoladensauce, Schokosauce, Schokoladensoße, Schokoladensirup]
+  en: [Chocolate sauce, chocolate syrup, hot fudge sauce]
+  fr: [Sauce au chocolat, Sauce chocolat, Coulis de chocolat]

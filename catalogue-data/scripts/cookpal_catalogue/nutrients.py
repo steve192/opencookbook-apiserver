@@ -6,6 +6,7 @@ Energy is always recomputed with the EU factors, as BLS does. Parts are capped a
 """
 
 from dataclasses import dataclass, fields
+from statistics import median
 
 from cookpal_catalogue.sources import bls
 from cookpal_catalogue.tables import number
@@ -50,7 +51,7 @@ class Nutrients:
 
 @dataclass(frozen=True)
 class Composition:
-    """What energy is computed from. `carbohydrates` is available carbohydrate including polyols."""
+    """What energy is computed from. `carbohydrates` is available carbohydrate including polyols and erythritol."""
     protein: float
     carbohydrates: float
     fat: float
@@ -59,11 +60,12 @@ class Composition:
     polyols: float = 0.0
     oligosaccharides: float = 0.0
     fibre: float = 0.0
+    erythritol: float = 0.0
 
     def energy(self, factors: EnergyFactors) -> float:
-        # Oligosaccharides count like fibre, and polyols are part of the carbohydrate figure.
+        # Oligosaccharides count like fibre. Polyols and erythritol, which has no energy, are part of the carbohydrates.
         return (factors.protein * self.protein
-                + factors.carbohydrate * (self.carbohydrates - self.polyols)
+                + factors.carbohydrate * (self.carbohydrates - self.polyols - self.erythritol)
                 + factors.fat * self.fat
                 + factors.alcohol * self.alcohol
                 + factors.organic_acid * self.organic_acids
@@ -94,6 +96,46 @@ def from_fdc(row: dict[str, str]) -> Nutrients:
     return _nutrients(composition, saturated_fat=number(row["saturated_fat"]),
                       sugar=_first_known(number(row["sugars_total_nlea"]), number(row["sugars_total"])), fibre=fibre,
                       salt=None if sodium is None else sodium * SALT_PER_SODIUM / 1000, water=number(row["water"]))
+
+
+# What foods.yaml may state per 100 g; carbohydrates are available ones, as on an EU label.
+PUBLISHED = ("protein", "fat", "saturatedFat", "carbohydrates", "sugar", "fibre", "salt", "water", "organicAcids", "erythritol")
+# Labels round each value, so their sum may pass 100 g a little.
+_ROUNDING_GRAMS = 3.0
+
+
+class ImplausibleNutrients(ValueError):
+    """Published values that cannot describe 100 g of a food."""
+
+
+def from_published(published: dict[str, tuple[float, ...]], food: str) -> Nutrients:
+    """The median of several publications' values. Water nobody states is what the other constituents leave."""
+    if unknown := published.keys() - set(PUBLISHED):
+        raise ImplausibleNutrients(f"{food} states {', '.join(sorted(unknown))}, not one of {', '.join(PUBLISHED)}")
+    values = {nutrient: median(published[nutrient]) if nutrient in published else None for nutrient in PUBLISHED}
+    composition = _composition(protein=values["protein"], carbohydrates=values["carbohydrates"], fat=values["fat"],
+                               organic_acids=values["organicAcids"], fibre=values["fibre"],
+                               erythritol=values["erythritol"], food=food)
+    solids = sum(values[nutrient] or 0.0 for nutrient in ("protein", "fat", "carbohydrates", "fibre", "salt", "organicAcids"))
+    total = solids + (values["water"] or 0.0)
+    if total > 100 + _ROUNDING_GRAMS:
+        raise ImplausibleNutrients(f"the constituents of {food} add up to {total:.1f} g per 100 g")
+    water = values["water"] if values["water"] is not None else round(max(0.0, 100 - solids), 1)
+    return _nutrients(composition, saturated_fat=values["saturatedFat"], sugar=values["sugar"], fibre=values["fibre"],
+                      salt=values["salt"], water=water)
+
+
+def of_mixture(parts: list[tuple[Nutrients, float]]) -> Nutrients:
+    """The mean of the parts by weight; a value one part lacks is unknown for the mixture."""
+    total = sum(weight for _, weight in parts)
+
+    def mean(nutrient: str) -> float | None:
+        values = [(getattr(nutrients, nutrient), weight) for nutrients, weight in parts]
+        if any(value is None for value, _ in values):
+            return None
+        return round(sum(value * weight for value, weight in values) / total, 3)
+
+    return Nutrients(**{field.name: mean(field.name) for field in fields(Nutrients)})
 
 
 def _fdc_protein(row: dict[str, str]) -> float | None:

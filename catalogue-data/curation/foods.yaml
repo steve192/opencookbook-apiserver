@@ -1,0 +1,169 @@
+# Foods of our own: what recipes use and neither BLS nor FDC has. See "Foods of our own" in catalogue-data/README.md.
+# The key gives the catalogue key cookpal-<key>, under which names/cookpal.yaml, aisles.yaml, diet-classes.yaml and
+# the other curation files describe the food.
+#
+# nutrients: common published values per 100 g, as on an EU label: available carbohydrates (without fibre), salt
+#   instead of sodium. The build ships the median of a list. Water that is not given is what the other constituents
+#   leave.
+# mixture: catalogue key -> parts by weight, for a food whose composition follows from what it is mixed from.
+#
+# Never estimate a value.
+
+# --- sauces, pastes, vinegars -----------------------------------------------------------------------
+mirin:
+  nutrients: {protein: 0, fat: 0, carbohydrates: 53.3, sugar: 33.3, fibre: 0, salt: 0.75}
+thai-curry-paste:
+  nutrients: {protein: 4, fat: 3.33, saturatedFat: 0, carbohydrates: 13.3, sugar: 5, fibre: 6.7, salt: 7.61}
+rice-vinegar:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 0, sugar: 0, fibre: 0, salt: 0, organicAcids: 4.2}
+black-vinegar:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 9.5, sugar: 6.67, fibre: 0, salt: 4.67}
+pomegranate-molasses:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 77.8, sugar: 50, fibre: 0, salt: 0.07}
+harissa:
+  nutrients: {protein: 4, fat: 8.33, carbohydrates: 13.1, sugar: 2.35, fibre: 3.6, salt: 1.46}
+gochujang:
+  nutrients: {protein: 5.56, fat: 1.47, carbohydrates: 35.6, sugar: 18.3, fibre: 5, salt: 6}
+chili-bean-paste:
+  nutrients: {protein: 10, fat: 5.88, carbohydrates: 14, sugar: 0, fibre: 3.3, salt: 8}
+black-bean-sauce:
+  nutrients: {protein: 5.88, fat: 5.56, carbohydrates: 16.7, sugar: 8.3, fibre: 0, salt: 6.93}
+sweet-chili-sauce:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 44.3, sugar: 40, fibre: 0, salt: 1.79}
+chili-sauce:
+  nutrients:
+    protein: [0, 0.51, 1.93]
+    fat: [0, 0.37, 0.93]
+    carbohydrates: [13.3, 1.45, 17]
+    sugar: [3.57, 1.26, 15.1]
+    fibre: [0, 0.3, 2.2]
+    salt: [3.28, 6.6, 5.3]
+chili-oil:
+  nutrients: {protein: 0, fat: 93.3, saturatedFat: 13.3, carbohydrates: 0, sugar: 0, fibre: 0, salt: 0}
+red-pepper-paste:
+  nutrients:
+    protein: [0, 3.9, 3.6, 4]
+    fat: [0, 1.2, 0.4, 1.2]
+    carbohydrates: [20, 19.5, 17.4, 17.6, 14.6]
+    sugar: [10.5, 12.7, 7.3]
+    fibre: [0, 3.4]
+    salt: [6.92, 4]
+liquid-seasoning:
+  nutrients: {protein: 9.8, fat: 0.1, carbohydrates: 6.5, sugar: 3.5, salt: 18.2}
+liquid-smoke:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 0, sugar: 0, fibre: 0, salt: 0}
+sauce-thickener:
+  nutrients: {protein: [0.6, 0.6, 5.6], fat: [0.5, 0.5, 0.5, 1.6], carbohydrates: [90, 87, 88, 77], sugar: [26, 23, 0.5], salt: 0.01}
+coconut-cream:
+  nutrients: {protein: 2, fat: 21, saturatedFat: 20, carbohydrates: 3.75, sugar: 2, fibre: 0, salt: 0.04}
+
+# --- sugar and baking -------------------------------------------------------------------------------
+coconut-sugar:
+  nutrients:
+    protein: [0, 0.6, 1.8]
+    fat: [0, 0.3, 0.5]
+    carbohydrates: [100, 93.6, 95]
+    sugar: [100, 88.8, 84]
+    fibre: 0
+    salt: [0.11, 0.39, 0.41, 0.01]
+sugar-beet-syrup:
+  nutrients:
+    protein: [3.57, 2.3, 0.9, 2.1]
+    fat: [0, 0.5, 0, 0.1]
+    carbohydrates: [60.8, 70, 77, 71.8]
+    sugar: [67.9, 66, 65, 63.6]
+    fibre: [7.1, 4.5, 1.4, 4.9]
+    salt: 0.09
+    water: 20
+erythritol:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 100, sugar: 0, fibre: 0, salt: 0, erythritol: 100}
+xanthan-gum:
+  nutrients: {protein: 0, fat: 0, carbohydrates: 0, sugar: 0, fibre: 77.8, salt: 7.22}
+psyllium-husk:
+  nutrients: {protein: [0, 3.3, 2.5], fat: [0, 0, 0.6], carbohydrates: [7.5, 1.2, 1.5], fibre: [72.5, 84, 85], salt: [0.25, 0.3, 0.02]}
+cacao-nibs:
+  nutrients: {protein: 13.3, fat: 46.7, saturatedFat: 30, carbohydrates: 6.6, sugar: 0, fibre: 26.7, salt: 0}
+cinnamon-sugar:
+  mixture: {bls-S111000: 8, fdc-171320: 1}
+wheat-sourdough:        # a starter is fed with equal weights of flour and water
+  mixture: {bls-C214200: 1, bls-N110000: 1}
+rye-sourdough:
+  mixture: {bls-C223300: 1, bls-N110000: 1}
+lievito-madre:          # a stiff starter: half as much water as flour
+  mixture: {bls-C214200: 2, bls-N110000: 1}
+poolish:                # a pre-ferment of equal weights of flour and water
+  mixture: {bls-C214200: 1, bls-N110000: 1}
+
+# --- spices -----------------------------------------------------------------------------------------
+garam-masala:
+  nutrients:
+    protein: [10, 9.6, 11.9, 14]
+    fat: [11, 6.7, 12.4, 17]
+    carbohydrates: [30, 44.5, 27.6, 29]
+    sugar: [6.8, 18.1]
+    fibre: [32, 21.8, 32.1]
+    salt: [0.15, 0.19, 0.22]
+curry-leaves:
+  nutrients: {protein: [7.41, 6, 6], fat: [1.06, 1, 1], carbohydrates: [4.51, 19, 8.7], fibre: [16.83, 6], water: [65.3, 63]}
+mixed-herbs:
+  states: [DRIED]
+  nutrients:
+    protein: [13, 14.2, 11, 11]
+    fat: [6, 5.8, 8.2, 3.5, 10.3, 10]
+    carbohydrates: [33, 23.8, 48.5, 27.7, 49.5, 21]
+    fibre: [38, 37.2, 20.1, 15, 40]
+    salt: [0.08, 0.15, 0.08]
+fresh-herbs:            # equal parts of the most used herbs
+  mixture: {bls-G250100: 1, bls-G081100: 1, bls-G061000: 1, fdc-172233: 1}
+five-spice:             # equal parts
+  mixture: {fdc-171316: 1, fdc-171323: 1, fdc-171320: 1, fdc-171321: 1, bls-R258100: 1}
+bread-spice:            # equal parts
+  mixture: {fdc-170918: 1, fdc-170922: 1, fdc-171316: 1, fdc-171323: 1}
+ras-el-hanout:
+  mixture: {fdc-170923: 1.5, fdc-170922: 2, bls-R258100: 2, fdc-171320: 2, fdc-171315: 1, fdc-170919: 2, fdc-172231: 1.5, fdc-171321: 1, fdc-170926: 1.5, fdc-171326: 0.75}
+gyros-spice:
+  mixture: {fdc-171328: 3, fdc-170938: 3, fdc-171329: 3, fdc-170922: 0.5, fdc-170923: 0.5, bls-R111000: 1, bls-R258100: 0.5}
+vanilla-bean:
+  nutrients: {protein: [3, 3.68], fat: [6.97, 10.1], carbohydrates: [40.4, 17], fibre: [23.1, 36.4, 33.3], water: 27.5}
+juniper-berries:
+  nutrients: {protein: [19.8, 19.8, 4], fat: [14.6, 14.6, 16, 15], carbohydrates: [37.3, 37.3, 33, 33], sugar: [7.5, 10.4, 1], fibre: [12.7, 12.7, 13], salt: [0.05, 0.043, 0.08]}
+sichuan-pepper:
+  nutrients: {protein: [10.6, 10.7, 10, 10, 11], fat: [5.8, 6.4, 9, 3, 3.3], carbohydrates: [41.2, 24.8, 40, 39], fibre: [28.7, 25]}
+sumac:
+  nutrients: {protein: [2.6, 2.43, 4.69], fat: [7.4, 7.1, 18.7], carbohydrates: [63, 56.6], fibre: 14.6, water: [10.6, 9.9, 2.43]}
+galangal:
+  nutrients: {protein: 5.86, fat: 3.4, carbohydrates: 61.1, fibre: 20, water: 4.23}
+lovage:
+  nutrients: {protein: [3.5, 3], fat: [0.8, 0.8], carbohydrates: [5, 4.4], fibre: [3, 2]}
+monosodium-glutamate:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 0, sugar: 0, fibre: 0, salt: [34, 31.3], water: 9.6}
+
+# --- seaweed, fish, meat, cheese, ready-made --------------------------------------------------------
+kombu:
+  states: [DRIED]
+  nutrients:
+    protein: [7.8, 9.3, 6.25]
+    fat: [3, 0.1, 0.4]
+    saturatedFat: [1.1, 0.12]
+    carbohydrates: [21.5, 35.9, 25.25, 0]
+    sugar: [0, 0.58]
+    fibre: [32.7, 30.5, 34.8, 31.8]
+    salt: [6.5, 2.37, 5, 6.8]
+bonito-flakes:
+  states: [DRIED]
+  nutrients: {protein: 75, fat: 0, saturatedFat: 0, carbohydrates: 0, sugar: 0, fibre: 0, salt: 1.1}
+merguez:
+  nutrients: {protein: 14.6, fat: 25, saturatedFat: 10.7, carbohydrates: 0, sugar: 0, fibre: 0, salt: 1.25}
+taleggio:
+  nutrients: {protein: 17.9, fat: 25, saturatedFat: 17.9, carbohydrates: 1.8, salt: 2.68}
+maultaschen:
+  nutrients:
+    protein: [9.1, 8.6, 8.6, 8.4, 8.8, 8.4]
+    fat: [9.1, 6.4, 7.1, 8.6, 9.4, 4]
+    saturatedFat: [3.3, 2.4, 3.9, 3.1]
+    carbohydrates: [19, 25, 19, 27, 19, 20.9]
+    sugar: [1.8, 2.1, 0.8, 1.25]
+    fibre: [1.9, 2]
+    salt: [1.6, 1.2, 1.5, 1.1, 1.625]
+shirataki:
+  nutrients: {protein: 0, fat: 0, saturatedFat: 0, carbohydrates: 0.1, sugar: 0, fibre: 2.55, salt: 0}

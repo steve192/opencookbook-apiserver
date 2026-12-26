@@ -67,7 +67,7 @@ def _decide(diets: DietClasses, patterns: dict[str, re.Pattern], key: str, food:
 
 
 def _group_default(diets: DietClasses, food: Food) -> str | None:
-    """FDC foods have no group letter, so each is curated by hand; there are barely a hundred."""
+    """Only BLS codes have a group letter; every other food is curated by hand."""
     if food.source_type != "BLS" or not food.source_code:
         return None
     return diets.group_defaults.get(food.source_code[0])
