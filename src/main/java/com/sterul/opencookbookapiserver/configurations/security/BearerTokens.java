@@ -11,9 +11,9 @@ import org.springframework.web.socket.WebSocketHttpHeaders;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Where a request carries its access token. Browsers cannot set headers on a WebSocket, so an upgrade
- * offers it as the subprotocol "bearer.&lt;token&gt;" instead: out of URLs and access logs, and no page
- * can set that header through fetch.
+ * The access token or api key in a request's headers. Browsers cannot set headers on a WebSocket,
+ * so an upgrade offers it as the subprotocol "bearer.&lt;token&gt;" instead: out of URLs and access
+ * logs, and no page can set that header through fetch.
  */
 public final class BearerTokens {
 

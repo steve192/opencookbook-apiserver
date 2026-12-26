@@ -16,7 +16,6 @@ import {FieldDefinition, RowAction} from '../components/collection/types';
 import {wordsOf} from '../components/enumLabels';
 import {EntityFormDialog} from '../components/form/EntityFormDialog';
 import {FormFieldDefinition} from '../components/form/types';
-import {saveFile} from '../components/saveFile';
 import {useActionRunner} from '../hooks/useActionRunner';
 import {useAsyncData, useCollection} from '../hooks/useAsyncData';
 
@@ -123,8 +122,7 @@ export const BackupsScreen = () => {
     {
       label: 'Download',
       icon: <DownloadIcon fontSize="small" />,
-      onRun: (backup) => runner.run('Downloaded the backup',
-          async () => saveFile(backup.id + '.zip', await BackupsApi.download(backup.id))),
+      onRun: (backup) => runner.run('Started the download', () => BackupsApi.download(backup.id)),
     },
     {
       label: 'Restore',

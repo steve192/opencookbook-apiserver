@@ -1,4 +1,4 @@
-import {http} from './HttpClient';
+import {ApiError, http} from './HttpClient';
 import {
   AdminShoppingList,
   ApiLevels,
@@ -199,7 +199,14 @@ export const BackupsApi = {
     http.post<void>('/admin/backups', {content, password}),
   exportUserData: (userId: number, password: string | null) =>
     http.post<void>('/admin/backups/user-exports', {userId, password}),
-  download: (id: string) => http.getFile('/admin/backups/' + id + '/file'),
+  download: async (id: string) => {
+    // Renews a token that ran out. A refusal is reported here, as the browser would leave the panel to show it.
+    const {backups} = await BackupsApi.overview();
+    if (!backups.some((backup) => backup.id === id)) {
+      throw new ApiError('The backup is gone', 404);
+    }
+    http.download('/admin/backups/' + id + '/file');
+  },
   delete: (id: string) => http.delete<void>('/admin/backups/' + id),
   restore: (id: string, password: string | null) => http.post<void>('/admin/backups/' + id + '/restore', {password}),
   settings: () => http.get<BackupSettings>('/admin/backups/settings'),

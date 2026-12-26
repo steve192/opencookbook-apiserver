@@ -27,6 +27,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.authority.FactorGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
@@ -101,6 +103,12 @@ public class WebSecurityConfiguration {
                         Arrays.stream(AUTH_WHITELIST).map(PathPatternRequestMatcher.withDefaults()::matcher),
                         Stream.of(PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.GET, BRING_EXPORT_PATH)))
                         .toList());
+
+        /** A download the browser makes itself is a form, which cannot set headers. */
+        private static final RequestMatcher FORM_DOWNLOADS = PathPatternRequestMatcher.withDefaults()
+                        .matcher(HttpMethod.POST, AdminPaths.BACKUP_DOWNLOAD);
+
+        private static final BearerTokenResolver FORM_TOKENS = formTokens();
 
         /** The admin panel's bundle; everything it loads comes from this server. */
         private static final String ADMIN_PANEL_POLICY = "default-src 'self'; script-src 'self'; "
@@ -185,11 +193,22 @@ public class WebSecurityConfiguration {
         }
 
         /**
-         * From the header, or a socket's subprotocol. Public endpoints never look at a token, so one that
-         * has run out cannot turn them away.
+         * From the header, a socket's subprotocol or a download's form. Public endpoints never look at a
+         * token, so one that has run out cannot turn them away.
          */
         private static String accessTokenOf(HttpServletRequest request) {
-                return PUBLIC_REQUESTS.matches(request) ? null : BearerTokens.of(request).orElse(null);
+                if (PUBLIC_REQUESTS.matches(request)) {
+                        return null;
+                }
+                return BearerTokens.of(request)
+                                .orElseGet(() -> FORM_DOWNLOADS.matches(request) ? FORM_TOKENS.resolve(request) : null);
+        }
+
+        /** The query parameter stays off: URLs end up in logs. */
+        private static BearerTokenResolver formTokens() {
+                var resolver = new DefaultBearerTokenResolver();
+                resolver.setAllowFormEncodedBodyParameter(true);
+                return resolver;
         }
 
         private CorsConfiguration allowAllCorsConfig() {

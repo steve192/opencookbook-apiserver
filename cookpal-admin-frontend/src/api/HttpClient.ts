@@ -60,8 +60,22 @@ export class HttpClient {
     return 'data:image/jpg;base64,' + Buffer.from(response.data).toString('base64');
   }
 
-  async getFile(path: string): Promise<Blob> {
-    return this.unwrap(this.client.get<Blob>(path, {responseType: 'blob'}));
+  /**
+   * The browser saves the file itself, straight to disk. It cannot set headers, so a form carries the token,
+   * which must still be valid.
+   */
+  download(path: string): void {
+    const form = document.createElement('form');
+    form.method = 'post';
+    form.action = this.client.getUri({url: path});
+    const token = document.createElement('input');
+    token.type = 'hidden';
+    token.name = 'access_token';
+    token.value = this.tokens.authToken ?? '';
+    form.append(token);
+    document.body.append(form);
+    form.submit();
+    form.remove();
   }
 
   async putPiece(path: string, offset: number, piece: Blob): Promise<void> {

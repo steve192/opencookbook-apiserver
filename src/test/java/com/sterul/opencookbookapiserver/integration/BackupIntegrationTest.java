@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -50,15 +51,19 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import com.sterul.opencookbookapiserver.entities.account.ApiScope;
 import com.sterul.opencookbookapiserver.entities.backup.BackupContent;
 import com.sterul.opencookbookapiserver.repositories.UserDataRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.AccessTokenService;
+import com.sterul.opencookbookapiserver.services.apikeys.ApiKeyService;
 import com.sterul.opencookbookapiserver.services.backup.BackupJobs;
 import com.sterul.opencookbookapiserver.services.backup.BackupOrigin;
 import com.sterul.opencookbookapiserver.services.backup.BackupService;
@@ -118,6 +123,10 @@ class BackupIntegrationTest {
     @Autowired
     private BackupService backups;
     @Autowired
+    private AccessTokenService accessTokens;
+    @Autowired
+    private ApiKeyService apiKeys;
+    @Autowired
     private Maintenance maintenance;
     @Autowired
     private ThreadPoolTaskScheduler scheduler;
@@ -159,6 +168,7 @@ class BackupIntegrationTest {
         jdbc.update("DELETE FROM audit_log");
         jdbc.update("DELETE FROM recipe_image");
         jdbc.update("DELETE FROM refresh_token");
+        jdbc.update("DELETE FROM api_key");
         jdbc.update("DELETE FROM recipe_group");
         jdbc.update("DELETE FROM cookpal_user WHERE email_address <> ?", TestInstance.ADMINISTRATOR);
         try (var images = Files.walk(folder.resolve("images"))) {
@@ -286,7 +296,7 @@ class BackupIntegrationTest {
     @Test
     void aBackupComesBackInPieces() throws Exception {
         var backup = backUp(BackupContent.DATABASE, null);
-        var bytes = mockMvc.perform(get(BACKUPS + "/" + backup.id() + "/file").with(admin()))
+        var bytes = mockMvc.perform(post(fileOf(backup)).with(admin()))
                 .andExpect(status().isOk())
                 .andExpect(header().longValue("Content-Length", backup.bytes()))
                 .andReturn().getResponse().getContentAsByteArray();
@@ -476,8 +486,56 @@ class BackupIntegrationTest {
     void anOrdinaryAccountGetsNothing() throws Exception {
         var person = user("person@example.com");
         mockMvc.perform(get(BACKUPS).with(person)).andExpect(status().isForbidden());
-        mockMvc.perform(get(BACKUPS + "/any/file").with(person)).andExpect(status().isForbidden());
+        mockMvc.perform(post(BACKUPS + "/any/file").with(person)).andExpect(status().isForbidden());
         mockMvc.perform(get(BACKUPS)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void aBrowserDownloadsWithTheTokenInItsForm() throws Exception {
+        var backup = backUp(BackupContent.DATABASE, null);
+
+        mockMvc.perform(form(fileOf(backup), accessToken(TestInstance.ADMINISTRATOR, Instant.now())))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Disposition", containsString(backup.id() + ".zip")))
+                .andExpect(content().bytes(Files.readAllBytes(backup.file())));
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM audit_log WHERE action = 'ADMIN_BACKUP_DOWNLOADED' "
+                + "AND user_id = ?", Long.class, administrator)).isEqualTo(1);
+    }
+
+    @Test
+    void aFormGetsNoFurtherThanItsToken() throws Exception {
+        TestAccounts.ensure(users, "person@example.com");
+        var apiKey = apiKeys.create(users.findByEmailAddress(TestInstance.ADMINISTRATOR), "Any",
+                Set.of(ApiScope.SHOPPING_READ)).secret();
+        var file = BACKUPS + "/any/file";
+        var token = accessToken(TestInstance.ADMINISTRATOR, Instant.now());
+
+        mockMvc.perform(form(file, accessToken("person@example.com", Instant.now())))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(form(file, accessToken(TestInstance.ADMINISTRATOR, Instant.now().minus(Duration.ofHours(3)))))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("REAUTHENTICATION_REQUIRED"));
+        mockMvc.perform(form(file, apiKey)).andExpect(status().isUnauthorized());
+        mockMvc.perform(post(file).contentType(MediaType.APPLICATION_FORM_URLENCODED))
+                .andExpect(status().isUnauthorized());
+        // In the URL it would end up in logs, and no other endpoint takes a form.
+        mockMvc.perform(post(file).queryParam("access_token", token)
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)).andExpect(status().isUnauthorized());
+        mockMvc.perform(form(BACKUPS + "/uploads", token)).andExpect(status().isUnauthorized());
+    }
+
+    private static MockHttpServletRequestBuilder form(String path, String token) {
+        // formField alone adds a charset, which browsers do not send and the token resolver refuses.
+        return post(path).contentType(MediaType.APPLICATION_FORM_URLENCODED).formField("access_token", token);
+    }
+
+    private static String fileOf(StoredBackup backup) {
+        return BACKUPS + "/" + backup.id() + "/file";
+    }
+
+    private String accessToken(String emailAddress, Instant passwordAt) {
+        return accessTokens.issue(users.findByEmailAddress(emailAddress), "session", passwordAt);
     }
 
     private StoredBackup backUp(BackupContent content, String password) {

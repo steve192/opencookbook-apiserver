@@ -49,7 +49,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping(AdminPaths.BASE + "/backups")
+@RequestMapping(AdminPaths.BACKUPS)
 @Tag(name = "Backups", description = "Taking, keeping and restoring backups")
 public class AdminBackupController extends BaseController {
 
@@ -99,9 +99,11 @@ public class AdminBackupController extends BaseController {
         backups.exportUserData(request.userId(), request.password());
     }
 
-    @Operation(summary = "Download a backup")
+    @Operation(summary = "Download a backup",
+            description = "The access token may also be sent as the form field access_token, for a browser's own "
+                    + "download.")
     @Audited(AuditAction.ADMIN_BACKUP_DOWNLOADED)
-    @GetMapping("/{id}/file")
+    @PostMapping(AdminPaths.BACKUP_FILE)
     public ResponseEntity<Resource> download(@PathVariable String id) {
         var file = audited(id).file();
         return ResponseEntity.ok()
