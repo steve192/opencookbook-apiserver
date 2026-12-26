@@ -35,3 +35,14 @@ Changes made by cookpal:
 - **Portion weights:** also used for BLS foods that FDC duplicates.
 - **Harmonisation to EU definitions:** available carbohydrates, protein as N × 6.25, salt from sodium, and energy recomputed with EU factors.
 - **Additions:** German names are added.
+
+## Foods of our own
+
+> Foods neither BLS nor FoodData Central has: medians of published values and mixtures of catalogue foods, compiled by CookPal.
+> Contains public sector information (McCance and Widdowson's Composition of Foods Integrated Dataset) licensed
+> under the Open Government Licence v3.0.
+> (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+
+`curation/foods.yaml` says for each food what its values are taken from: the food table above, product labels
+in USDA FoodData Central (CC0 1.0), labels of products sold in the EU, published analyses, and calorie tables
+for a few herbs and spices.

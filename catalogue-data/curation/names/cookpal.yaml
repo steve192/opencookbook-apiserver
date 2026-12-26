@@ -1,0 +1,198 @@
+# Names for the foods of our own in foods.yaml, in every language. The first name per language is the display name.
+
+cookpal-mirin:
+  de: [Mirin, Mirin-Reiswein, süßer Reiswein]
+  en: [Mirin, mirin rice wine, sweet rice wine]
+  fr: [Mirin]
+cookpal-thai-curry-paste:
+  de: [Currypaste, Thai-Currypaste, rote Currypaste, grüne Currypaste, gelbe Currypaste, Rote Thai-Currypaste]
+  en: [Curry paste, Thai curry paste, red curry paste, green curry paste, yellow curry paste, Thai red curry paste, Thai green curry paste]
+  fr: [Pâte de curry, Pâte de curry rouge, Pâte de curry vert, Pâte de curry jaune]
+cookpal-rice-vinegar:
+  de: [Reisessig, Reisweinessig]
+  en: [Rice vinegar, rice wine vinegar]
+  fr: [Vinaigre de riz]
+cookpal-black-vinegar:
+  de: [Schwarzer Reisessig, Chinkiang-Essig, schwarzer Essig]
+  en: [Black vinegar, Chinkiang vinegar, Chinese black vinegar, black rice vinegar]
+  fr: [Vinaigre noir, Vinaigre de riz noir]
+cookpal-pomegranate-molasses:
+  de: [Granatapfelsirup, Granatapfelmelasse]
+  en: [Pomegranate molasses, pomegranate syrup]
+  fr: [Mélasse de grenade, Sirop de grenade]
+cookpal-harissa:
+  de: [Harissa, Harissapaste, Harissa-Paste]
+  en: [Harissa, harissa paste]
+  fr: [Harissa, Pâte de harissa]
+cookpal-gochujang:
+  de: [Gochujang, koreanische Chilipaste]
+  en: [Gochujang, Korean chili paste, Korean red pepper paste]
+  fr: [Gochujang, Pâte de piment coréenne]
+cookpal-chili-bean-paste:
+  de: [Scharfe Bohnenpaste, Chili-Bohnen-Paste, Doubanjiang, Chili-Bohnen-Sauce]
+  en: [Chili bean paste, doubanjiang, chili bean sauce, spicy bean paste]
+  fr: [Pâte de haricots pimentée, Doubanjiang]
+cookpal-black-bean-sauce:
+  de: [Schwarze-Bohnen-Sauce, schwarze Bohnenpaste, Bohnenpaste schwarz, fermentierte schwarze Bohnen]
+  en: [Black bean sauce, black bean garlic sauce, black bean paste, fermented black beans]
+  fr: [Sauce aux haricots noirs, Haricots noirs fermentés]
+cookpal-sweet-chili-sauce:
+  de: [Süße Chilisauce, Sweet-Chili-Sauce, süß-scharfe Chilisauce]
+  en: [Sweet chili sauce, Thai sweet chili sauce, sweet chilli sauce]
+  fr: [Sauce chili douce, Sauce au piment douce, Sauce sweet chili]
+cookpal-chili-sauce:
+  de: [Chilisauce, scharfe Sauce, Chili-Sauce, Chilisoße, Chilipaste, Hot Sauce]
+  en: [Chili sauce, hot sauce, chilli sauce, hot pepper sauce, chili paste]
+  fr: [Sauce pimentée, Sauce au piment, Sauce piquante, Purée de piment]
+cookpal-chili-oil:
+  de: [Chiliöl, Chili-Öl]
+  en: [Chili oil, chilli oil]
+  fr: [Huile pimentée, Huile de piment, Huile piquante]
+cookpal-red-pepper-paste:
+  de: [Paprikamark, Paprikapaste, Biber Salçası]
+  en: [Red pepper paste, Turkish pepper paste, sweet pepper paste]
+  fr: [Concentré de poivrons, Pâte de poivrons]
+cookpal-liquid-seasoning:
+  de: [Speisewürze, Maggi, Maggi-Würze, Flüssigwürze, Suppenwürze]
+  en: [Liquid seasoning, Maggi seasoning, Maggi]
+  fr: [Arôme liquide, Arôme Maggi, Maggi]
+cookpal-liquid-smoke:
+  de: [Flüssigrauch, Liquid Smoke, Raucharoma]
+  en: [Liquid smoke]
+  fr: [Fumée liquide, Arôme fumé]
+cookpal-sauce-thickener:
+  de: [Soßenbinder, Saucenbinder]
+  en: [Sauce thickener, gravy thickener]
+  fr: [Liant pour sauce, Épaississant pour sauce]
+cookpal-coconut-cream:
+  de: [Kokoscreme, Kokossahne, Kokosnusscreme, Kokosrahm]
+  en: [Coconut cream]
+  fr: [Crème de coco, Crème de noix de coco]
+cookpal-coconut-sugar:
+  de: [Kokosblütenzucker, Kokoszucker]
+  en: [Coconut sugar, coconut palm sugar, coconut blossom sugar]
+  fr: [Sucre de coco, Sucre de fleur de coco]
+cookpal-sugar-beet-syrup:
+  de: [Zuckerrübensirup, Rübensirup, Rübenkraut]
+  en: [Sugar beet syrup, beet syrup]
+  fr: [Sirop de betterave, Sirop de betterave sucrière]
+cookpal-erythritol:
+  de: [Erythrit, Erythritol]
+  en: [Erythritol]
+  fr: [Érythritol]
+cookpal-xanthan-gum:
+  de: [Xanthan, Xanthangummi]
+  en: [Xanthan gum, xanthan]
+  fr: [Gomme xanthane, Xanthane]
+cookpal-psyllium-husk:
+  de: [Flohsamenschalen, Flohsamen, Flohsamenschalen gemahlen, Flohsamenschalenpulver]
+  en: [Psyllium husk, psyllium, psyllium husk powder]
+  fr: [Psyllium, Téguments de psyllium, Psyllium blond, Cosses de psyllium]
+cookpal-cacao-nibs:
+  de: [Kakaonibs, Kakao-Nibs, Kakaosplitter, Kakaobohnensplitter]
+  en: [Cacao nibs, cocoa nibs]
+  fr: [Éclats de cacao, Grué de cacao, Éclats de fèves de cacao]
+cookpal-cinnamon-sugar:
+  de: [Zimtzucker, Zimt-Zucker, Zucker-Zimt-Mischung]
+  en: [Cinnamon sugar]
+  fr: [Sucre à la cannelle, Sucre cannelle]
+cookpal-wheat-sourdough:
+  de: [Weizensauerteig, Weizenanstellgut, Weizensauer, Weizen-ASG]
+  en: [Sourdough starter, wheat sourdough starter, wheat sourdough, active sourdough starter]
+  fr: [Levain, Levain de blé, Levain naturel, Levain actif, Levain liquide]
+cookpal-rye-sourdough:
+  de: [Roggensauerteig, Sauerteig, Anstellgut, Roggenanstellgut, Roggensauer, Natursauerteig, aktives Anstellgut, Sauerteigansatz, Roggen-ASG]
+  en: [Rye sourdough, rye sourdough starter, rye starter]
+  fr: [Levain de seigle]
+cookpal-lievito-madre:
+  de: [Lievito Madre, Lievito-Madre-Anstellgut]
+  en: [Lievito madre, stiff sourdough starter]
+  fr: [Lievito madre, Levain dur]
+cookpal-poolish:
+  de: [Poolish, Vorteig]
+  en: [Poolish, pre-ferment]
+  fr: [Poolish, Pré-ferment]
+cookpal-garam-masala:
+  de: [Garam Masala, Garam-Masala-Gewürz]
+  en: [Garam masala]
+  fr: [Garam masala]
+cookpal-curry-leaves:
+  de: [Curryblätter, frische Curryblätter]
+  en: [Curry leaves, fresh curry leaves]
+  fr: [Feuilles de curry, Feuilles de cari]
+cookpal-mixed-herbs:
+  de: [Kräutermischung getrocknet, Italienische Kräuter, Kräuter der Provence, italienische Kräutermischung, Ital. Kräuter, Italienische Gewürzmischung, getrocknete Kräuter, mediterrane Kräuter]
+  en: ["Mixed herbs, dried", Italian seasoning, herbes de Provence, Italian herbs, dried mixed herbs, dried Italian seasoning, mixed herbs]
+  fr: [Herbes de Provence, "Mélange d'herbes séchées", Herbes italiennes, Assaisonnement italien]
+cookpal-five-spice:
+  de: [Fünf-Gewürze-Pulver, Chinesisches Fünf-Gewürze-Pulver, Five Spice]
+  en: [Five spice powder, Chinese five spice, five spice]
+  fr: [Cinq-épices, Poudre de cinq épices, Mélange cinq épices]
+cookpal-bread-spice:
+  de: [Brotgewürz, Brotgewürzmischung]
+  en: [Bread spice, bread spice mix]
+  fr: [Épices à pain, "Mélange d'épices pour pain"]
+cookpal-ras-el-hanout:
+  de: [Ras el Hanout, marokkanische Gewürzmischung]
+  en: [Ras el hanout, Moroccan spice mix, Moroccan seasoning]
+  fr: [Ras el hanout, Épices marocaines]
+cookpal-gyros-spice:
+  de: [Gyrosgewürz, Gyros-Gewürz, Gyros-Gewürzmischung]
+  en: [Gyros seasoning, gyros spice mix, Greek seasoning]
+  fr: [Épices à gyros, Épices grecques]
+cookpal-vanilla-bean:
+  de: [Vanilleschote, Vanillemark, Vanillepulver, gemahlene Vanille, Vanillestange, Bourbon-Vanille, Vanille gemahlen]
+  en: [Vanilla bean, vanilla pod, vanilla powder, ground vanilla]
+  fr: [Gousse de vanille, Vanille en poudre, Vanille, Vanille en gousse, Vanille Bourbon]
+cookpal-juniper-berries:
+  de: [Wacholderbeeren, Wacholder]
+  en: [Juniper berries, juniper berry, juniper]
+  fr: [Baies de genièvre, Genièvre]
+cookpal-sichuan-pepper:
+  de: [Szechuanpfeffer, Sichuanpfeffer, Szechuan-Pfeffer, Sichuan-Pfeffer]
+  en: [Sichuan pepper, Sichuan peppercorns, Szechuan pepper, Szechuan peppercorns]
+  fr: [Poivre de Sichuan, Poivre du Sichuan]
+cookpal-sumac:
+  de: [Sumach, Sumak, Sumac]
+  en: [Sumac, ground sumac]
+  fr: [Sumac]
+cookpal-galangal:
+  de: [Galgant gemahlen, Galgant, Galgantwurzel, Galgantpulver]
+  en: [Galangal powder, galangal, ground galangal]
+  fr: [Galanga en poudre, Galanga]
+cookpal-fresh-herbs:
+  de: [Frische Kräuter, Kräuter, gemischte Kräuter, Gartenkräuter, Küchenkräuter]
+  en: [Fresh herbs, herbs, mixed fresh herbs]
+  fr: [Herbes fraîches, fines herbes, herbes aromatiques]
+cookpal-lovage:
+  de: [Liebstöckel, Maggikraut, frischer Liebstöckel]
+  en: [Lovage, fresh lovage]
+  fr: [Livèche, Livèche fraîche]
+cookpal-monosodium-glutamate:
+  de: [Mononatriumglutamat, Glutamat, MSG, Natriumglutamat]
+  en: [Monosodium glutamate, MSG]
+  fr: [Glutamate monosodique, Glutamate, MSG]
+cookpal-kombu:
+  de: [Kombu, Kombu-Alge, Kelp, Seetang getrocknet]
+  en: [Kombu, dried kelp, kombu seaweed, kelp]
+  fr: [Kombu, Algue kombu, Kombu séché]
+cookpal-bonito-flakes:
+  de: [Bonitoflocken, Bonito-Flocken, Katsuobushi]
+  en: [Bonito flakes, katsuobushi, dried bonito flakes]
+  fr: [Flocons de bonite, Bonite séchée, Katsuobushi]
+cookpal-merguez:
+  de: [Merguez, Merguez-Würstchen]
+  en: [Merguez, merguez sausage]
+  fr: [Merguez, Saucisse merguez]
+cookpal-taleggio:
+  de: [Taleggio, Tallegio]
+  en: [Taleggio, taleggio cheese]
+  fr: [Taleggio]
+cookpal-maultaschen:
+  de: [Maultaschen, schwäbische Maultaschen]
+  en: [Swabian filled pasta, Maultaschen]
+  fr: [Maultaschen, Ravioles souabes]
+cookpal-shirataki:
+  de: [Shirataki-Nudeln, Konjaknudeln, Shirataki, Shirataki-Reis, Konjakreis, Konjak-Nudeln]
+  en: [Shirataki noodles, konjac noodles, shirataki, shirataki rice, konjac rice]
+  fr: [Shirataki, Nouilles de konjac, Riz de konjac, Vermicelles de konjac]

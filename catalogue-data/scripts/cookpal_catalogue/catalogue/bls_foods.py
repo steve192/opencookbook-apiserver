@@ -42,7 +42,9 @@ def build(reference: Reference, curation: Curation, rows: list[dict[str, str]], 
         foods[bls_key(row["code"])] = Food(
             key=bls_key(row["code"]), source_type="BLS", source_code=row["code"], source_name=row["name_de"],
             source_names={language: row[column] for language, column in SOURCE_LANGUAGES.items()},
-            states=tuple(sorted(_states(reference, row, words, report))), nutrients=food_nutrients)
+            # A dish's code numbers its recipe and its name lists ingredients, so neither tells a state.
+            states=() if _is_dish(row["code"], curation) else tuple(sorted(_states(reference, row, words, report))),
+            nutrients=food_nutrients)
     _link_variants(reference, curation, foods, words, report)
     return foods
 
@@ -50,7 +52,11 @@ def build(reference: Reference, curation: Curation, rows: list[dict[str, str]], 
 def _included(code: str, curation: Curation) -> bool:
     if code in curation.bls.exclude:
         return False
-    return code in curation.bls.include or code[0] not in curation.bls.excluded_groups
+    return code in curation.bls.include or not _is_dish(code, curation)
+
+
+def _is_dish(code: str, curation: Curation) -> bool:
+    return code[0] in curation.bls.excluded_groups
 
 
 def _require_energy_formula_matches(rows: list[dict[str, str]]) -> None:

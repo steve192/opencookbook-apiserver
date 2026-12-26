@@ -8,6 +8,7 @@ import sys
 from cookpal_catalogue import catalogue, curation, dataset, extraction, feature_facts, non_food, paths, reference
 from cookpal_catalogue.curation import InvalidCuration
 from cookpal_catalogue.tables import read_table
+from cookpal_catalogue.yaml_files import RepeatedKey
 
 
 def main() -> int:
@@ -22,7 +23,7 @@ def main() -> int:
         foods, report = catalogue.build(references, curated, sources)
         non_food_items = non_food.check(references, curated, foods)
         facts = feature_facts.build(curated, foods, report)
-    except (InvalidCuration, reference.InvalidReference) as invalid:
+    except (InvalidCuration, reference.InvalidReference, RepeatedKey) as invalid:
         # A build that stopped to ask something still owes the report that says what to decide.
         if isinstance(invalid, catalogue.UndecidedFoods):
             _write_report(invalid.report)

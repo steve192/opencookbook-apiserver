@@ -4,6 +4,9 @@
 # entry only where a food differs, e.g. drained can contents.
 
 # --- baking and packets
+cookpal-vanilla-bean:   # Vanilleschote; French counts pods in cloves ("gousse")
+  piece: {grams: 3}
+  clove: {grams: 3}
 bls-R421100:   # Backpulver
   pack: {grams: 15}
 bls-S114000:   # Vanillezucker: "1 Vanillezucker" is a packet
@@ -134,12 +137,34 @@ bls-G081100:   # Schnittlauch
   bunch: {grams: 30}
 bls-G061000:   # Basilikum
   bunch: {grams: 30}
+cookpal-fresh-herbs:   # Frische Kräuter
+  bunch: {grams: 30}
+  pack: {grams: 25}
+bls-G093100:   # Suppengrün
+  bunch: {grams: 400}
+  pack: {grams: 400}
+cookpal-lovage:   # Liebstöckel
+  bunch: {grams: 30}
+fdc-169295:   # Butternutkürbis
+  piece: {grams: 1000}
+fdc-169298:   # Spaghettikürbis
+  piece: {grams: 1000}
+fdc-168472:   # Eichelkürbis
+  piece: {grams: 600}
+cookpal-kombu:   # Kombu, a piece of about 10 cm
+  piece: {grams: 10}
+fdc-168570:   # Chilischoten getrocknet
+  piece: {grams: 1}
 
 # --- counted fruit: an average piece
 bls-F601100:   # Zitrone
   piece: {grams: 125}
 bls-F602100:   # Limette
   piece: {grams: 60}
+fdc-167749:   # Zitronenschale
+  piece: {grams: 6}
+fdc-169103:   # Orangenschale
+  piece: {grams: 12}
 
 # --- meat, fish: an average piece or slice
 bls-U163100:   # Rinderroulade
@@ -160,6 +185,8 @@ bls-U131100:   # Rumpsteak
   piece: {grams: 200}
 bls-W222600:   # Bratwurst
   piece: {grams: 100}
+cookpal-merguez:   # Merguez
+  piece: {grams: 50}
 bls-T410100:   # Lachsfilet
   piece: {grams: 150}
 bls-T204100:   # Kabeljaufilet
@@ -167,7 +194,20 @@ bls-T204100:   # Kabeljaufilet
 bls-T753100:   # Garnele
   piece: {grams: 10}
 
-# --- bread and cheese
+# --- bread, filled pasta and cheese
+bls-B782100:   # Fladenbrot
+  piece: {grams: 400}
+fdc-174915:   # Pitabrot
+  piece: {grams: 60, fdc: 174915}
+fdc-172796:   # Burgerbrötchen
+  piece: {grams: 60}
+fdc-175036:   # Maistortilla
+  piece: {grams: 25}
+fdc-172802:   # Wan-Tan-Blätter
+  piece: {grams: 8}
+  sheet: {grams: 8}
+cookpal-maultaschen:   # Maultaschen
+  piece: {grams: 50}
 bls-B314000:   # Toastbrot
   slice: {grams: 25}
 bls-B783012:   # Weizentortilla

@@ -1,18 +1,9 @@
-import shutil
-
 import pytest
 
 from cookpal_catalogue import curation, dataset, feature_facts, paths
 from cookpal_catalogue.curation import InvalidCuration, Season, Storage
 from tests.test_catalogue import bls_row, build
 from tests.test_catalogue import curation as curation_with
-
-
-@pytest.fixture
-def curation_dir(tmp_path):
-    target = tmp_path / "curation"
-    shutil.copytree(paths.CURATION, target)
-    return target
 
 
 def load_with(curation_dir, file, content):

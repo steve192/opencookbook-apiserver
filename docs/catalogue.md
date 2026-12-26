@@ -9,6 +9,9 @@ background whenever a server starts with a dataset it has not imported yet. The 
   portion weights and densities added.
 - **USDA FoodData Central** (Foundation Foods, SR Legacy), U.S. Department of Agriculture, Agricultural Research
   Service, public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
+- **Foods of our own**, which neither source has: medians of published values and mixtures of catalogue foods.
+  Contains public sector information licensed under the
+  [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 What was changed, and the full attribution, is described in [`catalogue-data/ATTRIBUTION.md`](../catalogue-data/ATTRIBUTION.md).
 

@@ -109,4 +109,7 @@
 172240: R121000  # Vinegar, red wine (rule: new)
 173468: R111000  # Salt, table (rule: new)
 173471: new      # Vanilla extract (rule: duplicates S114000, which is vanilla sugar)
+174278: new      # Soy sauce made from soy (tamari): brewed without wheat (rule: duplicates R143000)
 173472: G898300  # Horseradish, prepared (rule: new)
+167749: new  # Lemon peel, raw (rule: duplicates F601100)
+169393: new  # Grape leaves, canned (rule: duplicates F310100)

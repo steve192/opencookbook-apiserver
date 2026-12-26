@@ -53,7 +53,7 @@ line	de-04	1 Knoblauchzehe	bls-G490100
 line	de-04	2 EL Olivenöl	bls-Q120000
 line	de-04	75 g Erbsen (tiefgekühlt)	bls-G760100
 line	de-04	1 EL Currypulver	fdc-170924
-line	de-04	1 TL Harissa	-
+line	de-04	1 TL Harissa	cookpal-harissa
 line	de-04	Salz	bls-R111000
 line	de-04	Pfeffer	bls-R258100
 line	de-04	200 ml klassische Gemüsebrühe	fdc-171583
@@ -72,7 +72,7 @@ line	de-05	150 g Pastinaken (2 Pastinaken)	bls-G640100
 line	de-05	150 g Petersilienwurzel (3 Petersilienwurzeln)	bls-G670100
 line	de-05	200 g Hokkaido-Kürbis (1 Stück)	bls-G581000
 line	de-05	175 g Vollkorn-Suppennudeln	bls-E530000|bls-E510000|bls-E432000
-line	de-05	2 Stiele Liebstöckel	-
+line	de-05	2 Stiele Liebstöckel	cookpal-lovage
 recipe	de-06	de	4	107	https://eatsmarter.de/rezepte/gefuellte-champignons-mit-spinat-0
 line	de-06	40 g Pinienkerne	bls-H320100
 line	de-06	400 g Spinat	bls-G211100
@@ -99,11 +99,11 @@ line	de-08	2 Knoblauchzehe	bls-G490100
 line	de-08	40 g Ingwer	bls-R211200
 line	de-08	6 Shiitake-Pilz	bls-K724100
 line	de-08	6 Hähnchenflügel	bls-V417100
-line	de-08	1 Stück Kombu-Alge	-
-line	de-08	15 g Bonito-Flocken	bls-T120100
+line	de-08	1 Stück Kombu-Alge	cookpal-kombu
+line	de-08	15 g Bonito-Flocken	cookpal-bonito-flakes
 line	de-08	125 ml Sojasauce	bls-R143000
-line	de-08	80 ml Mirin-Reiswein	fdc-167723
-line	de-08	2 El Reisessig	bls-R121000
+line	de-08	80 ml Mirin-Reiswein	cookpal-mirin
+line	de-08	2 El Reisessig	cookpal-rice-vinegar
 line	de-08	3 Tl Öl	bls-Q180000
 line	de-08	360 g Ramen-Nudeln	bls-E401000
 line	de-08	1 Beet rote Daikonkresse	bls-G280100
@@ -129,7 +129,7 @@ line	de-09	8 Zweige Dill	fdc-172233
 line	de-09	5 El Olivenöl	bls-Q120000
 line	de-09	1 El Currypulver	fdc-170924
 line	de-09	150 ml Weißwein	bls-P210000
-line	de-09	200 ml Fischfond	-
+line	de-09	200 ml Fischfond	fdc-172885
 line	de-09	500 g Penne Rigate	bls-E401000
 line	de-09	Salz	bls-R111000
 line	de-09	Pfeffer	bls-R258100
@@ -156,7 +156,7 @@ line	de-11	300 g Brokkoli	bls-G312100
 line	de-11	350 g Hähnchenbrust	bls-V416100
 line	de-11	1 Dose Kichererbse	bls-H720902
 line	de-11	2 El neutrales Öl	bls-Q180000
-line	de-11	70 g gelbe Currypaste	-
+line	de-11	70 g gelbe Currypaste	cookpal-thai-curry-paste
 line	de-11	400 ml Kokosmilch	bls-H154000
 line	de-11	600 ml Hühnerbrühe	fdc-174536
 line	de-11	Salz	bls-R111000
@@ -193,12 +193,12 @@ line	de-13	80 g rote Cocktailkirsche	bls-S472200
 line	de-13	25 g Orangeat	bls-R381100
 line	de-13	25 g Zitronat	bls-R381200
 line	de-13	100 g brauner Zucker	bls-S112000
-line	de-13	1 El Zuckerrübensirup	-
+line	de-13	1 El Zuckerrübensirup	cookpal-sugar-beet-syrup
 line	de-13	100 g Butter	bls-Q630000
 line	de-13	2 Bio-Ei	bls-E111100
 line	de-13	180 g Mehl	bls-C214100
 line	de-13	1 Tl Backpulver	bls-R421100
-line	de-13	2 Tl 5-Gewürze-Pulver	-
+line	de-13	2 Tl 5-Gewürze-Pulver	cookpal-five-spice
 line	de-13	50 g Walnusskern	bls-H120100
 line	de-13	Butter	bls-Q630000
 line	de-13	100 g Mandelkern	bls-H210100
@@ -221,9 +221,9 @@ line	de-14	0.5 Tl Zimt	fdc-171320
 line	de-14	Mehl	bls-C214100
 line	de-14	250 g Magerquark	bls-M713100
 line	de-14	100 g Aprikose	bls-F201100
-line	de-14	1 Vanilleschote	-
+line	de-14	1 Vanilleschote	cookpal-vanilla-bean
 line	de-14	50 g Zucker	bls-S111000
-line	de-14	1 Tl Bio-Zitronenschale	-
+line	de-14	1 Tl Bio-Zitronenschale	fdc-167749
 line	de-14	1 El Zitronensaft	bls-F601600
 line	de-14	Salz	bls-R111000
 line	de-14	1 Bio-Ei	bls-E111100
@@ -283,7 +283,7 @@ line	de-19	80 ml Milch	bls-M111300
 line	de-19	1 Prise Salz	bls-R111000
 line	de-19	1 Pk Vanillezucker	bls-S114000
 line	de-19	300 g Weizenmehl (glatt)	bls-C214100
-line	de-19	1 Stk Zitronenschale (gerieben)	-
+line	de-19	1 Stk Zitronenschale (gerieben)	fdc-167749
 line	de-19	250 g Zucker	bls-S111000
 recipe	de-20	de	2	666	https://www.gutekueche.at/straussensteak-auf-kartoffelpuree-rezept-56216
 line	de-20	40 g Butter	bls-Q630000
@@ -299,7 +299,7 @@ line	de-20	0.25 TL Pfeffer (schwarz, gemahlen)	bls-R258100
 line	de-20	2 EL Rapsöl	bls-Q180000
 line	de-20	1 Zweig Rosmarin	fdc-173473
 line	de-20	0.5 TL Salz	bls-R111000
-line	de-20	2 Stk Straußensteaks (aus der Keule, à 180 g)	-
+line	de-20	2 Stk Straußensteaks (aus der Keule, à 180 g)	fdc-172844
 line	de-20	20 g Butter (kalt)	bls-Q630000
 line	de-20	1 Prise Pfeffer (schwarz, gemahlen)	bls-R258100
 line	de-20	150 ml Rindsuppe (klar)	bls-U985200
@@ -501,7 +501,7 @@ line	de-39	170 g Weizenmehl (Type 405)	bls-C214100
 line	de-39	1 TL Backpulver	bls-R421100
 line	de-39	60 g Zucker	bls-S111000
 line	de-39	70 g pflanzliche Margarine	bls-Q400000
-line	de-39	2 TL Agavendicksaft	-
+line	de-39	2 TL Agavendicksaft	fdc-170277
 line	de-39	2 TL Wasser	bls-N110000
 line	de-39	Etwas Margarine und Mehl für die Form	bls-Q400000
 line	de-39	80 g pflanzliche Margarine	bls-Q400000
@@ -562,7 +562,7 @@ line	en-04	250g button chestnut mushroom sliced	bls-K701100
 line	en-04	1 garlic clove finely grated	bls-G490100
 line	en-04	100ml dry white wine	bls-P210000
 line	en-04	200ml double cream	bls-M173800
-line	en-04	1 lemon zest only	-
+line	en-04	1 lemon zest only	fdc-167749
 line	en-04	200g parmesan (or vegetarian alternative), grated, plus extra to serve	bls-M306400
 line	en-04	300g tagliatelle or linguini	bls-E432000
 line	en-04	½ small bunch parsley finely chopped	bls-G250100
@@ -581,7 +581,7 @@ line	en-06	200g bag spinach leaves	bls-G211100
 line	en-06	175g jar sundried tomato in oil	bls-G567702|bls-G560400
 line	en-06	100g feta cheese crumbled	bls-M012200
 line	en-06	2 eggs	bls-E111100
-line	en-06	125g filo pastry	-
+line	en-06	125g filo pastry	fdc-172791
 recipe	en-07	en	2	366	https://www.bbcgoodfood.com/recipes/chorizo-chickpea-soup
 line	en-07	400g can chopped tomato	bls-G568900
 line	en-07	110g pack of chorizo sausage (unsliced)	fdc-746781
@@ -655,7 +655,7 @@ line	en-13	1 cup dry bread crumbs	bls-B821000
 line	en-13	1 large egg, room temperature	bls-E111100
 line	en-13	1/2 cup 4% cottage cheese	bls-M711100
 line	en-13	1/2 cup grated Parmesan cheese, plus more for serving	bls-M306400
-line	en-13	1 tablespoon Italian seasoning	-
+line	en-13	1 tablespoon Italian seasoning	cookpal-mixed-herbs
 line	en-13	1/4 cup grated onion	bls-G480100
 line	en-13	2 garlic cloves, minced	bls-G490100
 line	en-13	1/2 teaspoon salt	bls-R111000
@@ -665,7 +665,7 @@ line	en-13	1 jar (24 ounces) marinara sauce	fdc-332282
 line	en-13	Hot cooked pasta, optional	bls-E401032
 line	en-13	2 tablespoons minced fresh parsley, optional	bls-G250100
 recipe	en-14	en	6	557	https://www.tasteofhome.com/recipes/chicago-dog-panzanella/
-line	en-14	6 poppy seed hot dog buns, cut into 1-inch cubes	bls-B516400|bls-B511000
+line	en-14	6 poppy seed hot dog buns, cut into 1-inch cubes	bls-B516400|bls-B511000|fdc-172796
 line	en-14	2 tablespoons olive oil	bls-Q120000
 line	en-14	1 pound Chicago-style beef hot dogs	bls-W211200
 line	en-14	1 large vine-ripened tomato, cut into thin wedges	bls-G561100
@@ -679,10 +679,10 @@ line	en-14	1/4 cup dill pickle juice	-
 line	en-14	3 tablespoons yellow mustard	bls-R132000
 line	en-14	1 tablespoon grated onion or shallot	bls-G485100|bls-G480100
 line	en-14	2 tablespoons poppy seeds	bls-H450100
-line	en-14	1 teaspoon celery salt	bls-R111000
+line	en-14	1 teaspoon celery salt	bls-R111000|bls-R115000
 line	en-14	1/2 teaspoon salt	bls-R111000
 line	en-14	1/4 teaspoon pepper	bls-R258100
-line	en-14	1/4 cup sweet pickle relish	bls-G520802
+line	en-14	1/4 cup sweet pickle relish	fdc-168561
 recipe	en-15	en	7	268	https://www.tasteofhome.com/recipes/cranberry-glogg/
 line	en-15	4 cups cranberry juice	fdc-2003594
 line	en-15	2 cups ruby port wine or grape juice	bls-P431000
@@ -693,20 +693,20 @@ line	en-15	4 cardamom pods, crushed	fdc-170919
 line	en-15	6 whole cloves	fdc-171321
 line	en-15	Optional: orange slices, fresh cranberries and additional cinnamon sticks for garnish	bls-F603100
 recipe	en-16	en	5	769	https://www.tasteofhome.com/recipes/christmas-style-enchiladas/
-line	en-16	1 can (10 ounces) enchilada sauce, divided	-
-line	en-16	1 can (10 ounces) green enchilada sauce, divided	-
+line	en-16	1 can (10 ounces) enchilada sauce, divided	fdc-174074
+line	en-16	1 can (10 ounces) green enchilada sauce, divided	fdc-174074|fdc-171824
 line	en-16	4 ounces cream cheese, cubed	bls-M820600
 line	en-16	1 cup salsa	fdc-746777
 line	en-16	3 cups cooked shredded chicken breast	bls-V416132
 line	en-16	1/2 cup plus 2 tablespoons shredded Mexican cheese blend, divided	bls-M402600|bls-M303600
-line	en-16	10 corn tortillas (6 inches)	bls-B783012
+line	en-16	10 corn tortillas (6 inches)	fdc-175036
 line	en-16	1/2 cup queso fresco	fdc-2647442
 line	en-16	1/4 cup minced fresh cilantro	fdc-169997
 recipe	en-17	en	3	179.2	https://www.food.com/recipe/vegan-bacon-148899
 line	en-17	1 lb firm tofu, cut into strips shaped like bacon	bls-H861000
 line	en-17	2 tablespoons nutritional yeast	bls-K762400
 line	en-17	2 tablespoons soya sauce	bls-R143000
-line	en-17	1 teaspoon liquid smoke	-
+line	en-17	1 teaspoon liquid smoke	cookpal-liquid-smoke
 line	en-17	1 tablespoon oil, something neutral, not olive oil	bls-Q180000
 recipe	en-18	en	1	539.8	https://www.food.com/recipe/mexican-meatloaf-74508
 line	en-18	1 1/2 lbs ground beef	bls-U010100
@@ -719,7 +719,7 @@ line	en-18	1 1/2 teaspoons ground cumin	fdc-170923
 line	en-18	1 -2 teaspoon chili powder (to your preference)	fdc-171319
 line	en-18	1 teaspoon salt	bls-R111000
 line	en-18	picante sauce	fdc-746777
-line	en-18	1 cup shredded monterey jack cheese or 1 cup sharp cheddar cheese	bls-M303600|bls-M402600
+line	en-18	1 cup shredded monterey jack cheese or 1 cup sharp cheddar cheese	fdc-170844|bls-M303600
 line	en-18	sour cream	bls-M172500
 line	en-18	fresh cilantro stem	fdc-169997
 recipe	en-19	en	12	182.7	https://www.food.com/recipe/mozzarella-sticks-30977
@@ -737,7 +737,7 @@ line	en-20	1 large egg	bls-E111100
 line	en-20	1 tablespoon chopped fresh parsley	bls-G250100
 line	en-20	1/2 teaspoon garlic powder	bls-G490500
 line	en-20	1 (3 1/2 ounce) package pepperoni slices, chopped	bls-W140000
-line	en-20	4 slices monterey jack cheese, chopped	bls-M402600
+line	en-20	4 slices monterey jack cheese, chopped	fdc-170844
 line	en-20	2 (10 ounce) cans refrigerated prepared pizza crust	bls-D079000
 line	en-20	2 cups pasta sauce, thawed	fdc-332282
 line	en-20	2 small onions, chopped	bls-G480100
@@ -747,7 +747,7 @@ line	en-20	2 (28 ounce) cans diced tomatoes, undrained	bls-G568900
 line	en-20	2 (12 ounce) cans tomato paste	bls-R160000
 line	en-20	8 cups water	bls-N110000
 line	en-20	1/4 cup sugar	bls-S111000
-line	en-20	2 tablespoons dried Italian seasoning	-
+line	en-20	2 tablespoons dried Italian seasoning	cookpal-mixed-herbs
 line	en-20	1 tablespoon salt	bls-R111000
 line	en-20	1 tablespoon dried basil	bls-R231000
 line	en-20	2 teaspoons black pepper	bls-R258100
@@ -761,7 +761,7 @@ line	en-21	1 cup marinara sauce, divided	fdc-332282
 line	en-21	1 cup Italian seasoned breadcrumbs	bls-B821000
 line	en-21	1/2 cup grated parmesan cheese	bls-M306400
 line	en-21	1 egg, beaten	bls-E111100
-line	en-21	2 teaspoons italian seasoning	-
+line	en-21	2 teaspoons italian seasoning	cookpal-mixed-herbs
 line	en-21	1/2 teaspoon salt	bls-R111000
 line	en-21	1/4 teaspoon black pepper	bls-R258100
 line	en-21	1 1/2 lbs ground chicken	fdc-2514746
@@ -807,7 +807,7 @@ line	en-25	50g / 3 1/2 tbsp unsalted butter (, melted)	bls-Q630000
 line	en-25	3 tbsp orange juice ((Note: I use 15 ml tablespoons. Some tablespoon measures in Australia are 20 ml))	bls-F603600
 line	en-25	3/4 cup almond flakes (, or slivered almonds)	bls-H210100
 recipe	en-26	en	5	-	https://www.recipetineats.com/lebanese-fattoush-salad/
-line	en-26	2 pita bread or 1 lebanese bread	bls-B782100
+line	en-26	2 pita bread or 1 lebanese bread	bls-B782100|fdc-174915
 line	en-26	2 tbsp olive oil	bls-Q120000
 line	en-26	1/4 tsp cooking salt / kosher salt	bls-R111000
 line	en-26	5 cups cos/romaine lettuce (, cut into large bite size pieces)	bls-G107100
@@ -819,9 +819,9 @@ line	en-26	1/2 cup mint leaves (, lightly packed (large ones torn in half))	fdc-
 line	en-26	1 tbsp roughly chopped parsley	bls-G250100
 line	en-26	1/4 cup extra virgin olive oil	bls-Q120000
 line	en-26	2 tbsp lemon juice	bls-F601600
-line	en-26	2 tsp pomegranate molasses	-
+line	en-26	2 tsp pomegranate molasses	cookpal-pomegranate-molasses
 line	en-26	1 medium garlic clove (, finely grated or crushed using garlic crusher)	bls-G490100
-line	en-26	1 tsp sumac ((still worth making without))	-
+line	en-26	1 tsp sumac ((still worth making without))	cookpal-sumac
 line	en-26	1/2 tsp cooking salt / kosher salt	bls-R111000
 recipe	en-27	en	24	126	https://www.recipetineats.com/galettes-bretonnes-britanny-butter-biscuits-recipe/
 line	en-27	180g / 12 tbsp salted butter (, softened (Note 1))	bls-Q6A4000
@@ -927,7 +927,7 @@ recipe	en-34	en	6	3345	https://www.delish.com/cooking/recipe-ideas/a30609287/how
 line	en-34	4 lb. mix of bone-in chicken thighs, breasts, and drumsticks	bls-V4A5100|bls-V416100|bls-V4B5100
 line	en-34	1/2 c. low-sodium soy sauce	bls-R143000
 line	en-34	3 tbsp. honey	bls-S120000
-line	en-34	2 tbsp. rice wine vinegar	bls-R121000
+line	en-34	2 tbsp. rice wine vinegar	cookpal-rice-vinegar
 line	en-34	2 tsp. toasted sesame oil	bls-Q230000
 line	en-34	2 green onions, cut into thirds	bls-G482100
 line	en-34	1 2"-piece ginger, thinly sliced	bls-R211200
@@ -967,7 +967,7 @@ line	en-37	12 oz. Aperol	bls-P560100|bls-P560000
 line	en-37	12 oz. cranberry juice cocktail	fdc-2003594
 line	en-37	1/2 orange, juiced	bls-F603600
 line	en-37	20 oz. Prosecco	bls-P2A6000
-line	en-37	Ice	-
+line	en-37	Ice	bls-N110000
 line	en-37	Fresh cranberries, orange slices, and rosemary sprigs, for serving	fdc-173473|bls-F407100|bls-F603100
 recipe	en-38	en	12	464	https://www.delish.com/cooking/recipe-ideas/a44534776/best-cranberry-cinnamon-rolls-recipe/
 line	en-38	1/3 c. plus 1/2 c. whole milk	bls-M111300
@@ -976,7 +976,7 @@ line	en-38	2 1/4 tsp. (1/4 oz.) active dry yeast	bls-R458000
 line	en-38	1/4 c. (30 g.) plus 3 c. (360 g.) bread flour	bls-C214200|bls-C214100
 line	en-38	2 large eggs, room temperature	bls-E111100
 line	en-38	6 tbsp. unsalted butter, melted, slightly cooled	bls-Q630000
-line	en-38	2 tsp. finely grated orange zest	-
+line	en-38	2 tsp. finely grated orange zest	fdc-169103
 line	en-38	1 tsp. kosher salt	bls-R111000
 line	en-38	1 tsp. pure vanilla extract	fdc-173471
 line	en-38	Cooking spray	bls-Q180000
@@ -1005,7 +1005,7 @@ line	en-39	Freshly ground black pepper	bls-R258100
 line	en-39	2 large eggs	bls-E111100
 line	en-39	2 1/2 c. low-sodium chicken broth	fdc-174536
 line	en-39	1 1/2 c. whole milk	bls-M111300
-line	en-39	2 tbsp. mixed chopped fresh herbs, such as sage, rosemary, and/or thyme	fdc-173473|fdc-170935|fdc-173470
+line	en-39	2 tbsp. mixed chopped fresh herbs, such as sage, rosemary, and/or thyme	cookpal-fresh-herbs|fdc-173473|fdc-170935|fdc-173470
 line	en-39	Pinch of crushed red pepper flakes	fdc-170932|fdc-171319
 recipe	en-40	en	32	35	https://www.delish.com/cooking/recipe-ideas/a74701318/cranberry-aperol-spritz-jell-o-shots-recipe/
 line	en-40	Cooking spray	bls-Q180000
@@ -1203,7 +1203,7 @@ line	fr-20	160 g de farine	bls-C214100
 line	fr-20	1½ c. à soupe de cacao en poudre non sucré	bls-S711000
 line	fr-20	50 g de poudre de noisettes	bls-H130400
 line	fr-20	25 g de poudre d’amandes	bls-H210400
-line	fr-20	10 g d’épices à pain d’épices	-
+line	fr-20	10 g d’épices à pain d’épices	fdc-171332
 line	fr-20	1½ c. à café de levure chimique	bls-R421100
 line	fr-20	100 g de chocolat noir de couverture	bls-S671000
 line	fr-20	30 g chocolat blanc râpé	bls-S580000
@@ -1236,7 +1236,7 @@ line	fr-23	40gr de beurre (fondu)	bls-Q630000
 line	fr-23	1 pincée de sel	bls-R111000
 line	fr-23	400ml de crème liquide 30% MG (très froide)	bls-M173800
 line	fr-23	45gr de sucre	bls-S111000
-line	fr-23	1 gousse de vanille	-
+line	fr-23	1 gousse de vanille	cookpal-vanilla-bean
 line	fr-23	200ml de crème liquide	bls-M173800
 line	fr-23	200gr de chocolat noir	bls-S560000
 recipe	fr-24	fr	3	-	https://www.ptitchef.com/recettes/dessert/cremes-dessert-au-turron-la-recette-espagnole-que-vous-allez-adorer-fid-1616033
@@ -1265,7 +1265,7 @@ line	fr-26	120 g de sucre	bls-S111000
 line	fr-26	50 g de sucre supplémentaire	bls-S111000
 line	fr-26	115 g de farine	bls-C214100
 line	fr-26	35 g de maïzena	bls-C446000
-line	fr-26	Le zeste d’un citron vert	-
+line	fr-26	Le zeste d’un citron vert	fdc-167749
 line	fr-26	Le jus d’un demi- citron vert	bls-F602600
 line	fr-26	Beurre et sucre cristal pour chemiser le moule	bls-Q630000|bls-S111000
 line	fr-26	Sucre glace pour la décoration (facultatif)	bls-S111100
@@ -1322,7 +1322,7 @@ recipe	fr-31	fr	4	-	https://www.cuisineactuelle.fr/recettes/couscous-royal-maroc
 line	fr-31	400 g Collier d'agneau	bls-U837100
 line	fr-31	200 g Semoule de blé dur moyenne	bls-C219300
 line	fr-31	4 Cuisses de poulet	bls-V4A5100|bls-V4B5100
-line	fr-31	4 Merguez	-
+line	fr-31	4 Merguez	cookpal-merguez
 line	fr-31	1 Boîte moyenne de pois chiches	bls-H720902
 line	fr-31	1 Petite boîte de concentré de tomate	bls-R160000
 line	fr-31	4 Navets	bls-G614100
@@ -1332,10 +1332,10 @@ line	fr-31	2 Branches de céleri	bls-G220100
 line	fr-31	2 gousses Ail	bls-G490100
 line	fr-31	20 g Beurre	bls-Q630000
 line	fr-31	4 cuil. à soupe Huile d'olive	bls-Q120000
-line	fr-31	1 Pointe de harissa	-
-line	fr-31	1 cuil. à café Ras el hanout	-
+line	fr-31	1 Pointe de harissa	cookpal-harissa
+line	fr-31	1 cuil. à café Ras el hanout	cookpal-ras-el-hanout
 line	fr-31	1 poignée Coriandre fraîche	fdc-169997
-line	fr-31	1 cuil. à café épices marocaines	-
+line	fr-31	1 cuil. à café épices marocaines	cookpal-ras-el-hanout
 recipe	fr-32	fr	4	-	https://www.cuisineactuelle.fr/recettes/potatoes-maison-aux-epices-284508
 line	fr-32	1 kg Pommes de terre	bls-K110100
 line	fr-32	3 cuil. à soupe Paprika	fdc-171329
@@ -1366,7 +1366,7 @@ line	fr-34	250 g Farine	bls-C214100
 line	fr-34	1 sachet Levure chimique	bls-R421100
 line	fr-34	1 C. à café de bicarbonate	fdc-175040
 line	fr-34	1 C. à café de cannelle	fdc-171320
-line	fr-34	1 C. à café de 4-épices	-
+line	fr-34	1 C. à café de 4-épices	fdc-171332
 line	fr-34	1 C. à café de gingembre	bls-R211200
 line	fr-34	2 Oeufs	bls-E111100
 line	fr-34	75 g Beurre	bls-Q630000
@@ -1420,13 +1420,13 @@ line	fr-39	50 g sucre roux	bls-S112000
 line	fr-39	10 cl crème liquide	bls-M173800
 line	fr-39	1 sachet levure chimique	bls-R421100
 line	fr-39	1 sachet sucre vanillé	bls-S114000
-line	fr-39	½ c à c mélange 4 épices	-
+line	fr-39	½ c à c mélange 4 épices	fdc-171332
 line	fr-39	½ c à c anis en grain	fdc-171316
 recipe	fr-40	fr	6	400	https://cuisine.journaldesfemmes.fr/recette/350239-terrine-de-foie-gras
-line	fr-40	500 g foie gras déveiné	-
+line	fr-40	500 g foie gras déveiné	fdc-172929
 line	fr-40	0,5 c à s gros sel	bls-R111000
 line	fr-40	8 g sel	bls-R111000
 line	fr-40	0,25 c à c poivre	bls-R258100
 line	fr-40	0,5 c à c sucre	bls-S111000
-line	fr-40	0,25 c à c 4 épices	-
+line	fr-40	0,25 c à c 4 épices	fdc-171332
 line	fr-40	1 pincée muscade	fdc-171326

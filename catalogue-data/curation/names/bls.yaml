@@ -77,3 +77,69 @@ bls-T822900:
   de: ["Heringsfilet in Tomatencreme, Konserve", Heringsfilet in Tomatensauce, Heringsfilet in Tomatensoße]
   en: ["Herring fillet in tomato sauce, canned"]
   fr: ["Filets de hareng à la sauce tomate, en conserve", Filets de hareng à la tomate]
+
+# Dishes that are bought ready-made or listed as an ingredient, see inclusion.yaml.
+bls-X320243:
+  de: [Béchamelsauce, Bechamel]
+  en: [Béchamel sauce, white sauce]
+  fr: [Sauce béchamel, Béchamel, Sauce blanche]
+bls-X371143:
+  de: [Sauce Béarnaise, Bearnaise]
+  en: [Béarnaise sauce]
+  fr: [Sauce béarnaise, Béarnaise]
+bls-X361163:
+  de: [Vanillesauce, Vanillesoße]
+  en: [Custard sauce, custard, vanilla sauce, crème anglaise]
+  fr: [Crème anglaise, Sauce vanille]
+bls-X327143:
+  de: [Käsesauce, Käsesoße]
+  en: [Cheese sauce]
+  fr: [Sauce au fromage, Sauce fromage]
+bls-Y780163:
+  de: [Käsefondue, Fonduekäse]
+  en: [Cheese fondue, fondue cheese]
+  fr: [Fondue au fromage, Fondue savoyarde, Fromage à fondue]
+bls-X3A7010:
+  de: [Pesto rosso, rotes Pesto, Pesto rot, Tomatenpesto]
+  en: [Red pesto, pesto rosso, sun-dried tomato pesto, tomato pesto]
+  fr: [Pesto rosso, Pesto rouge, Pesto de tomates séchées]
+bls-X354040:
+  de: [Caesar-Dressing, Caesar-Salad-Dressing]
+  en: [Caesar dressing, Caesar salad dressing]
+  fr: [Sauce César, Vinaigrette César]
+bls-X359712:
+  de: [French Dressing]
+  en: [French dressing]
+  fr: [Sauce French dressing]
+bls-X359912:
+  de: [Italian Dressing, italienisches Dressing]
+  en: [Italian dressing, Italian salad dressing, vinaigrette]
+  fr: [Vinaigrette, Vinaigrette italienne]
+bls-X344260:
+  de: [Aioli, Knoblauchmayonnaise]
+  en: [Aioli, garlic mayonnaise, garlic mayo]
+  fr: [Aïoli, "Mayonnaise à l'ail"]
+bls-X344360:
+  de: [Tatarensauce, Sauce Tartar, Tartarsauce]
+  en: [Tartar sauce]
+  fr: [Sauce tartare]
+bls-X634012:
+  de: [Kartoffelpüree, Kartoffelbrei, Kartoffelstampf, Stampfkartoffeln]
+  en: [Mashed potatoes, potato mash]
+  fr: [Purée de pommes de terre, Purée maison]
+bls-X1A2020:
+  de: [Kartoffelsalat, Kartoffelsalat mit Mayonnaise]
+  en: [Potato salad]
+  fr: [Salade de pommes de terre]
+bls-Y771510:
+  de: [Kräuterquark]
+  en: [Herb quark]
+  fr: [Fromage blanc aux herbes]
+bls-Y861653:
+  de: [Vanillepudding zubereitet, fertiger Vanillepudding, gekochter Vanillepudding]
+  en: [Vanilla pudding, vanilla custard]
+  fr: [Crème dessert à la vanille, Flan à la vanille, Pudding à la vanille, Crème dessert vanille]
+bls-Y861753:
+  de: [Schokoladenpudding zubereitet, fertiger Schokoladenpudding, gekochter Schokoladenpudding]
+  en: [Chocolate pudding]
+  fr: [Crème dessert au chocolat, Pudding au chocolat, Crème dessert chocolat]

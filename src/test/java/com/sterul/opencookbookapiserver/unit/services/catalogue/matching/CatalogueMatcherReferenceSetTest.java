@@ -14,9 +14,9 @@ import com.sterul.opencookbookapiserver.unit.services.catalogue.ShippedCatalogue
 /** Regression floors on the reference gold set; they only move up. */
 class CatalogueMatcherReferenceSetTest {
 
-    // Measured with matcher version 3 on the reference set of 618 names: 0.993 and 0.979.
-    private static final double SILENT_PRECISION_FLOOR = 0.99;
-    private static final double COVERAGE_FLOOR = 0.97;
+    // Measured with matcher version 4 on the reference set of 637 names: 0.998 and 0.989.
+    private static final double SILENT_PRECISION_FLOOR = 0.995;
+    private static final double COVERAGE_FLOOR = 0.985;
 
     private static final List<GoldNames.GoldName> REFERENCE_SET = GoldNames.read(GoldNames.REFERENCE_SET);
 

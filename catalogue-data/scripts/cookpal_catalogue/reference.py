@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
+from cookpal_catalogue import yaml_files
 
 UNIT_KINDS = ("MASS", "VOLUME", "COUNT", "PINCH", "VAGUE")
 STATE_KINDS = ("PREPARATION", "PROCESSING")
@@ -83,14 +83,14 @@ def _icon_names(path: Path) -> frozenset[str]:
 
 
 def load(curation: Path) -> Reference:
-    units = _units(_read(curation / "units.yaml")["units"])
-    states_document = _read(curation / "states.yaml")
+    units = _units(yaml_files.read(curation / "units.yaml")["units"])
+    states_document = yaml_files.read(curation / "states.yaml")
     states = _states(states_document["states"])
     digits = {str(digit): state for digit, state in states_document["blsPreparationDigits"].items()}
     _require_known(digits.values(), states, "BLS preparation digit")
     lexicons = {}
     for path in sorted((curation / "lexicon").glob("*.yaml")):
-        lexicon = _lexicon(_read(path))
+        lexicon = _lexicon(yaml_files.read(path))
         _require_known(lexicon.units, units, f"unit in {path.name}")
         _require_known(lexicon.states, states, f"state in {path.name}")
         _require_plain_descriptions(lexicon, path.name)
@@ -185,8 +185,3 @@ def _require_unambiguous_words(reference: Reference) -> None:
                     known = meanings.setdefault(word.lower(), key)
                     if known != key:
                         raise InvalidReference(f"{vocabulary[:-1]} word '{word}' means both {known} and {key}")
-
-
-def _read(path: Path) -> dict:
-    with path.open(encoding="utf-8") as file:
-        return yaml.safe_load(file)

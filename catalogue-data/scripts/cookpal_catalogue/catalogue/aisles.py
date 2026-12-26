@@ -5,7 +5,7 @@ and pasta, C flour and rice, Q oils and butter, S sugar and ice cream. A process
 food whatever its group, since canned peas are shelved with the cans and not with the vegetables.
 A few words in a source name say how the product itself is sold ("tiefgefroren", "-saft"); unlike the
 words a diet class distrusts, they describe the product and not an ingredient, so they may decide.
-FDC foods have no code, so each is curated. A food nobody placed stops the build, as a diet class
+FDC and own foods have no such code, so each is curated. A food nobody placed stops the build, as a diet class
 does: a new release must not quietly put Rindsbouillon next to the toilet paper.
 """
 

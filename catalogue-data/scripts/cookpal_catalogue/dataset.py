@@ -40,6 +40,15 @@ ATTRIBUTIONS = {
         "license": "CC0 1.0",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     },
+    "COOKPAL": {
+        "name": "CookPal",
+        "homepage": "https://cookpal.io",
+        "text": "Foods neither BLS nor FoodData Central has: medians of published values and mixtures of catalogue "
+                "foods, compiled by CookPal. Contains public sector information (McCance and Widdowson's Composition "
+                "of Foods Integrated Dataset) licensed under the Open Government Licence v3.0.",
+        "license": "OGL v3.0",
+        "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    },
 }
 
 

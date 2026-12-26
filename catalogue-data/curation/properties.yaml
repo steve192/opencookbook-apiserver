@@ -44,5 +44,53 @@ bls-F840100: {density: 0.61}   # Rosinen: FDC 145 g per cup, not packed
 
 # --- sauces and spreads
 bls-R141100: {density: 1.15}   # Ketchup
+bls-R143000: {density: 1.08}   # Sojasauce: FDC 255 g per cup
 bls-Q991000: {density: 0.94}   # Mayonnaise
 bls-S132000: {density: 1.3}    # Konfitüre
+
+# --- foods of our own: what a spoon or cup weighs on product labels, mirin as Japanese spoon tables give it
+cookpal-mirin: {density: 1.2}   # Mirin
+cookpal-thai-curry-paste: {density: 1.07}   # Currypaste
+cookpal-black-vinegar: {density: 1.0}   # Schwarzer Reisessig
+cookpal-pomegranate-molasses: {density: 1.4}   # Granatapfelsirup: as other syrups of 20 % water
+cookpal-harissa: {density: 1.0}   # Harissa
+cookpal-gochujang: {density: 1.0}   # Gochujang
+cookpal-chili-bean-paste: {density: 1.0}   # Scharfe Bohnenpaste
+cookpal-black-bean-sauce: {density: 1.08}   # Schwarze-Bohnen-Sauce
+cookpal-sweet-chili-sauce: {density: 1.17}   # Süße Chilisauce
+cookpal-chili-sauce: {density: 1.13}   # Chilisauce
+cookpal-chili-oil: {density: 0.91}   # Chiliöl
+cookpal-red-pepper-paste: {density: 1.0}   # Paprikamark
+cookpal-coconut-sugar: {density: 0.8}   # Kokosblütenzucker
+cookpal-xanthan-gum: {density: 0.6}   # Xanthan
+cookpal-erythritol: {density: 0.8}   # Erythrit
+cookpal-cacao-nibs: {density: 0.6}   # Kakaonibs
+cookpal-cinnamon-sugar: {density: 0.8}   # Zimtzucker
+cookpal-sugar-beet-syrup: {density: 1.4}   # Zuckerrübensirup: as other syrups of 20 % water
+cookpal-psyllium-husk: {density: 0.73}   # Flohsamenschalen
+cookpal-sauce-thickener: {density: 0.57}   # Soßenbinder: as corn starch
+
+# --- FDC foods whose household measures do not fit how they are sold: what a spoon weighs on product labels
+fdc-170277: {density: 1.4}   # Agavendicksaft
+fdc-167763: {density: 1.0}   # Tamarinde, sold as paste
+fdc-169045: {density: 0.6}   # Guarkernmehl
+fdc-170090: {density: 0.6}   # Agar-Agar
+
+# --- spices, zest and herbs no rule knows as such
+cookpal-lovage: {negligible: true}   # Liebstöckel
+cookpal-fresh-herbs: {negligible: true}   # Frische Kräuter
+cookpal-garam-masala: {density: 0.56, negligible: true}   # Garam Masala
+cookpal-curry-leaves: {negligible: true}   # Curryblätter
+cookpal-mixed-herbs: {density: 0.28, negligible: true}   # Kräutermischung getrocknet
+cookpal-five-spice: {density: 0.48, negligible: true}   # Fünf-Gewürze-Pulver
+cookpal-bread-spice: {density: 0.42, negligible: true}   # Brotgewürz
+cookpal-ras-el-hanout: {density: 0.49, negligible: true}   # Ras el Hanout
+cookpal-gyros-spice: {density: 0.48, negligible: true}   # Gyrosgewürz
+cookpal-vanilla-bean: {negligible: true}   # Vanilleschote
+cookpal-juniper-berries: {negligible: true}   # Wacholderbeeren
+cookpal-sichuan-pepper: {negligible: true}   # Szechuanpfeffer
+cookpal-sumac: {density: 0.4, negligible: true}   # Sumach
+cookpal-galangal: {density: 0.4, negligible: true}   # Galgant gemahlen
+cookpal-monosodium-glutamate: {negligible: true}   # Mononatriumglutamat
+fdc-167749: {negligible: true}   # Zitronenschale
+fdc-169103: {negligible: true}   # Orangenschale

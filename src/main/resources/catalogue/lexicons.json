@@ -154,6 +154,7 @@
     ],
     "DRIED": [
      "getrocknet",
+     "getr.",
      "gedörrt",
      "Trockenprodukt"
     ],
@@ -231,6 +232,7 @@
     ],
     "bunch": [
      "Bund",
+     "Bd.",
      "Bündel",
      "Rispe(n)"
     ],
@@ -1268,7 +1270,8 @@
      "kilogrammes"
     ],
     "knife-tip": [
-     "pointe de couteau"
+     "pointe de couteau",
+     "pointe"
     ],
     "leaf": [
      "feuille",
