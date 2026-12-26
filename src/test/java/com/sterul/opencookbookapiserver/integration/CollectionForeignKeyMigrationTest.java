@@ -2,41 +2,20 @@ package com.sterul.opencookbookapiserver.integration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import javax.sql.DataSource;
-
-import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.DriverManagerDataSource;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.containers.wait.strategy.Wait;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
-/**
- * V29 moves three collections out of their join tables and onto the children themselves. Every
- * other migration test starts from an empty database and would pass even if the migration
- * dropped every row on the floor, so this one fills the join tables first and only then runs
- * it. Flyway is driven by hand for that reason: the rows have to exist before V29 does.
- */
-@Testcontainers
-class CollectionForeignKeyMigrationTest {
+/** V29 moves three collections out of their join tables onto the children themselves, keeping every row and its order. */
+class CollectionForeignKeyMigrationTest extends MigrationFromVersionTestBase {
 
-    @Container
-    static PostgreSQLContainer<?> database = new PostgreSQLContainer<>("postgres:16-alpine")
-            .withDatabaseName("cookpal")
-            .withUsername("cookpal")
-            .withPassword("password")
-            .waitingFor(Wait.forListeningPort());
+    CollectionForeignKeyMigrationTest() {
+        super("28");
+    }
 
     @Test
     void everyCollectionRowArrivesOnItsChildInTheOrderItHad() {
-        var dataSource = dataSource();
-        migrateTo(dataSource, "28");
-        var jdbc = new JdbcTemplate(dataSource);
-        seedJoinTables(jdbc);
+        seedJoinTables();
 
-        migrateTo(dataSource, "29");
+        migrateTo("29");
 
         assertEquals(7L, jdbc.queryForObject(
                 "SELECT recipe_id FROM ingredient_need WHERE id = 100", Long.class),
@@ -59,7 +38,7 @@ class CollectionForeignKeyMigrationTest {
                 Integer.class));
     }
 
-    private void seedJoinTables(JdbcTemplate jdbc) {
+    private void seedJoinTables() {
         jdbc.update("INSERT INTO cookpal_user (user_id, email_address, password_hash, activated)"
                 + " VALUES (1, 'migration@example.invalid', 'x', true)");
         jdbc.update("INSERT INTO recipe (id, title, servings, owner_user_id) VALUES (7, 'Soup', 2, 1)");
@@ -81,21 +60,5 @@ class CollectionForeignKeyMigrationTest {
                 + " VALUES (5, 'planned-a', 0)");
         jdbc.update("INSERT INTO weekplan_day_recipes (weekplan_day_id, recipes_id, recipe_order)"
                 + " VALUES (5, 'planned-b', 1)");
-    }
-
-    private static void migrateTo(DataSource dataSource, String version) {
-        Flyway.configure()
-                .dataSource(dataSource)
-                .target(version)
-                .baselineOnMigrate(true)
-                .load()
-                .migrate();
-    }
-
-    private static DataSource dataSource() {
-        var dataSource = new DriverManagerDataSource(database.getJdbcUrl());
-        dataSource.setUsername(database.getUsername());
-        dataSource.setPassword(database.getPassword());
-        return dataSource;
     }
 }

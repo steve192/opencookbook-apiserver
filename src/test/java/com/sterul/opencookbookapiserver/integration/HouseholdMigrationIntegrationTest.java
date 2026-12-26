@@ -11,15 +11,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.containers.wait.strategy.Wait;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import com.sterul.opencookbookapiserver.entities.household.Household;
 import com.sterul.opencookbookapiserver.entities.household.HouseholdMembership;
@@ -36,19 +30,7 @@ import com.sterul.opencookbookapiserver.repositories.UserRepository;
         "spring.jpa.hibernate.ddl-auto=none"
 })
 @ActiveProfiles("integration-test")
-@DirtiesContext
-@Testcontainers
-class HouseholdMigrationIntegrationTest {
-
-    // The username matters: V8__.sql carries an "OWNER to cookpal" left over from pgAdmin, so the
-    // chain only applies on a database whose role is the one production uses.
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> migratedDatabase = new PostgreSQLContainer<>("postgres:16-alpine")
-            .withDatabaseName("cookpal")
-            .withUsername("cookpal")
-            .withPassword("password")
-            .waitingFor(Wait.forListeningPort());
+class HouseholdMigrationIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -210,7 +192,7 @@ class HouseholdMigrationIntegrationTest {
     }
 
     private long insertUser(String emailAddress) {
-        // Every test method runs setup again against the same container, so this has to be the
+        // Every test method runs setup again against the same database, so this has to be the
         // same user each time rather than another one with the same address.
         var existing = jdbcTemplate.query("SELECT user_id FROM cookpal_user WHERE email_address = ?",
                 (row, index) -> row.getLong("user_id"), emailAddress);

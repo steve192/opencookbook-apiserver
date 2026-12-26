@@ -37,13 +37,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -53,10 +52,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.containers.wait.strategy.Wait;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import com.sterul.opencookbookapiserver.entities.account.ApiScope;
 import com.sterul.opencookbookapiserver.entities.backup.BackupContent;
@@ -84,9 +79,7 @@ import net.lingala.zip4j.model.ZipParameters;
 })
 @AutoConfigureMockMvc
 @ActiveProfiles("integration-test")
-@DirtiesContext
-@Testcontainers
-class BackupIntegrationTest {
+class BackupIntegrationTest extends IntegrationTestBase {
 
     private static final String BACKUPS = "/api/v1/admin/backups";
     private static final String PASSWORD = "a long password";
@@ -98,15 +91,6 @@ class BackupIntegrationTest {
             "ingredient_relink_line", "recipe_classification_run", "recipe_classification_proposal",
             "derived_classification", "recipe_nutrition_summary", "shopping_applied_op");
 
-    // V8__.sql carries an "OWNER to cookpal", so the chain only applies as that role.
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> database = new PostgreSQLContainer<>("postgres:16-alpine")
-            .withDatabaseName("cookpal")
-            .withUsername("cookpal")
-            .withPassword("password")
-            .waitingFor(Wait.forListeningPort());
-
     @TempDir
     static Path folder;
 
@@ -114,6 +98,8 @@ class BackupIntegrationTest {
     private MockMvc mockMvc;
     @Autowired
     private JdbcTemplate jdbc;
+    @Autowired
+    private JdbcConnectionDetails database;
     @Autowired
     private UserRepository users;
     @Autowired
@@ -142,7 +128,7 @@ class BackupIntegrationTest {
             var script = Files.writeString(tools.resolve(tool), """
                     #!/bin/sh
                     exec docker exec -i -e PGUSER -e PGPASSWORD -e PGDATABASE %s %s "$@"
-                    """.formatted(database.getContainerId(), tool));
+                    """.formatted(TestDatabase.containerId(), tool));
             Files.setPosixFilePermissions(script, PosixFilePermissions.fromString("rwx------"));
         }
         registry.add("opencookbook.backup.postgres-tools-directory", tools::toString);

@@ -11,15 +11,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.containers.wait.strategy.Wait;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import com.sterul.opencookbookapiserver.entities.sharing.Share;
 import com.sterul.opencookbookapiserver.entities.sharing.ShareResourceType;
@@ -33,7 +27,7 @@ import com.sterul.opencookbookapiserver.repositories.UserRepository;
  *
  * The rest of the integration tests build their schema from the entities, which means they would
  * pass just as happily against a migration that was never written. This one runs Flyway on a
- * container of its own and lets Hibernate touch nothing, so what is exercised is the schema that
+ * database of its own and lets Hibernate touch nothing, so what is exercised is the schema that
  * production will actually have.
  *
  * Two things are checked. That {@link Share} maps onto the migrated table - written and read back
@@ -46,19 +40,7 @@ import com.sterul.opencookbookapiserver.repositories.UserRepository;
         "spring.jpa.hibernate.ddl-auto=none"
 })
 @ActiveProfiles("integration-test")
-@DirtiesContext
-@Testcontainers
-class ShareMigrationIntegrationTest {
-
-    // The username matters: V8__.sql carries an "OWNER to cookpal" left over from pgAdmin, so the
-    // chain only applies on a database whose role is the one production uses.
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> migratedDatabase = new PostgreSQLContainer<>("postgres:16-alpine")
-            .withDatabaseName("cookpal")
-            .withUsername("cookpal")
-            .withPassword("password")
-            .waitingFor(Wait.forListeningPort());
+class ShareMigrationIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -157,7 +139,7 @@ class ShareMigrationIntegrationTest {
     }
 
     private long insertUser(String emailAddress) {
-        // Every test method runs setup again against the same container, so this has to be the
+        // Every test method runs setup again against the same database, so this has to be the
         // same user each time rather than another one with the same address.
         var existing = jdbcTemplate.query("SELECT user_id FROM cookpal_user WHERE email_address = ?",
                 (row, index) -> row.getLong("user_id"), emailAddress);
