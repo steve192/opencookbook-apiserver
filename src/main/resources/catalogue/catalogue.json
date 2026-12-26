@@ -194643,16 +194643,16 @@
     }
    ],
    "nutrients": {
-    "carbohydrates": 7.3,
-    "energyKcal": 46.0,
-    "energyKj": 193.4,
-    "fat": 0.8,
-    "fibre": 2.2,
-    "protein": 1.3,
-    "salt": 3.13,
-    "saturatedFat": 0.0,
-    "sugar": 6.9,
-    "water": 82.1
+    "carbohydrates": 13.3,
+    "energyKcal": 59.2,
+    "energyKj": 250.9,
+    "fat": 0.37,
+    "fibre": 0.3,
+    "protein": 0.51,
+    "salt": 5.3,
+    "saturatedFat": null,
+    "sugar": 3.57,
+    "water": 80.2
    },
    "source": {
     "code": "chili-sauce",
@@ -194876,16 +194876,16 @@
    ],
    "negligible": true,
    "nutrients": {
-    "carbohydrates": 13.3,
-    "energyKcal": 96.5,
-    "energyKj": 408.5,
-    "fat": 1.3,
-    "fibre": null,
-    "protein": 7.9,
+    "carbohydrates": 8.7,
+    "energyKcal": 90.6,
+    "energyKj": 378.2,
+    "fat": 1.0,
+    "fibre": 11.415,
+    "protein": 6.0,
     "salt": null,
     "saturatedFat": null,
     "sugar": null,
-    "water": 68.4
+    "water": 64.15
    },
    "source": {
     "code": "curry-leaves",
@@ -195207,16 +195207,16 @@
    ],
    "negligible": true,
    "nutrients": {
-    "carbohydrates": 45.2,
-    "energyKcal": 379.1,
-    "energyKj": 1592.3,
-    "fat": 15.1,
-    "fibre": null,
-    "protein": 15.6,
-    "salt": 0.24,
+    "carbohydrates": 29.5,
+    "energyKcal": 331.1,
+    "energyKj": 1376.5,
+    "fat": 11.7,
+    "fibre": 32.0,
+    "protein": 10.95,
+    "salt": 0.19,
     "saturatedFat": null,
-    "sugar": null,
-    "water": 10.1
+    "sugar": 12.450000000000001,
+    "water": 15.7
    },
    "source": {
     "code": "garam-masala",
@@ -195537,16 +195537,16 @@
     }
    ],
    "nutrients": {
-    "carbohydrates": 0.0,
-    "energyKcal": 160.2,
-    "energyKj": 649.5,
-    "fat": 1.6,
-    "fibre": 58.7,
-    "protein": 7.1,
-    "salt": 4.58,
-    "saturatedFat": 0.5,
-    "sugar": 0.0,
-    "water": 12.7
+    "carbohydrates": 23.375,
+    "energyKcal": 192.8,
+    "energyKj": 802.8,
+    "fat": 0.4,
+    "fibre": 32.25,
+    "protein": 7.8,
+    "salt": 5.75,
+    "saturatedFat": 0.4,
+    "sugar": 0.29,
+    "water": 30.4
    },
    "portions": [
     {
@@ -196113,16 +196113,16 @@
    ],
    "negligible": true,
    "nutrients": {
-    "carbohydrates": 36.3,
-    "energyKcal": 270.1,
-    "energyKj": 1137.3,
-    "fat": 8.5,
-    "fibre": null,
-    "protein": 12.1,
-    "salt": 0.2,
+    "carbohydrates": 30.35,
+    "energyKcal": 307.7,
+    "energyKj": 1280.2,
+    "fat": 7.1,
+    "fibre": 37.2,
+    "protein": 12.0,
+    "salt": 0.08,
     "saturatedFat": null,
     "sugar": null,
-    "water": 8.1
+    "water": 13.3
    },
    "source": {
     "code": "mixed-herbs",

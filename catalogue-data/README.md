@@ -279,14 +279,11 @@ dataset file (see [What the dataset is](#what-the-dataset-is)); a new one follow
      At least protein, fat and carbohydrates; water only if published, else it is what the rest leaves.
    - `mixture`: catalogue keys with parts by weight, where the shares are known (a starter fed with equal
      weights of flour and water, a spice mix).
-3. Say in the comment what the values are taken from: a food table that may be reused commercially or a
-   study by name, labels by their number, and where nothing else covers a food, calorie tables as such.
-   A new table's licence belongs in `ATTRIBUTION.md` and `dataset.py`.
-4. Describe it like any food under its key `cookpal-<code>`: names in every language in
+3. Describe it like any food under its key `cookpal-<code>`: names in every language in
    `names/cookpal.yaml`, diet class, aisle, and where useful icon, density, portions and negligibility.
 
 ```yaml
-rice-vinegar:           # labels, n = 38
+rice-vinegar:
   nutrients: {protein: 0, fat: 0, carbohydrates: 0, organicAcids: 4.2}
 poolish:                # a pre-ferment of equal weights of flour and water
   mixture: {bls-C214200: 1, bls-N110000: 1}
@@ -409,7 +406,7 @@ foods rejected for a name - into `curation/` for the next release.
 ## Rules for contributors
 
 - **Never estimate nutrient values.** They come from the sources, or for
-  [foods of our own](#foods-of-our-own) from publications named beside them. Curation may add names,
+  [foods of our own](#foods-of-our-own) from published values. Curation may add names,
   synonyms, translations, portion weights (marked estimated), densities and corrections to rule
   decisions.
 - **Never edit `sources/` or the shipped dataset by hand**; change curation or rules and rebuild.

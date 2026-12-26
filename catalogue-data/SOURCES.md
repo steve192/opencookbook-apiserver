@@ -11,9 +11,7 @@ files it used, with their sha256, in `sources/provenance.json` and in the shippe
 | USDA FoodData Central, Foundation Foods (JSON) | `FoodData_Central_foundation_food_json_<date>.zip` | `https://fdc.nal.usda.gov/fdc-datasets/<file name>` |
 | USDA FoodData Central, SR Legacy (JSON) | `FoodData_Central_sr_legacy_food_json_<date>.zip` | as above; SR Legacy's final release is 2018-04 |
 
-Foods of our own have no download: `curation/foods.yaml` holds their values and says what each is
-taken from. The food table used most is McCance and Widdowson's *Composition of Foods Integrated Dataset* (CoFID),
-https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid.
+Foods of our own have no download: `curation/foods.yaml` holds averages of common published values.
 
 The FDC server rejects requests without a browser user agent, e.g.
 `curl -A "Mozilla/5.0" -O

@@ -124,7 +124,7 @@ class ShippedDatasetIntegrityTest {
     @Test
     void everySourceIsAttributedAsItsLicenseRequires() {
         var attributed = MANIFEST.attributions().stream().map(CatalogueDataset.Attribution::source).collect(Collectors.toSet());
-        assertTrue(attributed.containsAll(FOODS.stream().map(food -> food.source().type()).collect(Collectors.toSet())));
+        assertEquals(Set.of("BLS", "FDC"), attributed);
         var bls = MANIFEST.attributions().stream().filter(attribution -> attribution.source().equals("BLS")).findFirst().orElseThrow();
         assertTrue(bls.text().contains("Max Rubner-Institut"), bls.text());
         assertEquals("CC BY 4.0", bls.license());

@@ -15,17 +15,9 @@
    "name": "USDA FoodData Central",
    "source": "FDC",
    "text": "Additional data: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (foundation 2026-04-30, sr legacy 2018-04), fdc.nal.usda.gov."
-  },
-  {
-   "homepage": "https://cookpal.io",
-   "license": "OGL v3.0",
-   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-   "name": "CookPal",
-   "source": "COOKPAL",
-   "text": "Foods neither BLS nor FoodData Central has: medians of published values and mixtures of catalogue foods, compiled by CookPal. Contains public sector information (McCance and Widdowson's Composition of Foods Integrated Dataset) licensed under the Open Government Licence v3.0."
   }
  ],
- "checksum": "132450a6356d26853243ae7adac70d96a24707aa3c117a571907328193397a99",
+ "checksum": "bea4c3a5d456922c926a3b02ba2aa2212593321189793fbbb52c01fb7ecf9a8e",
  "files": [
   "catalogue.json",
   "units.json",

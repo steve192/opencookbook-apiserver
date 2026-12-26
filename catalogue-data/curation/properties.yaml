@@ -48,7 +48,7 @@ bls-R143000: {density: 1.08}   # Sojasauce: FDC 255 g per cup
 bls-Q991000: {density: 0.94}   # Mayonnaise
 bls-S132000: {density: 1.3}    # Konfitüre
 
-# --- foods of our own: what a spoon or cup weighs on product labels, mirin as Japanese spoon tables give it
+# --- foods of our own: what a spoon or cup weighs
 cookpal-mirin: {density: 1.2}   # Mirin
 cookpal-thai-curry-paste: {density: 1.07}   # Currypaste
 cookpal-black-vinegar: {density: 1.0}   # Schwarzer Reisessig
