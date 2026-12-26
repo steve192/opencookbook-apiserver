@@ -31,7 +31,7 @@ public class JarLicenseFiles {
         return byJar("NOTICE", "notice");
     }
 
-    /** Both spellings: classpath patterns match case, and Spring's own jars write "license.txt". */
+    /** Both spellings: classpath patterns match case, and some jars write "license.txt". */
     private Map<String, String> byJar(String... names) {
         var byJar = new HashMap<String, String>();
         try {

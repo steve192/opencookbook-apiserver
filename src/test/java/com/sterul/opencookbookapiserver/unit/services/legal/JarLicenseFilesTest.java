@@ -15,8 +15,8 @@ class JarLicenseFilesTest {
     private final JarLicenseFiles files = new JarLicenseFiles();
 
     @Test
-    void findsTheNoticeSpringPacksInLowerCase() {
-        assertTrue(valueOfJarStartingWith(files.notices(), "spring-core-").contains("===== notice.txt ====="));
+    void findsTheNoticeOfAJar() {
+        assertTrue(valueOfJarStartingWith(files.notices(), "spring-data-commons-").contains("Spring Data Commons"));
     }
 
     @Test
