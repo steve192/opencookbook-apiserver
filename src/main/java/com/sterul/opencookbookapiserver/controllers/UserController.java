@@ -216,12 +216,13 @@ public class UserController extends BaseController {
 
     @Operation(summary = "Delete authenticated user account",
             description = "The last administrator who can sign in cannot delete themselves; the "
-                    + "instance would be left with nobody able to administer it.")
+                    + "instance would be left with nobody able to administer it. Scans donated to "
+                    + "improve recognition are deleted as well, unless they are to be kept.")
     @NotForDemoAccounts
     @Audited(AuditAction.ACCOUNT_DELETED)
     @DeleteMapping("/self")
-    public ResponseEntity<Void> deleteOwnUser() {
-        userService.deleteUser(getLoggedInUser());
+    public ResponseEntity<Void> deleteOwnUser(@RequestParam(defaultValue = "false") boolean keepDonatedScans) {
+        userService.deleteUser(getLoggedInUser(), keepDonatedScans);
         return ResponseEntity.ok().build();
     }
 

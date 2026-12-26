@@ -12,3 +12,8 @@ $i18n.get("mail.accountDeleted.comeback")
 #if($instanceUrl)
 $i18n.get("mail.accountDeleted.button"): $instanceUrl
 #end
+#if($donatedScansPage)
+
+$i18n.get("mail.accountDeleted.donatedScans")
+$i18n.get("mail.accountDeleted.deleteDonatedScans"): $donatedScansPage
+#end

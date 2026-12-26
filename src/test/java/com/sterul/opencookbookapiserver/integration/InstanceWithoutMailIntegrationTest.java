@@ -122,9 +122,9 @@ class InstanceWithoutMailIntegrationTest extends IntegrationTestBase {
     void deletingAnAccountMailsNobody() throws Exception {
         var user = TestAccounts.recreate(userRepository, "leaving@example.com", "irrelevant");
 
-        userService.deleteUser(user);
+        userService.deleteUser(user, false);
 
-        verify(emailService, never()).sendAccountDeletedMail(any(), any(), anyBoolean());
+        verify(emailService, never()).sendAccountDeletedMail(any(), any(), anyBoolean(), any());
     }
 
     @Test

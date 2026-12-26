@@ -211,7 +211,7 @@ class SignInIntegrationTest extends IntegrationTestBase {
     void aDeletedAccountsTokenIsRefusedRatherThanFailing() throws Exception {
         var tokens = login();
 
-        userService.deleteUser(userRepository.findByEmailAddress(ANNA));
+        userService.deleteUser(userRepository.findByEmailAddress(ANNA), false);
 
         mockMvc.perform(get("/api/v1/users/self").with(TestAccounts.bearer(tokens.access())))
                 .andExpect(status().isUnauthorized())

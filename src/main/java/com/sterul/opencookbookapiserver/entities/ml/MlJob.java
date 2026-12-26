@@ -60,6 +60,9 @@ public class MlJob extends AuditableEntity {
     /** How many jobs the subsystem would run before this one, as of the last time it was asked. */
     private Integer queuePosition;
 
+    /** Whether handwriting was found, which takes the subsystem several times as long as print. */
+    private boolean readingHandwriting;
+
     private Instant finishedAt;
 
     /** Whether this scan still counts against its owner's daily allowance. */

@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -39,7 +40,6 @@ import com.sterul.opencookbookapiserver.repositories.MlJobRepository;
 import com.sterul.opencookbookapiserver.services.ml.MlAvailabilityService;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
 import com.sterul.opencookbookapiserver.services.ml.MlJobTypes;
-import com.sterul.opencookbookapiserver.services.ml.MlSubmitterIds;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemException;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemProxy;
 import com.sterul.opencookbookapiserver.services.ml.MlUnavailableException;
@@ -56,13 +56,13 @@ import com.sterul.opencookbookapiserver.unit.MovableClock;
  */
 class MlJobServiceTest {
 
+    private static final long OWNER_ID = 17;
     private static final String REMOTE_ID = "b6f4e2a0-0000-0000-0000-000000000001";
 
     private final MovableClock clock = new MovableClock(Instant.parse("2026-09-02T10:00:00Z"));
     private final MlJobRepository repository = mock(MlJobRepository.class);
     private final MlSubsystemProxy proxy = mock(MlSubsystemProxy.class);
     private final MlAvailabilityService availability = mock(MlAvailabilityService.class);
-    private final MlSubmitterIds submitterIds = mock(MlSubmitterIds.class);
     private final OpencookbookConfiguration configuration = new OpencookbookConfiguration();
     private final CookpalUser owner = new CookpalUser();
 
@@ -74,8 +74,8 @@ class MlJobServiceTest {
         configuration.getMl().setJobTimeoutSeconds(300);
         configuration.getMl().setJobsPerUserPerDay(2);
         when(repository.save(any(MlJob.class))).thenAnswer(call -> call.getArgument(0));
-        when(submitterIds.of(owner)).thenReturn("submitter-hash");
-        cut = new MlJobService(repository, proxy, availability, submitterIds, configuration, clock);
+        owner.setUserId(OWNER_ID);
+        cut = new MlJobService(repository, proxy, availability, configuration, clock);
     }
 
     @Test
@@ -125,7 +125,7 @@ class MlJobServiceTest {
 
         assertEquals(MlJobTypes.INGREDIENT_SCAN, job.getJobType());
         verify(proxy).submit(eq(MlJobTypes.INGREDIENT_SCAN), any(), eq(List.of(photograph)), eq(false),
-                eq("submitter-hash"));
+                eq(OWNER_ID));
 
         when(repository.countUsageSince(eq(owner), any())).thenReturn(2L);
         assertThrows(MlSubsystemException.class, () -> cut.submitIngredientScan(owner, photograph));
@@ -152,7 +152,7 @@ class MlJobServiceTest {
 
         assertEquals(ApiErrorCode.SCAN_DAILY_LIMIT_REACHED, thrown.getErrorCode());
         verify(proxy, never()).submit(anyString(), any(),
-                anyList(), anyBoolean(), anyString());
+                anyList(), anyBoolean(), anyLong());
         verify(repository, never()).save(any(MlJob.class));
     }
 
@@ -209,7 +209,7 @@ class MlJobServiceTest {
         var job = queuedJob();
         when(repository.findByStatusIn(anyList())).thenReturn(List.of(job));
         when(proxy.fetch(REMOTE_ID)).thenReturn(new MlSubsystemProxy.MlJobState(
-                REMOTE_ID, MlJobStatus.FAILED, null, "OCR_NO_TEXT_FOUND", "nothing", false, null));
+                REMOTE_ID, MlJobStatus.FAILED, null, "OCR_NO_TEXT_FOUND", "nothing", false, null, false));
 
         cut.refreshUnfinishedJobs();
 
@@ -231,7 +231,7 @@ class MlJobServiceTest {
         var job = queuedJob();
         when(repository.findByStatusIn(anyList())).thenReturn(List.of(job));
         when(proxy.fetch(REMOTE_ID)).thenReturn(new MlSubsystemProxy.MlJobState(
-                REMOTE_ID, MlJobStatus.COMPLETED, "{\"title\":{}}", null, null, false, null));
+                REMOTE_ID, MlJobStatus.COMPLETED, "{\"title\":{}}", null, null, false, null, false));
 
         cut.refreshUnfinishedJobs();
 
@@ -246,7 +246,7 @@ class MlJobServiceTest {
         var job = queuedJob();
         when(repository.findByStatusIn(anyList())).thenReturn(List.of(job));
         when(proxy.fetch(REMOTE_ID)).thenReturn(new MlSubsystemProxy.MlJobState(
-                REMOTE_ID, MlJobStatus.QUEUED, null, null, null, false, 4));
+                REMOTE_ID, MlJobStatus.QUEUED, null, null, null, false, 4, false));
 
         cut.refreshUnfinishedJobs();
 
@@ -255,16 +255,17 @@ class MlJobServiceTest {
     }
 
     @Test
-    void aJobThatIsRunningNoLongerClaimsAQueuePosition() {
+    void aRunningJobSaysWhetherItReadsHandwritingAndNoLongerClaimsAQueuePosition() {
         var job = queuedJob();
         job.setQueuePosition(4);
         when(repository.findByStatusIn(anyList())).thenReturn(List.of(job));
         when(proxy.fetch(REMOTE_ID)).thenReturn(new MlSubsystemProxy.MlJobState(
-                REMOTE_ID, MlJobStatus.PROCESSING, null, null, null, false, null));
+                REMOTE_ID, MlJobStatus.PROCESSING, null, null, null, false, null, true));
 
         cut.refreshUnfinishedJobs();
 
         assertNull(job.getQueuePosition());
+        assertTrue(job.isReadingHandwriting());
     }
 
     @Test
@@ -357,14 +358,14 @@ class MlJobServiceTest {
         job.setStatus(MlJobStatus.COMPLETED);
         when(repository.findByIdAndOwner("job-1", owner)).thenReturn(Optional.of(job));
         when(proxy.refine(eq(REMOTE_ID), anyMap())).thenReturn(new MlSubsystemProxy.MlJobState(
-                REMOTE_ID, MlJobStatus.COMPLETED, "{\"corrected\":true}", null, null, false, null));
+                REMOTE_ID, MlJobStatus.COMPLETED, "{\"corrected\":true}", null, null, false, null, false));
 
         var refined = cut.refine(owner, "job-1",
                 Map.of("blocks", Collections.singletonMap("steps", null)));
 
         assertEquals("{\"corrected\":true}", refined.getResult());
         verify(proxy, never()).submit(anyString(), any(),
-                anyList(), anyBoolean(), anyString());
+                anyList(), anyBoolean(), anyLong());
     }
 
     @Test
@@ -377,8 +378,8 @@ class MlJobServiceTest {
     }
 
     @Test
-    void withdrawingConsentIsForwardedUnderTheOpaqueId() {
-        when(proxy.deleteTrainingData("submitter-hash")).thenReturn(3);
+    void withdrawingConsentIsForwardedForTheirAccount() {
+        when(proxy.deleteTrainingData(OWNER_ID)).thenReturn(3);
 
         assertEquals(3, cut.deleteTrainingData(owner));
     }
@@ -391,7 +392,7 @@ class MlJobServiceTest {
     /** The submission call, which every one of these tests stubs the same way. */
     private String submitted() {
         return proxy.submit(anyString(), any(), anyList(),
-                anyBoolean(), anyString());
+                anyBoolean(), anyLong());
     }
 
     private MlJob queuedJob() {

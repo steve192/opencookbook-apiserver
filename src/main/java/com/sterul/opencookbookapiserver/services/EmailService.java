@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 
 import jakarta.mail.MessagingException;
 
@@ -62,9 +63,12 @@ public class EmailService {
                 "resetLink", accountLinks.passwordReset(link)));
     }
 
-    public void sendAccountDeletedMail(String emailAddress, Locale language, boolean forInactivity)
-            throws MessagingException {
-        send(MailKind.ACCOUNT_DELETED, emailAddress, language, Map.of("forInactivity", forInactivity));
+    /** @param donatedScansPage where scans that stay can be deleted later */
+    public void sendAccountDeletedMail(String emailAddress, Locale language, boolean forInactivity,
+            Optional<String> donatedScansPage) throws MessagingException {
+        send(MailKind.ACCOUNT_DELETED, emailAddress, language, Map.of(
+                "forInactivity", forInactivity,
+                "donatedScansPage", donatedScansPage.orElse("")));
     }
 
     public void sendInactivityNotice(CookpalUser user, LocalDate deletionOn) throws MessagingException {

@@ -35,6 +35,9 @@ public class MlJobResponse {
     /** How many scans are ahead of this one, while it is still waiting. */
     private Integer queuePosition;
 
+    /** Whether the scan is reading handwriting right now, which takes longer than print. */
+    private boolean readingHandwriting;
+
     private Error error;
 
     /**
@@ -57,6 +60,7 @@ public class MlJobResponse {
                 .jobType(job.getJobType())
                 .status(job.getStatus())
                 .queuePosition(job.getQueuePosition())
+                .readingHandwriting(job.isReadingHandwriting())
                 .error(errorOf(job))
                 .build();
     }

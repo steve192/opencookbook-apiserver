@@ -20,11 +20,15 @@ public final class ApiLevel {
     /** Unit words for the recipe editor; the account's language is set in the app, not by signing in. */
     public static final String L3 = "3";
 
+    /** Reporting which recipe a scan became; keeping donated scans when deleting an account; handwriting in scans. */
+    public static final String L4 = "4";
+
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
             new Release(L1, LocalDate.of(2026, 12, 14)),
             new Release(L2, LocalDate.of(2026, 12, 14)),
-            new Release(L3, LocalDate.of(2026, 12, 19)));
+            new Release(L3, LocalDate.of(2026, 12, 19)),
+            new Release(L4, LocalDate.of(2026, 12, 26)));
 
     private ApiLevel() {
     }

@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.Locale;
+import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -99,15 +100,16 @@ class AccountLinkLifecycleIntegrationTest extends IntegrationTestBase {
         var leaving = userService.createUser("leaving@cookpal.invalid", "a-password", true, null);
 
         transaction.executeWithoutResult(status -> {
-            userService.deleteUser(userService.getUserById(leaving.getUserId()));
+            userService.deleteUser(userService.getUserById(leaving.getUserId()), false);
             try {
-                verify(emailService, never()).sendAccountDeletedMail(any(), any(), anyBoolean());
+                verify(emailService, never()).sendAccountDeletedMail(any(), any(), anyBoolean(), any());
             } catch (Exception e) {
                 throw new IllegalStateException(e);
             }
         });
 
-        verify(emailService).sendAccountDeletedMail(eq("leaving@cookpal.invalid"), any(Locale.class), eq(false));
+        verify(emailService).sendAccountDeletedMail(eq("leaving@cookpal.invalid"), any(Locale.class), eq(false),
+                eq(Optional.empty()));
     }
 
     @Test
@@ -115,10 +117,10 @@ class AccountLinkLifecycleIntegrationTest extends IntegrationTestBase {
         var staying = userService.createUser("staying@cookpal.invalid", "a-password", true, null);
 
         assertThrows(IllegalStateException.class, () -> transaction.executeWithoutResult(status -> {
-            userService.deleteUser(userService.getUserById(staying.getUserId()));
+            userService.deleteUser(userService.getUserById(staying.getUserId()), false);
             throw new IllegalStateException("rolled back");
         }));
 
-        verify(emailService, never()).sendAccountDeletedMail(any(), any(), anyBoolean());
+        verify(emailService, never()).sendAccountDeletedMail(any(), any(), anyBoolean(), any());
     }
 }

@@ -50,8 +50,6 @@ class MlWithoutATokenIntegrationTest extends IntegrationTestBase {
     void aScanIsRefusedAsUnavailableRatherThanFailingInside() throws Exception {
         TestUtils.whenAuthenticated(userRepository);
 
-        // Without a token there is nothing to key the submitter id with either, and that has
-        // to read the same way as the subsystem being down rather than as a server error.
         var photograph = new MockMultipartFile(
                 "images", "page.jpg", "image/jpeg", "bytes".getBytes());
 

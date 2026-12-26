@@ -32,6 +32,22 @@ class RecipeOcrPayloadTest {
     }
 
     @Test
+    void whatThePersonChangedIsPassedOn() {
+        var page = RecipeOcrPayload
+                .parse("{\"pages\":[{\"detectedCrop\":" + SQUARE + ",\"quarterTurns\":3}]}", 1)
+                .getPages().getFirst();
+
+        assertEquals(4, page.getDetectedCrop().size());
+        assertEquals(3, page.getQuarterTurns());
+    }
+
+    @Test
+    void theDetectedCropIsCheckedLikeTheOther() {
+        assertThrows(IllegalArgumentException.class,
+                () -> RecipeOcrPayload.parse("{\"pages\":[{\"detectedCrop\":[[0,0],[1,1]]}]}", 1));
+    }
+
+    @Test
     void aPageMayHaveNoCrop() {
         var payload = RecipeOcrPayload.parse("{\"pages\":[{},{}]}", 2);
 

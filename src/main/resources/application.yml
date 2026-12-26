@@ -51,12 +51,10 @@ opencookbook:
     # would need one is absent rather than broken. That is the default.
     serviceUrl: ""
     apiToken: ""
-    # Leave empty to derive it from the api token. See OpencookbookConfiguration.Ml.
-    submitterSalt: ""
     connectTimeoutSeconds: 5
     requestTimeoutSeconds: 30
     pollIntervalSeconds: 2
-    jobTimeoutSeconds: 300
+    jobTimeoutSeconds: 600
     jobRetentionHours: 24
     # Recipe scans and ingredient photos together; 0 means no limit.
     jobsPerUserPerDay: 20

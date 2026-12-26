@@ -35,17 +35,14 @@ public class MlJobService {
     private final MlJobRepository mlJobRepository;
     private final MlSubsystemProxy proxy;
     private final MlAvailabilityService availability;
-    private final MlSubmitterIds submitterIds;
     private final OpencookbookConfiguration configuration;
     private final Clock clock;
 
     public MlJobService(MlJobRepository mlJobRepository, MlSubsystemProxy proxy,
-            MlAvailabilityService availability, MlSubmitterIds submitterIds,
-            OpencookbookConfiguration configuration, Clock clock) {
+            MlAvailabilityService availability, OpencookbookConfiguration configuration, Clock clock) {
         this.mlJobRepository = mlJobRepository;
         this.proxy = proxy;
         this.availability = availability;
-        this.submitterIds = submitterIds;
         this.configuration = configuration;
         this.clock = clock;
     }
@@ -67,7 +64,7 @@ public class MlJobService {
         var job = createQueuedJob(owner, jobType);
 
         try {
-            var remoteJobId = proxy.submit(jobType, payload, images, trainingConsent, submitterIds.of(owner));
+            var remoteJobId = proxy.submit(jobType, payload, images, trainingConsent, owner.getUserId());
             job.setRemoteJobId(remoteJobId);
             availability.reportReachable();
         } catch (MlUnavailableException e) {
@@ -95,14 +92,22 @@ public class MlJobService {
     /** Apply what somebody marked as the ingredients and the steps, in the subsystem's shape. */
     public MlJob refine(CookpalUser owner, String id, Map<String, Object> corrections) {
         var job = get(owner, id);
-        if (job.getRemoteJobId() == null) {
-            throw new ElementNotFound();
-        }
 
-        var refined = proxy.refine(job.getRemoteJobId(), corrections);
+        var refined = proxy.refine(remoteIdOf(job), corrections);
         apply(job, refined);
         availability.reportReachable();
         return job;
+    }
+
+    public void reportOutcome(CookpalUser owner, String id, ScanOutcome outcome) {
+        proxy.reportOutcome(remoteIdOf(get(owner, id)), outcome);
+    }
+
+    private static String remoteIdOf(MlJob job) {
+        if (job.getRemoteJobId() == null) {
+            throw new ElementNotFound();
+        }
+        return job.getRemoteJobId();
     }
 
     /** Reports an unreachable subsystem back, unlike {@link #resetJob}, which carries on: the scan would run on. */
@@ -172,9 +177,9 @@ public class MlJobService {
         job.setFinishedAt(clock.instant());
     }
 
-    /** Withdraw consent: everything this person donated for training is deleted. */
+    /** Withdraw consent: everything the subsystem holds of this person is deleted. */
     public int deleteTrainingData(CookpalUser owner) {
-        return proxy.deleteTrainingData(submitterIds.of(owner));
+        return proxy.deleteTrainingData(owner.getUserId());
     }
 
     /** Not @Transactional on purpose: one http call per job would hold a connection for all of them. */
@@ -217,6 +222,7 @@ public class MlJobService {
         job.setErrorMessage(state.errorMessage());
         job.setErrorRetryable(code != null && code.isRetryable());
         job.setQueuePosition(state.queuePosition());
+        job.setReadingHandwriting(state.readingHandwriting());
         if (state.status().isFinished()) {
             job.setFinishedAt(clock.instant());
         }

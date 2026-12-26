@@ -20,6 +20,10 @@ public class RecipeOcrPayload {
     @Data
     public static class Page {
         private List<List<Double>> crop;
+        /** Where the page was found, before anybody moved the corners. Only to learn from. */
+        private List<List<Double>> detectedCrop;
+        /** How often somebody turned the photograph clockwise by 90 degrees. Only to learn from. */
+        private Integer quarterTurns;
     }
 
     public static RecipeOcrPayload parse(String json, int imageCount) {
@@ -51,18 +55,21 @@ public class RecipeOcrPayload {
                             + " image(s) were sent");
         }
         for (var page : pages) {
-            validateCrop(page);
+            if (page != null) {
+                validateCrop(page.getCrop());
+                validateCrop(page.getDetectedCrop());
+            }
         }
     }
 
-    private void validateCrop(Page page) {
-        if (page == null || page.getCrop() == null) {
+    private void validateCrop(List<List<Double>> crop) {
+        if (crop == null) {
             return;
         }
-        if (page.getCrop().size() != CORNERS_PER_CROP) {
+        if (crop.size() != CORNERS_PER_CROP) {
             throw new IllegalArgumentException("A crop needs exactly four corners");
         }
-        for (var corner : page.getCrop()) {
+        for (var corner : crop) {
             if (corner == null || corner.size() != 2) {
                 throw new IllegalArgumentException("Crop corners must be [x, y] pairs");
             }
