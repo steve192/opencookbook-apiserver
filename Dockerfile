@@ -1,13 +1,15 @@
 FROM ibm-semeru-runtimes:open-25-jre-noble
 
-# Curl and jq for healthchecks, pg_dump and pg_restore for backups. Postgres' client has to be of the server's
+# Curl for the healthcheck, pg_dump and pg_restore for backups. Postgres' client has to be of the server's
 # major version: an older one refuses to dump, a newer one writes dumps the server cannot restore. Ubuntu noble ships 16.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends curl jq postgresql-client-16 \
+  && apt-get install -y --no-install-recommends curl postgresql-client-16 \
   && rm -rf /var/lib/apt/lists/*
 
-HEALTHCHECK --interval=5m --timeout=3s \
-  CMD curl -m 5 --silent --fail --request GET http://localhost:8080/actuator/health | jq --exit-status -n 'inputs | if has("status") then .status=="UP" else false end' > /dev/null || exit 1
+# The health endpoint answers 503 when the server or its database is down. The start period leaves
+# room for long migrations.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5m --start-interval=2s \
+  CMD curl -sf -o /dev/null http://localhost:8080/actuator/health || exit 1
 
 ARG JAR_FILE=target/*.jar
 CMD mkdir /opencookbook
