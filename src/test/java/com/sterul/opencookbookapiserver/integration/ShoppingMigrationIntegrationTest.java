@@ -8,15 +8,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.containers.wait.strategy.Wait;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 /**
  * V31 and V32 through Flyway alone, validated against the entities: the other shopping tests build
@@ -27,18 +21,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
         "spring.jpa.hibernate.ddl-auto=validate"
 })
 @ActiveProfiles("integration-test")
-@DirtiesContext
-@Testcontainers
-class ShoppingMigrationIntegrationTest {
-
-    // V8__.sql carries an "OWNER to cookpal", so the chain only applies as that role.
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> migratedDatabase = new PostgreSQLContainer<>("postgres:16-alpine")
-            .withDatabaseName("cookpal")
-            .withUsername("cookpal")
-            .withPassword("password")
-            .waitingFor(Wait.forListeningPort());
+class ShoppingMigrationIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
