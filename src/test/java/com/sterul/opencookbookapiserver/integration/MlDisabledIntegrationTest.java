@@ -37,6 +37,7 @@ class MlDisabledIntegrationTest extends IntegrationTestBase {
             "POST,   /api/v1/ml/ingredient-scan",
             "GET,    /api/v1/ml/jobs/any-job",
             "DELETE, /api/v1/ml/jobs/any-job",
+            "GET,    /api/v1/ml/training-data",
             "DELETE, /api/v1/ml/training-data",
     })
     @WithMockUser("somebody@example.com")

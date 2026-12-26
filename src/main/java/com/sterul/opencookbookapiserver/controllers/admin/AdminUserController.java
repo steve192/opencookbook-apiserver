@@ -71,7 +71,7 @@ public class AdminUserController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteUser(@PathVariable Long id) {
         log.info("Admin: Deleting user {}", id);
-        userService.deleteUser(userService.getUserById(id));
+        userService.deleteUser(userService.getUserById(id), false);
     }
 
     @Operation(summary = "Let somebody sign in again")

@@ -1,11 +1,11 @@
 package com.sterul.opencookbookapiserver.services.ml;
 
 import java.io.IOException;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -86,7 +86,7 @@ public class MlSubsystemProxy {
      */
     public record MlJobState(String jobId, MlJobStatus status, String resultJson,
             String errorCode, String errorMessage, boolean errorRetryable,
-            Integer queuePosition) {
+            Integer queuePosition, boolean readingHandwriting) {
     }
 
     /** The page the subsystem found, as fractions of the photograph. */
@@ -97,17 +97,18 @@ public class MlSubsystemProxy {
      * Hand over photographs to be read.
      *
      * @param payload what the job type wants to know besides them, sent as json
+     * @param submitter the account number of whoever asked
      * @return the subsystem's id for the job
      */
     public String submit(String jobType, Object payload, List<MultipartFile> images, boolean trainingConsent,
-            String submitter) {
+            long submitter) {
 
         var body = MultipartEntityBuilder.create()
                 .addTextBody("job_type", jobType)
                 .addTextBody("payload", gson.toJson(payload),
                         ContentType.APPLICATION_JSON.withCharset(StandardCharsets.UTF_8))
                 .addTextBody("training_consent", Boolean.toString(trainingConsent))
-                .addTextBody("submitter", submitter);
+                .addTextBody("submitter", Long.toString(submitter));
 
         for (var image : images) {
             body.addBinaryBody(ATTACHMENTS_FIELD, readFully(image),
@@ -175,16 +176,43 @@ public class MlSubsystemProxy {
         return toState(parse(response.body()));
     }
 
+    /** Kept by the subsystem only where the scan was sent with consent to training. */
+    public void reportOutcome(String remoteJobId, ScanOutcome outcome) {
+        var request = new HttpPost(url(JOBS_PATH + "/" + remoteJobId + "/outcome"));
+        request.setEntity(new StringEntity(gson.toJson(outcome), ContentType.APPLICATION_JSON));
+        execute(request);
+    }
+
     public void cancel(String remoteJobId) {
         execute(new HttpDelete(url(JOBS_PATH + "/" + remoteJobId)));
     }
 
-    /** Delete everything one person donated for training. */
-    public int deleteTrainingData(String submitter) {
-        var response = execute(new HttpDelete(url(TRAINING_DATA_PATH + "?submitter="
-                + URLEncoder.encode(submitter, StandardCharsets.UTF_8))));
+    /** Delete everything one person sent, and all that was made of it. */
+    public int deleteTrainingData(long submitter) {
+        var response = execute(new HttpDelete(trainingDataUrl(submitter)));
         var body = parse(response.body());
         return body.has("deleted") ? body.get("deleted").getAsInt() : 0;
+    }
+
+    /**
+     * Where one person's donated scans can be deleted once their account is gone. Empty when they
+     * donated nothing or the subsystem could not keep it.
+     */
+    public Optional<String> donationDeletionPage(long submitter) {
+        var body = parse(execute(new HttpGet(trainingDataUrl(submitter))).body());
+        return Optional.of(stringOrEmpty(body, "deletion_page")).filter(page -> !page.isEmpty());
+    }
+
+    /** The person's account is gone and what they donated stays, theirs to delete by proving the address. */
+    public void keepTrainingData(long submitter, String emailAddress) {
+        var request = new HttpPost(url(TRAINING_DATA_PATH + "/keep"));
+        request.setEntity(new StringEntity(gson.toJson(Map.of("submitter", Long.toString(submitter), "address", emailAddress)),
+                ContentType.APPLICATION_JSON));
+        execute(request);
+    }
+
+    private String trainingDataUrl(long submitter) {
+        return url(TRAINING_DATA_PATH + "?submitter=" + submitter);
     }
 
     /**
@@ -280,7 +308,8 @@ public class MlSubsystemProxy {
                 error == null ? null : stringOrEmpty(error, "message"),
                 flag(error, "retryable"),
                 // Only present while the job is still waiting; it means nothing once it runs.
-                integerOrNull(body, "queue_position"));
+                integerOrNull(body, "queue_position"),
+                "handwriting".equals(stringOrEmpty(body, "stage")));
     }
 
     private JsonObject errorOf(String body) {

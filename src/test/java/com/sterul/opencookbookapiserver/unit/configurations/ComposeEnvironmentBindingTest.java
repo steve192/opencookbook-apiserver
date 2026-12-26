@@ -30,7 +30,6 @@ class ComposeEnvironmentBindingTest {
         var ml = bind(Map.of(
                 "OPENCOOKBOOK_ML_SERVICEURL", "https://ml.example.com",
                 "OPENCOOKBOOK_ML_APITOKEN", "cpml_a_token",
-                "OPENCOOKBOOK_ML_SUBMITTERSALT", "a-salt",
                 "OPENCOOKBOOK_ML_REQUESTTIMEOUTSECONDS", "45",
                 "OPENCOOKBOOK_ML_JOBTIMEOUTSECONDS", "600",
                 "OPENCOOKBOOK_ML_JOBRETENTIONHOURS", "48",
@@ -41,7 +40,6 @@ class ComposeEnvironmentBindingTest {
 
         assertEquals("https://ml.example.com", ml.getServiceUrl());
         assertEquals("cpml_a_token", ml.getApiToken());
-        assertEquals("a-salt", ml.effectiveSubmitterSalt());
         assertEquals(45, ml.getRequestTimeoutSeconds());
         assertEquals(600, ml.getJobTimeoutSeconds());
         assertEquals(48, ml.getJobRetentionHours());

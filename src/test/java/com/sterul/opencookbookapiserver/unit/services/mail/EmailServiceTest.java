@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
 import java.util.Locale;
+import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -109,9 +110,20 @@ class EmailServiceTest {
 
     @Test
     void anAccountDeletedMailNeedsNoLinkAtAll() throws Exception {
-        cut.sendAccountDeletedMail("someone@cookpal.invalid", Locale.GERMAN, false);
+        cut.sendAccountDeletedMail("someone@cookpal.invalid", Locale.GERMAN, false, Optional.empty());
 
         assertEquals("Dein CookPal-Konto wurde gelöscht", captureSentMessage().getSubject());
+    }
+
+    @Test
+    void anAccountDeletedMailEndsWithWhereScansThatStayCanBeDeleted() throws Exception {
+        cut.sendAccountDeletedMail("someone@cookpal.invalid", Locale.GERMAN, true,
+                Optional.of("https://scans.example/donated-scans/"));
+
+        var sent = captureSentMessage();
+        var text = MailText.of(sent);
+        assertTrue(text.contains("Gespendete Scans löschen: https://scans.example/donated-scans/"), text);
+        assertTrue(rawMessage(sent).contains("href=3D\"https://scans.example/donated-scans/\""), "the link is missing");
     }
 
     @Test

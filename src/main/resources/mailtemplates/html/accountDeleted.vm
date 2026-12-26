@@ -10,3 +10,7 @@
 #if($instanceUrl)
 #button($instanceUrl $i18n.get("mail.accountDeleted.button"))
 #end
+#if($donatedScansPage)
+#note($i18n.get("mail.accountDeleted.donatedScans"))
+#note("<a href=""$donatedScansPage"" target=""_blank"" style=""color:#5C9C00;text-decoration:underline;"" class=""dark-link"">$i18n.get('mail.accountDeleted.deleteDonatedScans')</a>")
+#end

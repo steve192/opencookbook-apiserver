@@ -264,24 +264,17 @@ public class UserService {
         return setDisplayName(user, displayName);
     }
 
-    public void deleteUser(CookpalUser user) {
-        delete(user);
-        announceDeletion(user, false);
+    /** @param keepDonatedScans whether scans donated to improve recognition stay without the account */
+    public void deleteUser(CookpalUser user, boolean keepDonatedScans) {
+        delete(user, false, keepDonatedScans);
     }
 
-    /** Deleted because nobody used it for the configured time. An account that could not sign in is not told. */
+    /** Deleted because nobody used it for the configured time. */
     public void deleteInactiveUser(CookpalUser user) {
-        delete(user);
-        if (user.isActivated()) {
-            announceDeletion(user, true);
-        }
+        delete(user, true, true);
     }
 
-    private void announceDeletion(CookpalUser user, boolean forInactivity) {
-        events.publishEvent(new AccountDeletedEvent(user.getEmailAddress(), userLanguages.forUser(user), forInactivity));
-    }
-
-    private void delete(CookpalUser user) {
+    private void delete(CookpalUser user, boolean forInactivity, boolean keepDonatedScans) {
         administrators.requireOneRemains(user, false);
         log.info("Deleting user {}", user);
         // Explicitly rather than by cascade, so the households hear of it.
@@ -311,6 +304,8 @@ public class UserService {
         activationLinkRepository.deleteAllByUser(user);
         passwordResetLinkRepository.deleteAllByUser(user);
 
+        events.publishEvent(
+                new AccountDeletedEvent(user, userLanguages.forUser(user), forInactivity, keepDonatedScans));
         userRepository.delete(user);
     }
 

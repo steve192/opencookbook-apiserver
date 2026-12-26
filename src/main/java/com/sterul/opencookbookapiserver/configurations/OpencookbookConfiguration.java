@@ -171,16 +171,6 @@ public class OpencookbookConfiguration {
         private String apiToken = "";
 
         /**
-         * Salt used to turn a user into the opaque id the subsystem groups their jobs by. It
-         * must stay stable for as long as donated training data is kept, because changing it
-         * makes earlier donations unmatchable to a later "delete everything of mine".
-         *
-         * Left empty it is derived from the api token, which is already per-instance and
-         * secret. Set it explicitly on an instance that expects to rotate that token.
-         */
-        private String submitterSalt = "";
-
-        /**
          * How long to wait for a connection to the subsystem before giving up.
          */
         private int connectTimeoutSeconds = 5;
@@ -200,7 +190,7 @@ public class OpencookbookConfiguration {
          * After this long an unfinished job is abandoned. Without it a subsystem that
          * silently loses work would leave a user watching a spinner for ever.
          */
-        private int jobTimeoutSeconds = 300;
+        private int jobTimeoutSeconds = 600;
 
         /**
          * How long a finished job is kept before it is deleted. Long enough that the app can
@@ -231,18 +221,6 @@ public class OpencookbookConfiguration {
          */
         public boolean isConfigured() {
             return serviceUrl != null && !serviceUrl.isBlank();
-        }
-
-        /**
-         * The salt actually in use, falling back to the api token so that there is no way to
-         * configure a subsystem and accidentally leave the derivation unkeyed.
-         */
-        public String effectiveSubmitterSalt() {
-            if (submitterSalt != null && !submitterSalt.isBlank()) {
-                return submitterSalt;
-            }
-            // "apiToken:" with no value binds to null, not to the empty default above.
-            return apiToken == null ? "" : apiToken;
         }
 
         @Getter
