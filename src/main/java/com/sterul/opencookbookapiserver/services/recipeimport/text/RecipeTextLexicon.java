@@ -1,10 +1,6 @@
 package com.sterul.opencookbookapiserver.services.recipeimport.text;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -12,10 +8,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
-
-import tools.jackson.databind.json.JsonMapper;
+import com.sterul.opencookbookapiserver.services.languages.LanguageFiles;
 
 /**
  * The words the text reader knows, from {@code languages/xx/recipe-text.json} of every language: a caption may be in
@@ -32,8 +25,8 @@ final class RecipeTextLexicon {
             List<String> servingWords, List<String> yieldWords, List<String> lengthUnits) {
     }
 
-    private static final String FILES = "classpath*:languages/*/recipe-text.json";
-    private static final List<Words> LANGUAGES = load();
+    private static final Collection<Words> LANGUAGES =
+            LanguageFiles.ofEveryLanguage("recipe-text.json", Words.class).values();
     private static final int FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
     private static final String APOSTROPHE = "['\\u2019]";
 
@@ -178,21 +171,5 @@ final class RecipeTextLexicon {
                 .distinct()
                 .map(entry -> entry.replace("'", APOSTROPHE))
                 .collect(Collectors.joining("|", "(?:", ")"));
-    }
-
-    private static List<Words> load() {
-        var json = JsonMapper.builder().build();
-        try {
-            var files = new PathMatchingResourcePatternResolver().getResources(FILES);
-            var languages = new ArrayList<Words>();
-            for (var file : Arrays.stream(files).sorted(Comparator.comparing(Resource::getDescription)).toList()) {
-                try (var stream = file.getInputStream()) {
-                    languages.add(json.readValue(stream, Words.class));
-                }
-            }
-            return List.copyOf(languages);
-        } catch (IOException exception) {
-            throw new UncheckedIOException("The recipe text words cannot be read", exception);
-        }
     }
 }

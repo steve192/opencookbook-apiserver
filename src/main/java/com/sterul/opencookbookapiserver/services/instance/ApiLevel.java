@@ -28,6 +28,9 @@ public final class ApiLevel {
     /** Collections in place of groups; favourites, cooked days and other names of ingredients. */
     public static final String L6 = "6";
 
+    /** Voice models from the server. */
+    public static final String L7 = "7";
+
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
             new Release(L1, LocalDate.of(2026, 12, 14)),
@@ -35,7 +38,8 @@ public final class ApiLevel {
             new Release(L3, LocalDate.of(2026, 12, 19)),
             new Release(L4, LocalDate.of(2026, 12, 26)),
             new Release(L5, LocalDate.of(2026, 12, 27)),
-            new Release(L6, LocalDate.of(2026, 12, 27)));
+            new Release(L6, LocalDate.of(2026, 12, 27)),
+            new Release(L7, LocalDate.of(2026, 12, 27)));
 
     private ApiLevel() {
     }

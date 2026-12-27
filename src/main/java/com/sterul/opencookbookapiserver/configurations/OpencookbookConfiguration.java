@@ -138,6 +138,9 @@ public class OpencookbookConfiguration {
     /** Backups an administrator takes or schedules. */
     private Backup backup = new Backup();
 
+    /** Voice models for spoken commands, which the app downloads from this server. */
+    private VoiceModels voiceModels = new VoiceModels();
+
     /** The budgets of the rate limit tiers. */
     private RateLimits rateLimits = new RateLimits();
 
@@ -272,6 +275,17 @@ public class OpencookbookConfiguration {
 
         /** How many keys one account may hold. */
         private int maxPerUser = 20;
+    }
+
+    @Getter
+    @Setter
+    public static class VoiceModels {
+
+        /** Where they are stored. Mount it, or they are downloaded again when the container is recreated. */
+        private String directory;
+
+        /** Where the server gets them from; empty turns the download off. */
+        private String sourceUrl;
     }
 
     @Getter

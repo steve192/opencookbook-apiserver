@@ -11,3 +11,5 @@ opencookbook:
   catalogue:
     # Tests import the catalogue foods they need themselves.
     import-on-startup: false
+  voice-models:
+    source-url: ""
