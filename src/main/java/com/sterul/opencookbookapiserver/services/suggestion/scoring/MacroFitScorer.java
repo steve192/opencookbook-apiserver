@@ -11,7 +11,7 @@ import com.sterul.opencookbookapiserver.services.suggestion.NutritionAwareScorer
 import com.sterul.opencookbookapiserver.services.suggestion.SuggestionCandidate;
 import com.sterul.opencookbookapiserver.services.suggestion.SuggestionCriteria;
 
-/** How a recipe's energy is split between the macronutrients, against the style the cook wants. */
+/** Whether a recipe is of the style the cook wants: low carb, low fat or high protein. */
 @Component
 public class MacroFitScorer implements NutritionAwareScorer {
 
@@ -21,6 +21,7 @@ public class MacroFitScorer implements NutritionAwareScorer {
     @Override
     public Optional<ScoreTerm> score(SuggestionCandidate candidate, RecipeNutritionSummary nutrition,
             SuggestionCriteria criteria) {
-        return NutritionFit.macros(nutrition, criteria.macroStyle()).map(fit -> new ScoreTerm(TERM, WEIGHT * fit));
+        return NutritionFit.isOfStyle(nutrition, criteria.macroStyle())
+                .map(fits -> new ScoreTerm(TERM, fits ? WEIGHT : 0));
     }
 }

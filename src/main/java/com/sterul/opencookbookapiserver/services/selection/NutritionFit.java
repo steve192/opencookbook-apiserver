@@ -7,8 +7,8 @@ import com.sterul.opencookbookapiserver.entities.nutrition.RecipeNutritionSummar
 import com.sterul.opencookbookapiserver.entities.recipe.MacroStyle;
 
 /**
- * How well a recipe's nutrition per serving suits what a cook asked for, from 0 to 1. Empty where
- * it cannot be judged: a recipe whose nutrition cannot be read is not judged on a guess.
+ * How well a recipe's nutrition suits what a cook asked for. Empty where it cannot be judged: a
+ * recipe whose nutrition cannot be read is not judged on a guess.
  */
 public final class NutritionFit {
 
@@ -17,13 +17,15 @@ public final class NutritionFit {
     private static final double KCAL_PER_GRAM_FAT = 9;
     private static final double KCAL_PER_GRAM_PROTEIN = 4;
 
-    /** A protein share this high is as good as a recipe gets. */
-    private static final double RICH_IN_PROTEIN_SHARE = 0.5;
+    // Shares of the energy. The app's search uses the same.
+    private static final double LOW_CARB_MOST_CARBOHYDRATES = 0.26;
+    private static final double LOW_FAT_MOST_FAT = 0.3;
+    private static final double HIGH_PROTEIN_LEAST_PROTEIN = 0.2;
 
     private NutritionFit() {
     }
 
-    /** Judged relative to the target, so being 100 kcal out matters more for a snack than for a dinner. */
+    /** From 0 to 1, judged relative to the target, so being 100 kcal out matters more for a snack than for a dinner. */
     public static Optional<Double> kcal(RecipeNutritionSummary nutrition, double target) {
         if (!isReadable(nutrition) || target <= 0 || nutrition.getPerServing().getEnergyKcal() == null) {
             return Optional.empty();
@@ -32,9 +34,12 @@ public final class NutritionFit {
         return Optional.of(1 - missBy);
     }
 
-    /** How the energy is split between the macronutrients; a balanced style asks for nothing. */
-    public static Optional<Double> macros(RecipeNutritionSummary nutrition, MacroStyle style) {
-        if (!isReadable(nutrition) || style == null) {
+    /**
+     * Whether the energy is split between the macronutrients the way the style asks for; a balanced one asks for
+     * nothing. Only for complete nutrition, as anything missing shifts the shares.
+     */
+    public static Optional<Boolean> isOfStyle(RecipeNutritionSummary nutrition, MacroStyle style) {
+        if (style == null || nutrition == null || nutrition.getQuality() != NutritionQuality.COMPLETE) {
             return Optional.empty();
         }
         var values = nutrition.getPerServing();
@@ -46,9 +51,9 @@ public final class NutritionFit {
             return Optional.empty();
         }
         return switch (style) {
-            case LOW_CARB -> Optional.of(1 - carbohydrates / total);
-            case LOW_FAT -> Optional.of(1 - fat / total);
-            case HIGH_PROTEIN -> Optional.of(Math.min(1, protein / total / RICH_IN_PROTEIN_SHARE));
+            case LOW_CARB -> Optional.of(carbohydrates <= LOW_CARB_MOST_CARBOHYDRATES * total);
+            case LOW_FAT -> Optional.of(fat <= LOW_FAT_MOST_FAT * total);
+            case HIGH_PROTEIN -> Optional.of(protein >= HIGH_PROTEIN_LEAST_PROTEIN * total);
             case BALANCED -> Optional.empty();
         };
     }

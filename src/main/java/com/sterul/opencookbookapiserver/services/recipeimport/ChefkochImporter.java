@@ -54,7 +54,6 @@ public class ChefkochImporter extends AbstractRecipeImporter {
         }
         extractIngredientNeeds(importRecipe, publicRecipe, owner.getLanguage());
 
-        importRecipe.setRecipeGroups(new ArrayList<>());
         importRecipe.setOwner(owner);
 
         return importRecipe;

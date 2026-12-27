@@ -26,7 +26,6 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
@@ -80,9 +79,6 @@ public class Recipe extends AuditableEntity {
 
     private int servings;
 
-    @ManyToMany
-    @Builder.Default
-    private List<RecipeGroup> recipeGroups = new ArrayList<>();
 
     private Long preparationTime;
     private Long totalTime;

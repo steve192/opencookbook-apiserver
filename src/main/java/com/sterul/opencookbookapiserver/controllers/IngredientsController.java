@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.controllers.requests.IngredientRequest;
+import com.sterul.opencookbookapiserver.controllers.responses.IngredientNamesResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.IngredientResponse;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.services.IngredientService;
+import com.sterul.opencookbookapiserver.services.ingredients.OtherIngredientNames;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
@@ -34,14 +36,16 @@ public class IngredientsController extends BaseController {
     private final IngredientService ingredientService;
     private final CatalogueSearchService catalogueSearch;
     private final UserLanguages languages;
+    private final OtherIngredientNames otherNames;
     private final AuditContext audit;
 
     public IngredientsController(IngredientService ingredientService, CatalogueSearchService catalogueSearch,
-            UserLanguages languages, SignedInUserService signedInUser, AuditContext audit) {
+            UserLanguages languages, OtherIngredientNames otherNames, SignedInUserService signedInUser, AuditContext audit) {
         super(signedInUser);
         this.ingredientService = ingredientService;
         this.catalogueSearch = catalogueSearch;
         this.languages = languages;
+        this.otherNames = otherNames;
         this.audit = audit;
     }
 
@@ -57,6 +61,15 @@ public class IngredientsController extends BaseController {
                 .filter(name -> !ownNames.contains(name.toLowerCase(Locale.ROOT)))
                 .map(name -> IngredientResponse.builder().name(name).build());
         return Stream.concat(own.stream(), suggestions).toList();
+    }
+
+    @Operation(summary = "Other names of the ingredients in every cookbook you can read",
+            description = "In your language, so a search for one name finds recipes using another.")
+    @GetMapping("/other-names")
+    public List<IngredientNamesResponse> otherNames() {
+        return otherNames.readableBy(getLoggedInUser()).stream()
+                .map(food -> new IngredientNamesResponse(food.ingredientIds(), food.names()))
+                .toList();
     }
 
     @Operation(summary = "Get a single ingredient")

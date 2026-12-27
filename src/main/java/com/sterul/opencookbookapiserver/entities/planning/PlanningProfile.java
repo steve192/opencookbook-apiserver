@@ -93,7 +93,7 @@ public class PlanningProfile extends AuditableEntity implements ScopedEntity {
     @Builder.Default
     private boolean leftoversAllowed = true;
 
-    /** Keep the same main food and recipe group off neighbouring days. */
+    /** Keep the same main food and recipe collection off neighbouring days. */
     @Builder.Default
     private boolean spreadVariety = true;
 

@@ -17,7 +17,7 @@ public class RerollTerm implements PlanTerm {
 
     public static final String TERM = "reroll";
     private static final double WEIGHT = 1.0;
-    private static final double SAME_GROUP = 0.5;
+    private static final double SAME_COLLECTION = 0.5;
     /** A recipe without meal types is not known to be a dish, so one with them wins over it. */
     private static final double UNKNOWN_ROLE = 0.5;
 
@@ -41,7 +41,7 @@ public class RerollTerm implements PlanTerm {
             case TOO_MUCH_WORK -> candidate.effort() != null && rejected.effort() != null
                     && candidate.effort() >= rejected.effort() ? 1 : 0;
             case MISSING_INGREDIENTS -> candidate.shareOfIngredientsOf(rejected);
-            // Sauces sit with sauces: the rejected recipe's group is the best hint of what else is no dish
+            // Sauces sit with sauces: the rejected recipe's collection is the best hint of what else is no dish
             case NOT_A_FULL_MEAL -> notAFullMealLikeness(candidate, rejected);
         };
     }
@@ -50,11 +50,11 @@ public class RerollTerm implements PlanTerm {
         if (candidate.sharesMainFood(rejected)) {
             return 1;
         }
-        return candidate.sharesGroup(rejected) ? SAME_GROUP : 0;
+        return candidate.sharesCollection(rejected) ? SAME_COLLECTION : 0;
     }
 
     private static double notAFullMealLikeness(PlanCandidate candidate, PlanCandidate rejected) {
-        if (candidate.sharesGroup(rejected)) {
+        if (candidate.sharesCollection(rejected)) {
             return 1;
         }
         // A recipe that is not known to be a dish may still be one, so it is only half ruled out.

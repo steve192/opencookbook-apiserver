@@ -22,7 +22,6 @@ import com.sterul.opencookbookapiserver.entities.RecipeImage;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.services.RecipeImageService;
 import com.sterul.opencookbookapiserver.services.RecipeReferenceResolver;
@@ -87,20 +86,6 @@ class RecipeServiceTest {
         assertEquals("https://example.com/recipe", update.getRecipeSource());
         verify(recipeReferenceResolver).resolve(update, testUser);
         verify(recipeRepository).save(update);
-    }
-
-    @Test
-    void removingAGroupTakesOnlyThatGroupOffItsRecipes() {
-        var removed = RecipeGroup.builder().id(1L).title("Removed").build();
-        var kept = RecipeGroup.builder().id(2L).title("Kept").build();
-        var filed = recipe("Filed", 3L);
-        filed.setRecipeGroups(new ArrayList<>(List.of(removed, kept)));
-        when(recipeRepository.findByRecipeGroups(removed)).thenReturn(List.of(filed));
-
-        cut.removeRecipeGroupFromRecipes(removed);
-
-        assertEquals(List.of(kept), filed.getRecipeGroups());
-        verify(recipeRepository).save(filed);
     }
 
     @Test

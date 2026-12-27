@@ -86,7 +86,7 @@ class HouseholdWeekplanApiIntegrationTest extends IntegrationTestBase {
         annasRecipeId = recipeRepository.save(Recipe.builder()
                 .title("Annas Lasagne").owner(anna).servings(2)
                 .images(new ArrayList<>()).preparationSteps(new ArrayList<>())
-                .neededIngredients(new ArrayList<>()).recipeGroups(new ArrayList<>())
+                .neededIngredients(new ArrayList<>())
                 .build()).getId();
 
         householdId = householdStartedBy(ANNA);
@@ -399,7 +399,7 @@ class HouseholdWeekplanApiIntegrationTest extends IntegrationTestBase {
         return recipeRepository.save(Recipe.builder()
                 .title(title).owner(userRepository.findByEmailAddress(emailAddress)).servings(2)
                 .images(new ArrayList<>()).preparationSteps(new ArrayList<>())
-                .neededIngredients(new ArrayList<>()).recipeGroups(new ArrayList<>())
+                .neededIngredients(new ArrayList<>())
                 .build()).getId();
     }
 

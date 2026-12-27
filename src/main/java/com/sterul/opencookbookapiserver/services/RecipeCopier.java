@@ -49,8 +49,6 @@ public class RecipeCopier {
                 .totalTime(source.getTotalTime())
                 .recipeType(source.getRecipeType())
                 .recipeSource(recipeSource)
-                // Recipe groups are the original owner's filing, not part of the recipe.
-                .recipeGroups(new ArrayList<>())
                 .build();
 
         return recipeService.createNewRecipe(copy);

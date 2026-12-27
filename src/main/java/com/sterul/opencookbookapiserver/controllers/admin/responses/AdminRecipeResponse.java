@@ -7,7 +7,6 @@ import com.sterul.opencookbookapiserver.entities.RecipeImage;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.entities.recipe.IngredientEntry;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.services.ingredients.IngredientLineReader;
 
 public record AdminRecipeResponse(
@@ -25,13 +24,14 @@ public record AdminRecipeResponse(
         List<String> ingredients,
         List<String> preparationSteps,
         List<String> imageUuids,
-        List<String> recipeGroups,
+        List<String> collections,
         Instant createdOn,
         Instant lastChange,
         IngredientEntry ingredientEntry) {
 
     /** @param ingredientEntry how the editor last saved its ingredients; null where unknown */
-    public static AdminRecipeResponse fromEntity(Recipe recipe, IngredientEntry ingredientEntry) {
+    public static AdminRecipeResponse fromEntity(Recipe recipe, List<String> collections,
+            IngredientEntry ingredientEntry) {
         var owner = recipe.getOwner();
         return new AdminRecipeResponse(
                 recipe.getId(),
@@ -49,7 +49,7 @@ public record AdminRecipeResponse(
                         .map(need -> IngredientLineReader.written(need.describe(), need.getNote())).toList(),
                 List.copyOf(recipe.getPreparationSteps()),
                 recipe.getImages().stream().map(RecipeImage::getUuid).toList(),
-                recipe.getRecipeGroups().stream().map(RecipeGroup::getTitle).toList(),
+                collections,
                 recipe.getCreatedOn(),
                 recipe.getLastChange(),
                 ingredientEntry);

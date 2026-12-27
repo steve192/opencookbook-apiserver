@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.controllers.responses;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -55,6 +56,7 @@ public class RecipeResponse {
     /** What its readers want to remember for next time; null without one. */
     private String note;
 
+    /** Only filled for apps up to API level 5. */
     @Builder.Default
     private List<RecipeGroupResponse> recipeGroups = new ArrayList<>();
 
@@ -64,6 +66,10 @@ public class RecipeResponse {
     /** Whether the reader may edit it; null without a reader, as in a share. */
     private Boolean mine;
 
+    /** Whether the reader likes it best; null without a reader. */
+    private Boolean favourite;
+    /** When the reader last cooked it, or somebody whose cooking counts for the reader; null for never. */
+    private LocalDate lastCookedOn;
     /** Who wrote it, for a recipe read through a household. Null for your own. */
     private String ownerDisplayName;
 
@@ -100,12 +106,6 @@ public class RecipeResponse {
                         .toList())
                 .preparationSteps(recipe.getPreparationSteps())
                 .images(recipe.getImages().stream().map(RecipeImageResponse::fromEntity).toList())
-                .recipeGroups(recipe.getRecipeGroups().stream()
-                        .map(recipeGroup -> RecipeGroupResponse.builder()
-                                .title(recipeGroup.getTitle())
-                                .id(recipeGroup.getId())
-                                .build())
-                        .toList())
                 .servings(recipe.getServings())
                 .preparationTime(recipe.getPreparationTime())
                 .totalTime(recipe.getTotalTime())

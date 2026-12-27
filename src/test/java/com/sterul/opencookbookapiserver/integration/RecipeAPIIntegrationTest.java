@@ -17,21 +17,25 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.accept.SemanticApiVersionParser;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 
 import com.sterul.opencookbookapiserver.controllers.IngredientsController;
 import com.sterul.opencookbookapiserver.controllers.RecipeController;
 import com.sterul.opencookbookapiserver.controllers.requests.IngredientNeedRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.IngredientReference;
 import com.sterul.opencookbookapiserver.controllers.requests.IngredientRequest;
-import com.sterul.opencookbookapiserver.controllers.requests.RecipeGroupRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeRequest;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.recipeimport.recipescrapers.RecipeScraperServiceProxy;
 
 @SpringBootTest
 @ActiveProfiles("integration-test")
 class RecipeAPIIntegrationTest extends IntegrationTestBase {
+
+    private static final Version NEWEST = new SemanticApiVersionParser().parseVersion(ApiLevel.newest().level());
 
     @Autowired
     private RecipeController cut;
@@ -65,14 +69,13 @@ class RecipeAPIIntegrationTest extends IntegrationTestBase {
                 .neededIngredients(List.of(fourOf(ingredient.getName())))
                 .build();
 
-        var newRecipeResponse = cut.newRecipe(newRecipe);
+        var newRecipeResponse = cut.newRecipe(newRecipe, NEWEST);
         assertEquals(newRecipeResponse.getTitle(), newRecipe.getTitle());
         assertEquals(newRecipeResponse.getServings(), newRecipe.getServings());
         assertListsEqual(newRecipeResponse.getPreparationSteps(), newRecipe.getPreparationSteps());
         assertIngredientLinesMatch(newRecipe, newRecipeResponse);
         assertEquals(ingredient.getId(), newRecipeResponse.getNeededIngredients().get(0).ingredient().id());
 
-        assertTrue(newRecipeResponse.getRecipeGroups().isEmpty());
         assertTrue(newRecipeResponse.getImages().isEmpty());
 
     }
@@ -85,7 +88,7 @@ class RecipeAPIIntegrationTest extends IntegrationTestBase {
                 .servings(-10)
                 .build();
 
-        assertEquals(1, cut.newRecipe(newRecipe).getServings());
+        assertEquals(1, cut.newRecipe(newRecipe, NEWEST).getServings());
     }
 
     @Test
@@ -102,20 +105,13 @@ class RecipeAPIIntegrationTest extends IntegrationTestBase {
                 .servings(5)
                 .preparationSteps(Arrays.asList("Step1", "Step2"))
                 .neededIngredients(List.of(fourOf(ingredient.getName())))
-                .recipeGroups(List.of(RecipeGroupRequest.builder()
-                        .title("Test group")
-                        .build()))
                 .build();
 
-        var newRecipeResponse = cut.newRecipe(newRecipe);
+        var newRecipeResponse = cut.newRecipe(newRecipe, NEWEST);
         assertEquals(newRecipeResponse.getTitle(), newRecipe.getTitle());
         assertEquals(newRecipeResponse.getServings(), newRecipe.getServings());
         assertListsEqual(newRecipeResponse.getPreparationSteps(), newRecipe.getPreparationSteps());
         assertIngredientLinesMatch(newRecipe, newRecipeResponse);
-
-        assertEquals(newRecipeResponse.getRecipeGroups().get(0).getTitle(),
-                newRecipe.getRecipeGroups().get(0).getTitle());
-        assertNotNull(newRecipeResponse.getRecipeGroups().get(0).getId());
 
         assertTrue(newRecipeResponse.getImages().isEmpty());
 
@@ -133,7 +129,7 @@ class RecipeAPIIntegrationTest extends IntegrationTestBase {
                         .build()))
                 .build();
 
-        var line = cut.newRecipe(newRecipe).getNeededIngredients().get(0);
+        var line = cut.newRecipe(newRecipe, NEWEST).getNeededIngredients().get(0);
 
         assertEquals("fein gehackt", line.note());
         assertEquals("Rote Zwiebel", line.ingredient().name());

@@ -23,6 +23,7 @@ import com.sterul.opencookbookapiserver.repositories.ActivationLinkRepository;
 import com.sterul.opencookbookapiserver.repositories.PasswordResetLinkRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.collections.RecipeCollectionService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.exceptions.InvalidActivationLinkException;
 import com.sterul.opencookbookapiserver.services.exceptions.PasswordResetLinkNotExistingException;
@@ -46,7 +47,7 @@ public class UserService {
     private final IngredientService ingredientService;
     private final PasswordEncoder passwordEncoder;
     private final RecipeService recipeService;
-    private final RecipeGroupService recipeGroupService;
+    private final RecipeCollectionService collections;
     private final RecipeImageService recipeImageService;
     private final WeekplanService weekplanService;
     private final HouseholdService households;
@@ -63,7 +64,7 @@ public class UserService {
     private final AuditContext audit;
 
     public UserService(UserRepository userRepository, IngredientService ingredientService,
-            PasswordEncoder passwordEncoder, RecipeService recipeService, RecipeGroupService recipeGroupService,
+            PasswordEncoder passwordEncoder, RecipeService recipeService, RecipeCollectionService collections,
             RecipeImageService recipeImageService, WeekplanService weekplanService, HouseholdService households,
             SignInService signInService, ActivationLinkRepository activationLinkRepository,
             PasswordResetLinkRepository passwordResetLinkRepository, EmailService emailService,
@@ -75,7 +76,7 @@ public class UserService {
         this.ingredientService = ingredientService;
         this.passwordEncoder = passwordEncoder;
         this.recipeService = recipeService;
-        this.recipeGroupService = recipeGroupService;
+        this.collections = collections;
         this.recipeImageService = recipeImageService;
         this.weekplanService = weekplanService;
         this.households = households;
@@ -283,8 +284,7 @@ public class UserService {
         var recipes = recipeService.getRecipesByOwner(user);
         recipes.forEach(recipeService::deleteRecipe);
 
-        var recipeGroups = recipeGroupService.getRecipeGroupsByOwner(user);
-        recipeGroups.forEach(group -> recipeGroupService.deleteRecipeGroup(group.getId()));
+        collections.deleteAllOf(user);
 
         var images = recipeImageService.getImagesByUser(user);
         images.forEach(image -> {

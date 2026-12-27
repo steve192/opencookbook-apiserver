@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.stat.Statistics;
@@ -30,10 +31,12 @@ import com.sterul.opencookbookapiserver.entities.RecipeImage;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodPortion;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
+import com.sterul.opencookbookapiserver.entities.recipe.RecipeCollection;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.HouseholdMembershipRepository;
 import com.sterul.opencookbookapiserver.repositories.HouseholdRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
+import com.sterul.opencookbookapiserver.repositories.RecipeCollectionRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeImageRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
@@ -66,6 +69,8 @@ class RecipeListingQueryIntegrationTest extends IntegrationTestBase {
     @Autowired
     private RecipeRepository recipeRepository;
     @Autowired
+    private RecipeCollectionRepository collectionRepository;
+    @Autowired
     private RecipeImageRepository imageRepository;
     @Autowired
     private IngredientRepository ingredientRepository;
@@ -88,6 +93,7 @@ class RecipeListingQueryIntegrationTest extends IntegrationTestBase {
     void setup() throws Exception {
         membershipRepository.deleteAll();
         householdRepository.deleteAll();
+        collectionRepository.deleteAll();
         recipeRepository.deleteAll();
         ingredientRepository.deleteAll();
         foodRepository.deleteAll();
@@ -124,6 +130,25 @@ class RecipeListingQueryIntegrationTest extends IntegrationTestBase {
         assertAll(
                 () -> assertEquals(listingFew, listingMany, "a query per recipe or line for the nutrition in the listing"),
                 () -> assertEquals(sheetsFew, sheetsMany, "a query per recipe or line for the nutrition sheets"));
+    }
+
+    @Test
+    void moreCollectionsCostNoMoreQueries() throws Exception {
+        addCollections(FEW_EACH);
+        var few = statementsOf("/api/v1/recipe-collections", jsonPath("$.length()").value(FEW_EACH));
+        addCollections(MORE_EACH);
+        var many = statementsOf("/api/v1/recipe-collections", jsonPath("$.length()").value(FEW_EACH + MORE_EACH),
+                jsonPath("$[*].recipeIds[*]").value(hasSize(2 * (FEW_EACH + MORE_EACH))));
+
+        assertEquals(few, many, "a query per collection");
+    }
+
+    private void addCollections(int count) {
+        var recipeIds = recipeRepository.findAll().stream().map(Recipe::getId).collect(Collectors.toSet());
+        for (var index = 0; index < count; index++) {
+            collectionRepository.save(RecipeCollection.builder().title("Collection " + index).owner(anna)
+                    .recipeIds(recipeIds).build());
+        }
     }
 
     private void addRecipes(int each) {

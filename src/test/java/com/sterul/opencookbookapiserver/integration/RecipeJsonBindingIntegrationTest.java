@@ -57,15 +57,13 @@ class RecipeJsonBindingIntegrationTest extends IntegrationTestBase {
                           "preparationSteps": ["Step one", "Step two"],
                           "neededIngredients": [
                             { "amount": 2.0, "unit": "g", "ingredient": { "name": "Salz" } }
-                          ],
-                          "recipeGroups": [ { "title": "Dinner" } ]
+                          ]
                         }
                         """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.title").value("Wire format check"))
                 .andExpect(jsonPath("$.servings").value(4))
                 .andExpect(jsonPath("$.preparationSteps.length()").value(2))
-                .andExpect(jsonPath("$.recipeGroups[0].title").value("Dinner"))
                 .andExpect(jsonPath("$.neededIngredients[0].unit").value("g"))
                 .andExpect(jsonPath("$.neededIngredients[0].ingredient.name").value("Salz"))
                 .andExpect(jsonPath("$.neededIngredients[0].ingredient.id").isNumber());

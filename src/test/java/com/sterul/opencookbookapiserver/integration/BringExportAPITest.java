@@ -70,7 +70,7 @@ class BringExportAPITest extends IntegrationTestBase {
         var trap = ingredientRepository.save(Ingredient.builder().name("<img src=x onerror=alert(1)>").owner(cook).build());
         recipeId = recipeRepository.save(Recipe.builder()
                 .title("Apfel & Co").owner(cook).servings(4)
-                .images(new ArrayList<>()).preparationSteps(new ArrayList<>()).recipeGroups(new ArrayList<>())
+                .images(new ArrayList<>()).preparationSteps(new ArrayList<>())
                 .neededIngredients(new ArrayList<>(List.of(
                         IngredientNeed.builder().amount(10f).unit("Pcs").ingredient(apple).build(),
                         IngredientNeed.builder().amount(1f).unit("g").ingredient(trap).build())))

@@ -45,7 +45,7 @@ export interface Recipe {
   ingredients: string[];
   preparationSteps: string[];
   imageUuids: string[];
-  recipeGroups: string[];
+  collections: string[];
   createdOn: string;
   lastChange: string;
   /** How the editor last typed its ingredients; null where no editor saved it since the audit log began. */
@@ -568,8 +568,9 @@ export const AUDIT_ACTIONS = [
   'PASSWORD_RESET_REQUESTED', 'PASSWORD_RESET', 'PASSWORD_CHANGED', 'ACTIVATION_LINK_RESENT', 'DISPLAY_NAME_CHANGED',
   'SHOPPING_SETTINGS_CHANGED', 'LANGUAGE_CHANGED', 'ONBOARDING_COMPLETED', 'ACCOUNT_DELETED', 'API_KEY_CREATED', 'API_KEY_REVOKED',
   'RECIPE_CREATED', 'RECIPE_UPDATED', 'RECIPE_NOTE_SAVED', 'RECIPE_DELETED', 'RECIPE_IMPORTED', 'RECIPE_COPIED', 'RECIPE_SHARED',
-  'RECIPE_SHARE_REVOKED', 'SHARED_RECIPE_IMPORTED', 'RECIPE_GROUP_CREATED', 'RECIPE_GROUP_UPDATED',
-  'RECIPE_GROUP_DELETED', 'RECIPE_IMAGE_UPLOADED', 'RECIPE_IMAGE_DELETED', 'INGREDIENT_CREATED', 'INGREDIENT_LINKED',
+  'RECIPE_SHARE_REVOKED', 'SHARED_RECIPE_IMPORTED', 'RECIPE_FAVOURITE_ADDED', 'RECIPE_FAVOURITE_REMOVED',
+  'RECIPE_COOKED_ADDED', 'RECIPE_COOKED_REMOVED', 'RECIPE_COLLECTION_CREATED', 'RECIPE_COLLECTION_UPDATED',
+  'RECIPE_COLLECTION_RECIPES_CHANGED', 'RECIPE_COLLECTION_DELETED', 'RECIPE_IMAGE_UPLOADED', 'RECIPE_IMAGE_DELETED', 'INGREDIENT_CREATED', 'INGREDIENT_LINKED',
   'INGREDIENT_PORTION_SET', 'INGREDIENT_PORTION_REMOVED', 'RECIPE_SCAN_STARTED', 'RECIPE_SCAN_REFINED', 'RECIPE_SCAN_OUTCOME_REPORTED',
   'INGREDIENT_SCAN_STARTED', 'SCAN_CANCELLED', 'SCAN_TRAINING_DATA_DELETED', 'WEEKPLAN_DAY_SAVED', 'PLANNING_PROFILE_CREATED',
   'PLANNING_PROFILE_UPDATED', 'PLANNING_PROFILE_DELETED', 'PLAN_DRAFT_GENERATED', 'PLAN_DRAFT_SLOT_REROLLED',
@@ -739,6 +740,44 @@ export interface WeekplanStatistics {
   draftsAccepted: number;
   draftsDiscarded: number;
   itemsListedForMeals: number;
+}
+
+/** What a rule can ask of a recipe. */
+export type CollectionFilter = 'TIME' | 'MEAL' | 'DIET' | 'INGREDIENTS' | 'FAVOURITES' | 'LONG_NOT_COOKED' | 'CALORIES' |
+  'MACRO_STYLE' | 'COLLECTIONS';
+
+export interface RecipeCollection {
+  id: number;
+  title: string;
+  ownerEmailAddress: string;
+  automatic: boolean;
+  /** Null for an automatic one: the app works out what is in it. */
+  recipes: number | null;
+  /** What fills an automatic one. */
+  filters: CollectionFilter[];
+  onStartPage: boolean;
+  hiddenInAHousehold: boolean;
+  createdOn: string | null;
+  lastChange: string | null;
+}
+
+/** Behavior over the last 30 days, state over all collections. */
+export interface RecipeCollectionStatistics {
+  filledByHand: number;
+  automatic: number;
+  people: number;
+  /** Recipes put in at least one. */
+  recipesInCollections: number;
+  empty: number;
+  onStartPage: number;
+  hiddenInAHousehold: number;
+  /** How many automatic collections use each filter. */
+  filters: Count[];
+  peopleChanging: number;
+  created: number;
+  recipeChanges: number;
+  settingsChanges: number;
+  deleted: number;
 }
 
 /** Attempts over the last 30 days; recipes with a source link over all recipes. */

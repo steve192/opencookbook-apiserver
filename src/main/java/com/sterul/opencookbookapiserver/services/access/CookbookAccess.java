@@ -32,6 +32,9 @@ public interface CookbookAccess {
         };
     }
 
+    /** Whose cooking counts for this reader, the reader included. */
+    Set<Long> cooksCountingFor(CookpalUser reader);
+
     /** In how many households this owner's cookbook is shown. */
     long householdsShowing(CookpalUser owner);
 }

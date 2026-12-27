@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.repositories;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,7 +13,6 @@ import org.springframework.data.repository.query.Param;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.repositories.projections.KeyCount;
 import com.sterul.opencookbookapiserver.repositories.projections.OwnerCount;
 import com.sterul.opencookbookapiserver.repositories.projections.RecipeLine;
@@ -26,7 +26,11 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
     /** Lazy parts are filled in batches ({@code default_batch_fetch_size}), whole cookbooks at a time. */
     List<Recipe> findByOwnerUserIdIn(Collection<Long> ownerIds);
 
-    List<Recipe> findByRecipeGroups(RecipeGroup recipeGroup);
+    @Query("select recipe.id from Recipe recipe where recipe.owner.userId in :ownerIds")
+    Set<Long> findIdsByOwners(@Param("ownerIds") Collection<Long> ownerIds);
+
+    @Query("select recipe.id from Recipe recipe where recipe.owner.userId in :ownerIds and recipe.id in :ids")
+    Set<Long> findIdsByOwnersAmong(@Param("ownerIds") Collection<Long> ownerIds, @Param("ids") Collection<Long> ids);
 
     /**
      * Loads a recipe and holds it against concurrent writers until the transaction ends, for
