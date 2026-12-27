@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.requests.IngredientNeedRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeImportRequest;
+import com.sterul.opencookbookapiserver.controllers.requests.RecipeNoteRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.RecipeRequest;
 import com.sterul.opencookbookapiserver.controllers.responses.ImportHostsResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeDeletionImpactResponse;
@@ -121,6 +122,16 @@ public class RecipeController extends BaseController {
     public RecipeResponse updateRecipe(@PathVariable Long id, @RequestBody @Valid RecipeRequest recipeUpdate) {
         audit.put(AuditDetail.INGREDIENT_ENTRY, recipeUpdate.getIngredientEntry());
         return recipeResponses.of(recipeService.updateSingleRecipe(requestToEntity(id, recipeUpdate), getLoggedInUser()));
+    }
+
+    @Operation(summary = "Save the note on a recipe",
+            description = "On your own recipe, or one a household you are in makes readable: everybody who reads it "
+                    + "shares the one note. A blank note removes it.")
+    @Audited(AuditAction.RECIPE_NOTE_SAVED)
+    @PutMapping("/{id}/note")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void saveNote(@PathVariable Long id, @RequestBody @Valid RecipeNoteRequest request) {
+        recipeService.saveNote(id, request.note(), getLoggedInUser());
     }
 
     @Operation(summary = "What deleting this recipe would affect",

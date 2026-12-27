@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.hibernate.annotations.BatchSize;
+import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -37,11 +38,15 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
+// The note is saved by others than the owner; a full-row update would undo what the other just saved.
+@DynamicUpdate
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class Recipe extends AuditableEntity {
+    public static final int MAX_NOTE_LENGTH = 2000;
+
     @Id
     @SequenceGenerator(name = "recipe_seq", sequenceName = "recipe_seq", allocationSize = 1)
     @GeneratedValue(generator = "recipe_seq")
@@ -102,6 +107,10 @@ public class Recipe extends AuditableEntity {
     @Enumerated(EnumType.STRING)
     @Column(length = 16)
     private DishRole dishRole;
+
+    /** One for everybody who reads the recipe in the app; neither shares nor copies carry it. Null without one. */
+    @Column(length = MAX_NOTE_LENGTH)
+    private String note;
 
     /** Total time, falling back to preparation time; null where neither was recorded. */
     public Long minutesNeeded() {

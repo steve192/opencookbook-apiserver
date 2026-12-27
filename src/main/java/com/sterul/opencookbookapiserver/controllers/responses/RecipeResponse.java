@@ -52,6 +52,9 @@ public class RecipeResponse {
 
     private String recipeSource;
 
+    /** What its readers want to remember for next time; null without one. */
+    private String note;
+
     @Builder.Default
     private List<RecipeGroupResponse> recipeGroups = new ArrayList<>();
 
@@ -110,6 +113,7 @@ public class RecipeResponse {
                 .mealTypes(new HashSet<>(recipe.getMealTypes()))
                 .dishRole(recipe.getDishRole())
                 .recipeSource(recipe.getRecipeSource())
+                .note(recipe.getNote())
                 .build();
     }
 }
