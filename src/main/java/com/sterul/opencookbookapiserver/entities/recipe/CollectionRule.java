@@ -42,6 +42,8 @@ public record CollectionRule(
     public CollectionRule {
         mealTypes = mealTypes == null ? Set.of() : Set.copyOf(mealTypes);
         ingredients = ingredients == null ? List.of() : List.copyOf(ingredients);
+        // Balanced asks for nothing.
+        macroStyle = macroStyle == MacroStyle.BALANCED ? null : macroStyle;
         collectionIds = collectionIds == null ? Set.of() : Set.copyOf(collectionIds);
     }
 

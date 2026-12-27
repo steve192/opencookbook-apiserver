@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -141,8 +142,16 @@ class RecipeCollectionApiIntegrationTest extends IntegrationTestBase {
     void aRuleNeedsAConditionAndOnlyCollectionsFilledByHand() throws Exception {
         tryToCreate(anna, rule("", "")).andExpect(status().isBadRequest());
         tryToCreate(anna, rule("\"macroStyle\":\"BALANCED\"", "")).andExpect(status().isBadRequest());
+        tryToCreate(anna, rule("\"mealTypes\":[null]", "")).andExpect(status().isBadRequest());
         tryToCreate(anna, rule("", String.valueOf(create(anna, "Quick", QUICK)))).andExpect(status().isNotFound());
         tryToCreate(anna, rule("", String.valueOf(create(bert, "Bert's", "null")))).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void aBalancedStyleIsNoCondition() throws Exception {
+        create(anna, "Quick", rule("\"maxMinutes\":30,\"macroStyle\":\"BALANCED\"", ""));
+
+        listing(anna).andExpect(jsonPath("$[0].rule.macroStyle").value(nullValue()));
     }
 
     @Test

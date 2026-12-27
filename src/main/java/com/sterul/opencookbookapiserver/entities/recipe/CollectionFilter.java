@@ -11,7 +11,7 @@ public enum CollectionFilter {
     FAVOURITES(CollectionRule::favourite),
     LONG_NOT_COOKED(CollectionRule::longNotCooked),
     CALORIES(rule -> rule.maxCalories() != null),
-    MACRO_STYLE(rule -> rule.macroStyle() != null && rule.macroStyle() != MacroStyle.BALANCED),
+    MACRO_STYLE(rule -> rule.macroStyle() != null),
     COLLECTIONS(rule -> !rule.collectionIds().isEmpty());
 
     private final Predicate<CollectionRule> usedBy;
