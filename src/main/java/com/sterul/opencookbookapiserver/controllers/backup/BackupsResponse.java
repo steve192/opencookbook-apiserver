@@ -1,4 +1,4 @@
-package com.sterul.opencookbookapiserver.controllers.admin.responses;
+package com.sterul.opencookbookapiserver.controllers.backup;
 
 import java.time.Instant;
 import java.util.List;
@@ -13,17 +13,21 @@ import com.sterul.opencookbookapiserver.services.backup.StoredBackup;
  * @param lastFailure null unless the last one failed
  * @param lostWithContainer whether the backups go when the container is recreated
  */
-public record AdminBackupsResponse(List<Backup> backups, Running running, Failure lastFailure,
+public record BackupsResponse(List<Backup> backups, Running running, Failure lastFailure,
         boolean lostWithContainer) {
 
-    /** @param userId whose data it holds; null for a backup of the instance */
+    /**
+     * @param olderDatabase whether restoring it has to bring its database up to this server's version
+     * @param userId whose data it holds; null for a backup of the instance
+     */
     public record Backup(String id, BackupOrigin origin, BackupContent content, Instant createdAt, String appVersion,
-            String schemaVersion, Long userId, boolean encrypted, long bytes) {
+            String schemaVersion, boolean olderDatabase, Long userId, boolean encrypted, long bytes) {
 
-        static Backup of(StoredBackup backup) {
+        public static Backup of(StoredBackup backup, String serversSchemaVersion) {
             var manifest = backup.manifest();
             return new Backup(backup.id(), backup.origin(), manifest.content(), manifest.createdAt(),
-                    manifest.appVersion(), manifest.schemaVersion(), manifest.userId(), backup.encrypted(),
+                    manifest.appVersion(), manifest.schemaVersion(),
+                    manifest.isOlderThan(serversSchemaVersion), manifest.userId(), backup.encrypted(),
                     backup.bytes());
         }
     }
@@ -34,8 +38,9 @@ public record AdminBackupsResponse(List<Backup> backups, Running running, Failur
     public record Failure(BackupJobs.Kind kind, Instant startedAt, String reason) {
     }
 
-    public static AdminBackupsResponse of(List<StoredBackup> backups, BackupJobs jobs, boolean lostWithContainer) {
-        return new AdminBackupsResponse(backups.stream().map(Backup::of).toList(),
+    public static BackupsResponse of(List<StoredBackup> backups, BackupJobs jobs, String serversSchemaVersion,
+            boolean lostWithContainer) {
+        return new BackupsResponse(backups.stream().map(backup -> Backup.of(backup, serversSchemaVersion)).toList(),
                 jobs.running().map(job -> new Running(job.kind(), job.startedAt())).orElse(null),
                 jobs.lastFailure().map(job -> new Failure(job.kind(), job.startedAt(), job.reason())).orElse(null),
                 lostWithContainer);

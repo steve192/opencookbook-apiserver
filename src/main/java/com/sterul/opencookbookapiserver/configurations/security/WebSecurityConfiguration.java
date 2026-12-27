@@ -61,6 +61,7 @@ public class WebSecurityConfiguration {
         /** Everything a stranger can reach to set up, sign up or sign in. */
         private static final String[] UNAUTHENTICATED_ACCOUNT_PATHS = {
                         SetupPaths.BASE,
+                        SetupPaths.BACKUPS + "/**",
                         "/api/v1/users/signup",
                         "/api/v1/users/activate",
                         "/api/v1/users/resendActivationLink",

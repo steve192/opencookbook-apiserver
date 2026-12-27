@@ -42,11 +42,11 @@ public class BackupUploads {
     }
 
     /** Offers the uploaded backup for restoring; a file that is none is thrown away. */
-    public void complete(UUID id) throws IOException {
+    public StoredBackup complete(UUID id) throws IOException {
         var upload = started(id);
         try {
             requireRestorable(upload);
-            store.publish(upload, BackupOrigin.UPLOADED);
+            return store.publish(upload, BackupOrigin.UPLOADED);
         } finally {
             Files.deleteIfExists(upload);
         }

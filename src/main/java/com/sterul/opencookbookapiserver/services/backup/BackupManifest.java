@@ -4,6 +4,7 @@ import java.io.InputStream;
 import java.time.Instant;
 import java.util.Objects;
 
+import org.flywaydb.core.api.MigrationVersion;
 import org.jspecify.annotations.Nullable;
 
 import com.sterul.opencookbookapiserver.entities.backup.BackupContent;
@@ -29,6 +30,8 @@ public record BackupManifest(int formatVersion, BackupContent content, Instant c
         Objects.requireNonNull(content);
         Objects.requireNonNull(createdAt);
         Objects.requireNonNull(schemaVersion);
+        // Refuses what is no version.
+        MigrationVersion.fromVersion(schemaVersion);
     }
 
     BackupManifest(BackupContent content, Instant createdAt, @Nullable String appVersion, String schemaVersion,
@@ -47,6 +50,21 @@ public record BackupManifest(int formatVersion, BackupContent content, Instant c
         } catch (JacksonException e) {
             throw new BackupException("The backup's description cannot be read", e);
         }
+    }
+
+    /** Whether its database misses migrations a server with the schema version has. */
+    public boolean isOlderThan(String serversSchemaVersion) {
+        return compareSchema(serversSchemaVersion) < 0;
+    }
+
+    /** Whether its database has migrations a server with the schema version does not know. */
+    boolean isNewerThan(String serversSchemaVersion) {
+        return compareSchema(serversSchemaVersion) > 0;
+    }
+
+    private int compareSchema(String serversSchemaVersion) {
+        return MigrationVersion.fromVersion(schemaVersion)
+                .compareTo(MigrationVersion.fromVersion(serversSchemaVersion));
     }
 
     byte[] toJson() {

@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileAttribute;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -25,6 +27,9 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 @Slf4j
 public class BackupStore {
+
+    static final FileAttribute<?> OWNER_ONLY =
+            PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------"));
 
     private static final String BACKUP_ENDING = ".zip";
     private static final String UNFINISHED_ENDING = ".part";
@@ -88,11 +93,29 @@ public class BackupStore {
         return folder.resolve("." + id + UNFINISHED_ENDING);
     }
 
-    void publish(Path unfinished, BackupOrigin origin) throws IOException {
+    /** An empty file for a dump of the current database; it stays until it is deleted, unlike an unfinished backup. */
+    Path createDatabaseCopy() throws IOException {
+        Files.createDirectories(folder);
+        return Files.createFile(folder.resolve("database-before-restore-" + FILE_TIME.format(clock.instant())
+                + ".dump"), OWNER_ONLY);
+    }
+
+    /** Never fails: a file left over must not turn a restore that is done into a failed one. */
+    void discard(Path file) {
+        try {
+            Files.deleteIfExists(file);
+        } catch (IOException e) {
+            log.warn("Could not delete {}, which is no longer needed", file, e);
+        }
+    }
+
+    StoredBackup publish(Path unfinished, BackupOrigin origin) throws IOException {
         var name = origin.filePrefix() + FILE_TIME.format(clock.instant()) + "-"
                 + UUID.randomUUID().toString().substring(0, 8) + BACKUP_ENDING;
-        Files.move(unfinished, folder.resolve(name));
+        var file = folder.resolve(name);
+        Files.move(unfinished, file);
         log.info("Stored backup {}", name);
+        return describe(file);
     }
 
     void deleteUnfinishedBefore(Instant time) {
@@ -121,13 +144,19 @@ public class BackupStore {
     }
 
     private Optional<StoredBackup> read(Path file) {
+        try {
+            return Optional.of(describe(file));
+        } catch (IOException | BackupException e) {
+            log.debug("Leaving {} out of the backups: {}", file.getFileName(), e.getMessage());
+            return Optional.empty();
+        }
+    }
+
+    private static StoredBackup describe(Path file) throws IOException {
         var name = file.getFileName().toString();
         try (var backup = new BackupReader(file)) {
-            return Optional.of(new StoredBackup(name.substring(0, name.length() - BACKUP_ENDING.length()),
-                    BackupOrigin.ofFile(name), backup.manifest(), backup.isEncrypted(), Files.size(file), file));
-        } catch (IOException | BackupException e) {
-            log.debug("Leaving {} out of the backups: {}", name, e.getMessage());
-            return Optional.empty();
+            return new StoredBackup(name.substring(0, name.length() - BACKUP_ENDING.length()),
+                    BackupOrigin.ofFile(name), backup.manifest(), backup.isEncrypted(), Files.size(file), file);
         }
     }
 }

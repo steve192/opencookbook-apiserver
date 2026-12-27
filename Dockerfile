@@ -1,6 +1,6 @@
 FROM ibm-semeru-runtimes:open-25-jre-noble
 
-# Curl for the healthcheck, pg_dump and pg_restore for backups. Postgres' client has to be of the server's
+# Curl for the healthcheck, pg_dump, pg_restore and psql for backups. Postgres' client has to be of the server's
 # major version: an older one refuses to dump, a newer one writes dumps the server cannot restore. Ubuntu noble ships 16.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends curl postgresql-client-16 \

@@ -3,12 +3,14 @@ import DownloadIcon from '@mui/icons-material/Download';
 import RestoreIcon from '@mui/icons-material/Restore';
 import UploadIcon from '@mui/icons-material/Upload';
 import {Alert, LinearProgress, Stack, Typography} from '@mui/material';
-import {ChangeEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {toast} from 'react-toastify';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import {Backup, BackupContent, BackupsApi, BackupsOverview, User, UsersApi} from '../api';
 import {AutomaticBackups} from '../components/backups/AutomaticBackups';
 import {CONTENT_OPTIONS, contentLabel, PASSWORD_HINT} from '../components/backups/contents';
+import {RestoreDialog} from '../components/backups/RestoreDialog';
 import {RestoreProgress} from '../components/backups/RestoreProgress';
+import {UploadProgress} from '../components/backups/UploadProgress';
+import {useBackupUpload} from '../components/backups/useBackupUpload';
 import {formatBytes} from '../components/bytes';
 import {CollectionScreen} from '../components/collection/CollectionScreen';
 import {formatFieldValue} from '../components/collection/fieldValues';
@@ -26,13 +28,7 @@ interface BackupForm {
   password: string;
 }
 
-interface RestoreForm {
-  password: string;
-  confirmation: string;
-}
-
 const POLL_MILLIS = 2000;
-const CONFIRMATION = 'restore';
 
 const loadOverview = () => BackupsApi.overview();
 
@@ -77,12 +73,6 @@ const formFieldsFor = (users: User[]): FormFieldDefinition<BackupForm>[] => [
     helperText: PASSWORD_HINT + ' Open the file with 7-Zip, WinRAR or Keka.'},
 ];
 
-const restoreFieldsFor = (backup?: Backup): FormFieldDefinition<RestoreForm>[] => [
-  {name: 'password', label: 'Password of the backup', type: 'password', required: true,
-    visible: () => backup?.encrypted ?? false},
-  {name: 'confirmation', label: 'Type "' + CONFIRMATION + '" to confirm', type: 'text', required: true},
-];
-
 export const BackupsScreen = () => {
   const overview = useAsyncData<BackupsOverview | undefined>(loadOverview, undefined);
   const {data, reload} = overview;
@@ -91,8 +81,7 @@ export const BackupsScreen = () => {
   const [creating, setCreating] = useState(false);
   const [restoring, setRestoring] = useState<Backup>();
   const [waiting, setWaiting] = useState(false);
-  const [uploaded, setUploaded] = useState<number>();
-  const filePicker = useRef<HTMLInputElement>(null);
+  const {sent, pick, input} = useBackupUpload(BackupsApi, runner);
 
   // Depends on the answer itself, so each one that still says "running" asks again.
   useEffect(() => {
@@ -107,15 +96,6 @@ export const BackupsScreen = () => {
     setWaiting(false);
     reload();
   }, [reload]);
-
-  const upload = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (file) {
-      await runner.run('Uploaded ' + file.name, () => BackupsApi.upload(file, setUploaded));
-      setUploaded(undefined);
-    }
-  };
 
   const fields = useMemo(() => fieldsFor(users.data), [users.data]);
   const rowActions = useMemo<RowAction<Backup>[]>(() => [
@@ -171,21 +151,16 @@ export const BackupsScreen = () => {
                 <LinearProgress sx={{mt: 1}} />
               </Alert>
             )}
-            {uploaded !== undefined && (
-              <Alert severity="info">
-                Uploading the backup...
-                <LinearProgress variant="determinate" value={uploaded * 100} sx={{mt: 1}} />
-              </Alert>
-            )}
+            {sent !== undefined && <UploadProgress sent={sent} />}
           </Stack>
         }
         rowActions={rowActions}
         onCreate={() => setCreating(true)}
         createLabel="Back up"
-        toolbarActions={[{label: 'Upload', icon: <UploadIcon />, onRun: () => filePicker.current?.click()}]}
+        toolbarActions={[{label: 'Upload', icon: <UploadIcon />, onRun: pick}]}
         emptyMessage="No backups yet"
       />
-      <input ref={filePicker} type="file" accept=".zip" hidden onChange={upload} />
+      {input}
 
       <EntityFormDialog<BackupForm>
         open={creating}
@@ -205,35 +180,17 @@ export const BackupsScreen = () => {
         }}
       />
 
-      <EntityFormDialog<RestoreForm>
-        open={!!restoring}
-        title="Restore this backup?"
-        intro={
-          <Alert severity="warning">
-            Everything on this server is replaced with the state
-            of {formatFieldValue('datetime', restoring?.createdAt)}. Whatever was added since is gone
-            {restoring?.content === 'DATABASE' ? ', and recipes may miss images deleted since' : ''}. Everybody is
-            signed out and the server restarts. Only restore files you trust.
-          </Alert>
-        }
-        fields={restoreFieldsFor(restoring)}
-        initialValues={{password: '', confirmation: ''}}
-        submitLabel="Restore"
-        onClose={() => setRestoring(undefined)}
-        onSubmit={async (values) => {
-          if (values.confirmation.trim().toLowerCase() !== CONFIRMATION) {
-            toast.error('Type "' + CONFIRMATION + '" to confirm');
-            return;
-          }
-          const started = await runner.run('Started the restore',
-              () => BackupsApi.restore(restoring!.id, values.password || null));
-          if (started) {
-            setRestoring(undefined);
-            setWaiting(true);
-          }
+      <RestoreDialog
+        backup={restoring}
+        api={BackupsApi}
+        runner={runner}
+        onStarted={() => {
+          setRestoring(undefined);
+          setWaiting(true);
         }}
+        onClose={() => setRestoring(undefined)}
       />
-      {waiting && <RestoreProgress onFinished={finishRestore} />}
+      {waiting && <RestoreProgress api={BackupsApi} onFinished={finishRestore} />}
     </>
   );
 };
