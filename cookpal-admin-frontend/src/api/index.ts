@@ -5,6 +5,7 @@ import {
   AuditEntry,
   AuditSearch,
   AuditStatistics,
+  Backup,
   BackupSettings,
   BackupSettingsUpdate,
   BackupsOverview,
@@ -200,8 +201,27 @@ export const InstanceApi = {
 // Small enough for the upload limit of any proxy in between.
 const UPLOAD_PIECE_BYTES = 5 * 1024 * 1024;
 
+const restoreApiAt = (path: string) => ({
+  overview: () => http.get<BackupsOverview>(path),
+  restore: (id: string, password: string | null) => http.post<void>(path + '/' + id + '/restore', {password}),
+  /** @param onProgress told the share sent so far, from 0 to 1 */
+  upload: async (file: File, onProgress: (sent: number) => void) => {
+    const {id} = await http.post<{id: string}>(path + '/uploads');
+    for (let offset = 0; offset < file.size; offset += UPLOAD_PIECE_BYTES) {
+      onProgress(offset / file.size);
+      await http.putPiece(path + '/uploads/' + id, offset, file.slice(offset, offset + UPLOAD_PIECE_BYTES));
+    }
+    return http.post<Backup>(path + '/uploads/' + id + '/complete');
+  },
+});
+
+export type RestoreApi = ReturnType<typeof restoreApiAt>;
+
+/** Works without an account, until the instance is set up. */
+export const SetupBackupsApi = restoreApiAt('/setup/backups');
+
 export const BackupsApi = {
-  overview: () => http.get<BackupsOverview>('/admin/backups'),
+  ...restoreApiAt('/admin/backups'),
   take: (content: InstanceBackupContent, password: string | null) =>
     http.post<void>('/admin/backups', {content, password}),
   exportUserData: (userId: number, password: string | null) =>
@@ -215,18 +235,8 @@ export const BackupsApi = {
     http.download('/admin/backups/' + id + '/file');
   },
   delete: (id: string) => http.delete<void>('/admin/backups/' + id),
-  restore: (id: string, password: string | null) => http.post<void>('/admin/backups/' + id + '/restore', {password}),
   settings: () => http.get<BackupSettings>('/admin/backups/settings'),
   updateSettings: (settings: BackupSettingsUpdate) => http.put<BackupSettings>('/admin/backups/settings', settings),
-  /** @param onProgress told the share sent so far, from 0 to 1 */
-  upload: async (file: File, onProgress: (sent: number) => void) => {
-    const {id} = await http.post<{id: string}>('/admin/backups/uploads');
-    for (let offset = 0; offset < file.size; offset += UPLOAD_PIECE_BYTES) {
-      onProgress(offset / file.size);
-      await http.putPiece('/admin/backups/uploads/' + id, offset, file.slice(offset, offset + UPLOAD_PIECE_BYTES));
-    }
-    await http.post<void>('/admin/backups/uploads/' + id + '/complete');
-  },
 };
 
 export const AuditLogApi = {

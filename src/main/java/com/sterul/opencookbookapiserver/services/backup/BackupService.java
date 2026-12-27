@@ -106,7 +106,7 @@ public class BackupService {
     }
 
     /** The last migration of the running database. */
-    String schemaVersion() {
+    public String schemaVersion() {
         return flyway.getObject().info().current().getVersion().getVersion();
     }
 

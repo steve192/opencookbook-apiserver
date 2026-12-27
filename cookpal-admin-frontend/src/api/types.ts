@@ -820,6 +820,8 @@ export interface Backup {
   createdAt: string;
   appVersion: string | null;
   schemaVersion: string;
+  /** Restoring it brings its database up to the server's version. */
+  olderDatabase: boolean;
   /** Whose data it holds; null for a backup of the instance. */
   userId: number | null;
   encrypted: boolean;

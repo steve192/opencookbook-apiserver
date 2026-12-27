@@ -35,7 +35,11 @@ class RateLimitCoverageIntegrationTest extends IntegrationTestBase {
             "POST /api/v1/users/logout", "signing out must always work",
             "GET /api/v1/instance", "read by every app start and the sign-in screen",
             "GET /api/v1/legal/{document}", "the instance's published texts",
-            "GET /api/v1/bringexport", "fetched by Bring's servers, many users behind one address");
+            "GET /api/v1/bringexport", "fetched by Bring's servers, many users behind one address",
+            "GET /api/v1/setup/backups", "closed once set up; asked every few seconds during a restore",
+            "POST /api/v1/setup/backups/uploads", "closed once set up",
+            "PUT /api/v1/setup/backups/uploads/{id}", "closed once set up; a large backup takes hundreds of pieces",
+            "POST /api/v1/setup/backups/uploads/{id}/complete", "closed once set up");
 
     private static final AnonymousAuthenticationToken VISITOR = new AnonymousAuthenticationToken("visitor", "visitor",
             AuthorityUtils.createAuthorityList("ROLE_ANONYMOUS"));

@@ -27,11 +27,13 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 
+import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -72,7 +74,7 @@ import com.jayway.jsonpath.JsonPath;
 import net.lingala.zip4j.ZipFile;
 import net.lingala.zip4j.model.ZipParameters;
 
-/** Backups of a migrated database, taken and restored with the pg_dump and pg_restore of the database's container. */
+/** Backups of a migrated database, taken and restored with the programs of the database's container. */
 @SpringBootTest(properties = {
         "spring.flyway.enabled=true",
         "spring.jpa.hibernate.ddl-auto=validate"
@@ -82,6 +84,10 @@ import net.lingala.zip4j.model.ZipParameters;
 class BackupIntegrationTest extends IntegrationTestBase {
 
     private static final String BACKUPS = "/api/v1/admin/backups";
+    private static final String SETUP_BACKUPS = "/api/v1/setup/backups";
+    private static final String SCHEMA_VERSION = "\"schemaVersion\":\"[^\"]+\"";
+    /** The first one that had backups. */
+    private static final String OLDEST_VERSION = "49";
     private static final String PASSWORD = "a long password";
     private static final Duration PATIENCE = Duration.ofSeconds(30);
 
@@ -115,6 +121,8 @@ class BackupIntegrationTest extends IntegrationTestBase {
     @Autowired
     private Maintenance maintenance;
     @Autowired
+    private Flyway flyway;
+    @Autowired
     private ThreadPoolTaskScheduler scheduler;
     @MockitoBean
     private ServerRestart server;
@@ -124,7 +132,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
     @DynamicPropertySource
     static void folders(DynamicPropertyRegistry registry) throws IOException {
         var tools = Files.createDirectory(folder.resolve("tools"));
-        for (var tool : List.of("pg_dump", "pg_restore")) {
+        for (var tool : List.of("pg_dump", "pg_restore", "psql")) {
             var script = Files.writeString(tools.resolve(tool), """
                     #!/bin/sh
                     exec docker exec -i -e PGUSER -e PGPASSWORD -e PGDATABASE %s %s "$@"
@@ -225,12 +233,12 @@ class BackupIntegrationTest extends IntegrationTestBase {
     @Test
     void aFailedRestoreLeavesEverythingAsItWas() throws Exception {
         var restored = image("restored");
+        // Restored after the database was emptied, and there already.
+        jdbc.execute("CREATE SCHEMA in_the_way");
         var backup = backUp(BackupContent.DATABASE_AND_IMAGES, null);
         jdbc.update("DELETE FROM recipe_image");
         Files.delete(imageFile(restored));
         group("Must survive");
-        // Something the backup knows nothing of depends on a table it wants to replace.
-        jdbc.execute("CREATE VIEW in_the_way AS SELECT title FROM recipe_collection");
         try {
             restore(backup, null).andExpect(status().isAccepted());
             awaitIdle();
@@ -246,7 +254,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
                     .andExpect(jsonPath("$.lastFailure.reason").value(containsString("in_the_way")));
             assertThat(folder.resolve("images/.restore")).doesNotExist();
         } finally {
-            jdbc.execute("DROP VIEW in_the_way");
+            jdbc.execute("DROP SCHEMA in_the_way");
         }
     }
 
@@ -267,17 +275,168 @@ class BackupIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void aBackupOfAnotherDatabaseVersionIsRefused() throws Exception {
+    void aBackupOfANewerDatabaseVersionIsRefused() throws Exception {
         var backup = backUp(BackupContent.DATABASE, null);
-        jdbc.update("UPDATE flyway_schema_history SET version = '9999' WHERE installed_rank = "
-                + "(SELECT max(installed_rank) FROM flyway_schema_history)");
+        describe(backup, SCHEMA_VERSION, "\"schemaVersion\":\"9999\"");
+
+        restore(backup, null).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(containsString("newer version of CookPal")));
+        verify(server, never()).restart();
+    }
+
+    @Test
+    void anOlderBackupIsBroughtUpToDate() throws Exception {
+        var backup = olderBackup("INSERT INTO cookpal_user (user_id, email_address, activated) "
+                + "VALUES (nextval('cookpal_user_seq'), 'earlier@example.com', true)",
+                "INSERT INTO recipe (id, title, servings, owner_user_id) "
+                        + "SELECT nextval('recipe_seq'), 'Old soup', 2, user_id FROM cookpal_user",
+                "INSERT INTO recipe_group (id, title, owner_user_id) "
+                        + "SELECT nextval('recipe_group_seq'), 'Old group', user_id FROM cookpal_user",
+                "INSERT INTO recipe_recipe_groups (recipe_id, recipe_groups_id) "
+                        + "SELECT r.id, g.id FROM recipe r, recipe_group g");
+        var current = backups.schemaVersion();
+        group("Since then");
+        mockMvc.perform(get(BACKUPS).with(admin())).andExpect(jsonPath("$.backups[0].olderDatabase").value(true));
+
+        restore(backup, null).andExpect(status().isAccepted());
+        verify(server, timeout(PATIENCE.toMillis())).restart();
+
+        assertThat(backups.schemaVersion()).isEqualTo(current);
+        assertThat(jdbc.queryForList("SELECT title FROM recipe WHERE note IS NULL", String.class))
+                .containsExactly("Old soup");
+        assertThat(jdbc.queryForList("SELECT c.title FROM recipe_collection c "
+                + "JOIN recipe_collection_recipe r ON r.collection_id = c.id", String.class))
+                .containsExactly("Old group");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM audit_log WHERE action = 'ADMIN_BACKUP_RESTORED'",
+                Long.class)).isEqualTo(1);
+        awaitIdle();
+        assertThat(jobs.lastFailure()).isEmpty();
+        assertThatNothingIsUnfinished();
+    }
+
+    @Test
+    void aBackupThatCannotBeBroughtUpToDateChangesNothing() throws Exception {
+        // In the way of a later migration.
+        var backup = olderBackup("ALTER TABLE recipe ADD COLUMN note text");
+        var current = backups.schemaVersion();
+        group("Must survive");
+        signIn();
+
+        restore(backup, null).andExpect(status().isAccepted());
+        awaitIdle();
+
+        assertThat(jobs.lastFailure().orElseThrow().reason()).contains("could not be updated", "note");
+        assertThat(backups.schemaVersion()).isEqualTo(current);
+        assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class)).containsExactly("Must survive");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM refresh_token", Long.class)).isEqualTo(1);
+        assertThatNothingIsUnfinished();
+        verify(server, never()).restart();
+        mockMvc.perform(get(BACKUPS).with(admin())).andExpect(status().isOk());
+    }
+
+    @Test
+    void theCopyOfADatabaseThatCannotBePutBackIsKept() throws Exception {
+        var backup = olderBackup("ALTER TABLE recipe ADD COLUMN note text");
+        var psql = folder.resolve("tools/psql");
+        var works = Files.readString(psql);
+        // The first call restores the backup, the second puts the previous database back.
+        Files.writeString(psql, works.replace("exec docker",
+                "[ -e \"$0.used\" ] && exit 1; touch \"$0.used\"\nexec docker"));
         try {
-            restore(backup, null).andExpect(status().isConflict())
-                    .andExpect(jsonPath("$.message").value(containsString("this server needs 9999")));
+            restore(backup, null).andExpect(status().isAccepted());
+            verify(server, timeout(PATIENCE.toMillis())).restart();
+            awaitIdle();
+
+            var copy = databaseCopy();
+            assertThat(jobs.lastFailure().orElseThrow().reason()).contains(copy.toString());
+            assertThat(maintenance.tryEnter()).isFalse();
+            Files.setLastModifiedTime(copy, FileTime.from(Instant.now().minus(Duration.ofDays(2))));
+            backups.deleteExpired();
+            assertThat(copy).isNotEmptyFile();
         } finally {
-            jdbc.update("UPDATE flyway_schema_history SET version = ? WHERE version = '9999'",
-                    backup.manifest().schemaVersion());
+            Files.writeString(psql, works);
+            Files.deleteIfExists(folder.resolve("tools/psql.used"));
+            jdbc.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public");
+            flyway.migrate();
+            Files.deleteIfExists(databaseCopy());
         }
+    }
+
+    @Test
+    void aSetupFinishedDuringARestoreWins() throws Exception {
+        var backup = backUp(BackupContent.DATABASE, null);
+        users.deleteAll();
+        // As a request does that is still running.
+        assertThat(maintenance.tryEnter()).isTrue();
+        try {
+            mockMvc.perform(post(SETUP_BACKUPS + "/" + backup.id() + "/restore")
+                    .contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isAccepted());
+            awaitClosing();
+            administrator = TestInstance.setUp(users).getUserId();
+            group("Of the new instance");
+        } finally {
+            maintenance.leave();
+        }
+        awaitIdle();
+
+        assertThat(jobs.lastFailure()).isPresent();
+        assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class))
+                .containsExactly("Of the new instance");
+        verify(server, never()).restart();
+        mockMvc.perform(get(BACKUPS).with(admin())).andExpect(status().isOk());
+    }
+
+    @Test
+    void aNewInstanceStartsWithABackup() throws Exception {
+        group("From the old server");
+        var backup = backUp(BackupContent.DATABASE, PASSWORD);
+        var bytes = Files.readAllBytes(backup.file());
+        store.delete(backup);
+        jdbc.update("DELETE FROM recipe_collection");
+        users.deleteAll();
+
+        var started = mockMvc.perform(post(SETUP_BACKUPS + "/uploads")).andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        var upload = SETUP_BACKUPS + "/uploads/" + JsonPath.<String>read(started, "$.id");
+        mockMvc.perform(put(upload).param("offset", "0").contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .content(bytes)).andExpect(status().isNoContent());
+        var uploaded = mockMvc.perform(post(upload + "/complete")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.encrypted").value(true))
+                .andReturn().getResponse().getContentAsString();
+        var restore = SETUP_BACKUPS + "/" + JsonPath.<String>read(uploaded, "$.id") + "/restore";
+        mockMvc.perform(post(restore).contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(get(SETUP_BACKUPS)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.backups.length()").value(1))
+                .andExpect(jsonPath("$.backups[0].olderDatabase").value(false));
+        mockMvc.perform(post(restore).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"password\":\"" + PASSWORD + "\"}")).andExpect(status().isAccepted());
+        verify(server, timeout(PATIENCE.toMillis())).restart();
+
+        assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class))
+                .containsExactly("From the old server");
+        assertThat(users.findByEmailAddress(TestInstance.ADMINISTRATOR)).isNotNull();
+        assertThat(jdbc.queryForMap("SELECT user_id, credential FROM audit_log "
+                + "WHERE action = 'ADMIN_BACKUP_RESTORED' AND outcome = 'SUCCEEDED'"))
+                .containsEntry("user_id", null).containsEntry("credential", "NONE");
+    }
+
+    @Test
+    void theSetupsBackupsCloseWithTheSetup() throws Exception {
+        var backup = backUp(BackupContent.DATABASE, null);
+
+        for (var request : List.of(get(SETUP_BACKUPS), post(SETUP_BACKUPS + "/uploads"),
+                post(SETUP_BACKUPS + "/uploads/" + UUID.randomUUID() + "/complete"),
+                put(SETUP_BACKUPS + "/uploads/" + UUID.randomUUID()).param("offset", "0")
+                        .contentType(MediaType.APPLICATION_OCTET_STREAM).content(new byte[] {1}),
+                post(SETUP_BACKUPS + "/" + backup.id() + "/restore").contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))) {
+            mockMvc.perform(request).andExpect(status().isConflict())
+                    .andExpect(jsonPath("$.code").value("SETUP_COMPLETED"));
+        }
+        // Not offered during the setup at all.
+        mockMvc.perform(post(SETUP_BACKUPS + "/" + backup.id() + "/file")).andExpect(status().isNotFound());
+        verify(server, never()).restart();
     }
 
     @Test
@@ -298,7 +457,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         sendPiece(upload, half + 1L, Arrays.copyOfRange(bytes, half + 1, bytes.length)).andExpect(status().isConflict());
         sendPiece(upload, half, Arrays.copyOfRange(bytes, half, bytes.length)).andExpect(status().isNoContent());
         mockMvc.perform(post(BACKUPS + "/uploads/" + upload + "/complete").with(admin()))
-                .andExpect(status().isNoContent());
+                .andExpect(status().isOk());
 
         var uploaded = store.list().getFirst();
         assertThat(uploaded.origin()).isEqualTo(BackupOrigin.UPLOADED);
@@ -540,6 +699,50 @@ class BackupIntegrationTest extends IntegrationTestBase {
         awaitIdle();
         assertThat(jobs.lastFailure()).isEmpty();
         return store.list().getFirst();
+    }
+
+    /** Of a database that the statements filled before the later migrations ran. */
+    private StoredBackup olderBackup(String... statements) throws Exception {
+        var backup = backUp(BackupContent.DATABASE, null);
+        var older = new JdbcTemplate(TestDatabase.create());
+        Flyway.configure().dataSource(older.getDataSource()).target(OLDEST_VERSION).load().migrate();
+        for (var statement : statements) {
+            older.execute(statement);
+        }
+        var name = older.queryForObject("SELECT current_database()", String.class);
+        var call = new ProcessBuilder(folder.resolve("tools/pg_dump").toString(), "--format=custom", "--no-owner");
+        call.environment().putAll(Map.of("PGDATABASE", name, "PGUSER", database.getUsername()));
+        var dump = call.start();
+        try (var zip = new ZipFile(backup.file().toFile())) {
+            var entry = new ZipParameters();
+            entry.setFileNameInZip("database.dump");
+            zip.addStream(dump.getInputStream(), entry);
+        }
+        assertThat(dump.waitFor()).isZero();
+        describe(backup, SCHEMA_VERSION, "\"schemaVersion\":\"" + OLDEST_VERSION + "\"");
+        return store.get(backup.id());
+    }
+
+    private Path databaseCopy() throws IOException {
+        try (var files = Files.list(folder.resolve("backups"))) {
+            return files.filter(file -> file.toString().endsWith(".dump")).findFirst().orElseThrow();
+        }
+    }
+
+    private void assertThatNothingIsUnfinished() throws IOException {
+        try (var files = Files.list(folder.resolve("backups"))) {
+            assertThat(files).noneMatch(file -> !file.toString().endsWith(".zip"));
+        }
+    }
+
+    private void awaitClosing() {
+        await().atMost(PATIENCE).until(() -> {
+            var open = maintenance.tryEnter();
+            if (open) {
+                maintenance.leave();
+            }
+            return !open;
+        });
     }
 
     private void awaitIdle() {

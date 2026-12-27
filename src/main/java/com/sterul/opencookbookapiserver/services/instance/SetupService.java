@@ -42,7 +42,7 @@ public class SetupService {
         return userService.createUser(emailAddress, password, true, Role.ADMIN);
     }
 
-    private void requireNotSetUp() {
+    public void requireNotSetUp() {
         if (administrators.isSetUp()) {
             throw new ApiException(ApiErrorCode.SETUP_COMPLETED);
         }

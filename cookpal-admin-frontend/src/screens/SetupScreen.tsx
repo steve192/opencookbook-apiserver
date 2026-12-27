@@ -3,11 +3,12 @@ import {FormEvent, useEffect, useRef, useState} from 'react';
 import {InstanceApi, errorMessage} from '../api';
 import {useSession} from '../AppContext';
 import {CenteredPage} from '../components/CenteredPage';
+import {RestoreOnSetup} from '../components/backups/RestoreOnSetup';
 import {InstanceDetails} from '../components/instance/InstanceDetails';
 
 // Step 1: the first visitor creates the administrator account and is signed in with it. A failure
 // may mean that the setup is done after all (another visitor was first), so the state is read again.
-const AdministratorForm = (props: {onFailure: () => void}) => {
+const AdministratorForm = (props: {onFailure: () => void, onRestore: () => void}) => {
   const {signIn} = useSession();
   const [emailAddress, setEmailAddress] = useState('');
   const [password, setPassword] = useState('');
@@ -82,6 +83,7 @@ const AdministratorForm = (props: {onFailure: () => void}) => {
           >
             {working ? 'Creating...' : 'Create the administrator'}
           </Button>
+          <Button fullWidth disabled={working} onClick={props.onRestore}>Restore a backup instead</Button>
         </Stack>
       </form>
     </CenteredPage>
@@ -107,6 +109,7 @@ const ConfigurationStep = (props: {onFinish: () => void}) => (
 
 export const SetupScreen = ({onFinish, reloadInstance}: {onFinish: () => void, reloadInstance: () => void}) => {
   const {signedIn} = useSession();
+  const [restoring, setRestoring] = useState(false);
 
   // The session can end during step 2; the stale state would show step 1 again.
   const wasSignedIn = useRef(signedIn);
@@ -117,7 +120,10 @@ export const SetupScreen = ({onFinish, reloadInstance}: {onFinish: () => void, r
     wasSignedIn.current = signedIn;
   }, [signedIn, reloadInstance]);
 
-  return signedIn ?
-    <ConfigurationStep onFinish={onFinish} /> :
-    <AdministratorForm onFailure={reloadInstance} />;
+  if (signedIn) {
+    return <ConfigurationStep onFinish={onFinish} />;
+  }
+  return restoring ?
+    <RestoreOnSetup reloadInstance={reloadInstance} onBack={() => setRestoring(false)} /> :
+    <AdministratorForm onFailure={reloadInstance} onRestore={() => setRestoring(true)} />;
 };

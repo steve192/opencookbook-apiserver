@@ -9,7 +9,7 @@ per feature: a new endpoint picks a tier, nothing else.
 | Tier | For | Without an account, per address and hour | Signed in, per account and hour | Settings (`opencookbook.rate-limits.`) |
 |---|---|---|---|---|
 | `CHEAP` | Cheap reads anybody may make: kitchen tool data | 120 | 600 | `cheap.anonymous-per-hour`, `cheap.signed-in-per-hour` |
-| `GUESSABLE` | Endpoints that could be used to guess a password, a token or an id: signing up and in, activation, password reset and change, setup, invites | 60 | 60 | `guessable.anonymous-per-hour`, `guessable.signed-in-per-hour` |
+| `GUESSABLE` | Endpoints that could be used to guess a password, a token or an id: signing up and in, activation, password reset and change, setup, restoring a backup, invites | 60 | 60 | `guessable.anonymous-per-hour`, `guessable.signed-in-per-hour` |
 | `EXPENSIVE` | Costly work: importing from a link (other servers, Instagram among them, see every read as coming from this one) and recipe suggestions | 10 | 60 | `expensive.anonymous-per-hour`, `expensive.signed-in-per-hour` |
 
 Each of these tiers has one budget per caller, shared by all its endpoints: a caller who reads a lot of tool data
@@ -40,7 +40,8 @@ divided by the budget. Keys untouched for a whole period are dropped, as their b
 ## Not rate limited
 
 Public on purpose, and listed with their reason in `RateLimitCoverageIntegrationTest`: renewing a token, signing out,
-the instance info, the legal texts and the Bring export (fetched by Bring's servers). Endpoints that need an account
+the instance info, the legal texts, the Bring export (fetched by Bring's servers) and sending a backup to a new
+instance (in as many pieces as it takes, and closed once the setup is done). Endpoints that need an account
 and are cheap are not limited either.
 
 ## Limits that are not tiers

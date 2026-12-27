@@ -281,7 +281,7 @@ public class OpencookbookConfiguration {
         /** Where backups are stored. Mount it, or they go when the container is recreated. */
         private String directory;
 
-        /** Where pg_dump and pg_restore are; empty finds them on the path. */
+        /** Where pg_dump, pg_restore and psql are; empty finds them on the path. */
         private String postgresToolsDirectory = "";
     }
 
