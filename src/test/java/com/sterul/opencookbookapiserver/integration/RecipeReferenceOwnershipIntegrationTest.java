@@ -19,8 +19,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.RecipeImage;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
-import com.sterul.opencookbookapiserver.repositories.RecipeGroupRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeImageRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.IngredientService;
@@ -40,8 +38,6 @@ class RecipeReferenceOwnershipIntegrationTest extends IntegrationTestBase {
     private UserRepository userRepository;
     @Autowired
     private IngredientService ingredientService;
-    @Autowired
-    private RecipeGroupRepository recipeGroupRepository;
     @Autowired
     private RecipeImageRepository recipeImageRepository;
 
@@ -97,20 +93,6 @@ class RecipeReferenceOwnershipIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.neededIngredients.length()").value(1))
                 .andExpect(jsonPath("$.neededIngredients[0].ingredient.name").value("Öl"));
-    }
-
-    @Test
-    @WithMockUser(username = AUTHOR)
-    void aRecipeGroupOfAnotherAccountIsNotFound() throws Exception {
-        var foreignGroup = recipeGroupRepository.save(RecipeGroup.builder().title("Theirs").owner(other).build());
-
-        mockMvc.perform(post("/api/v1/recipes")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        { "title": "Filed elsewhere", "servings": 1, "recipeGroups": [ { "id": %d } ] }
-                        """.formatted(foreignGroup.getId())))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.code").value("RESOURCE_NOT_FOUND"));
     }
 
     @Test

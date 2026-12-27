@@ -12,14 +12,14 @@ import com.sterul.opencookbookapiserver.services.selection.ScoreTerm;
 
 /**
  * Keeps neighbouring days apart: not the same main food two days running - three pasta dishes in a
- * row is what makes a generated plan feel generated - and, more mildly, not the same recipe group.
+ * row is what makes a generated plan feel generated - and, more mildly, not the same collection.
  */
 @Component
 public class VarietyTerm implements PlanTerm {
 
     public static final String TERM = "variety";
     private static final double SAME_MAIN_FOOD = -0.4;
-    private static final double SAME_GROUP = -0.2;
+    private static final double SAME_COLLECTION = -0.2;
 
     @Override
     public Optional<ScoreTerm> score(PlanCandidate candidate, PlanSlot slot, PlanState state) {
@@ -30,8 +30,8 @@ public class VarietyTerm implements PlanTerm {
         for (var neighbour : state.cookedAround(slot.date())) {
             if (candidate.sharesMainFood(neighbour)) {
                 penalty += SAME_MAIN_FOOD;
-            } else if (candidate.sharesGroup(neighbour)) {
-                penalty += SAME_GROUP;
+            } else if (candidate.sharesCollection(neighbour)) {
+                penalty += SAME_COLLECTION;
             }
         }
         return penalty == 0 ? Optional.empty() : Optional.of(new ScoreTerm(TERM, penalty));

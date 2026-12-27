@@ -20,6 +20,7 @@ import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.services.access.CookbookAccess;
+import com.sterul.opencookbookapiserver.services.collections.RecipeCollectionService;
 import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipService;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.GramsResolver;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.RecipeNutritionSummaries;
@@ -43,11 +44,13 @@ public class PlanningPool {
     private final RecipeNutritionSummaries summaries;
     private final CookbookAccess cookbookAccess;
     private final HouseholdMembershipService householdMemberships;
+    private final RecipeCollectionService collections;
 
     public PlanningPool(RecipeRepository recipeRepository, IngredientRepository ingredientRepository,
             IngredientTargetResolver targetResolver, RecipeMatcher matcher, GramsResolver gramsResolver,
             RecipeNutritionSummaries summaries, CookbookAccess cookbookAccess,
-            HouseholdMembershipService householdMemberships) {
+            HouseholdMembershipService householdMemberships, RecipeCollectionService collections) {
+        this.collections = collections;
         this.recipeRepository = recipeRepository;
         this.ingredientRepository = ingredientRepository;
         this.targetResolver = targetResolver;
@@ -76,9 +79,11 @@ public class PlanningPool {
 
         var pantry = pantryBudget(ingredientOwners, profile.getPantry());
         var effort = EffortScale.rank(allowed);
+        var collectionIds = collections.idsByRecipe(allowed.stream().map(Recipe::getId).toList());
         var candidates = allowed.stream()
                 .map(recipe -> new PlanCandidate(recipe, summaries.of(recipe),
-                        effort.get(recipe.getId()), pantryUse(recipe, pantry)))
+                        effort.get(recipe.getId()), pantryUse(recipe, pantry),
+                        collectionIds.getOrDefault(recipe.getId(), Set.of())))
                 .toList();
         return new Pool(candidates, pantry);
     }

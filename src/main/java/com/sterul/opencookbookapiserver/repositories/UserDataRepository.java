@@ -34,14 +34,26 @@ public class UserDataRepository {
                         'preparation_steps', (SELECT jsonb_agg(s.preparation_steps)
                             FROM recipe_preparation_steps s WHERE s.recipe_id = r.id),
                         'meal_types', (SELECT jsonb_agg(m.meal_type) FROM recipe_meal_type m WHERE m.recipe_id = r.id),
-                        'groups', (SELECT jsonb_agg(g.title) FROM recipe_recipe_groups l
-                            JOIN recipe_group g ON g.id = l.recipe_groups_id WHERE l.recipe_id = r.id),
                         'images', (SELECT jsonb_agg(p.uuid ORDER BY p.image_order)
                             FROM recipe_image p WHERE p.recipe_id = r.id))
                     FROM recipe r WHERE r.owner_user_id = :user ORDER BY r.id"""
                     .formatted(StringUtils.arrayToCommaDelimitedString(Diet.values()))),
-            Map.entry("recipe-groups", """
-                    SELECT to_jsonb(g) FROM recipe_group g WHERE g.owner_user_id = :user ORDER BY g.id"""),
+            Map.entry("recipe-collections", """
+                    SELECT to_jsonb(c) || jsonb_build_object(
+                        'recipes', (SELECT jsonb_agg(jsonb_build_object('id', r.id, 'title', r.title) ORDER BY r.id)
+                            FROM recipe_collection_recipe l JOIN recipe r ON r.id = l.recipe_id
+                            WHERE l.collection_id = c.id),
+                        'hidden_in_households', (SELECT jsonb_agg(h.household_id)
+                            FROM recipe_collection_hidden_in h WHERE h.collection_id = c.id))
+                    FROM recipe_collection c WHERE c.owner_user_id = :user ORDER BY c.id"""),
+            Map.entry("favourite-recipes", """
+                    SELECT jsonb_build_object('recipe_id', r.id, 'title', r.title)
+                    FROM favourite_recipe f JOIN recipe r ON r.id = f.recipe_id
+                    WHERE f.user_id = :user ORDER BY r.id"""),
+            Map.entry("cooked-recipes", """
+                    SELECT jsonb_build_object('recipe_id', r.id, 'title', r.title, 'cooked_on', c.cooked_on)
+                    FROM cooked_recipe c JOIN recipe r ON r.id = c.recipe_id
+                    WHERE c.user_id = :user ORDER BY c.cooked_on, r.id"""),
             Map.entry("images", """
                     SELECT to_jsonb(p) FROM recipe_image p WHERE p.owner_user_id = :user ORDER BY p.created_on"""),
             Map.entry("ingredients", """

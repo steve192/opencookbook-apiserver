@@ -23,6 +23,11 @@ public class PersonalCookbookAccess implements CookbookAccess {
     }
 
     @Override
+    public Set<Long> cooksCountingFor(CookpalUser reader) {
+        return Set.of(reader.getUserId());
+    }
+
+    @Override
     public long householdsShowing(CookpalUser owner) {
         return 0;
     }

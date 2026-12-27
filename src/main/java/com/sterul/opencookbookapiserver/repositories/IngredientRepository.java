@@ -31,6 +31,10 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
             + "where ingredient.owner = :owner order by ingredient.id")
     List<Ingredient> findAllByOwnerWithFood(@Param("owner") CookpalUser owner);
 
+    @Query("select ingredient from Ingredient ingredient join fetch ingredient.catalogueFood food "
+            + "left join fetch food.variantOf where ingredient.owner.userId in :ownerIds")
+    List<Ingredient> findLinkedOfOwners(@Param("ownerIds") Collection<Long> ownerIds);
+
     /**
      * Ingredients created before a moment that nothing uses. Planning profiles count: an avoided
      * ingredient is usually in no recipe, and deleting it would cascade it out of the profile.

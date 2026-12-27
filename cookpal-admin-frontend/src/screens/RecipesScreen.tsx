@@ -55,7 +55,7 @@ const fields: FieldDefinition<Recipe>[] = [
   {key: 'preparationTime', label: 'Preparation (min)', kind: 'number', importance: 'reference'},
   {key: 'totalTime', label: 'Total (min)', kind: 'number', importance: 'reference'},
   {key: 'recipeSource', label: 'Source', importance: 'reference'},
-  {key: 'recipeGroups', label: 'Groups', kind: 'list', importance: 'reference'},
+  {key: 'collections', label: 'Collections', kind: 'list', importance: 'reference'},
   {key: 'ingredients', label: 'Needed ingredients', kind: 'list', importance: 'reference'},
   {key: 'preparationSteps', label: 'Preparation steps', kind: 'list', importance: 'reference'},
   {key: 'lastChange', label: 'Last change', kind: 'datetime', importance: 'reference', filter: 'recency'},

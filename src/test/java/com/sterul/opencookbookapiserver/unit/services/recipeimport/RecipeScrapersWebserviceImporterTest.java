@@ -136,12 +136,6 @@ class RecipeScrapersWebserviceImporterTest {
     }
 
     @Test
-    void testRecipeGroupNotSet() {
-        var recipe = cut.importRecipe(TEST_RECIPE_URL, userMock);
-        assertEquals(0, recipe.getRecipeGroups().size());
-    }
-
-    @Test
     void testOwnerSet() {
         var recipe = cut.importRecipe(TEST_RECIPE_URL, userMock);
         assertEquals(userMock, recipe.getOwner());

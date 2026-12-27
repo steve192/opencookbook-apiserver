@@ -49,4 +49,8 @@ public class HouseholdMembership extends AuditableEntity {
     private CookpalUser member;
 
     private boolean shareRecipes;
+
+    /** Whether what this member cooks counts for the others who share theirs, and the other way round. */
+    @Builder.Default
+    private boolean shareCooking = true;
 }

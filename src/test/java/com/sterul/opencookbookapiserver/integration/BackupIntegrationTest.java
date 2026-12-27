@@ -156,7 +156,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         jdbc.update("DELETE FROM refresh_token");
         jdbc.update("DELETE FROM api_key");
         jdbc.update("DELETE FROM recipe");
-        jdbc.update("DELETE FROM recipe_group");
+        jdbc.update("DELETE FROM recipe_collection");
         jdbc.update("DELETE FROM cookpal_user WHERE email_address <> ?", TestInstance.ADMINISTRATOR);
         try (var images = Files.walk(folder.resolve("images"))) {
             images.filter(Files::isRegularFile).forEach(image -> image.toFile().delete());
@@ -171,7 +171,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         var backup = backUp(BackupContent.DATABASE_AND_IMAGES, null);
         assertThat(backup.encrypted()).isFalse();
 
-        jdbc.update("UPDATE recipe_group SET title = 'After the backup'");
+        jdbc.update("UPDATE recipe_collection SET title = 'After the backup'");
         jdbc.update("DELETE FROM recipe_image");
         Files.delete(imageFile(kept));
         var later = image("later");
@@ -179,7 +179,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         restore(backup, null).andExpect(status().isAccepted());
         verify(server, timeout(PATIENCE.toMillis())).restart();
 
-        assertThat(jdbc.queryForList("SELECT title FROM recipe_group", String.class))
+        assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class))
                 .containsExactly("Before the backup");
         assertThat(jdbc.queryForList("SELECT uuid FROM recipe_image", String.class)).containsExactly(kept);
         assertThat(imageFile(kept)).hasContent("kept");
@@ -216,10 +216,10 @@ class BackupIntegrationTest extends IntegrationTestBase {
         restore(backup, "another password").andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("The password is wrong"));
 
-        jdbc.update("DELETE FROM recipe_group");
+        jdbc.update("DELETE FROM recipe_collection");
         restore(backup, PASSWORD).andExpect(status().isAccepted());
         verify(server, timeout(PATIENCE.toMillis())).restart();
-        assertThat(jdbc.queryForList("SELECT title FROM recipe_group", String.class)).containsExactly("Secret");
+        assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class)).containsExactly("Secret");
     }
 
     @Test
@@ -230,12 +230,12 @@ class BackupIntegrationTest extends IntegrationTestBase {
         Files.delete(imageFile(restored));
         group("Must survive");
         // Something the backup knows nothing of depends on a table it wants to replace.
-        jdbc.execute("CREATE VIEW in_the_way AS SELECT title FROM recipe_group");
+        jdbc.execute("CREATE VIEW in_the_way AS SELECT title FROM recipe_collection");
         try {
             restore(backup, null).andExpect(status().isAccepted());
             awaitIdle();
 
-            assertThat(jdbc.queryForList("SELECT title FROM recipe_group", String.class))
+            assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class))
                     .containsExactly("Must survive");
             assertThat(imageFile(restored)).doesNotExist();
             verify(server, never()).restart();
@@ -262,7 +262,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         awaitIdle();
 
         assertThat(jobs.lastFailure()).isPresent();
-        assertThat(jdbc.queryForList("SELECT title FROM recipe_group", String.class)).containsExactly("Must survive");
+        assertThat(jdbc.queryForList("SELECT title FROM recipe_collection", String.class)).containsExactly("Must survive");
         verify(server, never()).restart();
     }
 
@@ -332,10 +332,15 @@ class BackupIntegrationTest extends IntegrationTestBase {
     @Test
     void anExportHoldsEverythingAboutThePersonAndNothingAboutOthers() throws Exception {
         var person = TestAccounts.ensure(users, "person@example.com").getUserId();
-        jdbc.update("INSERT INTO recipe_group (id, title, owner_user_id) VALUES (nextval('recipe_group_seq'), 'Mine', ?)",
+        jdbc.update("INSERT INTO recipe_collection (id, title, owner_user_id) VALUES (nextval('recipe_collection_seq'), 'Mine', ?)",
                 person);
         jdbc.update("INSERT INTO recipe (id, title, servings, owner_user_id, note) "
                 + "VALUES (nextval('recipe_seq'), 'Soup', 2, ?, 'Less salt')", person);
+        jdbc.update("INSERT INTO recipe_collection_recipe SELECT c.id, r.id FROM recipe_collection c, recipe r "
+                + "WHERE c.owner_user_id = ? AND r.owner_user_id = c.owner_user_id", person);
+        jdbc.update("INSERT INTO favourite_recipe SELECT owner_user_id, id FROM recipe WHERE owner_user_id = ?", person);
+        jdbc.update("INSERT INTO cooked_recipe SELECT owner_user_id, id, '2026-12-24' FROM recipe WHERE owner_user_id = ?",
+                person);
         group("Somebody else's");
         var foreign = image("somebody else's");
         var photo = image("photo");
@@ -354,7 +359,9 @@ class BackupIntegrationTest extends IntegrationTestBase {
         assertThat(export.manifest().userId()).isEqualTo(person);
         try (var zip = new ZipFile(export.file().toFile(), PASSWORD.toCharArray())) {
             assertThat(text(zip, "account.json")).contains("person@example.com").doesNotContain("password_hash");
-            assertThat(text(zip, "recipe-groups.json")).contains("Mine").doesNotContain("Somebody else's");
+            assertThat(text(zip, "recipe-collections.json")).contains("Mine", "Soup").doesNotContain("Somebody else's");
+            assertThat(text(zip, "favourite-recipes.json")).contains("Soup");
+            assertThat(text(zip, "cooked-recipes.json")).contains("Soup", "2026-12-24");
             assertThat(text(zip, "recipes.json")).contains("Soup", "Less salt");
             assertThat(text(zip, "audit-log.json")).contains("ADMIN_USER_UPDATED").doesNotContain("user_id");
             assertThat(text(zip, "shopping-lists.json")).isEqualTo("[\n]\n");
@@ -416,7 +423,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         try (var forgotten = DriverManager.getConnection(database.getJdbcUrl(), database.getUsername(),
                 database.getPassword())) {
             forgotten.setAutoCommit(false);
-            forgotten.createStatement().execute("SELECT count(*) FROM recipe_group");
+            forgotten.createStatement().execute("SELECT count(*) FROM recipe_collection");
 
             restore(backup, null).andExpect(status().isAccepted());
             verify(server, timeout(PATIENCE.toMillis())).restart();
@@ -584,7 +591,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
     }
 
     private void group(String title) {
-        jdbc.update("INSERT INTO recipe_group (id, title, owner_user_id) VALUES (nextval('recipe_group_seq'), ?, ?)",
+        jdbc.update("INSERT INTO recipe_collection (id, title, owner_user_id) VALUES (nextval('recipe_collection_seq'), ?, ?)",
                 title, administrator);
     }
 

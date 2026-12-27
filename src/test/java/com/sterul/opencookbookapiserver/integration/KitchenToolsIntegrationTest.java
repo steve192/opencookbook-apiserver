@@ -248,7 +248,7 @@ class KitchenToolsIntegrationTest extends IntegrationTestBase {
 
     private static Recipe recipe(String title, CookpalUser owner, Ingredient ingredient) {
         return Recipe.builder().title(title).owner(owner).servings(2)
-                .images(new ArrayList<>()).preparationSteps(new ArrayList<>()).recipeGroups(new ArrayList<>())
+                .images(new ArrayList<>()).preparationSteps(new ArrayList<>())
                 .neededIngredients(new ArrayList<>(List.of(IngredientNeed.builder().amount(1f).unit("Bund")
                         .ingredient(ingredient).build())))
                 .build();

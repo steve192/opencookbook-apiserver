@@ -43,6 +43,12 @@ public interface HouseholdMembershipRepository extends JpaRepository<HouseholdMe
             + "(select mine.household from HouseholdMembership mine where mine.member = :viewer)")
     List<SharedCookbook> findCookbooksShownTo(@Param("viewer") CookpalUser viewer);
 
+    /** The reader included, where the reader shares too. */
+    @Query("select sharing.member.userId from HouseholdMembership sharing where sharing.shareCooking "
+            + "and sharing.household in (select mine.household from HouseholdMembership mine "
+            + "where mine.member = :reader and mine.shareCooking)")
+    Set<Long> findMembersSharingCookingWith(@Param("reader") CookpalUser reader);
+
     @Query("select membership.member.userId from HouseholdMembership membership "
             + "where membership.household.id = :householdId and membership.shareRecipes")
     Set<Long> findSharingMemberIds(@Param("householdId") String householdId);

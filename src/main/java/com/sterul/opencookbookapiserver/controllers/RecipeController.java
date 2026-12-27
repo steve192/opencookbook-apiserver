@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,12 +27,12 @@ import com.sterul.opencookbookapiserver.controllers.responses.ImportHostsRespons
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeDeletionImpactResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeImportResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
+import com.sterul.opencookbookapiserver.controllers.support.GroupsOfOldApps;
 import com.sterul.opencookbookapiserver.controllers.support.RecipeResponses;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.RecipeImage;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimited;
 import com.sterul.opencookbookapiserver.services.RecipeCopier;
@@ -55,16 +56,18 @@ public class RecipeController extends BaseController {
     private final RecipeService recipeService;
     private final RecipeCopier recipeCopier;
     private final RecipeResponses recipeResponses;
+    private final GroupsOfOldApps groupsOfOldApps;
     private final AuditContext audit;
 
     public RecipeController(RecipeImportService recipeImportService, RecipeService recipeService,
-            RecipeCopier recipeCopier, RecipeResponses recipeResponses, AuditContext audit,
-            SignedInUserService signedInUser) {
+            RecipeCopier recipeCopier, RecipeResponses recipeResponses, GroupsOfOldApps groupsOfOldApps,
+            AuditContext audit, SignedInUserService signedInUser) {
         super(signedInUser);
         this.recipeImportService = recipeImportService;
         this.recipeService = recipeService;
         this.recipeCopier = recipeCopier;
         this.recipeResponses = recipeResponses;
+        this.groupsOfOldApps = groupsOfOldApps;
         this.audit = audit;
     }
 
@@ -72,17 +75,16 @@ public class RecipeController extends BaseController {
             description = "Your own and those of household members who share their cookbook, each with the ids of "
                     + "your households showing it.")
     @GetMapping("")
-    public List<RecipeResponse> readableRecipes() {
+    public List<RecipeResponse> readableRecipes(Version client) {
         var reader = getLoggedInUser();
-        return recipeService.readableBy(reader).stream()
-                .map(readable -> recipeResponses.inCookbookOf(readable, reader))
-                .toList();
+        return groupsOfOldApps.addTo(recipeResponses.inCookbookOf(recipeService.readableBy(reader), reader), reader,
+                client);
     }
 
-    @Operation(summary = "Create a new recipe", description = "Not existing ingredients and recipe groups will be created when no id is supplied.")
+    @Operation(summary = "Create a new recipe", description = "Not existing ingredients will be created.")
     @Audited(AuditAction.RECIPE_CREATED)
     @PostMapping("")
-    public RecipeResponse newRecipe(@RequestBody @Valid RecipeRequest recipeRequest) {
+    public RecipeResponse newRecipe(@RequestBody @Valid RecipeRequest recipeRequest, Version client) {
         var newRecipe = requestToEntity(null, recipeRequest);
         newRecipe.setOwner(getLoggedInUser());
         if (newRecipe.getServings() <= 0) {
@@ -91,15 +93,17 @@ public class RecipeController extends BaseController {
         audit.put(AuditDetail.INGREDIENT_ENTRY, recipeRequest.getIngredientEntry());
         var created = recipeService.createNewRecipe(newRecipe);
         audit.target(created.getId());
-        return recipeResponses.of(created);
+        groupsOfOldApps.save(created, recipeRequest.getRecipeGroups(), client);
+        return groupsOfOldApps.addTo(recipeResponses.forReader(created, created.getOwner()), created.getOwner(), client);
     }
 
     @Operation(summary = "Get a single recipe",
             description = "Your own, or one a household you are in makes readable.")
     @GetMapping("/{id}")
-    public RecipeResponse single(@PathVariable Long id) {
+    public RecipeResponse single(@PathVariable Long id, Version client) {
         var reader = getLoggedInUser();
-        return recipeResponses.forReader(recipeService.getRecipeFor(id, reader), reader);
+        return groupsOfOldApps.addTo(recipeResponses.forReader(recipeService.getRecipeFor(id, reader), reader),
+                reader, client);
     }
 
     @Operation(summary = "Save a copy of a recipe into your own cookbook",
@@ -119,9 +123,13 @@ public class RecipeController extends BaseController {
     @Operation(summary = "Update an existing recipe")
     @Audited(AuditAction.RECIPE_UPDATED)
     @PutMapping("/{id}")
-    public RecipeResponse updateRecipe(@PathVariable Long id, @RequestBody @Valid RecipeRequest recipeUpdate) {
+    public RecipeResponse updateRecipe(@PathVariable Long id, @RequestBody @Valid RecipeRequest recipeUpdate,
+            Version client) {
         audit.put(AuditDetail.INGREDIENT_ENTRY, recipeUpdate.getIngredientEntry());
-        return recipeResponses.of(recipeService.updateSingleRecipe(requestToEntity(id, recipeUpdate), getLoggedInUser()));
+        var owner = getLoggedInUser();
+        var updated = recipeService.updateSingleRecipe(requestToEntity(id, recipeUpdate), owner);
+        groupsOfOldApps.save(updated, recipeUpdate.getRecipeGroups(), client);
+        return groupsOfOldApps.addTo(recipeResponses.forReader(updated, owner), owner, client);
     }
 
     @Operation(summary = "Save the note on a recipe",
@@ -182,12 +190,6 @@ public class RecipeController extends BaseController {
                         .map(this::needToEntity)
                         .collect(Collectors.toCollection(ArrayList::new)))
                 .preparationSteps(recipe.getPreparationSteps())
-                .recipeGroups(
-                        recipe.getRecipeGroups().stream().map(recipeGroup -> RecipeGroup.builder()
-                                .id(recipeGroup.getId())
-                                .title(recipeGroup.getTitle())
-                                .build())
-                                .collect(Collectors.toCollection(ArrayList::new)))
                 .servings(recipe.getServings())
                 .preparationTime(recipe.getPreparationTime())
                 .totalTime(recipe.getTotalTime())

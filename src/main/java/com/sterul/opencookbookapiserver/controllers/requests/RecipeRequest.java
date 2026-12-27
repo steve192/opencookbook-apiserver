@@ -48,6 +48,7 @@ public class RecipeRequest {
     /** Null for a dish. */
     private DishRole dishRole;
 
+    /** Only read from apps up to API level 5. */
     @Builder.Default
     private List<@Valid RecipeGroupRequest> recipeGroups = new ArrayList<>();
 

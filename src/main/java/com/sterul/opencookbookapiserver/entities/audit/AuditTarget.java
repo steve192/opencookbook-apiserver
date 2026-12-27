@@ -4,7 +4,7 @@ package com.sterul.opencookbookapiserver.entities.audit;
 public enum AuditTarget {
     USER,
     RECIPE,
-    RECIPE_GROUP,
+    RECIPE_COLLECTION,
     RECIPE_IMAGE,
     INGREDIENT,
     CATALOGUE_FOOD,

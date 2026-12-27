@@ -15,7 +15,6 @@ import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.repositories.projections.OwnerCount;
 import com.sterul.opencookbookapiserver.services.access.CookbookAccess;
@@ -142,14 +141,6 @@ public class RecipeService {
                 weekplanService.countPlannedUses(recipeId));
     }
 
-    public void removeRecipeGroupFromRecipes(RecipeGroup recipeGroup) {
-        for (var recipe : recipeRepository.findByRecipeGroups(recipeGroup)) {
-            log.info("Removing recipe group {} from recipe {}", recipeGroup.getId(), recipe.getId());
-            recipe.getRecipeGroups().removeIf(group -> group.getId().equals(recipeGroup.getId()));
-            recipeRepository.save(recipe);
-        }
-    }
-
     public Recipe updateSingleRecipe(Recipe recipeUpdate, CookpalUser owner) {
         var existingRecipe = getOwnRecipe(recipeUpdate.getId(), owner);
         log.info("Updating recipe {} of user {}", existingRecipe.getId(), existingRecipe.getOwner());
@@ -172,7 +163,7 @@ public class RecipeService {
         recipeRepository.save(recipe);
     }
 
-    /** The details an operator may correct; ingredients, images and groups are untouched. */
+    /** The details an operator may correct; ingredients and images are untouched. */
     public record RecipeDetails(String title, int servings, Long preparationTime, Long totalTime,
             Diet recipeType, List<String> preparationSteps) {
 

@@ -76,7 +76,7 @@ class HouseholdsDisabledIntegrationTest extends IntegrationTestBase {
         annasRecipeId = recipeRepository.save(Recipe.builder()
                 .title("Annas Lasagne").owner(anna).servings(2)
                 .images(new ArrayList<>()).preparationSteps(new ArrayList<>())
-                .neededIngredients(new ArrayList<>()).recipeGroups(new ArrayList<>())
+                .neededIngredients(new ArrayList<>())
                 .build()).getId();
 
         // Both are sharing members of one household - and none of it counts while the feature is off.

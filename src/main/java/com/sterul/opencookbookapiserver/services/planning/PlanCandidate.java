@@ -10,7 +10,6 @@ import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.nutrition.RecipeNutritionSummary;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.services.selection.MatchTarget;
 
 /**
@@ -19,12 +18,14 @@ import com.sterul.opencookbookapiserver.services.selection.MatchTarget;
  * @param nutrition null while nutrition estimation is off
  * @param effort    0 for the least work in this cookbook, 1 for the most; null where nothing is known
  * @param pantryUse how much of each pantry item one cooking of it uses up
+ * @param collectionIds the collections filled by hand it is in
  */
 public record PlanCandidate(Recipe recipe, RecipeNutritionSummary nutrition, Double effort,
-        Map<MatchTarget, Double> pantryUse) {
+        Map<MatchTarget, Double> pantryUse, Set<Long> collectionIds) {
 
     public PlanCandidate {
         pantryUse = Map.copyOf(pantryUse);
+        collectionIds = Set.copyOf(collectionIds);
     }
 
     public Long id() {
@@ -49,8 +50,8 @@ public record PlanCandidate(Recipe recipe, RecipeNutritionSummary nutrition, Dou
         return mainFoodId() != null && mainFoodId().equals(other.mainFoodId());
     }
 
-    public boolean sharesGroup(PlanCandidate other) {
-        return !Collections.disjoint(groupIds(), other.groupIds());
+    public boolean sharesCollection(PlanCandidate other) {
+        return !Collections.disjoint(collectionIds, other.collectionIds);
     }
 
     /** From 0 to 1: how much of what the other recipe needs this one needs too, staples left out. */
@@ -61,10 +62,6 @@ public record PlanCandidate(Recipe recipe, RecipeNutritionSummary nutrition, Dou
         }
         var shared = essentialIngredientIds().stream().filter(theirs::contains).count();
         return shared / (double) theirs.size();
-    }
-
-    private Set<Long> groupIds() {
-        return recipe.getRecipeGroups().stream().map(RecipeGroup::getId).collect(Collectors.toSet());
     }
 
     /** Salt and water are in every kitchen, so they say nothing about what the cook is missing. */

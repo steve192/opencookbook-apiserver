@@ -91,8 +91,13 @@ public class HouseholdMembershipService {
                 .build());
     }
 
-    public HouseholdMembership setSharing(String householdId, CookpalUser user, boolean shareRecipes) {
+    /** @param shareCooking null leaves it as it is */
+    public HouseholdMembership setSharing(String householdId, CookpalUser user, boolean shareRecipes,
+            Boolean shareCooking) {
         var membership = requireMembership(householdId, user);
+        if (shareCooking != null) {
+            membership.setShareCooking(shareCooking);
+        }
         if (membership.isShareRecipes() == shareRecipes) {
             return membership;
         }

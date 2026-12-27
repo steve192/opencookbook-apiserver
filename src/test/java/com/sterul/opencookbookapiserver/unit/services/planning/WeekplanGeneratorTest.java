@@ -29,7 +29,6 @@ import com.sterul.opencookbookapiserver.entities.planning.SlotKind;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.entities.recipe.MealType;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
-import com.sterul.opencookbookapiserver.entities.recipe.RecipeGroup;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.services.planning.Novelty;
@@ -56,6 +55,7 @@ import com.sterul.opencookbookapiserver.services.selection.MatchTarget;
  */
 class WeekplanGeneratorTest {
 
+    private static final long SAUCES = 1L;
     private static final LocalDate MONDAY = LocalDate.of(2026, 9, 21);
 
     private final WeekplanGenerator cut = new WeekplanGenerator(List.of(new CooldownTerm(), new MealTypeFitTerm(),
@@ -67,7 +67,7 @@ class WeekplanGeneratorTest {
     }
 
     private static PlanCandidate candidate(Recipe recipe) {
-        return new PlanCandidate(recipe, null, null, Map.of());
+        return new PlanCandidate(recipe, null, null, Map.of(), Set.of());
     }
 
     private static PlanningPool.Pool pool(List<PlanCandidate> candidates) {
@@ -149,8 +149,8 @@ class WeekplanGeneratorTest {
     /** Quick on the days the cook asked for quick, whatever the other days allow. */
     @Test
     void eachDayGetsTheEffortChosenForIt() {
-        var quick = IntStream.rangeClosed(1, 7).mapToObj(id -> new PlanCandidate(recipe(id, null, 20, 2), null, 0.0, Map.of()));
-        var elaborate = IntStream.rangeClosed(8, 14).mapToObj(id -> new PlanCandidate(recipe(id, null, 120, 2), null, 1.0, Map.of()));
+        var quick = IntStream.rangeClosed(1, 7).mapToObj(id -> new PlanCandidate(recipe(id, null, 20, 2), null, 0.0, Map.of(), Set.of()));
+        var elaborate = IntStream.rangeClosed(8, 14).mapToObj(id -> new PlanCandidate(recipe(id, null, 120, 2), null, 1.0, Map.of(), Set.of()));
         var efforts = new EnumMap<DayOfWeek, Effort>(DayOfWeek.class);
         EnumSet.allOf(DayOfWeek.class).forEach(day -> efforts.put(day, day.getValue() <= 5 ? Effort.SIMPLE : Effort.ANY));
         var profile = profile(MealSlotSetting.builder().mealType(MealType.DINNER).schedule(new MealSchedule(efforts)).build());
@@ -171,7 +171,7 @@ class WeekplanGeneratorTest {
         var pantry = new PantryBudget(Map.of(courgette, 500.0), Set.of(courgette));
         var candidates = new ArrayList<PlanCandidate>();
         IntStream.rangeClosed(1, 3).forEach(id -> candidates.add(
-                new PlanCandidate(recipe(id, null, 30, 2), null, null, Map.of(courgette, 500.0))));
+                new PlanCandidate(recipe(id, null, 30, 2), null, null, Map.of(courgette, 500.0), Set.of())));
         IntStream.rangeClosed(4, 10).forEach(id -> candidates.add(candidate(recipe(id, null, 30, 2))));
 
         var board = week(MealType.DINNER, SlotKind.COOKED);
@@ -298,7 +298,7 @@ class WeekplanGeneratorTest {
     @Test
     void aRerollForTooMuchWorkGetsSomethingEasier() {
         var candidates = IntStream.rangeClosed(1, 10)
-                .mapToObj(id -> new PlanCandidate(recipe(id, null, 30, 2), null, id / 10.0, Map.of()))
+                .mapToObj(id -> new PlanCandidate(recipe(id, null, 30, 2), null, id / 10.0, Map.of(), Set.of()))
                 .toList();
         var board = week(MealType.DINNER, SlotKind.COOKED);
         var wednesday = board.get(2);
@@ -313,15 +313,13 @@ class WeekplanGeneratorTest {
         assertEquals(candidates.get(0).recipe(), wednesday.getRecipe());
     }
 
-    /** "Not a full meal" prefers a recipe known to be a dish, and keeps away from the rejected one's group. */
+    /** "Not a full meal" prefers a recipe known to be a dish, and keeps away from the rejected one's collection. */
     @Test
     void aRerollForNotAFullMealGetsADish() {
-        var sauces = RecipeGroup.builder().id(1L).title("Saucen").build();
         var candidates = IntStream.rangeClosed(1, 10).mapToObj(id -> {
             var recipe = recipe(id, null, 30, 2);
-            recipe.setRecipeGroups(new ArrayList<>(id <= 5 ? List.of(sauces) : List.of()));
             recipe.setMealTypes(id == 10 ? new HashSet<>(Set.of(MealType.DINNER)) : new HashSet<>());
-            return candidate(recipe);
+            return new PlanCandidate(recipe, null, null, Map.of(), id <= 5 ? Set.of(SAUCES) : Set.of());
         }).toList();
         var board = week(MealType.DINNER, SlotKind.COOKED);
         var wednesday = board.get(2);

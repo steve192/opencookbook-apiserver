@@ -4,6 +4,7 @@ import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.mapping;
 import static java.util.stream.Collectors.toSet;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import com.sterul.opencookbookapiserver.entities.PlanScope;
@@ -38,6 +39,13 @@ public class HouseholdCookbookAccess implements CookbookAccess {
             case PlanScope.Personal(var user) -> visibleOwnerIds(user);
             case PlanScope.OfHousehold(var household) -> memberships.findSharingMemberIds(household.getId());
         };
+    }
+
+    @Override
+    public Set<Long> cooksCountingFor(CookpalUser reader) {
+        var cooks = new HashSet<>(memberships.findMembersSharingCookingWith(reader));
+        cooks.add(reader.getUserId());
+        return cooks;
     }
 
     @Override

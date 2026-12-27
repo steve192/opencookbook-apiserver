@@ -92,14 +92,15 @@ public class HouseholdController extends BaseController {
         return detailOf(householdId);
     }
 
-    @Operation(summary = "Share your cookbook with this household, or stop",
+    @Operation(summary = "Share your cookbook and your cooking with this household, or stop",
             description = "Always about your own cookbook. Stopping takes your recipes out of the "
-                    + "household at once and removes your meals from its weekplan.")
+                    + "household at once and removes your meals from its weekplan. What members sharing their "
+                    + "cooking cook counts for each other.")
     @Audited(AuditAction.HOUSEHOLD_SHARING_SET)
     @PutMapping("/{householdId}/sharing")
     public HouseholdResponse setSharing(@Valid @NotBlank @PathVariable String householdId,
             @Valid @RequestBody SharingRequest request) {
-        memberships.setSharing(householdId, getLoggedInUser(), request.shareRecipes());
+        memberships.setSharing(householdId, getLoggedInUser(), request.shareRecipes(), request.shareCooking());
         return detailOf(householdId);
     }
 

@@ -153,7 +153,7 @@ class RecipeSuggestionApiIntegrationTest extends IntegrationTestBase {
         recipeRepository.save(Recipe.builder()
                 .title(recipeTitle(cook)).owner(TestAccounts.ensure(userRepository, cook)).servings(2)
                 .images(new ArrayList<>()).preparationSteps(new ArrayList<>())
-                .neededIngredients(new ArrayList<>()).recipeGroups(new ArrayList<>())
+                .neededIngredients(new ArrayList<>())
                 .build());
     }
 
