@@ -10,7 +10,7 @@ per feature: a new endpoint picks a tier, nothing else.
 |---|---|---|---|---|
 | `CHEAP` | Cheap reads anybody may make: kitchen tool data | 120 | 600 | `cheap.anonymous-per-hour`, `cheap.signed-in-per-hour` |
 | `GUESSABLE` | Endpoints that could be used to guess a password, a token or an id: signing up and in, activation, password reset and change, setup, restoring a backup, invites | 60 | 60 | `guessable.anonymous-per-hour`, `guessable.signed-in-per-hour` |
-| `EXPENSIVE` | Costly work: importing from a link (other servers, Instagram among them, see every read as coming from this one) and recipe suggestions | 10 | 60 | `expensive.anonymous-per-hour`, `expensive.signed-in-per-hour` |
+| `EXPENSIVE` | Costly work: importing from a link (other servers, Instagram among them, see every read as coming from this one), recipe suggestions and voice models (about 45 MB each) | 10 | 60 | `expensive.anonymous-per-hour`, `expensive.signed-in-per-hour` |
 
 Each of these tiers has one budget per caller, shared by all its endpoints: a caller who reads a lot of tool data
 has fewer of those reads left in that hour, not fewer sign-in attempts.

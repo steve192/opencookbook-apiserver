@@ -36,6 +36,7 @@ build/
 ### Application
 recipe-images/
 /backups/
+/voice-models/
 database/
 src/main/resources/static
 # Written by the admin panel build; see cookpal-admin-frontend/scripts/build-if-changed.mjs

@@ -21,6 +21,7 @@ Adding a language is a data change. No code names a language, apart from English
 | Catalogue (built in [`catalogue-data/`](../catalogue-data/README.md)) | Food names and synonyms, the lexicon (unit, state and description words, sparing uses, how an ingredient line writes numbers, ranges, alternatives, additions, "of" and a size per piece), non-food names. The recipe editor offers the lexicon's unit words. |
 | `src/main/resources/languages/xx/text-analysis.json` | How the matcher reads the language: Lucene stopwords, stemmers, word filters, loanword languages |
 | `src/main/resources/languages/xx/recipe-text.json` | Words the recipe text reader knows: headings, greetings, calls to action, nutrient words |
+| `src/main/resources/languages/xx/voice-model.json` | The Vosk model the app understands spoken commands with: its name at `opencookbook.voiceModels.sourceUrl` and its checksum. The server downloads it on start and hands it to signed-in apps, which ask for the language only. Phones keep the model they have, so both the old and a newer one have to know every word in `voiceControl` of the app's language file, which also names the download size. |
 | `src/main/resources/i18n/mail_xx.properties` | Mail texts; English is the base bundle `mail.properties` |
 | `extraction/lexicons/xx.json` in the ML subsystem | Headings, units, servings and time words the recipe scan reads; a scan in a language without it is refused |
 

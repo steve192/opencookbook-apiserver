@@ -12,7 +12,7 @@ public enum RateLimitTier {
     /** Endpoints a caller could use to guess a password, a token or an id. */
     GUESSABLE,
 
-    /** Costly work: calls to other services or heavy computing. */
+    /** Costly work: calls to other services, heavy computing or large downloads. */
     EXPENSIVE,
 
     /**
