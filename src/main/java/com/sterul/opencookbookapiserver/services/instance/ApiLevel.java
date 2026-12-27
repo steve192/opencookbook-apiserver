@@ -22,13 +22,16 @@ public final class ApiLevel {
 
     /** Reporting which recipe a scan became; keeping donated scans when deleting an account; handwriting in scans. */
     public static final String L4 = "4";
+    /** Notes on recipes. */
+    public static final String L5 = "5";
 
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
             new Release(L1, LocalDate.of(2026, 12, 14)),
             new Release(L2, LocalDate.of(2026, 12, 14)),
             new Release(L3, LocalDate.of(2026, 12, 19)),
-            new Release(L4, LocalDate.of(2026, 12, 26)));
+            new Release(L4, LocalDate.of(2026, 12, 26)),
+            new Release(L5, LocalDate.of(2026, 12, 27)));
 
     private ApiLevel() {
     }

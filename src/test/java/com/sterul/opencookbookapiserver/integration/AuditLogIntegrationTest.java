@@ -69,11 +69,7 @@ class AuditLogIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aSavedRecipeIsRecordedWithItsTargetAndHowItsIngredientsWereTyped() throws Exception {
-        var answer = mockMvc.perform(post("/api/v1/recipes").with(user(anna))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"title\":\"Soup\",\"servings\":2,\"ingredientEntry\":\"TEXT\"}"))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        Integer recipeId = JsonPath.read(answer, "$.id");
+        var recipeId = createRecipe(",\"ingredientEntry\":\"TEXT\"");
 
         var entry = theOnly(AuditAction.RECIPE_CREATED);
         assertThat(entry.outcome()).isEqualTo(AuditOutcome.SUCCEEDED);
@@ -86,17 +82,26 @@ class AuditLogIntegrationTest extends IntegrationTestBase {
 
     @Test
     void theLatestEditorSaveTellsHowARecipesIngredientsWereTyped() throws Exception {
-        var answer = mockMvc.perform(post("/api/v1/recipes").with(user(anna))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"title\":\"Soup\",\"servings\":2,\"ingredientEntry\":\"TEXT\"}"))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        long recipeId = ((Integer) JsonPath.read(answer, "$.id")).longValue();
+        var recipeId = createRecipe(",\"ingredientEntry\":\"TEXT\"");
         saveRecipe(recipeId, ",\"ingredientEntry\":\"FIELDS\"");
         saveRecipe(recipeId, "");
 
         assertThat(auditLogService.ingredientEntries(List.of(recipeId, 987654L)))
                 .containsExactly(Map.entry(recipeId, IngredientEntry.FIELDS));
         assertThat(auditLogService.ingredientEntries(List.of())).isEmpty();
+    }
+
+    @Test
+    void aSavedNoteIsRecordedWithoutWhatItSays() throws Exception {
+        var recipeId = createRecipe("");
+
+        mockMvc.perform(put("/api/v1/recipes/" + recipeId + "/note").with(user(anna))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"note\":\"Less salt\"}"))
+                .andExpect(status().isNoContent());
+
+        var entry = theOnly(AuditAction.RECIPE_NOTE_SAVED);
+        assertThat(entry.targetId()).isEqualTo(String.valueOf(recipeId));
+        assertThat(entry.details()).isNullOrEmpty();
     }
 
     @Test
@@ -238,6 +243,13 @@ class AuditLogIntegrationTest extends IntegrationTestBase {
         userRepository.deleteById(annaId);
 
         assertThat(theOnly(AuditAction.SIGNED_IN).userId()).isNull();
+    }
+
+    private long createRecipe(String ingredientEntry) throws Exception {
+        var answer = mockMvc.perform(post("/api/v1/recipes").with(user(anna)).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Soup\",\"servings\":2" + ingredientEntry + "}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        return ((Integer) JsonPath.read(answer, "$.id")).longValue();
     }
 
     private void saveRecipe(long recipeId, String ingredientEntry) throws Exception {

@@ -155,6 +155,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         jdbc.update("DELETE FROM recipe_image");
         jdbc.update("DELETE FROM refresh_token");
         jdbc.update("DELETE FROM api_key");
+        jdbc.update("DELETE FROM recipe");
         jdbc.update("DELETE FROM recipe_group");
         jdbc.update("DELETE FROM cookpal_user WHERE email_address <> ?", TestInstance.ADMINISTRATOR);
         try (var images = Files.walk(folder.resolve("images"))) {
@@ -333,6 +334,8 @@ class BackupIntegrationTest extends IntegrationTestBase {
         var person = TestAccounts.ensure(users, "person@example.com").getUserId();
         jdbc.update("INSERT INTO recipe_group (id, title, owner_user_id) VALUES (nextval('recipe_group_seq'), 'Mine', ?)",
                 person);
+        jdbc.update("INSERT INTO recipe (id, title, servings, owner_user_id, note) "
+                + "VALUES (nextval('recipe_seq'), 'Soup', 2, ?, 'Less salt')", person);
         group("Somebody else's");
         var foreign = image("somebody else's");
         var photo = image("photo");
@@ -352,6 +355,7 @@ class BackupIntegrationTest extends IntegrationTestBase {
         try (var zip = new ZipFile(export.file().toFile(), PASSWORD.toCharArray())) {
             assertThat(text(zip, "account.json")).contains("person@example.com").doesNotContain("password_hash");
             assertThat(text(zip, "recipe-groups.json")).contains("Mine").doesNotContain("Somebody else's");
+            assertThat(text(zip, "recipes.json")).contains("Soup", "Less salt");
             assertThat(text(zip, "audit-log.json")).contains("ADMIN_USER_UPDATED").doesNotContain("user_id");
             assertThat(text(zip, "shopping-lists.json")).isEqualTo("[\n]\n");
             assertThat(text(zip, "images/" + photo)).isEqualTo("photo");

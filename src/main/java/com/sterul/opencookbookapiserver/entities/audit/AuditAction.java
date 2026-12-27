@@ -31,6 +31,7 @@ public enum AuditAction {
     // Recipes
     RECIPE_CREATED(RECIPE),
     RECIPE_UPDATED(RECIPE, "id"),
+    RECIPE_NOTE_SAVED(RECIPE, "id"),
     RECIPE_DELETED(RECIPE, "id"),
     RECIPE_IMPORTED(RECIPE),
     RECIPE_COPIED(RECIPE),

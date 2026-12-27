@@ -155,6 +155,7 @@ public class RecipeService {
         log.info("Updating recipe {} of user {}", existingRecipe.getId(), existingRecipe.getOwner());
         recipeUpdate.setOwner(existingRecipe.getOwner());
         recipeUpdate.setRecipeSource(existingRecipe.getRecipeSource());
+        recipeUpdate.setNote(existingRecipe.getNote());
 
         recipeReferenceResolver.resolve(recipeUpdate, existingRecipe.getOwner());
 
@@ -162,6 +163,13 @@ public class RecipeService {
         var saved = recipeRepository.save(recipeUpdate);
         changed(recipeUpdate.getId());
         return saved;
+    }
+
+    /** Open to everybody who reads the recipe, not only its owner. Blank removes the note. */
+    public void saveNote(Long recipeId, String note, CookpalUser reader) {
+        var recipe = getRecipeFor(recipeId, reader);
+        recipe.setNote(note == null || note.isBlank() ? null : note.strip());
+        recipeRepository.save(recipe);
     }
 
     /** The details an operator may correct; ingredients, images and groups are untouched. */
