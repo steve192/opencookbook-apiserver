@@ -17,27 +17,30 @@ import jakarta.validation.constraints.Size;
  * cookbook it holds anyway. Stored as JSON.
  *
  * @param maxMinutes         null for any time
+ * @param mealTypes          a recipe has to be marked for one of them; empty for any meal
  * @param diet               null for any diet
  * @param ingredients        words a recipe's ingredients have to contain
  * @param favourite          only the reader's favourites
  * @param longNotCooked      only what was not cooked for a long time, or never
  * @param maxCalories        per serving, in kcal; null for any
- * @param maxCarbohydrates   per serving, in grams; null for any
+ * @param macroStyle         null for any
  * @param collectionIds      collections filled by hand
  * @param inEveryCollection  whether a recipe has to be in all of them, or in any
  */
 public record CollectionRule(
         @Positive Integer maxMinutes,
+        Set<MealType> mealTypes,
         Diet diet,
         @Size(max = 20) List<@NotBlank @Size(max = 100) String> ingredients,
         boolean favourite,
         boolean longNotCooked,
         @Positive Integer maxCalories,
-        @Positive Integer maxCarbohydrates,
+        MacroStyle macroStyle,
         @Size(max = 100) Set<Long> collectionIds,
         boolean inEveryCollection) {
 
     public CollectionRule {
+        mealTypes = mealTypes == null ? Set.of() : Set.copyOf(mealTypes);
         ingredients = ingredients == null ? List.of() : List.copyOf(ingredients);
         collectionIds = collectionIds == null ? Set.of() : Set.copyOf(collectionIds);
     }
@@ -55,7 +58,7 @@ public record CollectionRule(
     public CollectionRule withoutCollection(Long id) {
         var others = new HashSet<>(collectionIds);
         others.remove(id);
-        return new CollectionRule(maxMinutes, diet, ingredients, favourite, longNotCooked, maxCalories,
-                maxCarbohydrates, others, inEveryCollection);
+        return new CollectionRule(maxMinutes, mealTypes, diet, ingredients, favourite, longNotCooked, maxCalories,
+                macroStyle, others, inEveryCollection);
     }
 }

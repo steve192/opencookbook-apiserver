@@ -743,8 +743,8 @@ export interface WeekplanStatistics {
 }
 
 /** What a rule can ask of a recipe. */
-export type CollectionFilter = 'TIME' | 'DIET' | 'INGREDIENTS' | 'FAVOURITES' | 'LONG_NOT_COOKED' | 'CALORIES' |
-  'CARBOHYDRATES' | 'COLLECTIONS';
+export type CollectionFilter = 'TIME' | 'MEAL' | 'DIET' | 'INGREDIENTS' | 'FAVOURITES' | 'LONG_NOT_COOKED' | 'CALORIES' |
+  'MACRO_STYLE' | 'COLLECTIONS';
 
 export interface RecipeCollection {
   id: number;

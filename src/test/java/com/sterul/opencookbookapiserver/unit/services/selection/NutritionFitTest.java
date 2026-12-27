@@ -3,6 +3,8 @@ package com.sterul.opencookbookapiserver.unit.services.selection;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutritionQuality;
@@ -32,22 +34,34 @@ class NutritionFitTest {
         var unavailable = perServing(NutritionQuality.UNAVAILABLE, 500, 50, 10, 20);
 
         assertThat(NutritionFit.kcal(unavailable, 500)).isEmpty();
-        assertThat(NutritionFit.macros(unavailable, MacroStyle.LOW_CARB)).isEmpty();
+        assertThat(NutritionFit.isOfStyle(unavailable, MacroStyle.LOW_CARB)).isEmpty();
         assertThat(NutritionFit.kcal(null, 500)).isEmpty();
+        assertThat(NutritionFit.isOfStyle(null, MacroStyle.LOW_CARB)).isEmpty();
+    }
+
+    /** The last gram that still counts, and the first that does not. */
+    @ParameterizedTest
+    @CsvSource({
+            "LOW_CARB, 26, 0, 74, true",
+            "LOW_CARB, 27, 0, 73, false",
+            "LOW_FAT, 63, 12, 0, true",
+            "LOW_FAT, 62, 12, 0, false",
+            "HIGH_PROTEIN, 80, 0, 20, true",
+            "HIGH_PROTEIN, 81, 0, 19, false"})
+    void aStyleIsAShareOfTheEnergy(MacroStyle style, float carbs, float fat, float protein, boolean fits) {
+        assertThat(NutritionFit.isOfStyle(perServing(NutritionQuality.COMPLETE, 400, carbs, fat, protein), style))
+                .contains(fits);
     }
 
     @Test
-    void lowCarbPrefersFatAndProteinOverCarbohydrates() {
-        var steak = perServing(NutritionQuality.COMPLETE, 400, 0, 20, 40);
-        var pasta = perServing(NutritionQuality.COMPLETE, 400, 80, 5, 10);
-
-        assertThat(NutritionFit.macros(steak, MacroStyle.LOW_CARB).orElseThrow())
-                .isGreaterThan(NutritionFit.macros(pasta, MacroStyle.LOW_CARB).orElseThrow());
+    void aStyleIsOnlyJudgedByCompleteNutrition() {
+        assertThat(NutritionFit.isOfStyle(perServing(NutritionQuality.INCOMPLETE, 400, 0, 20, 40), MacroStyle.LOW_CARB))
+                .isEmpty();
     }
 
     @Test
     void aBalancedStyleAsksForNothing() {
-        assertThat(NutritionFit.macros(perServing(NutritionQuality.COMPLETE, 400, 40, 10, 20), MacroStyle.BALANCED))
+        assertThat(NutritionFit.isOfStyle(perServing(NutritionQuality.COMPLETE, 400, 40, 10, 20), MacroStyle.BALANCED))
                 .isEmpty();
     }
 }

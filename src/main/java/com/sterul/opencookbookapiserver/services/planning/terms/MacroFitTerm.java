@@ -20,7 +20,7 @@ public class MacroFitTerm implements PlanTerm {
 
     @Override
     public Optional<ScoreTerm> score(PlanCandidate candidate, PlanSlot slot, PlanState state) {
-        return NutritionFit.macros(candidate.nutrition(), state.profile().getMacroStyle())
-                .map(fit -> new ScoreTerm(TERM, WEIGHT * fit));
+        return NutritionFit.isOfStyle(candidate.nutrition(), state.profile().getMacroStyle())
+                .map(fits -> new ScoreTerm(TERM, fits ? WEIGHT : 0));
     }
 }

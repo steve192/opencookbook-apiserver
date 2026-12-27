@@ -42,7 +42,7 @@ class RecipeCollectionApiIntegrationTest extends IntegrationTestBase {
 
     private static final String COLLECTIONS = "/api/v1/recipe-collections";
     private static final String GROUPS = "/api/v1/recipe-groups";
-    private static final String QUICK = rule("\"maxMinutes\":30,\"diet\":\"VEGETARIAN\"", "");
+    private static final String QUICK = rule("\"maxMinutes\":30,\"diet\":\"VEGETARIAN\",\"mealTypes\":[\"DINNER\"],\"macroStyle\":\"LOW_CARB\"", "");
 
     @Autowired
     private MockMvc mockMvc;
@@ -129,6 +129,8 @@ class RecipeCollectionApiIntegrationTest extends IntegrationTestBase {
 
         listing(anna).andExpect(jsonPath("$[0].rule.maxMinutes").value(30))
                 .andExpect(jsonPath("$[0].rule.diet").value("VEGETARIAN"))
+                .andExpect(jsonPath("$[0].rule.mealTypes", contains("DINNER")))
+                .andExpect(jsonPath("$[0].rule.macroStyle").value("LOW_CARB"))
                 .andExpect(jsonPath("$[0].rule.favourite").value(false))
                 .andExpect(jsonPath("$[0].rule.empty").doesNotExist());
         fill(anna, id, List.of(soup), List.of()).andExpect(status().isBadRequest());
@@ -138,6 +140,7 @@ class RecipeCollectionApiIntegrationTest extends IntegrationTestBase {
     @Test
     void aRuleNeedsAConditionAndOnlyCollectionsFilledByHand() throws Exception {
         tryToCreate(anna, rule("", "")).andExpect(status().isBadRequest());
+        tryToCreate(anna, rule("\"macroStyle\":\"BALANCED\"", "")).andExpect(status().isBadRequest());
         tryToCreate(anna, rule("", String.valueOf(create(anna, "Quick", QUICK)))).andExpect(status().isNotFound());
         tryToCreate(anna, rule("", String.valueOf(create(bert, "Bert's", "null")))).andExpect(status().isNotFound());
     }
