@@ -3,6 +3,7 @@ import BackupIcon from '@mui/icons-material/Backup';
 import BlockIcon from '@mui/icons-material/Block';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
+import CollectionsBookmarkIcon from '@mui/icons-material/CollectionsBookmark';
 import DnsIcon from '@mui/icons-material/Dns';
 import DocumentScannerIcon from '@mui/icons-material/DocumentScanner';
 import EggIcon from '@mui/icons-material/Egg';
@@ -35,6 +36,7 @@ import {InstanceScreen} from '../screens/InstanceScreen';
 import {InvitationsScreen} from '../screens/InvitationsScreen';
 import {NameRulesScreen} from '../screens/NameRulesScreen';
 import {ScansScreen} from '../screens/ScansScreen';
+import {RecipeCollectionsScreen} from '../screens/RecipeCollectionsScreen';
 import {RecipesScreen} from '../screens/RecipesScreen';
 import {RelinkScreen} from '../screens/RelinkScreen';
 import {SharesScreen} from '../screens/SharesScreen';
@@ -69,6 +71,8 @@ export const navigationItems: NavigationItem[] = [
   {group: 'Instance', route: 'api-levels', label: 'API levels', icon: <ApiIcon />, element: <ApiLevelsScreen />},
   {group: 'Instance', route: 'audit-log', label: 'Audit log', icon: <HistoryIcon />, element: <AuditLogScreen />},
   {group: 'Recipes', route: 'recipes', label: 'Recipes', icon: <LocalDiningIcon />, element: <RecipesScreen />},
+  {group: 'Recipes', route: 'collections', label: 'Collections', icon: <CollectionsBookmarkIcon />,
+    element: <RecipeCollectionsScreen />},
   {group: 'Recipes', route: 'imports', label: 'Imports', icon: <LinkIcon />, element: <ImportsScreen />},
   {group: 'Recipes', route: 'scans', label: 'Scans', icon: <DocumentScannerIcon />,
     element: <ScansScreen />},

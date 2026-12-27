@@ -27,6 +27,7 @@ public final class ApiLevel {
 
     /** Collections in place of groups; favourites, cooked days and other names of ingredients. */
     public static final String L6 = "6";
+
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
             new Release(L1, LocalDate.of(2026, 12, 14)),

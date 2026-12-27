@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.services.collections;
 
+import java.time.Clock;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -12,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
-import com.sterul.opencookbookapiserver.entities.recipe.CollectionRule;
 import com.sterul.opencookbookapiserver.entities.recipe.RecipeCollection;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
@@ -32,12 +32,14 @@ public class RecipeCollectionService {
     private final RecipeCollectionRepository collections;
     private final RecipeRepository recipes;
     private final CookbookAccess cookbookAccess;
+    private final Clock clock;
 
     public RecipeCollectionService(RecipeCollectionRepository collections, RecipeRepository recipes,
-            CookbookAccess cookbookAccess) {
+            CookbookAccess cookbookAccess, Clock clock) {
         this.collections = collections;
         this.recipes = recipes;
         this.cookbookAccess = cookbookAccess;
+        this.clock = clock;
     }
 
     @Transactional(readOnly = true)
@@ -71,6 +73,7 @@ public class RecipeCollectionService {
             throw new ApiException(ApiErrorCode.VALIDATION_FAILED, "A collection keeps how it is filled");
         }
         apply(settings, collection);
+        touch(collection);
         return collections.save(collection);
     }
 
@@ -86,8 +89,11 @@ public class RecipeCollectionService {
         if (collection.isAutomatic()) {
             throw new ApiException(ApiErrorCode.VALIDATION_FAILED, "A collection with a rule fills itself");
         }
-        collection.getRecipeIds().addAll(readableOf(added, owner));
-        collection.getRecipeIds().removeAll(removed);
+        var gained = collection.getRecipeIds().addAll(readableOf(added, owner));
+        var lost = collection.getRecipeIds().removeAll(removed);
+        if (gained || lost) {
+            touch(collection);
+        }
         return collections.save(collection);
     }
 
@@ -126,8 +132,26 @@ public class RecipeCollectionService {
                 Collectors.mapping(RecipeInCollection::collectionTitle, Collectors.toList())));
     }
 
+    /** Not found also for one that fills itself. */
+    @Transactional(readOnly = true)
+    public void requireFilledByHand(Collection<Long> ids, CookpalUser owner) {
+        if (ids.isEmpty()) {
+            return;
+        }
+        var filledByHand = ownedBy(owner).stream().filter(collection -> !collection.isAutomatic())
+                .map(RecipeCollection::getId).collect(Collectors.toSet());
+        if (!filledByHand.containsAll(ids)) {
+            throw new ElementNotFound();
+        }
+    }
+
     private RecipeCollection own(Long id, CookpalUser owner) {
         return collections.findByIdAndOwner(id, owner).orElseThrow(ElementNotFound::new);
+    }
+
+    /** Auditing does not notice a change of its recipes or households alone. */
+    private void touch(RecipeCollection collection) {
+        collection.setLastChange(clock.instant());
     }
 
     /** A rule left with nothing would let every recipe in, so one made of the deleted collection alone stays. */
@@ -139,7 +163,9 @@ public class RecipeCollectionService {
     }
 
     private void apply(CollectionSettings settings, RecipeCollection collection) {
-        requireFilledByHand(settings.rule(), collection.getOwner());
+        if (settings.rule() != null) {
+            requireFilledByHand(settings.rule().collectionIds(), collection.getOwner());
+        }
         collection.setTitle(settings.title().strip());
         collection.setOnStartPage(settings.onStartPage());
         collection.setRule(settings.rule());
@@ -149,17 +175,6 @@ public class RecipeCollectionService {
         collection.getHiddenInHouseholdIds().removeAll(offered);
         settings.hiddenInHouseholdIds().stream().filter(offered::contains)
                 .forEach(collection.getHiddenInHouseholdIds()::add);
-    }
-
-    private void requireFilledByHand(CollectionRule rule, CookpalUser owner) {
-        if (rule == null || rule.collectionIds().isEmpty()) {
-            return;
-        }
-        var filledByHand = ownedBy(owner).stream().filter(collection -> !collection.isAutomatic())
-                .map(RecipeCollection::getId).collect(Collectors.toSet());
-        if (!filledByHand.containsAll(rule.collectionIds())) {
-            throw new ElementNotFound();
-        }
     }
 
     private Set<Long> readableOf(Collection<Long> recipeIds, CookpalUser reader) {

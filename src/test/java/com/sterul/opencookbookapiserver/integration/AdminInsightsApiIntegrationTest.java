@@ -2,6 +2,7 @@ package com.sterul.opencookbookapiserver.integration;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasItem;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -24,6 +25,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultMatcher;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import com.jayway.jsonpath.JsonPath;
@@ -35,7 +37,6 @@ import com.sterul.opencookbookapiserver.entities.audit.AuditOutcome;
 import com.sterul.opencookbookapiserver.repositories.AuditLogRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 
-/** Other test classes share the database, so rows are found by this test's account and counts come from the log. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("integration-test")
@@ -91,10 +92,7 @@ class AdminInsightsApiIntegrationTest extends IntegrationTestBase {
 
     @Test
     void aPlanCountsItsMealsByKind() throws Exception {
-        var answer = mockMvc.perform(post("/api/v1/recipes").with(user(cook.getEmailAddress()))
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"title\":\"Soup\",\"servings\":2}"))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        Integer recipeId = JsonPath.read(answer, "$.id");
+        var recipeId = createSoup();
         var day = LocalDate.now().plusDays(3).toString();
         mockMvc.perform(put("/api/v1/weekplan/" + day).with(user(cook.getEmailAddress()))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -114,6 +112,46 @@ class AdminInsightsApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.peoplePlanning").value(1))
                 .andExpect(jsonPath("$.daySaves").value(1));
+    }
+
+    @Test
+    void collectionsAreListedAndCounted() throws Exception {
+        var household = TestHouseholds.start(mockMvc, cook.getEmailAddress(), "Home");
+        TestHouseholds.share(mockMvc, household, cook.getEmailAddress());
+        var winter = createCollection("Winter", true, "null", "");
+        createCollection("Empty", false, "null", '"' + household + '"');
+        createCollection("Quick", false, "{\"maxMinutes\":30,\"ingredients\":[\"Leek\"],\"collectionIds\":[],"
+                + "\"favourite\":false,\"longNotCooked\":false,\"inEveryCollection\":false}", "");
+        var created = lastChangeOf(winter);
+        mockMvc.perform(post("/api/v1/recipe-collections/" + winter + "/recipes").with(user(cook.getEmailAddress()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"added\":[" + createSoup() + "],\"removed\":[]}"))
+                .andExpect(status().isNoContent());
+
+        assertNotEquals(created, lastChangeOf(winter));
+        mockMvc.perform(get("/api/v1/admin/recipe-collections").with(operator()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].title").value(contains("Winter", "Empty", "Quick")))
+                .andExpect(jsonPath("$[*].recipes").value(contains(1, 0, null)))
+                .andExpect(jsonPath("$[*].automatic").value(contains(false, false, true)))
+                .andExpect(jsonPath("$[*].onStartPage").value(contains(true, false, false)))
+                .andExpect(jsonPath("$[*].hiddenInAHousehold").value(contains(false, true, false)))
+                .andExpect(jsonPath("$[*].filters[*]").value(contains("TIME", "INGREDIENTS")));
+        mockMvc.perform(get("/api/v1/admin/recipe-collections/statistics").with(operator()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.filledByHand").value(2))
+                .andExpect(jsonPath("$.automatic").value(1))
+                .andExpect(jsonPath("$.people").value(1))
+                .andExpect(jsonPath("$.recipesInCollections").value(1))
+                .andExpect(jsonPath("$.empty").value(1))
+                .andExpect(jsonPath("$.onStartPage").value(1))
+                .andExpect(jsonPath("$.hiddenInAHousehold").value(1))
+                .andExpect(jsonPath("$.filters[?(@.count == 1)].key").value(contains("TIME", "INGREDIENTS")))
+                .andExpect(jsonPath("$.peopleChanging").value(1))
+                .andExpect(jsonPath("$.created").value(3))
+                .andExpect(jsonPath("$.recipeChanges").value(1))
+                .andExpect(jsonPath("$.settingsChanges").value(0))
+                .andExpect(jsonPath("$.deleted").value(0));
     }
 
     @Test
@@ -157,10 +195,35 @@ class AdminInsightsApiIntegrationTest extends IntegrationTestBase {
     @Test
     void anOrdinaryUserCannotReadTheInsights() throws Exception {
         for (var path : List.of("/shopping/lists", "/shopping/regulars", "/shopping/statistics", "/weekplans",
-                "/weekplans/statistics", "/imports/statistics")) {
+                "/weekplans/statistics", "/imports/statistics", "/recipe-collections",
+                "/recipe-collections/statistics")) {
             mockMvc.perform(get("/api/v1/admin" + path).with(user(cook.getEmailAddress())))
                     .andExpect(status().isForbidden());
         }
+    }
+
+    private Integer createSoup() throws Exception {
+        return create("/api/v1/recipes", "{\"title\":\"Soup\",\"servings\":2}", status().isOk());
+    }
+
+    private Integer createCollection(String title, boolean onStartPage, String rule, String hiddenIn)
+            throws Exception {
+        return create("/api/v1/recipe-collections",
+                "{\"title\":\"%s\",\"onStartPage\":%s,\"rule\":%s,\"hiddenInHouseholdIds\":[%s]}"
+                        .formatted(title, onStartPage, rule, hiddenIn), status().isCreated());
+    }
+
+    private String lastChangeOf(Integer collection) throws Exception {
+        var answer = mockMvc.perform(get("/api/v1/admin/recipe-collections").with(operator()))
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.<List<String>>read(answer, "$[?(@.id == " + collection + ")].lastChange").getFirst();
+    }
+
+    private Integer create(String path, String content, ResultMatcher succeeded) throws Exception {
+        var answer = mockMvc.perform(post(path).with(user(cook.getEmailAddress()))
+                        .contentType(MediaType.APPLICATION_JSON).content(content))
+                .andExpect(succeeded).andReturn().getResponse().getContentAsString();
+        return JsonPath.read(answer, "$.id");
     }
 
     private AuditLogEntry imported(Instant at, AuditOutcome outcome, String reason, Map<String, Object> details) {

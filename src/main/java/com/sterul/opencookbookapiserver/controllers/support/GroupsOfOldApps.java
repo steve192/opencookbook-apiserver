@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.controllers.support;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.accept.SemanticApiVersionParser.Version;
@@ -44,6 +45,14 @@ public class GroupsOfOldApps {
                     .toList());
         }
         return recipes;
+    }
+
+    /** To be called before saving the recipe, so that a refusal leaves nothing behind. */
+    public void check(List<RecipeGroupRequest> sent, CookpalUser owner, Version client) {
+        if (ApiLevel.atMost(client, ApiLevel.L5)) {
+            collections.requireFilledByHand(
+                    sent.stream().map(RecipeGroupRequest::getId).filter(Objects::nonNull).toList(), owner);
+        }
     }
 
     public void save(Recipe recipe, List<RecipeGroupRequest> sent, Version client) {

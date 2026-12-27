@@ -25,6 +25,8 @@ import {
   NutritionDataset,
   PagedModel,
   Recipe,
+  RecipeCollection,
+  RecipeCollectionStatistics,
   RecipeUpdate,
   ClassificationDecision,
   ClassificationKind,
@@ -78,6 +80,11 @@ export const RecipesApi = {
   delete: (id: number) => http.delete<void>(`/admin/recipes/${id}`),
   thumbnail: (uuid: string) => http.getImageAsDataUri(`/recipes-images/thumbnail/${uuid}`),
   image: (uuid: string) => http.getImageAsDataUri(`/recipes-images/${uuid}`),
+};
+
+export const RecipeCollectionsApi = {
+  getAll: () => http.get<RecipeCollection[]>('/admin/recipe-collections'),
+  statistics: () => http.get<RecipeCollectionStatistics>('/admin/recipe-collections/statistics'),
 };
 
 export const IngredientsApi = {

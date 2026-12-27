@@ -85,16 +85,18 @@ public class RecipeController extends BaseController {
     @Audited(AuditAction.RECIPE_CREATED)
     @PostMapping("")
     public RecipeResponse newRecipe(@RequestBody @Valid RecipeRequest recipeRequest, Version client) {
+        audit.put(AuditDetail.INGREDIENT_ENTRY, recipeRequest.getIngredientEntry());
+        var owner = getLoggedInUser();
+        groupsOfOldApps.check(recipeRequest.getRecipeGroups(), owner, client);
         var newRecipe = requestToEntity(null, recipeRequest);
-        newRecipe.setOwner(getLoggedInUser());
+        newRecipe.setOwner(owner);
         if (newRecipe.getServings() <= 0) {
             newRecipe.setServings(1);
         }
-        audit.put(AuditDetail.INGREDIENT_ENTRY, recipeRequest.getIngredientEntry());
         var created = recipeService.createNewRecipe(newRecipe);
         audit.target(created.getId());
         groupsOfOldApps.save(created, recipeRequest.getRecipeGroups(), client);
-        return groupsOfOldApps.addTo(recipeResponses.forReader(created, created.getOwner()), created.getOwner(), client);
+        return groupsOfOldApps.addTo(recipeResponses.forReader(created, owner), owner, client);
     }
 
     @Operation(summary = "Get a single recipe",
@@ -127,6 +129,7 @@ public class RecipeController extends BaseController {
             Version client) {
         audit.put(AuditDetail.INGREDIENT_ENTRY, recipeUpdate.getIngredientEntry());
         var owner = getLoggedInUser();
+        groupsOfOldApps.check(recipeUpdate.getRecipeGroups(), owner, client);
         var updated = recipeService.updateSingleRecipe(requestToEntity(id, recipeUpdate), owner);
         groupsOfOldApps.save(updated, recipeUpdate.getRecipeGroups(), client);
         return groupsOfOldApps.addTo(recipeResponses.forReader(updated, owner), owner, client);

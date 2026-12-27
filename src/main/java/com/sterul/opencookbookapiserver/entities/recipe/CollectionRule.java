@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.entities.recipe;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -41,11 +42,14 @@ public record CollectionRule(
         collectionIds = collectionIds == null ? Set.of() : Set.copyOf(collectionIds);
     }
 
+    public List<CollectionFilter> filters() {
+        return Arrays.stream(CollectionFilter.values()).filter(filter -> filter.isUsedBy(this)).toList();
+    }
+
     @JsonIgnore
     @AssertFalse
     public boolean isEmpty() {
-        return maxMinutes == null && diet == null && ingredients.isEmpty() && !favourite && !longNotCooked
-                && maxCalories == null && maxCarbohydrates == null && collectionIds.isEmpty();
+        return filters().isEmpty();
     }
 
     public CollectionRule withoutCollection(Long id) {

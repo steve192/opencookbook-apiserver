@@ -23,4 +23,20 @@ public interface RecipeCollectionRepository extends JpaRepository<RecipeCollecti
             + "recipeId, collection.id, collection.title) from RecipeCollection collection "
             + "join collection.recipeIds recipeId where recipeId in :recipeIds order by collection.id")
     List<RecipeInCollection> findCollectionsOf(@Param("recipeIds") Collection<Long> recipeIds);
+
+    /** Every collection with how many recipes were put in it and how many households it is hidden in. */
+    @Query("select c as collection, size(c.recipeIds) as recipes, size(c.hiddenInHouseholdIds) as hiddenIn "
+            + "from RecipeCollection c join fetch c.owner order by c.id")
+    List<CollectionFigures> findFigures();
+
+    @Query("select count(distinct recipeId) from RecipeCollection c join c.recipeIds recipeId")
+    long countRecipesInCollections();
+
+    interface CollectionFigures {
+        RecipeCollection getCollection();
+
+        long getRecipes();
+
+        long getHiddenIn();
+    }
 }

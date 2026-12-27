@@ -742,6 +742,44 @@ export interface WeekplanStatistics {
   itemsListedForMeals: number;
 }
 
+/** What a rule can ask of a recipe. */
+export type CollectionFilter = 'TIME' | 'DIET' | 'INGREDIENTS' | 'FAVOURITES' | 'LONG_NOT_COOKED' | 'CALORIES' |
+  'CARBOHYDRATES' | 'COLLECTIONS';
+
+export interface RecipeCollection {
+  id: number;
+  title: string;
+  ownerEmailAddress: string;
+  automatic: boolean;
+  /** Null for an automatic one: the app works out what is in it. */
+  recipes: number | null;
+  /** What fills an automatic one. */
+  filters: CollectionFilter[];
+  onStartPage: boolean;
+  hiddenInAHousehold: boolean;
+  createdOn: string | null;
+  lastChange: string | null;
+}
+
+/** Behavior over the last 30 days, state over all collections. */
+export interface RecipeCollectionStatistics {
+  filledByHand: number;
+  automatic: number;
+  people: number;
+  /** Recipes put in at least one. */
+  recipesInCollections: number;
+  empty: number;
+  onStartPage: number;
+  hiddenInAHousehold: number;
+  /** How many automatic collections use each filter. */
+  filters: Count[];
+  peopleChanging: number;
+  created: number;
+  recipeChanges: number;
+  settingsChanges: number;
+  deleted: number;
+}
+
 /** Attempts over the last 30 days; recipes with a source link over all recipes. */
 export interface ImportStatistics {
   attemptsByOutcome: Record<AuditOutcome, number>;

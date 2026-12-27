@@ -207,6 +207,10 @@ class RecipeCollectionApiIntegrationTest extends IntegrationTestBase {
         var foreign = create(bert, "Bert's", "null");
 
         savedByOldApp("[{\"id\":" + foreign + "}]").andExpect(status().isNotFound());
+        oldApp(post("/api/v1/recipes").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"title\":\"Stew\",\"servings\":2,\"recipeGroups\":[{\"id\":" + foreign + "}]}"))
+                .andExpect(status().isNotFound());
+        oldApp(get("/api/v1/recipes")).andExpect(jsonPath("$[?(@.title=='Stew')]", empty()));
         oldApp(put(GROUPS + "/" + foreign).contentType(MediaType.APPLICATION_JSON).content("{\"title\":\"Mine\"}"))
                 .andExpect(status().isNotFound());
         oldApp(delete(GROUPS + "/" + foreign)).andExpect(status().isNotFound());

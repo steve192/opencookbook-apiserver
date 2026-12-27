@@ -50,7 +50,6 @@ public class PlanningPool {
             IngredientTargetResolver targetResolver, RecipeMatcher matcher, GramsResolver gramsResolver,
             RecipeNutritionSummaries summaries, CookbookAccess cookbookAccess,
             HouseholdMembershipService householdMemberships, RecipeCollectionService collections) {
-        this.collections = collections;
         this.recipeRepository = recipeRepository;
         this.ingredientRepository = ingredientRepository;
         this.targetResolver = targetResolver;
@@ -59,6 +58,7 @@ public class PlanningPool {
         this.summaries = summaries;
         this.cookbookAccess = cookbookAccess;
         this.householdMemberships = householdMemberships;
+        this.collections = collections;
     }
 
     public record Pool(List<PlanCandidate> candidates, PantryBudget pantry) {
