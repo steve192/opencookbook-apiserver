@@ -43,7 +43,7 @@ public class OpenDishService {
     }
 
     /** Something to add on a day: planned, cooked by somebody of the household, or already on this person's plate. */
-    public record OpenDish(Recipe recipe, String title, String plannedMealId, LocalDate cookedOn, Integer servings,
+    public record OpenDish(Recipe recipe, String plannedMealId, LocalDate cookedOn, Integer servings,
             WaitingPlate plate) {
     }
 
@@ -59,26 +59,20 @@ public class OpenDishService {
             weekplan.getWeekplanDaysBetweenTime(day, day, plan).stream()
                     .flatMap(planned -> planned.getRecipes().stream())
                     .filter(weekplan.shownIn(plan))
+                    .filter(meal -> !meal.isSimpleRecipe())
                     .forEach(meal -> open.add(plannedDish(meal, day, waiting)));
         }
         cookedRecipes.cookedOn(day, user).stream()
-                .filter(recipe -> open.stream().noneMatch(dish -> isOf(recipe, dish)))
-                .forEach(recipe -> open.add(new OpenDish(recipe, recipe.getTitle(), null, day, null, waiting.remove(new Dish(recipe.getId(), day)))));
+                .filter(recipe -> open.stream().noneMatch(dish -> dish.recipe().getId().equals(recipe.getId())))
+                .forEach(recipe -> open.add(new OpenDish(recipe, null, day, null, waiting.remove(new Dish(recipe.getId(), day)))));
         waiting.forEach((dish, plate) -> recipes.findRecipeFor(dish.recipeId(), user)
-                .ifPresent(recipe -> open.add(new OpenDish(recipe, recipe.getTitle(), null, dish.cookedOn(), null, plate))));
+                .ifPresent(recipe -> open.add(new OpenDish(recipe, null, dish.cookedOn(), null, plate))));
         return open;
     }
 
-    private static boolean isOf(Recipe recipe, OpenDish dish) {
-        return dish.recipe() != null && dish.recipe().getId().equals(recipe.getId());
-    }
-
     private static OpenDish plannedDish(WeekplanDayRecipe meal, LocalDate day, Map<Dish, WaitingPlate> waiting) {
-        if (meal.isSimpleRecipe()) {
-            return new OpenDish(null, meal.getSimpleRecipeText(), meal.getId(), day, null, null);
-        }
         var cookedOn = meal.getLeftoverOf() == null ? day : meal.getLeftoverOf();
-        return new OpenDish(meal.getRecipe(), meal.getRecipe().getTitle(), meal.getId(), cookedOn, meal.getServings(),
+        return new OpenDish(meal.getRecipe(), meal.getId(), cookedOn, meal.getServings(),
                 waiting.remove(new Dish(meal.getRecipe().getId(), cookedOn)));
     }
 

@@ -221,10 +221,11 @@ class DiaryDishApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void whatIsPlannedOrCookedIsOffered() throws Exception {
+    void whatIsPlannedOrCookedIsOffered_unlessThereIsNoRecipe() throws Exception {
         send(mockMvc, anna, put("/api/v1/weekplan/" + TODAY + "?household=" + household),
-                "{\"recipes\":[{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + curry + ",\"servings\":6}]}").andExpect(status().isOk());
-        open(bert, TODAY).andExpect(jsonPath("$[0].title").value("Curry"))
+                "{\"recipes\":[{\"type\":\"SIMPLE_RECIPE\",\"title\":\"Pizza out\"},"
+                        + "{\"type\":\"NORMAL_RECIPE\",\"recipeId\":" + curry + ",\"servings\":6}]}").andExpect(status().isOk());
+        open(bert, TODAY).andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].title").value("Curry"))
                 .andExpect(jsonPath("$[0].plannedMealId").isNotEmpty())
                 .andExpect(jsonPath("$[0].servings").value(6));
         dish(bert, TODAY).andExpect(jsonPath("$.servings").value(6));

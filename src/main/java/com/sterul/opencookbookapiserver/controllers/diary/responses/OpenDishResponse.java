@@ -8,7 +8,6 @@ import com.sterul.opencookbookapiserver.controllers.support.DisplayNames;
 import com.sterul.opencookbookapiserver.services.diary.OpenDishService;
 
 /**
- * @param recipeId      null for a meal that is only a text
  * @param plannedMealId null for a dish nobody planned
  * @param cookedOn      earlier than the day for leftovers
  * @param plate         what somebody else put on your plate
@@ -24,7 +23,7 @@ public record OpenDishResponse(Long recipeId, String title, String plannedMealId
     }
 
     public static OpenDishResponse of(OpenDishService.OpenDish dish) {
-        return new OpenDishResponse(dish.recipe() == null ? null : dish.recipe().getId(), dish.title(),
+        return new OpenDishResponse(dish.recipe().getId(), dish.recipe().getTitle(),
                 dish.plannedMealId(), dish.cookedOn(), dish.servings(), dish.plate() == null ? null : plate(dish.plate()));
     }
 

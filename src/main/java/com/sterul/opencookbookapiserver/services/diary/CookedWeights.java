@@ -46,7 +46,7 @@ public class CookedWeights {
     }
 
     /**
-     * @param grams     empty while an ingredient's weight isn't known
+     * @param grams     of the ingredients whose weight is known, empty where none is
      * @param plainFood one food in water, such as rice: its cooked version is known, so nobody has to weigh the pot
      */
     public record CookedWeight(Optional<Double> grams, boolean plainFood) {
@@ -66,8 +66,7 @@ public class CookedWeights {
             var only = filling.getFirst();
             return new CookedWeight(Optional.of(only.grams() * yields.get(foodOf(only))), true);
         }
-        var weightMissing = pot.stream().anyMatch(line -> line.grams() == null && line.warns());
-        return weightMissing ? CookedWeight.UNKNOWN : new CookedWeight(Optional.of(together(weighed, yields)), false);
+        return new CookedWeight(Optional.of(together(weighed, yields)), false);
     }
 
     /** What soaks takes the recipe's own liquid first, so that is counted once. */

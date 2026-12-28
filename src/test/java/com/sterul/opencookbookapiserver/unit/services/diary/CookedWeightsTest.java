@@ -79,17 +79,18 @@ class CookedWeightsTest {
 
     @Test
     void oneFoodInSaltedWaterIsKnownWithoutWeighing() {
-        var pot = weights.of(List.of(line(RICE, 200), line(SALT, 5), unknown(SALT, false)));
+        var pot = weights.of(List.of(line(RICE, 200), line(SALT, 5), unknown(SALT)));
         assertTrue(pot.plainFood());
         assertEquals(600, pot.grams().orElseThrow(), 0.1);
         assertFalse(weights.of(List.of(line(CREAM_CHEESE, 200))).plainFood());
     }
 
     @Test
-    void anIngredientWithoutAWeightLeavesNoEstimate_unlessItIsNextToNothing() {
-        assertTrue(weights.of(List.of(line(CHICKEN, 600), line(RICE, 200), unknown(CREAM_CHEESE, true))).grams().isEmpty());
-        assertTrue(weights.of(List.of(line(CHICKEN, 600), line(RICE, 200), unknown(CREAM_CHEESE, false))).grams().isPresent());
-        assertTrue(weights.of(List.of()).grams().isEmpty());
+    void anIngredientWithoutAWeightIsLeftOut() {
+        assertGrams(200 + 400 + 100, line(RICE, 200), line(CREAM_CHEESE, 100), unknown(CUCUMBER));
+        assertGrams(200 + 400, line(RICE, 200), unknown(CUCUMBER));
+        assertTrue(weights.of(List.of(unknown(CUCUMBER))).grams().isEmpty());
+        assertFalse(weights.of(List.of(line(RICE, 200), unknown(CUCUMBER))).plainFood());
     }
 
     private void assertGrams(double expected, LineNutrition... pot) {
@@ -100,8 +101,8 @@ class CookedWeightsTest {
         return new LineNutrition(need(food), LineStatus.RESOLVED, grams, NutrientAmounts.NONE, Set.of(), false, false);
     }
 
-    private static LineNutrition unknown(CatalogueFood food, boolean warns) {
-        return new LineNutrition(need(food), LineStatus.NO_AMOUNT, null, NutrientAmounts.NONE, Set.of(), false, warns);
+    private static LineNutrition unknown(CatalogueFood food) {
+        return new LineNutrition(need(food), LineStatus.NO_AMOUNT, null, NutrientAmounts.NONE, Set.of(), false, true);
     }
 
     private static IngredientNeed need(CatalogueFood food) {
