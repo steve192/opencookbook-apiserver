@@ -10,13 +10,17 @@ import com.sterul.opencookbookapiserver.services.diary.WeightSource;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.RecipeNutrition;
 
 /**
+ * @param dishId       null while nobody weighed or tracked it
+ * @param recipeId     null for a dish without a recipe
+ * @param title        empty for a dish nobody named
  * @param quality      UNAVAILABLE: too uncertain to show calories
  * @param pots         the first holds whatever has no pot of its own
  * @param lastServings what you had of it last, by eye
  * @param members      the others you can fill a plate for
+ * @param emptyPot     what the pot it was cooked in weighs empty; null where nobody chose one
  */
-public record DishResponse(Long recipeId, String title, LocalDate cookedOn, int servings, RecipeNutrition.Status quality,
-        List<Pot> pots, Float lastServings, List<Member> members) {
+public record DishResponse(Long dishId, Long recipeId, String title, LocalDate cookedOn, int servings,
+        RecipeNutrition.Status quality, List<Pot> pots, Float lastServings, List<Member> members, Float emptyPot) {
 
     /**
      * @param nutrients of everything in it
@@ -31,10 +35,13 @@ public record DishResponse(Long recipeId, String title, LocalDate cookedOn, int 
     public record Member(Long id, String name) {
     }
 
-    public static DishResponse of(DishView dish) {
-        return new DishResponse(dish.recipe().getId(), dish.recipe().getTitle(), dish.cookedOn(), dish.servings(),
-                dish.status(), dish.pots().stream().map(DishResponse::pot).toList(), dish.lastServings(),
-                dish.members().stream().map(member -> new Member(member.getUserId(), DisplayNames.of(member))).toList());
+    public static DishResponse of(DishView view) {
+        var dish = view.dish();
+        return new DishResponse(dish.getId(), dish.getRecipe() == null ? null : dish.getRecipe().getId(), dish.name(),
+                dish.getCookedOn(), dish.getServings(), view.status(), view.pots().stream().map(DishResponse::pot).toList(),
+                view.lastServings(),
+                view.members().stream().map(member -> new Member(member.getUserId(), DisplayNames.of(member))).toList(),
+                dish.getPot() == null ? null : dish.getPot().getGrams());
     }
 
     private static Pot pot(DishView.Pot pot) {

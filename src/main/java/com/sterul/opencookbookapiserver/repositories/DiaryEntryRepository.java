@@ -19,7 +19,7 @@ public interface DiaryEntryRepository extends JpaRepository<DiaryEntry, String> 
     /** In the order they were added, with what their pictures need. */
     @Query("select entry from DiaryEntry entry left join fetch entry.catalogueFood food left join fetch food.variantOf "
             + "left join fetch entry.diaryFood product left join fetch product.catalogueFood linked "
-            + "left join fetch linked.variantOf "
+            + "left join fetch linked.variantOf left join fetch entry.dish "
             + "where entry.userId = :userId and entry.eatenOn between :from and :to order by entry.eatenOn, entry.createdOn")
     List<DiaryEntry> findBetween(Long userId, LocalDate from, LocalDate to);
 

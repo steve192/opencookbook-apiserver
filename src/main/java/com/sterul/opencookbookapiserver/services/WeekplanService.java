@@ -42,6 +42,11 @@ public class WeekplanService {
         return weekplanDayRepository.findInRange(startTime, endTime, scope);
     }
 
+    /** The day a meal is planned on, locked until the transaction ends. */
+    public Optional<WeekplanDay> getDayForUpdate(String plannedMealId) {
+        return weekplanDayRepository.findForUpdateByMeal(plannedMealId);
+    }
+
     /** The stored day, or a new empty one that is saved only once something is planned on it. */
     public WeekplanDay dayOf(LocalDate date, PlanScope scope) {
         return Optional.ofNullable(weekplanDayRepository.findSingleDay(date, scope)).orElseGet(() -> {

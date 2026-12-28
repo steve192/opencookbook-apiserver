@@ -10,12 +10,15 @@ import java.util.function.LongFunction;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
+import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryEntry;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.CookedDishRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryTargetRepository;
 import com.sterul.opencookbookapiserver.repositories.ServedPlateRepository;
@@ -37,20 +40,27 @@ public class DiaryEntryService {
     private final CatalogueFoodRepository catalogue;
     private final RecipeService recipes;
     private final ServedPlateRepository plates;
+    private final CookedDishRepository dishes;
+    private final HomeDishes homeDishes;
+    private final DishContents contents;
 
     public DiaryEntryService(DiaryEntryRepository entries, DiaryTargetRepository targets, DiaryFoodService foods,
-            CatalogueFoodRepository catalogue, RecipeService recipes, ServedPlateRepository plates) {
+            CatalogueFoodRepository catalogue, RecipeService recipes, ServedPlateRepository plates,
+            CookedDishRepository dishes, HomeDishes homeDishes, DishContents contents) {
         this.entries = entries;
         this.targets = targets;
         this.foods = foods;
         this.catalogue = catalogue;
         this.recipes = recipes;
         this.plates = plates;
+        this.dishes = dishes;
+        this.homeDishes = homeDishes;
+        this.contents = contents;
     }
 
     /** What the app knows about an entry; the ids name where it came from. */
     public record Eaten(LocalDate day, DiaryMeal meal, String name, Float amount, DiaryUnit unit,
-            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long diaryFoodId, String plannedMealId) {
+            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long diaryFoodId, String plannedMealId, Long dishId) {
     }
 
     /** @param times how often in the last weeks */
@@ -70,8 +80,10 @@ public class DiaryEntryService {
     /**
      * An entry may arrive days after it was made offline, so what it came from can be gone by then. It is kept all
      * the same, as it was eaten.
+     *
+     * @param plans every plan the person can see, their own first
      */
-    public DiaryEntry save(String id, Eaten eaten, CookpalUser user) {
+    public DiaryEntry save(String id, Eaten eaten, CookpalUser user, List<PlanScope> plans) {
         var known = entries.findById(id);
         var entry = known.orElseGet(() -> newEntry(id, user));
         requireOwn(entry, user);
@@ -85,10 +97,32 @@ public class DiaryEntryService {
         entry.setCatalogueFood(find(eaten.catalogueFoodId(), catalogue::findById));
         entry.setDiaryFood(find(eaten.diaryFoodId(), foodId -> foods.findUsable(foodId, user)));
         entry.setPlannedMealId(eaten.plannedMealId());
-        if (known.isEmpty() && entry.getRecipe() != null) {
-            plates.deleteServedTo(user, eaten.day(), entry.getRecipe());
+        if (eaten.dishId() != null) {
+            entry.setDish(homeDishes.find(eaten.dishId(), user, plans).orElse(null));
+        }
+        if (known.isEmpty()) {
+            takeFromDish(entry, user);
         }
         return entries.save(entry);
+    }
+
+    /** The dish is no longer waiting to be eaten, and a plate somebody filled is taken. */
+    private void takeFromDish(DiaryEntry entry, CookpalUser eater) {
+        if (entry.getDish() != null) {
+            entry.getDish().eatenFrom(entry.getEatenOn());
+            plates.deleteServedFrom(entry.getDish(), eater, entry.getEatenOn());
+        } else if (entry.getRecipe() != null) {
+            plates.deleteServedTo(eater, entry.getEatenOn(), entry.getRecipe());
+        }
+    }
+
+    /** What an entry can show a picture of; null for a recipe, whose photo the app has, and for just calories. */
+    @Transactional(readOnly = true)
+    public CatalogueFood pictured(DiaryEntry entry) {
+        if (entry.getDiaryFood() != null) {
+            return entry.getDiaryFood().getCatalogueFood();
+        }
+        return entry.getDish() == null ? entry.getCatalogueFood() : contents.mainFood(entry.getDish()).orElse(null);
     }
 
     public void delete(String id, CookpalUser user) {
@@ -108,10 +142,14 @@ public class DiaryEntryService {
                 .toList();
     }
 
-    /** Entries and targets; products somebody entered stay, as their household may use them. */
+    /**
+     * Entries, targets and what only they cooked without a recipe. What others may use stays: products somebody entered
+     * and what the household cooked.
+     */
     public void deleteDiary(CookpalUser user) {
         entries.deleteAllOf(user.getUserId());
         targets.deleteAllByUserId(user.getUserId());
+        dishes.deleteAllWithoutRecipeOf(user);
     }
 
     private static DiaryEntry newEntry(String id, CookpalUser user) {

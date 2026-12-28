@@ -139,6 +139,11 @@ public class CatalogueFood extends AuditableEntity {
         return variantOf == null ? this : variantOf;
     }
 
+    /** Its own, else its base's. */
+    public Float densityOrOfBase() {
+        return densityGPerMl != null || variantOf == null ? densityGPerMl : variantOf.getDensityGPerMl();
+    }
+
     /** Variants are shown with their base's icon. */
     public String shoppingIcon() {
         return icon == null && variantOf != null ? variantOf.getIcon() : icon;

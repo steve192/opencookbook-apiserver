@@ -87,8 +87,7 @@ public class RecipeNutritionSummaries {
     /** The food making up the most grams, counting only weighed lines: what "another pasta dish" means. */
     private static Optional<DominantFood> dominantFood(RecipeNutrition nutrition) {
         var weighed = nutrition.lines().stream()
-                .filter(line -> line.grams() != null && line.need().getIngredient() != null
-                        && line.need().getIngredient().getCatalogueFood() != null)
+                .filter(line -> line.grams() != null && line.food() != null)
                 .toList();
         var total = weighed.stream().mapToDouble(LineNutrition::grams).sum();
         if (total <= 0) {
@@ -96,7 +95,7 @@ public class RecipeNutritionSummaries {
         }
         return weighed.stream()
                 .max(Comparator.comparingDouble(LineNutrition::grams))
-                .map(line -> new DominantFood(line.need().getIngredient().getCatalogueFood(),
+                .map(line -> new DominantFood(line.food(),
                         (float) (line.grams() / total)));
     }
 

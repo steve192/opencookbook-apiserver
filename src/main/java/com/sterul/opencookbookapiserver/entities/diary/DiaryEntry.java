@@ -61,6 +61,11 @@ public class DiaryEntry extends AuditableEntity {
     private NutrientValues nutrients;
 
     // Where it came from, as long as that exists.
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
+    private CookedDish dish;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Recipe recipe;

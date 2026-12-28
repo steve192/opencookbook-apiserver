@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
 import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.DishIngredientRepository;
 import com.sterul.opencookbookapiserver.services.catalogue.matching.ProductNames;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipService;
@@ -32,14 +33,16 @@ public class ProductSharing {
 
     private final DiaryFoodRepository foods;
     private final DiaryEntryRepository entries;
+    private final DishIngredientRepository dishIngredients;
     private final HouseholdMembershipService memberships;
     private final InstanceSettingsService settings;
     private final ProductNames names;
 
-    public ProductSharing(DiaryFoodRepository foods, DiaryEntryRepository entries, HouseholdMembershipService memberships,
-            InstanceSettingsService settings, ProductNames names) {
+    public ProductSharing(DiaryFoodRepository foods, DiaryEntryRepository entries, DishIngredientRepository dishIngredients,
+            HouseholdMembershipService memberships, InstanceSettingsService settings, ProductNames names) {
         this.foods = foods;
         this.entries = entries;
+        this.dishIngredients = dishIngredients;
         this.memberships = memberships;
         this.settings = settings;
         this.names = names;
@@ -148,6 +151,7 @@ public class ProductSharing {
     private void replace(List<DiaryFood> same, DiaryFood shared) {
         if (!same.isEmpty()) {
             entries.moveToFood(same, shared);
+            dishIngredients.moveToFood(same, shared);
             foods.deleteAll(same);
         }
     }

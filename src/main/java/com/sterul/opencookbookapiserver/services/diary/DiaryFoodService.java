@@ -15,6 +15,7 @@ import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.SqlLike;
 import com.sterul.opencookbookapiserver.services.catalogue.CatalogueService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipService;
@@ -55,7 +56,7 @@ public class DiaryFoodService {
     /** A product found more than once is listed once, as a scan would find it. */
     public List<DiaryFood> search(String text, int limit, CookpalUser user) {
         var seen = new HashSet<String>();
-        return foods.findUsableNamed(literally(text.strip()), user, memberships.fellowMemberIdsOf(user), Limit.of(limit)).stream()
+        return foods.findUsableNamed(SqlLike.literally(text.strip()), user, memberships.fellowMemberIdsOf(user), Limit.of(limit)).stream()
                 .filter(food -> food.getGtin() == null || seen.add(food.getGtin()))
                 .toList();
     }
@@ -125,9 +126,5 @@ public class DiaryFoodService {
 
     private static boolean isOwn(DiaryFood food, CookpalUser user) {
         return food.getOwner().getUserId().equals(user.getUserId());
-    }
-
-    private static String literally(String text) {
-        return text.replace("!", "!!").replace("%", "!%").replace("_", "!_");
     }
 }

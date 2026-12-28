@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -60,11 +61,11 @@ public class CookedWeights {
         if (weighed.isEmpty()) {
             return CookedWeight.UNKNOWN;
         }
-        var yields = yieldsOf(weighed.stream().map(CookedWeights::foodOf).collect(Collectors.toSet()));
-        var filling = pot.stream().filter(line -> foodOf(line) == null || !foodOf(line).isNegligible()).toList();
-        if (filling.size() == 1 && filling.getFirst().grams() != null && yields.containsKey(foodOf(filling.getFirst()))) {
+        var yields = yieldsOf(weighed.stream().map(LineNutrition::food).filter(Objects::nonNull).collect(Collectors.toSet()));
+        var filling = pot.stream().filter(line -> line.food() == null || !line.food().isNegligible()).toList();
+        if (filling.size() == 1 && filling.getFirst().grams() != null && yields.containsKey(filling.getFirst().food())) {
             var only = filling.getFirst();
-            return new CookedWeight(Optional.of(only.grams() * yields.get(foodOf(only))), true);
+            return new CookedWeight(Optional.of(only.grams() * yields.get(only.food())), true);
         }
         return new CookedWeight(Optional.of(together(weighed, yields)), false);
     }
@@ -75,7 +76,7 @@ public class CookedWeights {
         var liquid = 0.0;
         var soakedUp = 0.0;
         for (var line : pot) {
-            var food = foodOf(line);
+            var food = line.food();
             var cookedYield = yields.getOrDefault(food, 1.0);
             grams += line.grams() * Math.min(cookedYield, 1);
             if (cookedYield > 1 && cookedYield <= LARGEST_SOAKING_YIELD) {
@@ -112,11 +113,7 @@ public class CookedWeights {
     }
 
     private static boolean isLiquid(CatalogueFood food) {
-        return food.getWaterGPer100g() != null && food.getWaterGPer100g() >= LIQUID_WATER_PER_100_G
+        return food != null && food.getWaterGPer100g() != null && food.getWaterGPer100g() >= LIQUID_WATER_PER_100_G
                 && food.getDensityGPerMl() != null && food.getDensityGPerMl() >= LIGHTEST_LIQUID_G_PER_ML;
-    }
-
-    private static CatalogueFood foodOf(LineNutrition line) {
-        return line.need().getIngredient().getCatalogueFood();
     }
 }

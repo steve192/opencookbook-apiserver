@@ -19,6 +19,7 @@ import jakarta.validation.constraints.Size;
 /**
  * @param amount    null, like the unit, where only the calories are known
  * @param nutrients of the whole amount, as the app showed them
+ * @param dishId    left out, the entry keeps the dish it has
  */
 public record DiaryEntryRequest(
         @NotNull LocalDate day,
@@ -30,7 +31,8 @@ public record DiaryEntryRequest(
         Long recipeId,
         Long catalogueFoodId,
         Long diaryFoodId,
-        @Size(max = 255) String plannedMealId) {
+        @Size(max = 255) String plannedMealId,
+        Long dishId) {
 
     private static final float MOST_KCAL = 20_000;
 
@@ -48,6 +50,6 @@ public record DiaryEntryRequest(
 
     public DiaryEntryService.Eaten toEaten() {
         return new DiaryEntryService.Eaten(day, meal, name, amount, unit, nutrients.toValues(), recipeId,
-                catalogueFoodId, diaryFoodId, plannedMealId);
+                catalogueFoodId, diaryFoodId, plannedMealId, dishId);
     }
 }

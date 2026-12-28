@@ -77,8 +77,8 @@ public class IngredientService {
     }
 
     public void deleteIngredient(Ingredient ingredient) {
-        if (ingredientRepository.isUsedByARecipe(ingredient)) {
-            throw new ApiException(ApiErrorCode.CONFLICT, "Ingredient " + ingredient.getId() + " is used by a recipe");
+        if (ingredientRepository.isUsed(ingredient)) {
+            throw new ApiException(ApiErrorCode.CONFLICT, "Ingredient " + ingredient.getId() + " is used by a recipe or a cooked dish");
         }
         log.info("Deleting ingredient {}", ingredient.getId());
         ingredientRepository.delete(ingredient);

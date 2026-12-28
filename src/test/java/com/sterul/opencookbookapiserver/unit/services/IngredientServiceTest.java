@@ -70,7 +70,7 @@ class IngredientServiceTest {
     @Test
     void anIngredientARecipeUsesIsNotDeleted() {
         var used = Ingredient.builder().id(5L).name("Mehl").owner(owner).build();
-        when(ingredientRepository.isUsedByARecipe(used)).thenReturn(true);
+        when(ingredientRepository.isUsed(used)).thenReturn(true);
 
         var thrown = assertThrows(ApiException.class, () -> cut.deleteIngredient(used));
 

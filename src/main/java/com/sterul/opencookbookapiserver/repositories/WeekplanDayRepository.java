@@ -5,7 +5,10 @@ import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.household.Household;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
 
+import jakarta.persistence.LockModeType;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -13,6 +16,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 public interface WeekplanDayRepository extends JpaRepository<WeekplanDay, Long> {
 
@@ -39,6 +43,10 @@ public interface WeekplanDayRepository extends JpaRepository<WeekplanDay, Long> 
             Household household, Collection<Long> ownerIds);
 
     List<WeekplanDay> findAllByRecipes_Recipe_Id(Long recipeId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select day from WeekplanDay day join day.recipes meal where meal.id = :mealId")
+    Optional<WeekplanDay> findForUpdateByMeal(String mealId);
 
     List<WeekplanDay> findAllByOwner(CookpalUser owner);
 

@@ -4,37 +4,30 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.entities.PlanScope;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
 import com.sterul.opencookbookapiserver.entities.diary.CookedDishPart;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryEntry;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.diary.ServedPlate;
-import com.sterul.opencookbookapiserver.entities.household.Household;
 import com.sterul.opencookbookapiserver.entities.household.HouseholdMembership;
-import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.repositories.CookedDishRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
 import com.sterul.opencookbookapiserver.repositories.ServedPlateRepository;
 import com.sterul.opencookbookapiserver.services.RecipeService;
-import com.sterul.opencookbookapiserver.services.WeekplanService;
-import com.sterul.opencookbookapiserver.services.access.CookbookAccess;
 import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipService;
-import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutritionCalculator;
+import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 
 /**
  * What was cooked and how heavy it turned out, so everybody eating from a pot can weigh their portion. A household
@@ -46,30 +39,27 @@ public class DishService {
 
     public static final int MOST_POTS = 3;
 
-    private static final int DISHES_LOOKED_AT = 20;
     private static final List<Set<Long>> UNDIVIDED = List.of(Set.of());
 
     private final CookedDishRepository dishes;
+    private final HomeDishes homeDishes;
     private final ServedPlateRepository plates;
     private final DiaryEntryRepository entries;
     private final RecipeService recipes;
-    private final WeekplanService weekplan;
-    private final CookbookAccess cookbookAccess;
     private final HouseholdMembershipService memberships;
-    private final NutritionCalculator calculator;
+    private final DishContents contents;
     private final DishPots dishPots;
 
-    public DishService(CookedDishRepository dishes, ServedPlateRepository plates, DiaryEntryRepository entries,
-            RecipeService recipes, WeekplanService weekplan, CookbookAccess cookbookAccess,
-            HouseholdMembershipService memberships, NutritionCalculator calculator, DishPots dishPots) {
+    public DishService(CookedDishRepository dishes, HomeDishes homeDishes, ServedPlateRepository plates,
+            DiaryEntryRepository entries, RecipeService recipes, HouseholdMembershipService memberships,
+            DishContents contents, DishPots dishPots) {
         this.dishes = dishes;
+        this.homeDishes = homeDishes;
         this.plates = plates;
         this.entries = entries;
         this.recipes = recipes;
-        this.weekplan = weekplan;
-        this.cookbookAccess = cookbookAccess;
         this.memberships = memberships;
-        this.calculator = calculator;
+        this.contents = contents;
         this.dishPots = dishPots;
     }
 
@@ -87,34 +77,38 @@ public class DishService {
     /** @param plans every plan the person can see, their own first */
     @Transactional(readOnly = true)
     public DishView view(Long recipeId, LocalDate cookedOn, CookpalUser user, List<PlanScope> plans) {
-        var recipe = recipes.getRecipeFor(recipeId, user);
-        return view(recipe, cookedOn, stored(recipe, cookedOn, user, plans), user, plans);
+        return view(homeDishes.of(recipes.getRecipeFor(recipeId, user), cookedOn, user, plans), user, plans);
+    }
+
+    @Transactional(readOnly = true)
+    public DishView view(Long dishId, CookpalUser user, List<PlanScope> plans) {
+        return view(homeDishes.get(dishId, user, plans), user, plans);
     }
 
     DishView view(CookedDish dish, CookpalUser user, List<PlanScope> plans) {
-        return view(dish.getRecipe(), dish.getCookedOn(), Optional.of(dish), user, plans);
-    }
-
-    private DishView view(Recipe recipe, LocalDate cookedOn, Optional<CookedDish> stored, CookpalUser user,
-            List<PlanScope> plans) {
-        var earlier = earlier(recipe, user, plans);
-        var servings = stored.map(CookedDish::getServings).orElseGet(() -> plannedServings(recipe, cookedOn, plans));
-        var division = divisionOf(recipe, stored, earlier);
-        var nutrition = calculator.calculate(recipe);
-        var pots = dishPots.of(division, nutrition.lines(), (double) servings / recipe.writtenServings(), servings,
-                stored.filter(dish -> dish.isDividedLike(division)).orElse(null), earlier);
-        var lastServings = entries.findLastOfRecipe(user.getUserId(), recipe.getId(), DiaryUnit.SERVING)
-                .map(DiaryEntry::getAmount).orElse(null);
-        return new DishView(recipe, cookedOn, servings, nutrition.status(), pots, lastServings,
-                fellowEaters(stored.map(PlanScope::of).orElseGet(() -> scopeFor(recipe, cookedOn, plans)), user));
+        var earlier = homeDishes.ofSameRecipe(dish, user, plans);
+        var held = contents.of(dish);
+        var division = divisionOf(dish, held.lines(), earlier);
+        var lastServings = dish.getRecipe() == null ? null
+                : entries.findLastOfRecipe(user.getUserId(), dish.getRecipe().getId(), DiaryUnit.SERVING)
+                        .map(DiaryEntry::getAmount).orElse(null);
+        return new DishView(dish, held.status(), dishPots.of(dish, division, held.lines(), earlier), lastServings,
+                fellowEaters(PlanScope.of(dish), user));
     }
 
     /** Whoever weighs last is right. */
     public DishView weigh(Long recipeId, LocalDate cookedOn, int servings, List<WeighedPot> pots, CookpalUser user,
             List<PlanScope> plans) {
-        var dish = dishToChange(recipeId, cookedOn, user, plans);
+        return weigh(homeDishes.ofForUpdate(recipeId, cookedOn, user, plans), servings, pots, user, plans);
+    }
+
+    public DishView weigh(Long dishId, int servings, List<WeighedPot> pots, CookpalUser user, List<PlanScope> plans) {
+        return weigh(homeDishes.getForUpdate(dishId, user, plans), servings, pots, user, plans);
+    }
+
+    private DishView weigh(CookedDish dish, int servings, List<WeighedPot> pots, CookpalUser user, List<PlanScope> plans) {
         dish.setServings(servings);
-        divide(dish, division(pots, dish.getRecipe()));
+        divide(dish, division(pots, contents.of(dish).lines()));
         for (var index = 0; index < pots.size(); index++) {
             dish.getParts().get(index).setGrams(pots.get(index).grams());
         }
@@ -125,7 +119,15 @@ public class DishService {
     /** What somebody already has waiting for that day is replaced; an empty plate takes it back. */
     public void serve(Long recipeId, LocalDate cookedOn, LocalDate servedOn, List<Plate> served, CookpalUser user,
             List<PlanScope> plans) {
-        var dish = dishToChange(recipeId, cookedOn, user, plans);
+        serve(homeDishes.ofForUpdate(recipeId, cookedOn, user, plans), servedOn, served, user, plans);
+    }
+
+    public void serve(Long dishId, LocalDate servedOn, List<Plate> served, CookpalUser user, List<PlanScope> plans) {
+        serve(homeDishes.getForUpdate(dishId, user, plans), servedOn, served, user, plans);
+    }
+
+    private void serve(CookedDish dish, LocalDate servedOn, List<Plate> served, CookpalUser user, List<PlanScope> plans) {
+        divide(dish, divisionOf(dish, contents.of(dish).lines(), homeDishes.ofSameRecipe(dish, user, plans)));
         fill(dish, servedOn, served, user);
         dishes.save(dish);
     }
@@ -134,23 +136,12 @@ public class DishService {
         return plates.deleteServedBefore(day);
     }
 
-    /** As it is stored, or new; divided like the recipe is now. */
-    private CookedDish dishToChange(Long recipeId, LocalDate cookedOn, CookpalUser user, List<PlanScope> plans) {
-        recipes.getRecipeFor(recipeId, user);
-        // Two members at once would otherwise both store the first dish of the day.
-        var recipe = recipes.getRecipeForUpdate(recipeId);
-        var stored = stored(recipe, cookedOn, user, plans);
-        var dish = stored.orElseGet(() -> newDish(recipe, cookedOn, plannedServings(recipe, cookedOn, plans),
-                scopeFor(recipe, cookedOn, plans)));
-        divide(dish, divisionOf(recipe, stored, earlier(recipe, user, plans)));
-        return dish;
-    }
-
-    /** Divided like the last time, as far as the recipe still has what was in the pots. */
-    private static List<Set<Long>> divisionOf(Recipe recipe, Optional<CookedDish> stored, List<CookedDish> earlier) {
-        var left = ingredientIdsOf(recipe);
+    /** Divided like the last time, as far as the dish still has what was in the pots. */
+    private static List<Set<Long>> divisionOf(CookedDish dish, List<LineNutrition> lines, List<CookedDish> earlier) {
+        var left = ingredientIdsOf(lines);
         var division = new ArrayList<Set<Long>>(UNDIVIDED);
-        stored.or(() -> earlier.stream().findFirst()).map(CookedDish::division).orElse(UNDIVIDED).stream()
+        Stream.concat(Stream.of(dish), earlier.stream()).map(CookedDish::division).filter(pots -> !pots.isEmpty()).findFirst()
+                .orElse(UNDIVIDED).stream()
                 .map(pot -> pot.stream().filter(left::contains).collect(Collectors.toUnmodifiableSet()))
                 .filter(pot -> !pot.isEmpty())
                 .forEach(pot -> {
@@ -160,23 +151,22 @@ public class DishService {
         return left.isEmpty() ? UNDIVIDED : division;
     }
 
-    private static Set<Long> ingredientIdsOf(Recipe recipe) {
-        return recipe.getNeededIngredients().stream().map(need -> need.getIngredient().getId())
-                .collect(Collectors.toCollection(HashSet::new));
+    private static Set<Long> ingredientIdsOf(List<LineNutrition> lines) {
+        return lines.stream().map(line -> line.need().getIngredient().getId()).collect(Collectors.toCollection(HashSet::new));
     }
 
-    private static List<Set<Long>> division(List<WeighedPot> pots, Recipe recipe) {
-        var left = ingredientIdsOf(recipe);
+    private static List<Set<Long>> division(List<WeighedPot> pots, List<LineNutrition> lines) {
+        var left = ingredientIdsOf(lines);
         var division = new ArrayList<Set<Long>>();
         division.add(Set.of());
         for (var pot : pots.subList(1, pots.size())) {
             if (pot.ingredientIds().isEmpty() || !left.containsAll(pot.ingredientIds())) {
-                throw invalid("Every pot after the first names ingredients of the recipe no other pot has");
+                throw invalid("Every pot after the first names ingredients of the dish no other pot has");
             }
             left.removeAll(pot.ingredientIds());
             division.add(Set.copyOf(pot.ingredientIds()));
         }
-        if (left.isEmpty()) {
+        if (left.isEmpty() && division.size() > 1) {
             throw invalid("The first pot has nothing left in it");
         }
         return division;
@@ -233,56 +223,12 @@ public class DishService {
         plate.setGrams(grams);
     }
 
-    private static CookedDish newDish(Recipe recipe, LocalDate cookedOn, int servings, PlanScope scope) {
-        var dish = new CookedDish();
-        scope.assignTo(dish);
-        dish.setRecipe(recipe);
-        dish.setCookedOn(cookedOn);
-        dish.setServings(servings);
-        return dish;
-    }
-
-    /** Whose dish it is: the plan's it was planned in, or else the first household's that can open the recipe. */
-    private PlanScope scopeFor(Recipe recipe, LocalDate cookedOn, List<PlanScope> plans) {
-        return plans.stream().filter(plan -> !plannedIn(plan, recipe, cookedOn).isEmpty()).findFirst()
-                .or(() -> plans.stream().filter(plan -> plan.household() != null
-                        && cookbookAccess.plannableOwnerIds(plan).contains(recipe.getOwner().getUserId())).findFirst())
-                .orElseGet(plans::getFirst);
-    }
-
-    private int plannedServings(Recipe recipe, LocalDate cookedOn, List<PlanScope> plans) {
-        return plans.stream().flatMap(plan -> plannedIn(plan, recipe, cookedOn).stream())
-                .map(WeekplanDayRecipe::getServings).findFirst().orElse(recipe.writtenServings());
-    }
-
-    /** Leftovers were cooked on another day. */
-    private List<WeekplanDayRecipe> plannedIn(PlanScope plan, Recipe recipe, LocalDate day) {
-        return weekplan.getWeekplanDaysBetweenTime(day, day, plan).stream()
-                .flatMap(planned -> planned.getRecipes().stream())
-                .filter(meal -> meal.getRecipe() != null && meal.getRecipe().getId().equals(recipe.getId())
-                        && meal.getLeftoverOf() == null)
-                .toList();
-    }
-
     /** Only who keeps a diary: without their consent nothing about what they eat is stored. */
     private List<CookpalUser> fellowEaters(PlanScope scope, CookpalUser user) {
         return scope.household() == null ? List.of()
                 : memberships.membersOf(scope.household().getId()).stream().map(HouseholdMembership::getMember)
                         .filter(member -> !member.getUserId().equals(user.getUserId())
                                 && Boolean.TRUE.equals(member.getFoodDiary())).toList();
-    }
-
-    private Optional<CookedDish> stored(Recipe recipe, LocalDate cookedOn, CookpalUser user, List<PlanScope> plans) {
-        return dishes.findOn(recipe, cookedOn, user, householdsOf(plans));
-    }
-
-    /** The latest first, one of the day itself included. */
-    private List<CookedDish> earlier(Recipe recipe, CookpalUser user, List<PlanScope> plans) {
-        return dishes.findOf(recipe, user, householdsOf(plans), Limit.of(DISHES_LOOKED_AT));
-    }
-
-    private static List<Household> householdsOf(List<PlanScope> plans) {
-        return plans.stream().map(PlanScope::household).filter(Objects::nonNull).toList();
     }
 
     private static ApiException invalid(String message) {

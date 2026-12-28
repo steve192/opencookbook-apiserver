@@ -98,11 +98,11 @@ class CookedWeightsTest {
     }
 
     private static LineNutrition line(CatalogueFood food, double grams) {
-        return new LineNutrition(need(food), LineStatus.RESOLVED, grams, NutrientAmounts.NONE, Set.of(), false, false);
+        return new LineNutrition(need(food), food, LineStatus.RESOLVED, grams, NutrientAmounts.NONE, Set.of(), false, false);
     }
 
     private static LineNutrition unknown(CatalogueFood food) {
-        return new LineNutrition(need(food), LineStatus.NO_AMOUNT, null, NutrientAmounts.NONE, Set.of(), false, true);
+        return new LineNutrition(need(food), food, LineStatus.NO_AMOUNT, null, NutrientAmounts.NONE, Set.of(), false, true);
     }
 
     private static IngredientNeed need(CatalogueFood food) {
