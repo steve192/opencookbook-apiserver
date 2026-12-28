@@ -14,17 +14,20 @@ class ShoppingHistoryListener {
 
     private final ShoppingHistory history;
     private final ShoppingRegulars regulars;
+    private final ProductKeys products;
 
-    ShoppingHistoryListener(ShoppingHistory history, ShoppingRegulars regulars) {
+    ShoppingHistoryListener(ShoppingHistory history, ShoppingRegulars regulars, ProductKeys products) {
         this.history = history;
         this.regulars = regulars;
+        this.products = products;
     }
 
     @EventListener
     void on(ShoppingItemChanged changed) {
-        history.remember(changed);
+        var product = products.of(changed.item().getNameKey());
+        history.remember(changed, product);
         if (changed.kind() == ItemChange.BOUGHT) {
-            regulars.bought(changed.list(), changed.item(), history.purchases(changed.list(), changed.item().getNameKey()));
+            regulars.learn(changed.list(), product);
         }
     }
 
@@ -36,7 +39,6 @@ class ShoppingHistoryListener {
     @EventListener
     void on(ShoppingPurchaseTakenBack takenBack) {
         history.takeBack(takenBack.list(), takenBack.nameKey(), takenBack.boughtAt());
-        regulars.purchaseTakenBack(takenBack.list(), takenBack.nameKey(),
-                history.purchases(takenBack.list(), takenBack.nameKey()));
+        regulars.learn(takenBack.list(), products.of(takenBack.nameKey()));
     }
 }

@@ -63,6 +63,10 @@ public class ShoppingListEvent {
     @Column(nullable = false)
     private String nameKey;
 
+    /** What the name buys, shared by every name of the same product; purchases are learned from by it. */
+    @Column(nullable = false)
+    private String productKey;
+
     /** As the item was named after the change. */
     @Column(nullable = false)
     private String name;

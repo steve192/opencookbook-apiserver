@@ -47,8 +47,8 @@ public class ShoppingRegularController extends BaseController {
     }
 
     @Operation(summary = "What the list buys regularly",
-            description = "Names bought at a steady rhythm, with the rhythm and the windows in which a device shows "
-                    + "each as a suggestion, and names somebody chose not to have suggested.")
+            description = "Products bought at a steady rhythm, with the rhythm and the windows in which a device shows "
+                    + "each as a suggestion, and those somebody chose not to have suggested.")
     @GetMapping
     public List<ShoppingRegularResponse> regulars(@PathVariable Long listId,
             @RequestParam(required = false) String household) {

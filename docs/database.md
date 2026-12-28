@@ -331,10 +331,11 @@ device sent, for a week, so a batch retried after a lost answer is not applied t
 `shopping_staple` what a person left unticked in imports, and whether three times in a row made it a
 staple. `cookpal_user.shopping_provider` says whether imports go to the CookPal list or to Bring.
 
-## Shopping suggestions (`V42`)
+## Shopping suggestions (`V42`, `V56`)
 
-A list remembers what was on it and learns which names it buys at a steady rhythm, to suggest them when
-they are due again. Suggestions are not items: devices read them from the regular items, which say in
+A list remembers what was on it and learns which products it buys at a steady rhythm, to suggest them when
+they are due again. Names the catalogue is certain mean the same count as one product: "Knoblauch" and
+"Knoblauchzehen". Suggestions are not items: devices read them from the regular items, which say in
 which windows of time each is shown. `shopping_item.listed_at` is when an item last went onto its list
 from not being on it (asking for more does not move it). Times come from the device that made the change,
 trusted for 30 days back. `cookpal_user.shopping_suggestions` only says whether the app shows
@@ -355,18 +356,22 @@ addition was imported for.
 | `at` | timestamp | By the clock of the device that made the change |
 | `kind` | varchar(16) | `ADDED`, `RESTORED`, `BOUGHT`, `REMOVED`, `RENAMED`, `SPEC_CHANGED`, `AISLE_CHANGED`, `PRIORITIZED`, `UNPRIORITIZED` |
 | `name_key`, `name`, `aisle`, `icon` | | The item after the change |
+| `product_key` | varchar(120) | What the name buys: `item:` and a non-food item's key, `food:` and a catalogue food's key, or else the name key. Looked up again every night, as the catalogue changes |
 | `spec`, `previous_name` | varchar | The amount asked for or set; the name before a rename |
 | `actor_user_id` | bigint → `cookpal_user` | Who made it; set null when that account is deleted |
 
 ### `shopping_regular`
 
-What a list learned from buying one name, recomputed from its latest purchases whenever one is written or
-taken back. The windows a device shows its suggestion in follow from `suggest_at` and the rhythm: half a
-rhythm long (2 to 7 days), back one rhythm later, until three rhythms pass without a purchase. Unique per
-list and name; cascades with its list.
+What a list learned from buying one product under any name, recomputed from its latest purchases
+whenever one is written or taken back, and at night when one of its names came to count as another
+product. The windows a device shows its suggestion in follow from `suggest_at` and the rhythm: half a
+rhythm long (2 to 7 days), back one rhythm later, until three rhythms pass without a purchase. Unique
+per list and product; cascades with its list.
 
 | Column | Type | Meaning |
 |---|---|---|
+| `product_key` | varchar(120) | As in `shopping_list_event` |
+| `name`, `aisle`, `icon` | | As it was last bought |
 | `rhythm_seconds` | bigint | The median gap between recent shopping trips; null while the purchases make no rhythm |
 | `last_bought_at` | timestamp | The latest purchase |
 | `suggest_at` | timestamp | When the suggestion is first shown; "not now" moves it. Null while muted or without a rhythm |
