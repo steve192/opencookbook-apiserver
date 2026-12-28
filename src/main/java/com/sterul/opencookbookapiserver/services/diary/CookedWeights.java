@@ -76,10 +76,10 @@ public class CookedWeights {
         var soakedUp = 0.0;
         for (var line : pot) {
             var food = foodOf(line);
-            var yield = yields.getOrDefault(food, 1.0);
-            grams += line.grams() * Math.min(yield, 1);
-            if (yield > 1 && yield <= LARGEST_SOAKING_YIELD) {
-                soakedUp += line.grams() * (yield - 1);
+            var cookedYield = yields.getOrDefault(food, 1.0);
+            grams += line.grams() * Math.min(cookedYield, 1);
+            if (cookedYield > 1 && cookedYield <= LARGEST_SOAKING_YIELD) {
+                soakedUp += line.grams() * (cookedYield - 1);
             }
             if (isLiquid(food)) {
                 liquid += line.grams();
@@ -92,7 +92,7 @@ public class CookedWeights {
     private Map<CatalogueFood, Double> yieldsOf(Collection<CatalogueFood> raw) {
         var versions = foods.findAllByVariantOfIn(raw).stream().collect(Collectors.groupingBy(CatalogueFood::getVariantOf));
         var yields = new HashMap<CatalogueFood, Double>();
-        versions.forEach((food, cooked) -> yieldOf(food, cooked).ifPresent(yield -> yields.put(food, yield)));
+        versions.forEach((food, cooked) -> yieldOf(food, cooked).ifPresent(cookedYield -> yields.put(food, cookedYield)));
         return yields;
     }
 

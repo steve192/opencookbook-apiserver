@@ -110,15 +110,15 @@ public class UserDataRepository {
                     WHERE e.actor_user_id = :user ORDER BY e.at"""),
             Map.entry("shopping-staples", """
                     SELECT to_jsonb(s) FROM shopping_staple s WHERE s.user_id = :user ORDER BY s.name"""),
-            Map.entry("features-tried-out", """
-                    SELECT to_jsonb(f) - 'user_id' FROM feature_tester f WHERE f.user_id = :user ORDER BY f.feature"""),
+            Map.entry("features-tried-out",
+                    "SELECT to_jsonb(f) - 'user_id' FROM feature_tester f WHERE f.user_id = :user ORDER BY f.feature"),
             Map.entry("food-diary", """
                     SELECT to_jsonb(e) - 'user_id' FROM diary_entry e
                     WHERE e.user_id = :user ORDER BY e.eaten_on, e.created_on"""),
-            Map.entry("food-diary-targets", """
-                    SELECT to_jsonb(t) - 'user_id' FROM diary_target t WHERE t.user_id = :user ORDER BY t.valid_from"""),
-            Map.entry("food-diary-products", """
-                    SELECT to_jsonb(f) FROM diary_food f WHERE f.owner_user_id = :user ORDER BY f.name"""),
+            Map.entry("food-diary-targets",
+                    "SELECT to_jsonb(t) - 'user_id' FROM diary_target t WHERE t.user_id = :user ORDER BY t.valid_from"),
+            Map.entry("food-diary-products",
+                    "SELECT to_jsonb(f) FROM diary_food f WHERE f.owner_user_id = :user ORDER BY f.name"),
             Map.entry("weighed-dishes", """
                     SELECT to_jsonb(d) || jsonb_build_object(
                         'recipe_title', r.title,

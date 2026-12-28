@@ -21,7 +21,7 @@ import com.sterul.opencookbookapiserver.services.households.HouseholdMembershipS
 
 /** Products and foods people add to the diary themselves. */
 @Service
-@Transactional
+@Transactional(readOnly = true)
 public class DiaryFoodService {
 
     private final DiaryFoodRepository foods;
@@ -45,7 +45,6 @@ public class DiaryFoodService {
     }
 
     /** What a scan finds: their own entry, else their household's, else the one everybody sees. */
-    @Transactional(readOnly = true)
     public Optional<DiaryFood> findByBarcode(String gtin, CookpalUser user) {
         var fellows = memberships.fellowMemberIdsOf(user);
         return foods.findAllByGtin(gtin).stream()
@@ -54,7 +53,6 @@ public class DiaryFoodService {
     }
 
     /** A product found more than once is listed once, as a scan would find it. */
-    @Transactional(readOnly = true)
     public List<DiaryFood> search(String text, int limit, CookpalUser user) {
         var seen = new HashSet<String>();
         return foods.findUsableNamed(literally(text.strip()), user, memberships.fellowMemberIdsOf(user), Limit.of(limit)).stream()
@@ -62,7 +60,6 @@ public class DiaryFoodService {
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     public List<DiaryFood> enteredBy(CookpalUser user) {
         return foods.findAllByOwnerOrderByName(user);
     }
@@ -72,6 +69,7 @@ public class DiaryFoodService {
     }
 
     /** Their own entry for a barcode, which from now on is what their scans find. */
+    @Transactional
     public DiaryFood enterProduct(String gtin, Description description, CookpalUser user) {
         // Sent twice at once, both would find nothing yet.
         foods.lockBarcode(gtin);
@@ -80,10 +78,12 @@ public class DiaryFoodService {
         return save(food, description, user);
     }
 
+    @Transactional
     public DiaryFood add(Description description, CookpalUser user) {
         return save(new DiaryFood(), description, user);
     }
 
+    @Transactional
     public DiaryFood update(Long id, Description description, CookpalUser user) {
         var food = foods.findByIdAndOwner(id, user).orElseThrow(ElementNotFound::new);
         if (food.getGtin() != null) {
@@ -92,6 +92,7 @@ public class DiaryFoodService {
         return save(food, description, user);
     }
 
+    @Transactional
     public void delete(Long id, CookpalUser user) {
         foods.delete(foods.findByIdAndOwner(id, user).orElseThrow(ElementNotFound::new));
     }

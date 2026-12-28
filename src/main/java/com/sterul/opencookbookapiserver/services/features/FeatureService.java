@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.services.features;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ import lombok.extern.slf4j.Slf4j;
 
 /** Who has which feature. Everything of an unfinished feature asks here, so nobody else notices it. */
 @Service
-@Transactional
+@Transactional(readOnly = true)
 @Slf4j
 public class FeatureService {
 
@@ -39,7 +40,6 @@ public class FeatureService {
         this.clock = clock;
     }
 
-    @Transactional(readOnly = true)
     public boolean has(CookpalUser user, Feature feature) {
         return switch (audienceOf(feature)) {
             case NOBODY -> false;
@@ -48,12 +48,10 @@ public class FeatureService {
         };
     }
 
-    @Transactional(readOnly = true)
     public List<Feature> of(CookpalUser user) {
         return Stream.of(Feature.values()).filter(feature -> has(user, feature)).toList();
     }
 
-    @Transactional(readOnly = true)
     public FeatureAudience audienceOf(Feature feature) {
         return releases.findById(feature).map(FeatureRelease::getAudience).orElse(FeatureAudience.NOBODY);
     }
@@ -61,26 +59,26 @@ public class FeatureService {
     public record Tester(CookpalUser account, Instant since) {
     }
 
-    @Transactional(readOnly = true)
     public List<Tester> testersOf(Feature feature) {
         return testers.findAllOf(feature).stream()
                 .map(tester -> new Tester(tester.getAccount(), tester.getSince())).toList();
     }
 
     /** How many accounts turned the feature on for themselves. */
-    @Transactional(readOnly = true)
     public long countTurnedOn(Feature feature) {
-        return switch (feature) {
+        return switch (Objects.requireNonNull(feature)) {
             case FOOD_DIARY -> users.countByFoodDiaryTrue();
         };
     }
 
+    @Transactional
     public void setAudience(Feature feature, FeatureAudience audience) {
         log.info("Feature {} is now for {}", feature, audience);
         releases.save(new FeatureRelease(feature, audience));
     }
 
     /** Choosing somebody again keeps the day they were chosen first. */
+    @Transactional
     public void addTester(Feature feature, Long userId) {
         if (!users.existsById(userId)) {
             throw new ElementNotFound();
@@ -91,6 +89,7 @@ public class FeatureService {
     }
 
     /** Hides the feature from them; what they stored with it stays. */
+    @Transactional
     public void removeTester(Feature feature, Long userId) {
         testers.deleteById(new FeatureTester.Key(feature, userId));
     }

@@ -5,7 +5,7 @@ import java.time.Period;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
+import java.util.function.LongFunction;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -127,7 +127,7 @@ public class DiaryEntryService {
         }
     }
 
-    private static <T> T find(Long id, Function<Long, Optional<T>> finder) {
+    private static <T> T find(Long id, LongFunction<Optional<T>> finder) {
         return id == null ? null : finder.apply(id).orElse(null);
     }
 }
