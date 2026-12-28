@@ -206,7 +206,7 @@ public class DishService {
             for (var plate : served) {
                 var eater = eaters.get(plate.memberId());
                 if (eater == null || plate.grams().size() != dish.getParts().size()) {
-                    throw invalid("A plate is for another member and says how much it holds of each pot");
+                    throw invalid("A plate is for another member with a diary and says how much it holds of each pot");
                 }
                 putOnPlate(part, eater, servedBy, servedOn, plate.grams().get(index));
                 onPlates += plate.grams().get(index);
@@ -264,10 +264,12 @@ public class DishService {
                 .toList();
     }
 
+    /** Only who keeps a diary: without their consent nothing about what they eat is stored. */
     private List<CookpalUser> fellowEaters(PlanScope scope, CookpalUser user) {
         return scope.household() == null ? List.of()
                 : memberships.membersOf(scope.household().getId()).stream().map(HouseholdMembership::getMember)
-                        .filter(member -> !member.getUserId().equals(user.getUserId())).toList();
+                        .filter(member -> !member.getUserId().equals(user.getUserId())
+                                && Boolean.TRUE.equals(member.getFoodDiary())).toList();
     }
 
     private Optional<CookedDish> stored(Recipe recipe, LocalDate cookedOn, CookpalUser user, List<PlanScope> plans) {

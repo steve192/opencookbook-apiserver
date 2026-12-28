@@ -185,6 +185,14 @@ class DiaryDishApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void nobodyFillsAPlateForAMemberWithoutADiary() throws Exception {
+        send(mockMvc, bert, put("/api/v1/users/self/food-diary"), "{\"enabled\":false}").andExpect(status().isOk());
+
+        dish(anna, TODAY).andExpect(status().isOk()).andExpect(jsonPath("$.members").isEmpty());
+        serve(TODAY, TODAY, plateOfBert(130)).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void aPlateLeavesTheWeightSomebodyMeasuredAlone() throws Exception {
         weigh(bert, TODAY, 6, twoPots(500f));
         serve(TODAY, TODAY, "[{\"memberId\":" + bertId + ",\"grams\":[130,50]}]").andExpect(status().isNoContent());
