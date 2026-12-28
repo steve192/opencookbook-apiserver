@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.repositories;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -42,6 +43,13 @@ public interface HouseholdMembershipRepository extends JpaRepository<HouseholdMe
             + "where sharing.shareRecipes and sharing.household in "
             + "(select mine.household from HouseholdMembership mine where mine.member = :viewer)")
     List<SharedCookbook> findCookbooksShownTo(@Param("viewer") CookpalUser viewer);
+
+    /** Everybody sharing a household with them, themselves included if they are in one. */
+    @Query("select fellow.member.userId from HouseholdMembership fellow where fellow.household in "
+            + "(select mine.household from HouseholdMembership mine where mine.member = :member)")
+    Set<Long> findFellowMemberIds(@Param("member") CookpalUser member);
+
+    List<HouseholdMembership> findAllByMemberUserIdIn(Collection<Long> memberUserIds);
 
     /** The reader included, where the reader shares too. */
     @Query("select sharing.member.userId from HouseholdMembership sharing where sharing.shareCooking "

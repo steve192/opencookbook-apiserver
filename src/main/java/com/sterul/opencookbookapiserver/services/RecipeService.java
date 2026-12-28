@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import org.springframework.context.ApplicationEventPublisher;
@@ -108,8 +109,13 @@ public class RecipeService {
 
     /** Own or household-readable. "Not found" rather than "not allowed", so ids cannot be walked. */
     public Recipe getRecipeFor(Long recipeId, CookpalUser viewer) {
-        return getRecipeIf(recipeId,
-                recipe -> cookbookAccess.visibleOwnerIds(viewer).contains(recipe.getOwner().getUserId()));
+        return findRecipeFor(recipeId, viewer).orElseThrow(ElementNotFound::new);
+    }
+
+    /** For what may outlive the viewer's access, such as a diary entry. */
+    public Optional<Recipe> findRecipeFor(Long recipeId, CookpalUser viewer) {
+        return recipeRepository.findById(recipeId)
+                .filter(recipe -> cookbookAccess.visibleOwnerIds(viewer).contains(recipe.getOwner().getUserId()));
     }
 
     /** For a household plan only its cookbook, so every member can open what is planned. */

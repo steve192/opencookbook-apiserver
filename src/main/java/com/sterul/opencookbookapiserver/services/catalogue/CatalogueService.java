@@ -10,20 +10,19 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueDatasetImport;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodName;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodPortion;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
-import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueDatasetImport;
 import com.sterul.opencookbookapiserver.entities.recipe.Diet;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
+import com.sterul.opencookbookapiserver.repositories.CatalogueDatasetImportRepository;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
-import com.sterul.opencookbookapiserver.repositories.CatalogueDatasetImportRepository;
-import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
-import com.sterul.opencookbookapiserver.services.catalogue.UnitLexicon;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDataset;
+import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -101,7 +100,7 @@ public class CatalogueService {
 
     public void deleteCustomFood(Long id) {
         var food = requireCustom(getFood(id));
-        if (countLinkedIngredients(food) > 0 || foodRepository.existsByVariantOf(food)) {
+        if (references.stillNeed(food) || foodRepository.existsByVariantOf(food)) {
             throw new ApiException(ApiErrorCode.CONFLICT, "Catalogue food " + id + " is still referred to; merge it instead");
         }
         log.info("Admin: Deleting custom catalogue food {}", food.getCatalogueKey());

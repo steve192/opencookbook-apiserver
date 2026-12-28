@@ -110,6 +110,28 @@ public class UserDataRepository {
                     WHERE e.actor_user_id = :user ORDER BY e.at"""),
             Map.entry("shopping-staples", """
                     SELECT to_jsonb(s) FROM shopping_staple s WHERE s.user_id = :user ORDER BY s.name"""),
+            Map.entry("features-tried-out",
+                    "SELECT to_jsonb(f) - 'user_id' FROM feature_tester f WHERE f.user_id = :user ORDER BY f.feature"),
+            Map.entry("food-diary", """
+                    SELECT to_jsonb(e) - 'user_id' FROM diary_entry e
+                    WHERE e.user_id = :user ORDER BY e.eaten_on, e.created_on"""),
+            Map.entry("food-diary-targets",
+                    "SELECT to_jsonb(t) - 'user_id' FROM diary_target t WHERE t.user_id = :user ORDER BY t.valid_from"),
+            Map.entry("food-diary-products",
+                    "SELECT to_jsonb(f) FROM diary_food f WHERE f.owner_user_id = :user ORDER BY f.name"),
+            Map.entry("weighed-dishes", """
+                    SELECT to_jsonb(d) || jsonb_build_object(
+                        'recipe_title', r.title,
+                        'pots', (SELECT jsonb_agg(jsonb_build_object('grams', p.grams,
+                                'ingredients', (SELECT jsonb_agg(i.name ORDER BY i.name)
+                                    FROM cooked_dish_part_ingredient pi JOIN ingredient i ON i.id = pi.ingredient_id
+                                    WHERE pi.part_id = p.id)) ORDER BY p.position)
+                            FROM cooked_dish_part p WHERE p.cooked_dish_id = d.id))
+                    FROM cooked_dish d JOIN recipe r ON r.id = d.recipe_id
+                    WHERE d.owner_user_id = :user ORDER BY d.cooked_on"""),
+            Map.entry("plates-served-to-you", """
+                    SELECT to_jsonb(p) - 'served_by_user_id' FROM served_plate p
+                    WHERE p.member_user_id = :user ORDER BY p.served_on"""),
             Map.entry("shared-recipes", """
                     SELECT to_jsonb(s) - 'id' FROM share s WHERE s.owner_user_id = :user ORDER BY s.created_on"""),
             Map.entry("households", """

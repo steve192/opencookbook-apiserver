@@ -1,0 +1,233 @@
+package com.sterul.opencookbookapiserver.integration;
+
+import static com.sterul.opencookbookapiserver.integration.TestAccounts.operator;
+import static com.sterul.opencookbookapiserver.integration.TestDiary.BASE;
+import static com.sterul.opencookbookapiserver.integration.TestDiary.send;
+import static org.hamcrest.Matchers.closeTo;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
+
+import com.jayway.jsonpath.JsonPath;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
+import com.sterul.opencookbookapiserver.repositories.UserRepository;
+
+/** Barcodes: who sees an entry, and when everybody does. */
+@SpringBootTest(properties = {
+        "spring.flyway.enabled=true",
+        "spring.jpa.hibernate.ddl-auto=validate"
+})
+@AutoConfigureMockMvc
+@ActiveProfiles("integration-test")
+class DiaryProductApiIntegrationTest extends IntegrationTestBase {
+
+    private static final String FOODS = BASE + "/foods";
+    private static final String ADMIN = "/api/v1/admin/diary-foods";
+
+    @Autowired
+    private MockMvc mockMvc;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private CatalogueFoodRepository foodRepository;
+    @Autowired
+    private DiaryFoodRepository diaryFoods;
+    @Autowired
+    private FeatureReleaseRepository releases;
+
+    private String anna;
+    private String bert;
+    private String cleo;
+    private String dora;
+    private RequestPostProcessor admin;
+    private String barcode;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        diaryFoods.deleteAll();
+        TestDiary.releaseToEverybody(releases);
+        admin = operator(TestInstance.setUp(userRepository).getEmailAddress());
+        anna = TestDiary.keeper(userRepository, "anna");
+        bert = TestDiary.keeper(userRepository, "bert");
+        cleo = TestDiary.keeper(userRepository, "cleo");
+        dora = TestDiary.keeper(userRepository, "dora");
+        barcode = "4006381333931";
+        confirmations(3);
+    }
+
+    @Test
+    void aNewProductIsSeenByItsHouseholdOnly() throws Exception {
+        scan(anna).andExpect(status().isNotFound());
+        enter(anna, muesli("Crunchy muesli", 448, 16)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.origin").value("MINE"));
+        TestHouseholds.join(mockMvc, TestHouseholds.start(mockMvc, anna, "Home"), anna, bert);
+
+        scan(bert).andExpect(status().isOk()).andExpect(jsonPath("$.origin").value("HOUSEHOLD"));
+        scan(cleo).andExpect(status().isNotFound());
+        search(bert, "MUESLI").andExpect(jsonPath("$.products[0].name").value("Crunchy muesli"));
+        search(cleo, "muesli").andExpect(jsonPath("$.products").isEmpty());
+        search(anna, "%").andExpect(jsonPath("$.products").isEmpty());
+    }
+
+    @Test
+    void threeHouseholdsAgreeing_makeItEverybodys() throws Exception {
+        var entryId = UUID.randomUUID().toString();
+        var id = JsonPath.<Integer>read(enter(anna, muesli("Crunchy muesli with nuts", 448, 16))
+                .andReturn().getResponse().getContentAsString(), "$.diaryFoodId");
+        send(mockMvc, anna, put(BASE + "/entries/" + entryId), TestDiary.entry("2026-12-28", "Muesli", 200, "\"diaryFoodId\":" + id));
+        enter(bert, muesli("Crunchy Muesli", 449, 16));
+        scan(dora).andExpect(status().isNotFound());
+        enter(cleo, muesli("Crunchy muesli with nuts", 448, 16)).andExpect(jsonPath("$.origin").value("EVERYBODY"));
+
+        scan(dora).andExpect(status().isOk()).andExpect(jsonPath("$.origin").value("EVERYBODY"))
+                .andExpect(jsonPath("$.name").value("Crunchy muesli with nuts"));
+        assertEquals(1, diaryFoods.findAllByGtin(barcode).size(), "the entries that agreed are gone");
+        mockMvc.perform(get(BASE + "/days?from=2026-12-28&to=2026-12-28").with(user(anna)))
+                .andExpect(jsonPath("$.entries[0].diaryFoodId").isNumber());
+    }
+
+    @Test
+    void deletingAnAccountKeepsWhatEverybodySees_andOnlyThat() throws Exception {
+        for (var keeper : List.of(anna, bert, cleo)) {
+            enter(keeper, muesli("Muesli", 448, 16));
+        }
+        enter(anna, muesli("Muesli", 430, 14)).andExpect(jsonPath("$.origin").value("MINE"));
+        for (var keeper : List.of(anna, bert, cleo)) {
+            mockMvc.perform(delete("/api/v1/users/self").with(user(keeper))).andExpect(status().isOk());
+        }
+
+        scan(dora).andExpect(status().isOk()).andExpect(jsonPath("$.nutrients.fat").value(16.0));
+        assertEquals(1, diaryFoods.findAllByGtin(barcode).size());
+    }
+
+    @Test
+    void oneHouseholdCountsOnce_andATypoDoesNotCount() throws Exception {
+        TestHouseholds.join(mockMvc, TestHouseholds.start(mockMvc, anna, "Home"), anna, bert);
+        enter(anna, muesli("Muesli", 448, 16));
+        enter(bert, muesli("Muesli", 448, 16));
+        enter(cleo, muesli("Muesli", 448, 16));
+        scan(dora).andExpect(status().isNotFound());
+        enter(dora, muesli("Muesli", 448, 61));
+        assertTrue(diaryFoods.findAllByGtin(barcode).stream().noneMatch(DiaryFood::isShared));
+        enter(dora, muesli("Muesli", 448, 16)).andExpect(jsonPath("$.origin").value("EVERYBODY"));
+    }
+
+    @Test
+    void differentNamesAreForTheAdministrator() throws Exception {
+        enter(anna, muesli("Muesli", 448, 16));
+        enter(bert, muesli("Muesli", 448, 16));
+        enter(cleo, muesli("Dog biscuits", 448, 16)).andExpect(jsonPath("$.origin").value("MINE"));
+        var product = mockMvc.perform(get(ADMIN).with(admin)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.products[0].progress").value("DIFFERENT_NAMES"))
+                .andExpect(jsonPath("$.products[0].households").value(3))
+                .andExpect(content().string(not(containsString("@example.com"))))
+                .andReturn().getResponse().getContentAsString();
+        mockMvc.perform(post(ADMIN + "/" + JsonPath.read(product, "$.products[0].id") + "/share").with(admin))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.products[0].progress").value("SHARED"));
+        scan(dora).andExpect(status().isOk());
+    }
+
+    @Test
+    void linksAgreeWithLinksOnly() throws Exception {
+        var milk = TestCatalogue.food(foodRepository, "milk-" + UUID.randomUUID(), 66, null, TestCatalogue.name("en", "Whole milk " + UUID.randomUUID()));
+        milk.setDensityGPerMl(1.03f);
+        foodRepository.save(milk);
+        var linked = "{\"name\":\"Fresh whole milk\",\"packageSize\":1000,\"unit\":\"MILLILITRE\",\"catalogueFoodId\":" + milk.getId() + "}";
+        enter(anna, linked).andExpect(jsonPath("$.nutrients.energyKcal").value(closeTo(67.98, 0.01)));
+        enter(bert, linked);
+        enter(cleo, muesli("Fresh whole milk", 66, 3)).andExpect(jsonPath("$.origin").value("MINE"));
+        enter(dora, linked).andExpect(jsonPath("$.origin").value("EVERYBODY"));
+    }
+
+    @Test
+    void loweringTheNumberSharesWhatWaits_andNewerEntriesReplaceTheSharedOne() throws Exception {
+        enter(anna, muesli("Muesli", 448, 16));
+        confirmations(1);
+        scan(dora).andExpect(jsonPath("$.nutrients.fat").value(16.0));
+
+        confirmations(2);
+        enter(bert, muesli("Muesli", 430, 14)).andExpect(jsonPath("$.origin").value("MINE"));
+        scan(dora).andExpect(jsonPath("$.nutrients.fat").value(16.0));
+        enter(cleo, muesli("Muesli", 430, 14)).andExpect(jsonPath("$.origin").value("EVERYBODY"));
+        scan(dora).andExpect(jsonPath("$.nutrients.fat").value(14.0));
+        assertEquals(1, diaryFoods.findAllByGtin(barcode).size());
+    }
+
+    @Test
+    void whatNoLabelCanSayIsRefused() throws Exception {
+        enter(anna, label("Muesli", 950, 16, 2, 62, 14)).andExpect(status().isBadRequest());
+        enter(anna, label("Muesli", 448, 16, 17, 62, 14)).andExpect(status().isBadRequest());
+        enter(anna, label("Muesli", 448, 16, 2, 62, 63)).andExpect(status().isBadRequest());
+        enter(anna, label("Muesli", 448, 46, 2, 62, 14)).andExpect(status().isBadRequest());
+        enter(anna, "{\"name\":\"Muesli\",\"unit\":\"GRAM\"}").andExpect(status().isBadRequest());
+        barcode = "4006381333932";
+        enter(anna, muesli("Muesli", 448, 16)).andExpect(status().isBadRequest());
+        barcode = "2012345678903";
+        enter(anna, muesli("Cheese", 448, 16)).andExpect(jsonPath("$.code").value("SHOP_BARCODE"));
+    }
+
+    @Test
+    void ownFoodsAreTheirs() throws Exception {
+        var id = JsonPath.<Integer>read(send(mockMvc, anna, post(FOODS), muesli("Protein balls", 400, 16))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.diaryFoodId");
+        send(mockMvc, bert, put(FOODS + "/" + id), muesli("Mine", 400, 16)).andExpect(status().isNotFound());
+        mockMvc.perform(delete(FOODS + "/" + id).with(user(bert))).andExpect(status().isNotFound());
+        send(mockMvc, anna, put(FOODS + "/" + id), muesli("Better balls", 400, 16)).andExpect(status().isOk());
+        mockMvc.perform(get(FOODS + "/mine").with(user(anna))).andExpect(jsonPath("$[0].name").value("Better balls"));
+        mockMvc.perform(delete(FOODS + "/" + id).with(user(anna))).andExpect(status().isNoContent());
+        mockMvc.perform(get(FOODS + "/mine").with(user(anna))).andExpect(jsonPath("$").isEmpty());
+    }
+
+    private ResultActions scan(String keeper) throws Exception {
+        return mockMvc.perform(get(FOODS + "/barcode/" + barcode).with(user(keeper)));
+    }
+
+    private ResultActions enter(String keeper, String body) throws Exception {
+        return send(mockMvc, keeper, put(FOODS + "/barcode/" + barcode), body);
+    }
+
+    private ResultActions search(String keeper, String query) throws Exception {
+        return mockMvc.perform(get(FOODS).param("query", query).with(user(keeper))).andExpect(status().isOk());
+    }
+
+    private void confirmations(int households) throws Exception {
+        mockMvc.perform(put(ADMIN + "/confirmations").with(admin).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"households\":" + households + "}")).andExpect(status().isOk());
+    }
+
+    private static String muesli(String name, float kcal, float fat) {
+        return label(name, kcal, fat, Math.min(fat, 2), 20, 14);
+    }
+
+    private static String label(String name, float kcal, float fat, float saturates, float carbohydrates, float sugar) {
+        return ("{\"name\":\"%s\",\"unit\":\"GRAM\",\"nutrients\":{\"energyKcal\":%s,\"fat\":%s,\"saturatedFat\":%s,"
+                + "\"carbohydrates\":%s,\"sugar\":%s,\"protein\":10,\"salt\":0.35}}")
+                .formatted(name, kcal, fat, saturates, carbohydrates, sugar);
+    }
+}

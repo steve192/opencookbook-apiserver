@@ -1,8 +1,10 @@
 package com.sterul.opencookbookapiserver.services.households;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -69,6 +71,24 @@ public class HouseholdMembershipService {
     @Transactional(readOnly = true)
     public Set<Long> memberIdsOf(String householdId) {
         return membershipRepository.findMemberIds(householdId);
+    }
+
+    /** The others somebody shares a household with. */
+    @Transactional(readOnly = true)
+    public Set<Long> fellowMemberIdsOf(CookpalUser user) {
+        if (!configuration.getHouseholds().isEnabled()) {
+            return Set.of();
+        }
+        var fellows = new HashSet<>(membershipRepository.findFellowMemberIds(user));
+        fellows.remove(user.getUserId());
+        return fellows;
+    }
+
+    @Transactional(readOnly = true)
+    public HouseholdsOfPeople householdsOfPeople(Collection<Long> userIds) {
+        return new HouseholdsOfPeople(membershipRepository.findAllByMemberUserIdIn(userIds).stream()
+                .collect(Collectors.groupingBy(membership -> membership.getMember().getUserId(),
+                        Collectors.mapping(membership -> membership.getHousehold().getId(), Collectors.toSet()))));
     }
 
     public HouseholdMembership join(Household household, CookpalUser user, boolean shareRecipes) {

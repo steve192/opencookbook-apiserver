@@ -30,7 +30,10 @@ public enum AuditDetail {
     DAYS(Kind.COUNT),
     BACKUP_CONTENT(Kind.ENUM),
     PAGES(Kind.COUNT),
-    LINES(Kind.COUNT);
+    LINES(Kind.COUNT),
+    ENABLED(Kind.FLAG),
+    FEATURE(Kind.ENUM),
+    AUDIENCE(Kind.ENUM);
 
     private final Kind kind;
 

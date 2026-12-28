@@ -5,12 +5,12 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 
-import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.HandlerMapping;
 
+import com.sterul.opencookbookapiserver.configurations.HandlerAnnotations;
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration.CallerBudget;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
@@ -51,7 +51,9 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-        var limit = handler instanceof HandlerMethod method ? declaredLimit(method) : null;
+        var limit = handler instanceof HandlerMethod method
+                ? HandlerAnnotations.onMethodOrController(method, RateLimited.class)
+                : null;
         if (limit == null) {
             return true;
         }
@@ -76,13 +78,6 @@ public class RateLimitInterceptor implements HandlerInterceptor {
             case EXPENSIVE -> expensive.spend(signedInUser.signedInName(), client);
             case SHARE_LINK -> perShareLink.spend(pathVariable(request, limit.perPathVariable()));
         };
-    }
-
-    private static RateLimited declaredLimit(HandlerMethod method) {
-        var onMethod = AnnotatedElementUtils.findMergedAnnotation(method.getMethod(), RateLimited.class);
-        return onMethod != null
-                ? onMethod
-                : AnnotatedElementUtils.findMergedAnnotation(method.getBeanType(), RateLimited.class);
     }
 
     private static String pathVariable(HttpServletRequest request, String name) {

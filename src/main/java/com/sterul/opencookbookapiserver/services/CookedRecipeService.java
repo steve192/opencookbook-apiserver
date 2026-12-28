@@ -2,6 +2,7 @@ package com.sterul.opencookbookapiserver.services;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -10,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.recipe.CookedRecipe;
+import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.repositories.CookedRecipeRepository;
@@ -38,6 +40,14 @@ public class CookedRecipeService {
     public Map<Long, LocalDate> lastCookedFor(CookpalUser reader) {
         return cookedRecipes.findLastCookedBy(cookbookAccess.cooksCountingFor(reader)).stream()
                 .collect(Collectors.toMap(LastCooked::getRecipeId, LastCooked::getDay));
+    }
+
+    /** What was cooked on a day by whoever's cooking counts for this reader. */
+    @Transactional(readOnly = true)
+    public List<Recipe> cookedOn(LocalDate day, CookpalUser reader) {
+        return cookedRecipes.findRecipeIdsCookedOn(day, cookbookAccess.cooksCountingFor(reader)).stream()
+                .flatMap(recipeId -> recipes.findRecipeFor(recipeId, reader).stream())
+                .toList();
     }
 
     /** @param day the cook's own calendar day, which may be a day ahead of the server's */

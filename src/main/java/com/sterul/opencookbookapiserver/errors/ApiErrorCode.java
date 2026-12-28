@@ -68,6 +68,8 @@ public enum ApiErrorCode {
     /** Asked again without {@code allowSeen}: only recipes the meal already had would fit. */
     NOTHING_NEW(HttpStatus.CONFLICT, "No recipe that was not already shown fits"),
 
+    /** Printed by the shop for what it weighed out, so it names no product. */
+    SHOP_BARCODE(HttpStatus.UNPROCESSABLE_CONTENT, "That barcode is the shop's own and names no product"),
     IMPORT_URL_INVALID(HttpStatus.BAD_REQUEST, "That is not a link this server can read"),
     IMPORT_NOT_SUPPORTED(HttpStatus.NOT_IMPLEMENTED,
             "Recipes cannot be imported from that website"),

@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.entities.AuditableEntity;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingProvider;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -63,6 +64,16 @@ public class CookpalUser extends AuditableEntity {
 
     /** Whether the app shows suggestions of regularly bought items; lists learn them regardless. */
     private boolean shoppingSuggestions = true;
+
+    /** Null until asked. */
+    private Boolean foodDiary;
+
+    /** When they last agreed to a diary being stored. */
+    private Instant foodDiaryConsentAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private StartPage startPage = StartPage.RECIPES;
 
     /** Has signed in with Google. */
     private boolean googleLinked;

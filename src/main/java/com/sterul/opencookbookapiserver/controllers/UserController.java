@@ -21,10 +21,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.configurations.audit.NotAudited;
+import com.sterul.opencookbookapiserver.configurations.features.RequiresFeature;
 import com.sterul.opencookbookapiserver.configurations.security.CurrentSignIn;
 import com.sterul.opencookbookapiserver.configurations.security.NotForDemoAccounts;
 import com.sterul.opencookbookapiserver.controllers.exceptions.UnauthorizedException;
 import com.sterul.opencookbookapiserver.controllers.requests.DisplayNameRequest;
+import com.sterul.opencookbookapiserver.controllers.requests.FoodDiaryRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.LanguageRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.LogoutRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.PasswordChangeRequest;
@@ -33,6 +35,7 @@ import com.sterul.opencookbookapiserver.controllers.requests.PasswordResetReques
 import com.sterul.opencookbookapiserver.controllers.requests.RefreshTokenRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.ResendActivationLinkRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.ShoppingSettingsRequest;
+import com.sterul.opencookbookapiserver.controllers.requests.StartPageRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.UserCreationRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.UserLoginRequest;
 import com.sterul.opencookbookapiserver.controllers.responses.RefreshTokenResponse;
@@ -41,6 +44,7 @@ import com.sterul.opencookbookapiserver.controllers.responses.UserInfoResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.UserLoginResponse;
 import com.sterul.opencookbookapiserver.entities.account.Role;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
+import com.sterul.opencookbookapiserver.entities.features.Feature;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimitTier;
 import com.sterul.opencookbookapiserver.ratelimiting.RateLimited;
@@ -48,6 +52,9 @@ import com.sterul.opencookbookapiserver.services.SignInService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.SignupService;
 import com.sterul.opencookbookapiserver.services.UserService;
+import com.sterul.opencookbookapiserver.services.audit.AuditContext;
+import com.sterul.opencookbookapiserver.services.audit.AuditDetail;
+import com.sterul.opencookbookapiserver.services.features.FeatureService;
 import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -64,15 +71,19 @@ public class UserController extends BaseController {
     private final SignInService signIns;
     private final UserService userService;
     private final SignupService signupService;
+    private final FeatureService features;
+    private final AuditContext audit;
 
     public UserController(AuthenticationManager authenticationManager, SignInService signIns,
             UserService userService, SignupService signupService,
-            SignedInUserService signedInUser) {
+            FeatureService features, AuditContext audit, SignedInUserService signedInUser) {
         super(signedInUser);
         this.authenticationManager = authenticationManager;
         this.signIns = signIns;
         this.userService = userService;
         this.signupService = signupService;
+        this.features = features;
+        this.audit = audit;
     }
 
     @Operation(summary = "Creates a new user",
@@ -169,6 +180,9 @@ public class UserController extends BaseController {
         response.setShoppingProvider(user.getShoppingProvider());
         response.setShoppingSuggestions(user.isShoppingSuggestions());
         response.setLanguage(user.getLanguage());
+        response.setFeatures(features.of(user));
+        response.setFoodDiary(user.getFoodDiary());
+        response.setStartPage(user.getStartPage());
         // The account's role, not the request's authorities, which also say how it signed in.
         response.setRoles(Stream.ofNullable(user.getRoles()).map(Role::name).toList());
         return response;
@@ -201,6 +215,26 @@ public class UserController extends BaseController {
     @PutMapping("/self/shoppingSettings")
     public UserInfoResponse setShoppingSettings(@Valid @RequestBody ShoppingSettingsRequest request) {
         userService.setShoppingSettings(getLoggedInUser(), request.provider(), request.suggestions());
+        return getOwnUserInfo();
+    }
+
+    @Operation(summary = "Keep a food diary, or stop",
+            description = "Starting is the consent to storing what they eat. Stopping keeps the entries.")
+    @RequiresFeature(Feature.FOOD_DIARY)
+    @Audited(AuditAction.FOOD_DIARY_SET)
+    @PutMapping("/self/food-diary")
+    public UserInfoResponse setFoodDiary(@Valid @RequestBody FoodDiaryRequest request) {
+        audit.put(AuditDetail.ENABLED, request.enabled());
+        userService.setFoodDiary(getLoggedInUser(), request.enabled());
+        return getOwnUserInfo();
+    }
+
+    @Operation(summary = "Choose where the app opens")
+    @RequiresFeature(Feature.FOOD_DIARY)
+    @Audited(AuditAction.START_PAGE_CHANGED)
+    @PutMapping("/self/start-page")
+    public UserInfoResponse setStartPage(@Valid @RequestBody StartPageRequest request) {
+        userService.setStartPage(getLoggedInUser(), request.startPage());
         return getOwnUserInfo();
     }
 

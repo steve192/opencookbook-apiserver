@@ -7,6 +7,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+import com.sterul.opencookbookapiserver.math.Medians;
+
 /**
  * How often a list buys a product, learned from its purchases. The rhythm is the median gap between shopping trips,
  * so one holiday does not move it while a lasting change does after a few purchases.
@@ -40,9 +42,9 @@ public record Rhythm(Duration every, Instant lastBought) {
         for (var index = Math.max(1, trips.size() - RECENT_GAPS); index < trips.size(); index++) {
             gaps.add(Duration.between(trips.get(index - 1), trips.get(index)).toSeconds());
         }
-        var median = median(gaps);
-        var spread = median(gaps.stream().map(gap -> Math.abs(gap - median)).toList());
-        var every = Duration.ofSeconds(median);
+        var median = Medians.of(gaps).orElseThrow();
+        var spread = Medians.of(gaps.stream().map(gap -> Math.abs(gap - median)).toList()).orElseThrow();
+        var every = Duration.ofSeconds(median.longValue());
         if (spread > median * MAX_SPREAD || every.compareTo(SHORTEST) < 0 || every.compareTo(LONGEST) > 0) {
             return Optional.empty();
         }
@@ -102,11 +104,5 @@ public record Rhythm(Duration every, Instant lastBought) {
 
     private static Duration max(Duration one, Duration other) {
         return one.compareTo(other) >= 0 ? one : other;
-    }
-
-    private static long median(List<Long> values) {
-        var sorted = values.stream().sorted().toList();
-        var middle = sorted.size() / 2;
-        return sorted.size() % 2 == 1 ? sorted.get(middle) : (sorted.get(middle - 1) + sorted.get(middle)) / 2;
     }
 }

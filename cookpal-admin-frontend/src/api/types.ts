@@ -854,3 +854,43 @@ export interface BackupSettings {
 
 /** A null password keeps the one already set. */
 export type BackupSettingsUpdate = BackupSettings & {password: string | null};
+
+export type Feature = 'FOOD_DIARY';
+export type FeatureAudience = 'NOBODY' | 'SELECTED' | 'EVERYBODY';
+
+/** A feature that is still being tried out, and who has it. */
+export interface FeatureRelease {
+  feature: Feature;
+  audience: FeatureAudience;
+  /** They have it while the audience is SELECTED. */
+  testers: FeatureTester[];
+  /** How many accounts use it. */
+  turnedOn: number;
+}
+
+export interface FeatureTester {
+  userId: number;
+  emailAddress: string;
+  lastActiveAt: string | null;
+  since: string;
+}
+
+export interface ScannedProducts {
+  /** How many households have to enter the same before everybody sees a product. */
+  confirmations: number;
+  products: ScannedProduct[];
+}
+
+export type ProductProgress = 'WAITING' | 'DIFFERENT_NAMES' | 'SHARED';
+
+export interface ScannedProduct {
+  id: number;
+  barcode: string;
+  name: string;
+  /** Null for one with values of its own. */
+  linkedFood: FoodReference | null;
+  nutrients: Nutrients;
+  progress: ProductProgress;
+  /** How many entered the same; 0 once it is shared. */
+  households: number;
+}

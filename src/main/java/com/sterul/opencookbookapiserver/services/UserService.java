@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.services;
 
 import java.io.IOException;
+import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
@@ -16,6 +17,7 @@ import com.sterul.opencookbookapiserver.entities.account.ActivationLink;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.account.PasswordResetLink;
 import com.sterul.opencookbookapiserver.entities.account.Role;
+import com.sterul.opencookbookapiserver.entities.account.StartPage;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingProvider;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
@@ -30,12 +32,11 @@ import com.sterul.opencookbookapiserver.services.exceptions.PasswordResetLinkNot
 import com.sterul.opencookbookapiserver.services.exceptions.UserAlreadyExistsException;
 import com.sterul.opencookbookapiserver.services.households.HouseholdService;
 import com.sterul.opencookbookapiserver.services.instance.Administrators;
+import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.mail.MailAllowance;
 import com.sterul.opencookbookapiserver.services.mail.MailAvailability;
-import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 
 import jakarta.mail.MessagingException;
-
 import lombok.extern.slf4j.Slf4j;
 
 @Service
@@ -62,6 +63,7 @@ public class UserService {
     private final MailAllowance mailAllowance;
     private final ApplicationEventPublisher events;
     private final AuditContext audit;
+    private final Clock clock;
 
     public UserService(UserRepository userRepository, IngredientService ingredientService,
             PasswordEncoder passwordEncoder, RecipeService recipeService, RecipeCollectionService collections,
@@ -70,8 +72,9 @@ public class UserService {
             PasswordResetLinkRepository passwordResetLinkRepository, EmailService emailService,
             MailAvailability mail, AccountLinkFactory accountLinks, UserLanguages userLanguages,
             Administrators administrators, MailAllowance mailAllowance, ApplicationEventPublisher events,
-            AuditContext audit) {
+            AuditContext audit, Clock clock) {
         this.audit = audit;
+        this.clock = clock;
         this.userRepository = userRepository;
         this.ingredientService = ingredientService;
         this.passwordEncoder = passwordEncoder;
@@ -257,6 +260,23 @@ public class UserService {
         if (suggestions != null) {
             user.setShoppingSuggestions(suggestions);
         }
+        return userRepository.save(user);
+    }
+
+    /** Agreeing is the consent to storing it, so its time is kept. Without a diary the app cannot open with it. */
+    public CookpalUser setFoodDiary(CookpalUser user, boolean keepsOne) {
+        if (keepsOne && !Boolean.TRUE.equals(user.getFoodDiary())) {
+            user.setFoodDiaryConsentAt(clock.instant());
+        }
+        if (!keepsOne) {
+            user.setStartPage(StartPage.RECIPES);
+        }
+        user.setFoodDiary(keepsOne);
+        return userRepository.save(user);
+    }
+
+    public CookpalUser setStartPage(CookpalUser user, StartPage startPage) {
+        user.setStartPage(startPage);
         return userRepository.save(user);
     }
 

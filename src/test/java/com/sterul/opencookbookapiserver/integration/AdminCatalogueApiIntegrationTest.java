@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,9 +29,14 @@ import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodName;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueNameRule;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.CatalogueNameRuleRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 
@@ -60,6 +66,13 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
     private UserRepository userRepository;
 
     private CatalogueFood potato;
+
+    @Autowired
+    private DiaryFoodRepository diaryFoodRepository;
+    @Autowired
+    private DiaryEntryRepository diaryEntryRepository;
+    @Autowired
+    private FeatureReleaseRepository releases;
 
     @BeforeEach
     void setup() {
@@ -197,6 +210,33 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
 
         assertEquals(List.of("bls-K110100"), nameRuleRepository.findAllByName("brotaufstrich").stream()
                 .map(rule -> rule.getCatalogueFood().getCatalogueKey()).toList());
+    }
+
+    @Test
+    void whatADiaryKnowsAboutAMergedFoodNowConcernsTheTarget() throws Exception {
+        var id = Long.parseLong(createBread());
+        var bread = foodRepository.findById(id).orElseThrow();
+        var keeper = userRepository.findByEmailAddress(TestDiary.keeper(userRepository, "baker"));
+        var product = new DiaryFood();
+        product.setOwner(keeper);
+        product.setName("Omas Brot");
+        product.setUnit(DiaryUnit.GRAM);
+        product.setCatalogueFood(bread);
+        var productId = diaryFoodRepository.save(product).getId();
+        mockMvc.perform(delete("/api/v1/admin/catalogue/foods/" + id).with(operator())).andExpect(status().isConflict());
+
+        var entryId = UUID.randomUUID().toString();
+        TestDiary.releaseToEverybody(releases);
+        TestDiary.send(mockMvc, keeper.getEmailAddress(), put(TestDiary.BASE + "/entries/" + entryId),
+                TestDiary.entry("2026-12-28", "Omas Brot", 200, "\"catalogueFoodId\":" + id)).andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/v1/admin/catalogue/foods/" + id + "/merge").with(operator())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"targetId\":" + potato.getId() + "}"))
+                .andExpect(status().isOk());
+        assertEquals(potato.getId(), diaryFoodRepository.findById(productId).orElseThrow().getCatalogueFood().getId());
+        assertEquals(potato.getId(), diaryEntryRepository.findById(entryId).orElseThrow().getCatalogueFood().getId());
+        diaryFoodRepository.deleteById(productId);
     }
 
     @Test

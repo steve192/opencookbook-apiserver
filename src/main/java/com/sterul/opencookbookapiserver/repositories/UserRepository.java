@@ -21,6 +21,8 @@ public interface UserRepository extends JpaRepository<CookpalUser, Long> {
 
     long countByRolesAndActivated(Role roles, boolean activated);
 
+    long countByFoodDiaryTrue();
+
     @Modifying
     @Query("""
             UPDATE CookpalUser u SET u.lastSignInAt = :at, u.lastActiveAt = :at,
