@@ -19,6 +19,7 @@ import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.household.Household;
+import com.sterul.opencookbookapiserver.math.Medians;
 import com.sterul.opencookbookapiserver.repositories.HouseholdRepository;
 import com.sterul.opencookbookapiserver.repositories.PlanDraftRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
@@ -126,14 +127,8 @@ public class WeekplanInsights {
 
     private static Long medianDaysAhead(List<PlanFigures> plans, LocalDate today) {
         var ahead = plans.stream().map(PlanFigures::getLastDate).filter(last -> !last.isBefore(today))
-                .map(last -> ChronoUnit.DAYS.between(today, last)).sorted().toList();
-        if (ahead.isEmpty()) {
-            return null;
-        }
-        // Interpolated like the shopping median (percentile_cont), rounded to whole days.
-        var middle = ahead.size() / 2;
-        return ahead.size() % 2 == 1 ? ahead.get(middle)
-                : Math.round((ahead.get(middle - 1) + ahead.get(middle)) / 2.0);
+                .map(last -> ChronoUnit.DAYS.between(today, last)).toList();
+        return Medians.of(ahead).map(Math::round).orElse(null);
     }
 
     private static <K, V> Map<K, V> byId(List<V> entities, Function<V, K> id) {

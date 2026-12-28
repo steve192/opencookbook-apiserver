@@ -20,4 +20,7 @@ public class InstanceSettings {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 32)
     private SignupMode signupMode;
+
+    /** After how many households entered the same product everybody sees it. */
+    private int productConfirmations;
 }

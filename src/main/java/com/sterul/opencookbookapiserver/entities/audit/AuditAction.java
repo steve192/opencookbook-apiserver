@@ -24,6 +24,8 @@ public enum AuditAction {
     SHOPPING_SETTINGS_CHANGED(null),
     LANGUAGE_CHANGED(null),
     ONBOARDING_COMPLETED(null),
+    FOOD_DIARY_SET(null),
+    START_PAGE_CHANGED(null),
     ACCOUNT_DELETED(null),
     API_KEY_CREATED(API_KEY),
     API_KEY_REVOKED(API_KEY, "id"),
@@ -84,6 +86,18 @@ public enum AuditAction {
     BRING_EXPORT_CREATED(RECIPE),
     BRING_LINES_EXPORT_CREATED(null),
 
+    // Food diary
+    DIARY_ENTRY_SAVED(DIARY_ENTRY, "id"),
+    DIARY_ENTRY_DELETED(DIARY_ENTRY, "id"),
+    DIARY_TARGET_CHANGED(null),
+    DIARY_DISH_SAVED(RECIPE, "recipeId"),
+    DIARY_PLATES_SERVED(RECIPE, "recipeId"),
+    DIARY_FOOD_ADDED(DIARY_FOOD),
+    DIARY_PRODUCT_SAVED(DIARY_FOOD),
+    DIARY_FOOD_UPDATED(DIARY_FOOD, "id"),
+    DIARY_FOOD_DELETED(DIARY_FOOD, "id"),
+    DIARY_DELETED(null),
+
     // Households
     HOUSEHOLD_CREATED(HOUSEHOLD),
     HOUSEHOLD_RENAMED(HOUSEHOLD, "householdId"),
@@ -140,7 +154,12 @@ public enum AuditAction {
     ADMIN_RELINK_DECIDED(RELINK_RUN, "id"),
     ADMIN_RELINK_RUN_APPLIED(RELINK_RUN, "id"),
     ADMIN_RELINK_RUN_REVERTED(RELINK_RUN, "id"),
-    ADMIN_RELINK_RUN_DISCARDED(RELINK_RUN, "id");
+    ADMIN_RELINK_RUN_DISCARDED(RELINK_RUN, "id"),
+    FEATURE_AUDIENCE_CHANGED(null),
+    FEATURE_TESTER_ADDED(USER, "userId"),
+    FEATURE_TESTER_REMOVED(USER, "userId"),
+    ADMIN_PRODUCT_SHARED(DIARY_FOOD, "id"),
+    ADMIN_PRODUCT_CONFIRMATIONS_CHANGED(null);
 
     /** Null where the action has no single entity it acts on. */
     private final AuditTarget target;

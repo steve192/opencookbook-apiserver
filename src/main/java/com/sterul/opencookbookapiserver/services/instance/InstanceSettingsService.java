@@ -23,7 +23,17 @@ public class InstanceSettingsService {
 
     @Transactional(readOnly = true)
     public SignupMode getSignupMode() {
-        return repository.findById(InstanceSettings.ROW_ID).orElseThrow(InstanceSettingsService::missing).getSignupMode();
+        return row().getSignupMode();
+    }
+
+    @Transactional(readOnly = true)
+    public int getProductConfirmations() {
+        return row().getProductConfirmations();
+    }
+
+    public void setProductConfirmations(int households) {
+        log.info("Products are now shared after {} households entered the same", households);
+        lockedRow().setProductConfirmations(households);
     }
 
     public SignupMode setSignupMode(SignupMode signupMode) {
@@ -37,6 +47,10 @@ public class InstanceSettingsService {
     @Transactional(propagation = Propagation.MANDATORY)
     InstanceSettings lock() {
         return lockedRow();
+    }
+
+    private InstanceSettings row() {
+        return repository.findById(InstanceSettings.ROW_ID).orElseThrow(InstanceSettingsService::missing);
     }
 
     private InstanceSettings lockedRow() {

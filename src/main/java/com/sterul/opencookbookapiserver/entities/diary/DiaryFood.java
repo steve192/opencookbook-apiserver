@@ -1,0 +1,93 @@
+package com.sterul.opencookbookapiserver.entities.diary;
+
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
+import com.sterul.opencookbookapiserver.entities.AuditableEntity;
+import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
+import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
+import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.SequenceGenerator;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+/**
+ * What the diary knows beyond the catalogue: a scanned product, or a food somebody made themselves. Either linked to
+ * a catalogue food, whose values it then has, or with values of its own.
+ */
+@Entity
+@Data
+@NoArgsConstructor
+@EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
+public class DiaryFood extends AuditableEntity {
+
+    @Id
+    @SequenceGenerator(name = "diary_food_seq", sequenceName = "diary_food_seq", allocationSize = 1)
+    @GeneratedValue(generator = "diary_food_seq")
+    @EqualsAndHashCode.Include
+    private Long id;
+
+    /** Null for a food without a barcode. */
+    @Column(length = 13)
+    private String gtin;
+
+    /** Null: shared with everybody. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private CookpalUser owner;
+
+    @Column(nullable = false, length = 120)
+    private String name;
+
+    /** In {@link #unit}; null where nobody said. */
+    private Float packageSize;
+
+    /** What the values are for 100 of: GRAM or MILLILITRE. */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private DiaryUnit unit;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CatalogueFood catalogueFood;
+
+    /** Null for a linked food. */
+    @Embedded
+    private NutrientValues ownNutrients;
+
+    public boolean isShared() {
+        return owner == null;
+    }
+
+    /** Per 100 g or ml, its own or the linked food's. */
+    public NutrientValues nutrients() {
+        return catalogueFood == null ? ownNutrients : ofCatalogue(catalogueFood, unit);
+    }
+
+    /** Per 100 g, or per 100 ml by the food's density; a food without one weighs what water weighs. */
+    private static NutrientValues ofCatalogue(CatalogueFood food, DiaryUnit unit) {
+        var density = food.getDensityGPerMl();
+        return unit == DiaryUnit.MILLILITRE && density != null
+                ? food.getNutrients().scaledBy(density)
+                : food.getNutrients();
+    }
+
+    /** Everything but whose it is. */
+    public void describeLike(DiaryFood other) {
+        name = other.name;
+        packageSize = other.packageSize;
+        unit = other.unit;
+        catalogueFood = other.catalogueFood;
+        ownNutrients = other.ownNutrients;
+    }
+}

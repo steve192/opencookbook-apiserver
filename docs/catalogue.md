@@ -47,6 +47,9 @@ not know them, and a food without the fact simply has no row.
 
 Food icons stay on `catalogue_food`: the shopping list and the seasonal calendar both show them.
 
+What people enter themselves is no catalogue data. The food diary keeps scanned products and foods without a barcode in
+`diary_food`. One may link to a catalogue food, whose values it then has; it never changes the catalogue.
+
 ### Where a new attribute goes
 
 On the core food only when the sources state it for (nearly) every food, or when several features use it.

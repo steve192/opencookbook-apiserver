@@ -35,6 +35,9 @@ import {
   ClassificationRun,
   ClassificationScope,
   RecipeDiet,
+  Feature,
+  FeatureAudience,
+  FeatureRelease,
   RelinkDecision,
   RelinkProposal,
   RelinkRun,
@@ -51,6 +54,7 @@ import {
   Invitation,
   InvitationDraft,
   PasswordResetLink,
+  ScannedProducts,
   Share,
   ShareStatistics,
   ShoppingRegular,
@@ -263,6 +267,23 @@ export const InvitationsApi = {
   getAll: () => http.get<Invitation[]>('/admin/invitations'),
   create: (draft: InvitationDraft) => http.post<Invitation>('/admin/invitations', draft),
   revoke: (id: string) => http.delete<void>(`/admin/invitations/${id}`),
+};
+
+export const FeaturesApi = {
+  getAll: () => http.get<FeatureRelease[]>('/admin/features'),
+  setAudience: (feature: Feature, audience: FeatureAudience) =>
+    http.put<FeatureRelease>(`/admin/features/${feature}`, {audience}),
+  addTester: (feature: Feature, userId: number) =>
+    http.put<FeatureRelease>(`/admin/features/${feature}/testers/${userId}`, undefined),
+  removeTester: (feature: Feature, userId: number) =>
+    http.delete<FeatureRelease>(`/admin/features/${feature}/testers/${userId}`),
+};
+
+export const ScannedProductsApi = {
+  getAll: () => http.get<ScannedProducts>('/admin/diary-foods'),
+  shareNow: (id: number) => http.post<ScannedProducts>(`/admin/diary-foods/${id}/share`),
+  setConfirmations: (households: number) =>
+    http.put<ScannedProducts>('/admin/diary-foods/confirmations', {households}),
 };
 
 export const ApiLevelsApi = {

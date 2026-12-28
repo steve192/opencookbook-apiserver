@@ -16,6 +16,9 @@ public interface CookedRecipeRepository extends JpaRepository<CookedRecipe, Cook
             + "where c.userId in :userIds group by c.recipeId")
     List<LastCooked> findLastCookedBy(Collection<Long> userIds);
 
+    @Query("select distinct c.recipeId from CookedRecipe c where c.userId in :userIds and c.cookedOn = :day")
+    List<Long> findRecipeIdsCookedOn(LocalDate day, Collection<Long> userIds);
+
     interface LastCooked {
         Long getRecipeId();
 

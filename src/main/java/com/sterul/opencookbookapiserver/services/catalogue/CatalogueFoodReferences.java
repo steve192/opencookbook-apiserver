@@ -4,6 +4,8 @@ import org.springframework.stereotype.Component;
 
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.repositories.CatalogueNameRuleRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 
 /** What refers to a catalogue food and follows it when it is merged into another. */
@@ -12,15 +14,27 @@ public class CatalogueFoodReferences {
 
     private final IngredientRepository ingredientRepository;
     private final CatalogueNameRuleRepository nameRuleRepository;
+    private final DiaryFoodRepository diaryFoodRepository;
+    private final DiaryEntryRepository diaryEntryRepository;
 
-    public CatalogueFoodReferences(IngredientRepository ingredientRepository, CatalogueNameRuleRepository nameRuleRepository) {
+    public CatalogueFoodReferences(IngredientRepository ingredientRepository, CatalogueNameRuleRepository nameRuleRepository,
+            DiaryFoodRepository diaryFoodRepository, DiaryEntryRepository diaryEntryRepository) {
         this.ingredientRepository = ingredientRepository;
         this.nameRuleRepository = nameRuleRepository;
+        this.diaryFoodRepository = diaryFoodRepository;
+        this.diaryEntryRepository = diaryEntryRepository;
+    }
+
+    /** Whether deleting the food would take something from somebody; a diary entry only loses its picture. */
+    public boolean stillNeed(CatalogueFood food) {
+        return ingredientRepository.countByCatalogueFood(food) > 0 || diaryFoodRepository.existsByCatalogueFood(food);
     }
 
     /** @return how many ingredients were relinked */
     public int move(CatalogueFood source, CatalogueFood target) {
         nameRuleRepository.moveToFood(source, target);
+        diaryFoodRepository.moveToCatalogueFood(source, target);
+        diaryEntryRepository.moveToCatalogueFood(source, target);
         return ingredientRepository.relink(source, target);
     }
 }

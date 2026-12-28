@@ -1,6 +1,7 @@
 import ApiIcon from '@mui/icons-material/Api';
 import BackupIcon from '@mui/icons-material/Backup';
 import BlockIcon from '@mui/icons-material/Block';
+import BoltIcon from '@mui/icons-material/Bolt';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
 import CollectionsBookmarkIcon from '@mui/icons-material/CollectionsBookmark';
@@ -16,6 +17,7 @@ import LocalPizzaIcon from '@mui/icons-material/LocalPizza';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import PersonIcon from '@mui/icons-material/Person';
 import PlaylistAddCheckIcon from '@mui/icons-material/PlaylistAddCheck';
+import QrCodeScannerIcon from '@mui/icons-material/QrCodeScanner';
 import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 import RuleIcon from '@mui/icons-material/Rule';
 import GroupsIcon from '@mui/icons-material/Groups';
@@ -28,6 +30,7 @@ import {BackupsScreen} from '../screens/BackupsScreen';
 import {BringExportsScreen} from '../screens/BringExportsScreen';
 import {CatalogueScreen} from '../screens/CatalogueScreen';
 import {ClassificationScreen} from '../screens/ClassificationScreen';
+import {FeaturesScreen} from '../screens/FeaturesScreen';
 import {HouseholdsScreen} from '../screens/HouseholdsScreen';
 import {ImportsScreen} from '../screens/ImportsScreen';
 import {IngredientCleanupScreen} from '../screens/IngredientCleanupScreen';
@@ -35,6 +38,7 @@ import {IngredientsScreen} from '../screens/IngredientsScreen';
 import {InstanceScreen} from '../screens/InstanceScreen';
 import {InvitationsScreen} from '../screens/InvitationsScreen';
 import {NameRulesScreen} from '../screens/NameRulesScreen';
+import {ScannedProductsScreen} from '../screens/ScannedProductsScreen';
 import {ScansScreen} from '../screens/ScansScreen';
 import {RecipeCollectionsScreen} from '../screens/RecipeCollectionsScreen';
 import {RecipesScreen} from '../screens/RecipesScreen';
@@ -67,6 +71,7 @@ export const navigationItems: NavigationItem[] = [
   {group: 'Instance', route: 'invitations', label: 'Invitations', icon: <PersonAddIcon />,
     element: <InvitationsScreen />},
   {group: 'Instance', route: 'households', label: 'Households', icon: <GroupsIcon />, element: <HouseholdsScreen />},
+  {group: 'Instance', route: 'features', label: 'Features', icon: <BoltIcon />, element: <FeaturesScreen />},
   {group: 'Instance', route: 'backups', label: 'Backups', icon: <BackupIcon />, element: <BackupsScreen />},
   {group: 'Instance', route: 'api-levels', label: 'API levels', icon: <ApiIcon />, element: <ApiLevelsScreen />},
   {group: 'Instance', route: 'audit-log', label: 'Audit log', icon: <HistoryIcon />, element: <AuditLogScreen />},
@@ -89,6 +94,8 @@ export const navigationItems: NavigationItem[] = [
     icon: <CleaningServicesIcon />, element: <IngredientCleanupScreen />},
   {group: 'Ingredients & catalogue', route: 'catalogue', label: 'Nutrition catalogue', icon: <EggIcon />,
     element: <CatalogueScreen />},
+  {group: 'Ingredients & catalogue', route: 'scanned-products', label: 'Scanned products',
+    icon: <QrCodeScannerIcon />, element: <ScannedProductsScreen />},
   {group: 'Ingredients & catalogue', route: 'relinking', label: 'Relinking', icon: <PlaylistAddCheckIcon />,
     element: <RelinkScreen />},
   {group: 'Ingredients & catalogue', route: 'diet-classification', label: 'Diet classification',

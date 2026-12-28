@@ -2,6 +2,8 @@ package com.sterul.opencookbookapiserver.controllers.responses;
 
 import java.util.List;
 
+import com.sterul.opencookbookapiserver.entities.account.StartPage;
+import com.sterul.opencookbookapiserver.entities.features.Feature;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingProvider;
 
 import lombok.Data;
@@ -18,4 +20,12 @@ public class UserInfoResponse {
     /** Null for an account that never told; the app then keeps its own until it signs in again. */
     String language;
     List<String> roles;
+
+    /** What this account can already use of what is still being tried out. */
+    List<Feature> features;
+
+    /** Whether they keep a food diary; null while nobody asked them. */
+    Boolean foodDiary;
+
+    StartPage startPage;
 }

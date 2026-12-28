@@ -1,0 +1,53 @@
+package com.sterul.opencookbookapiserver.controllers.diary.requests;
+
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+/**
+ * @param amount    null, like the unit, where only the calories are known
+ * @param nutrients of the whole amount, as the app showed them
+ */
+public record DiaryEntryRequest(
+        @NotNull LocalDate day,
+        @NotNull DiaryMeal meal,
+        @NotBlank @Size(max = 255) String name,
+        @Positive @Max(100_000) Float amount,
+        DiaryUnit unit,
+        @NotNull @Valid Nutrients nutrients,
+        Long recipeId,
+        Long catalogueFoodId,
+        Long diaryFoodId,
+        @Size(max = 255) String plannedMealId) {
+
+    private static final float MOST_KCAL = 20_000;
+
+    @AssertTrue
+    @JsonIgnore
+    public boolean isAmountWithUnit() {
+        return (amount == null) == (unit == null);
+    }
+
+    @AssertTrue
+    @JsonIgnore
+    public boolean isEnergyPlausible() {
+        return nutrients == null || nutrients.energyKcal() != null && nutrients.energyKcal() <= MOST_KCAL;
+    }
+
+    public DiaryEntryService.Eaten toEaten() {
+        return new DiaryEntryService.Eaten(day, meal, name, amount, unit, nutrients.toValues(), recipeId,
+                catalogueFoodId, diaryFoodId, plannedMealId);
+    }
+}

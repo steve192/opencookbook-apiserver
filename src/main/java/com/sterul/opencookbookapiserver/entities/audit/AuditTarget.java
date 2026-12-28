@@ -18,6 +18,8 @@ public enum AuditTarget {
     SHOPPING_LIST,
     SHOPPING_REGULAR,
     SHOPPING_STAPLE,
+    DIARY_ENTRY,
+    DIARY_FOOD,
     CLASSIFICATION_RUN,
     RELINK_RUN
 }
