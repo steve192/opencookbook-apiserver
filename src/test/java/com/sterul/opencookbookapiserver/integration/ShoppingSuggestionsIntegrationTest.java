@@ -2,6 +2,8 @@ package com.sterul.opencookbookapiserver.integration;
 
 import static org.hamcrest.Matchers.contains;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -15,7 +17,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -45,8 +49,11 @@ import com.sterul.opencookbookapiserver.repositories.ShoppingListEventRepository
 import com.sterul.opencookbookapiserver.repositories.ShoppingListRepository;
 import com.sterul.opencookbookapiserver.repositories.ShoppingRegularRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.catalogue.matching.CatalogueMatcher;
+import com.sterul.opencookbookapiserver.services.catalogue.matching.MatchableFood;
 import com.sterul.opencookbookapiserver.services.shopping.ShoppingListService;
 import com.sterul.opencookbookapiserver.services.shopping.ShoppingNames;
+import com.sterul.opencookbookapiserver.services.shopping.history.ProductRegrouping;
 import com.sterul.opencookbookapiserver.services.shopping.history.ShoppingHistory;
 import com.sterul.opencookbookapiserver.services.shopping.history.ShoppingRegulars;
 import com.sterul.opencookbookapiserver.services.shopping.sync.ShoppingOp;
@@ -98,6 +105,10 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
     @Autowired
     private ShoppingRegulars regulars;
     @Autowired
+    private ProductRegrouping regrouping;
+    @Autowired
+    private CatalogueMatcher matcher;
+    @Autowired
     private JdbcTemplate jdbcTemplate;
 
     private CookpalUser cook;
@@ -107,6 +118,7 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
     @BeforeEach
     void setup() {
         clock.moveTo(START);
+        matcher.rebuild(List.of());
         listRepository.deleteAll();
         cook = TestAccounts.ensure(userRepository, COOK);
         TestAccounts.ensure(userRepository, STRANGER);
@@ -354,7 +366,129 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
         regulars.forgetOld();
 
         assertEquals(0, eventRepository.count());
-        assertEquals(List.of("brot"), regularRepository.findAll().stream().map(ShoppingRegular::getNameKey).toList());
+        assertEquals(List.of("brot"), regularRepository.findAll().stream().map(ShoppingRegular::getProductKey).toList());
+    }
+
+    @Test
+    void namesOfOneProductAreLearnedTogetherAndSuggestedUnlessOneIsOnTheList() throws Exception {
+        knowGarlic();
+        boughtWeekly("Knoblauch", 1);
+        aWeekLaterBought("Knoblauchzehe");
+        aWeekLaterBought("Knoblauch");
+
+        assertEquals(1, regularRepository.count());
+        assertEquals(Duration.ofDays(7).toSeconds(), regular("Knoblauch").getRhythmSeconds());
+        assertWindows(3);
+        add("Knoblauchzehe");
+        assertWindows(0);
+    }
+
+    @Test
+    void aTickTakenBackIsTakenFromItsProduct() {
+        knowGarlic();
+        boughtWeekly("Knoblauch", 2);
+        aWeekLaterBought("Knoblauchzehe");
+        clock.advanceBy(A_MOMENT);
+        apply(new ShoppingOp.Restore(opId(), item("Knoblauchzehe").getId(), clock.instant(), null));
+
+        assertNull(regular("Knoblauch").getRhythmSeconds(), "and it is called as before");
+    }
+
+    @Test
+    void whatWasBoughtBeforeTheCatalogueKnewItsNamesIsLearnedTogetherAtNight() {
+        boughtWeekly("Knoblauch", 1);
+        aWeekLaterBought("Knoblauchzehe");
+        aWeekLaterBought("Knoblauch");
+        boughtWeekly("Milch", 3);
+        regulars.notNow(listId, scope, regular("Milch").getId());
+        var milkSuggestedAt = regular("Milch").getSuggestAt();
+        assertEquals(3, regularRepository.count());
+
+        regrouping.regroup();
+        assertEquals(3, regularRepository.count(), "nothing is known yet");
+        knowGarlic();
+        regrouping.regroup();
+
+        assertEquals(2, regularRepository.count());
+        assertEquals(Duration.ofDays(7).toSeconds(), regular("Knoblauch").getRhythmSeconds());
+        assertEquals(milkSuggestedAt, regular("Milch").getSuggestAt());
+    }
+
+    @Test
+    void aProductStaysMutedWhenOneOfItsNamesWas() {
+        boughtWeekly("Knoblauch", 1);
+        regulars.mute(listId, scope, regular("Knoblauch").getId(), true);
+        aWeekLaterBought("Knoblauchzehe");
+        aWeekLaterBought("Knoblauchzehe");
+        knowGarlic();
+
+        regrouping.regroup();
+
+        var garlic = regular("Knoblauchzehe");
+        assertEquals(1, regularRepository.count());
+        assertTrue(garlic.isMuted());
+        assertNotNull(garlic.getRhythmSeconds());
+        assertTrue(garlic.windows().isEmpty());
+    }
+
+    @Test
+    void notNowHoldsWhenTheCatalogueComesToKnowTheName() {
+        boughtWeekly("Knoblauch", 3);
+        regulars.notNow(listId, scope, regular("Knoblauch").getId());
+        var suggestedAt = regular("Knoblauch").getSuggestAt();
+        knowGarlic();
+
+        regrouping.regroup();
+
+        assertEquals("food:garlic", regular("Knoblauch").getProductKey());
+        assertEquals(suggestedAt, regular("Knoblauch").getSuggestAt());
+    }
+
+    @Test
+    void eachPartOfASplitProductKeepsItsPurchasesAndStaysMuted() {
+        knowGarlic();
+        boughtWeekly("Knoblauch", 3);
+        boughtWeekly("Knoblauchzehe", 3);
+        regulars.mute(listId, scope, regular("Knoblauchzehe").getId(), true);
+        matcher.rebuild(List.of(food("garlic", "Knoblauch"), food("clove", "Knoblauchzehe")));
+
+        regrouping.regroup();
+
+        assertEquals(2, regularRepository.count());
+        for (var name : List.of("Knoblauch", "Knoblauchzehe")) {
+            assertEquals(Duration.ofDays(7).toSeconds(), regular(name).getRhythmSeconds());
+            assertTrue(regular(name).isMuted());
+        }
+    }
+
+    @Test
+    void aProductThatGainsAMutedNameLeavesItsFormerNameAlone() {
+        matcher.rebuild(List.of(food("garlic", "Knoblauch"), food("clove", "Knoblauchzehe")));
+        boughtWeekly("Knoblauch", 3);
+        regulars.mute(listId, scope, regular("Knoblauch").getId(), true);
+        add("Knoblauchzehe");
+        matcher.rebuild(List.of(food("clove", "Knoblauch"), food("garlic-clove", "Knoblauchzehe")));
+
+        regrouping.regroup();
+
+        assertEquals(1, regularRepository.count());
+        assertEquals("food:clove", regular("Knoblauch").getProductKey());
+        assertTrue(regular("Knoblauch").isMuted());
+    }
+
+    @Test
+    void aNameMutedLongAgoStaysMutedWhenItCountsAsAnotherProduct() {
+        boughtWeekly("Knoblauch", 3);
+        regulars.mute(listId, scope, regular("Knoblauch").getId(), true);
+        clock.advanceBy(Duration.ofDays(366));
+        history.forgetOld();
+        knowGarlic();
+
+        regrouping.regroup();
+
+        assertEquals(1, regularRepository.count());
+        assertEquals("food:garlic", regular("Knoblauch").getProductKey());
+        assertTrue(regular("Knoblauch").isMuted());
     }
 
     @Test
@@ -371,6 +505,27 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
                         .content("{\"provider\":\"BRING\"}"))
                 .andExpect(jsonPath("$.shoppingProvider").value("BRING"))
                 .andExpect(jsonPath("$.shoppingSuggestions").value(false));
+    }
+
+    private void knowGarlic() {
+        matcher.rebuild(List.of(food("garlic", "Knoblauch", "Knoblauchzehe")));
+    }
+
+    private static MatchableFood food(String key, String... names) {
+        return new MatchableFood(key, null, Set.of(),
+                Stream.of(names).map(name -> new MatchableFood.Name("de", name)).toList());
+    }
+
+    private void assertWindows(int count) throws Exception {
+        mockMvc.perform(get("/api/v1/shopping/lists/" + listId + "/regulars").with(user(COOK)))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("Knoblauch"))
+                .andExpect(jsonPath("$[0].windows.length()").value(count));
+    }
+
+    private void aWeekLaterBought(String name) {
+        clock.advanceBy(Duration.ofDays(7).minus(A_WHILE));
+        boughtWeekly(name, 1);
     }
 
     private void boughtWeekly(String name, int times) {
@@ -402,7 +557,8 @@ class ShoppingSuggestionsIntegrationTest extends IntegrationTestBase {
     }
 
     private ShoppingRegular regular(String name) {
-        return regularRepository.findByListAndNameKey(list(), ShoppingNames.key(name)).orElseThrow();
+        return regularRepository.findAll().stream().filter(regular -> regular.getName().equals(name)).findFirst()
+                .orElseThrow();
     }
 
     private ShoppingListEvent bought(String name) {

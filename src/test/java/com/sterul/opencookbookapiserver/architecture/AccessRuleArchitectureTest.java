@@ -23,6 +23,7 @@ import com.sterul.opencookbookapiserver.entities.household.Household;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.repositories.ShoppingListRepository;
 import com.sterul.opencookbookapiserver.services.RecipeService;
+import com.sterul.opencookbookapiserver.services.shopping.history.ProductRegrouping;
 import com.sterul.opencookbookapiserver.services.shopping.sync.ShoppingHousekeeping;
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaAnnotation;
@@ -73,7 +74,7 @@ class AccessRuleArchitectureTest {
 
     @ArchTest
     static final ArchRule shoppingListsAreLoadedUnscopedOnlyByHousekeeping = noClasses()
-            .that().doNotBelongToAnyOf(ShoppingHousekeeping.class)
+            .that().doNotBelongToAnyOf(ShoppingHousekeeping.class, ProductRegrouping.class)
             .should().callMethodWhere(DescribedPredicate.describe("a ShoppingListRepository lookup by id alone",
                     (JavaMethodCall call) -> call.getTargetOwner().isAssignableTo(ShoppingListRepository.class)
                             && call.getName().matches("findById|findLockedById|findAllById|getReferenceById|getById")))

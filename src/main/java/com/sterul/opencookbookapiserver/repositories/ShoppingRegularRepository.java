@@ -14,11 +14,15 @@ import com.sterul.opencookbookapiserver.entities.shopping.ShoppingRegular;
 
 public interface ShoppingRegularRepository extends JpaRepository<ShoppingRegular, Long> {
 
-    Optional<ShoppingRegular> findByListAndNameKey(ShoppingList list, String nameKey);
+    Optional<ShoppingRegular> findByListAndProductKey(ShoppingList list, String productKey);
+
+    List<ShoppingRegular> findAllByList(ShoppingList list);
+
+    List<ShoppingRegular> findAllByMutedTrue();
 
     Optional<ShoppingRegular> findByIdAndList(Long id, ShoppingList list);
 
-    /** What settings show: names with a rhythm, and those somebody muted. */
+    /** What settings show: products with a rhythm, and those somebody muted. */
     @Query("select regular from ShoppingRegular regular where regular.list = :list "
             + "and (regular.rhythmSeconds is not null or regular.muted = true) order by regular.name")
     List<ShoppingRegular> findShownIn(@Param("list") ShoppingList list);

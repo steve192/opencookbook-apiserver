@@ -17,6 +17,7 @@ import com.sterul.opencookbookapiserver.entities.shopping.ItemChange;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingList;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingListEvent;
 import com.sterul.opencookbookapiserver.repositories.ShoppingListEventRepository;
+import com.sterul.opencookbookapiserver.repositories.projections.NamedProduct;
 import com.sterul.opencookbookapiserver.services.shopping.ShoppingListService;
 import com.sterul.opencookbookapiserver.services.shopping.sync.ShoppingItemChanged;
 
@@ -47,11 +48,12 @@ public class ShoppingHistory {
         this.clock = clock;
     }
 
-    void remember(ShoppingItemChanged changed) {
+    void remember(ShoppingItemChanged changed, String productKey) {
         var item = changed.item();
         repository.save(ShoppingListEvent.builder()
                 .list(changed.list()).itemId(item.getId()).at(changed.at()).kind(changed.kind()).actor(changed.actor())
-                .nameKey(item.getNameKey()).name(item.getName()).aisle(item.getAisle()).icon(item.getIcon())
+                .nameKey(item.getNameKey()).productKey(productKey).name(item.getName())
+                .aisle(item.getAisle()).icon(item.getIcon())
                 .spec(changed.spec()).previousName(changed.previousName())
                 .sources(new ArrayList<>(changed.sources()))
                 .build());
@@ -67,9 +69,22 @@ public class ShoppingHistory {
         repository.deleteEvent(list, nameKey, ItemChange.BOUGHT, boughtAt);
     }
 
-    /** Newest first. */
-    List<Instant> purchases(ShoppingList list, String nameKey) {
-        return repository.findTimes(list, nameKey, ItemChange.BOUGHT, Limit.of(PURCHASES_CONSIDERED));
+    /** The product's, under any name, newest first. */
+    List<ShoppingListEvent> purchases(ShoppingList list, String productKey) {
+        return repository.findAllByListAndProductKeyAndKindOrderByAtDescIdDesc(list, productKey, ItemChange.BOUGHT,
+                Limit.of(PURCHASES_CONSIDERED));
+    }
+
+    List<NamedProduct> namedProducts() {
+        return repository.findNamedProducts();
+    }
+
+    List<NamedProduct> productsOn(ShoppingList list) {
+        return repository.findProductsOn(list);
+    }
+
+    void recount(ShoppingList list, List<RecountedName> names) {
+        names.forEach(name -> repository.countAs(list, name.nameKey(), name.now()));
     }
 
     /** The names put on a list lately, offered again while typing. */

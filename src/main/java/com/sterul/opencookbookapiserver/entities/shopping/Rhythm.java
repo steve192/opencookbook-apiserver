@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * How often a list buys a name, learned from its purchases. The rhythm is the median gap between shopping trips,
+ * How often a list buys a product, learned from its purchases. The rhythm is the median gap between shopping trips,
  * so one holiday does not move it while a lasting change does after a few purchases.
  *
  * @param every      the usual gap between two purchases
@@ -69,7 +69,7 @@ public record Rhythm(Duration every, Instant lastBought) {
     }
 
     /**
-     * When to suggest the name from {@code first} on: shown for a while, back one rhythm later if nobody answered,
+     * When to suggest the product from {@code first} on: shown for a while, back one rhythm later if nobody answered,
      * until several rhythms without a purchase say the list has stopped buying it.
      */
     public List<Window> windowsFrom(Instant first) {

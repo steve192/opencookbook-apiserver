@@ -87,6 +87,19 @@ class ShoppingMigrationIntegrationTest extends IntegrationTestBase {
         assertEquals(0, count("shopping_staple"));
     }
 
+    @Test
+    void aListLearnsAProductOnce() {
+        var list = insertList(annaId, null, true);
+        insertRegular(list, "lauch");
+
+        assertThrows(DataIntegrityViolationException.class, () -> insertRegular(list, "lauch"));
+    }
+
+    private void insertRegular(long listId, String productKey) {
+        jdbcTemplate.update("INSERT INTO shopping_regular (id, list_id, product_key, name, aisle, muted) "
+                + "VALUES (nextval('shopping_regular_seq'), ?, ?, 'Name', 'OTHER', false)", listId, productKey);
+    }
+
     private long insertUser(String emailAddress) {
         var id = jdbcTemplate.queryForObject("SELECT nextval('cookpal_user_seq')", Long.class);
         jdbcTemplate.update("INSERT INTO cookpal_user (user_id, email_address, activated) VALUES (?, ?, true)",
