@@ -60,8 +60,7 @@ public class CookedDish extends AuditableEntity implements ScopedEntity {
 
     /** Its pots; the first one holds whatever has no pot of its own. */
     @OneToMany(mappedBy = "dish", cascade = CascadeType.ALL, orphanRemoval = true)
-    // Created in order, so id order is theirs.
-    @OrderBy("id")
+    @OrderBy("position")
     private List<CookedDishPart> parts = new ArrayList<>();
 
     /** Whether the same ingredients had pots of their own, so weights of one say something about the other. */

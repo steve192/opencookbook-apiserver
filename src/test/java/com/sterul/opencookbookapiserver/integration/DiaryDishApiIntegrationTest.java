@@ -128,6 +128,17 @@ class DiaryDishApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void dividedAnewOnTheSameDay_theNewPotsReplaceTheOld() throws Exception {
+        weigh(anna, TODAY, 4, twoPots(500f)).andExpect(status().isOk());
+        weigh(anna, TODAY, 4, onePot(1200f)).andExpect(status().isOk());
+        weigh(bert, TODAY, 4, twoPots(600f)).andExpect(status().isOk());
+
+        dish(anna, TODAY).andExpect(jsonPath("$.pots.length()").value(2))
+                .andExpect(jsonPath("$.pots[0].grams").value(600.0))
+                .andExpect(jsonPath("$.pots[1].ingredients[0].id").value(rice));
+    }
+
+    @Test
     void cookedForMoreItHoldsMore() throws Exception {
         weigh(anna, TODAY, 8, onePot(null)).andExpect(jsonPath("$.pots[0].nutrients.energyKcal").value(2600.0))
                 .andExpect(jsonPath("$.pots[0].grams").value(closeTo(2600, 1)));

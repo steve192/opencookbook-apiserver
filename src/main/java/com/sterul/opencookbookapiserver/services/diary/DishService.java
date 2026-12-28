@@ -191,6 +191,7 @@ public class DishService {
         for (var ingredientIds : division) {
             var part = new CookedDishPart();
             part.setDish(dish);
+            part.setPosition(dish.getParts().size());
             part.getIngredientIds().addAll(ingredientIds);
             dish.getParts().add(part);
         }

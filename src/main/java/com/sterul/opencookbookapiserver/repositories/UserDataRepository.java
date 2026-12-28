@@ -125,7 +125,7 @@ public class UserDataRepository {
                         'pots', (SELECT jsonb_agg(jsonb_build_object('grams', p.grams,
                                 'ingredients', (SELECT jsonb_agg(i.name ORDER BY i.name)
                                     FROM cooked_dish_part_ingredient pi JOIN ingredient i ON i.id = pi.ingredient_id
-                                    WHERE pi.part_id = p.id)) ORDER BY p.id)
+                                    WHERE pi.part_id = p.id)) ORDER BY p.position)
                             FROM cooked_dish_part p WHERE p.cooked_dish_id = d.id))
                     FROM cooked_dish d JOIN recipe r ON r.id = d.recipe_id
                     WHERE d.owner_user_id = :user ORDER BY d.cooked_on"""),

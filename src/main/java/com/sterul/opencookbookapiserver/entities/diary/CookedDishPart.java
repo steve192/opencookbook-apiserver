@@ -44,6 +44,9 @@ public class CookedDishPart {
     @ToString.Exclude
     private CookedDish dish;
 
+    /** From 0. */
+    private int position;
+
     /** Empty for the first pot, which holds everything the others don't name. */
     @ElementCollection
     @CollectionTable(name = "cooked_dish_part_ingredient", joinColumns = @JoinColumn(name = "part_id"))
