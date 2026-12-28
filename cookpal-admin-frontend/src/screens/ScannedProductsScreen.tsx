@@ -11,7 +11,7 @@ import {AsyncData, useAsyncData} from '../hooks/useAsyncData';
 
 const TABS: {progress: ProductProgress, label: string, empty: string}[] = [
   {progress: 'WAITING', label: 'Waiting', empty: 'No product is waiting for more households'},
-  {progress: 'DIFFERENT_NAMES', label: 'Different names', empty: 'Everybody agrees on the names'},
+  {progress: 'DIFFERENT_NAMES', label: 'Different names', empty: 'No products with different names'},
   {progress: 'SHARED', label: 'Shared', empty: 'No product is shared yet'},
 ];
 
@@ -28,7 +28,7 @@ const fieldsFor = (progress: ProductProgress, confirmations: number): FieldDefin
     value: ({nutrients}) => nutrients.energyKcal},
   ...(progress === 'SHARED' ? [] : [{
     key: 'households',
-    label: 'Same entries',
+    label: 'Matching entries',
     width: 130,
     value: ({households}) => `${households} of ${confirmations}`,
   } satisfies FieldDefinition<ScannedProduct>]),
@@ -61,7 +61,7 @@ const ConfirmationsField = ({confirmations, runner}: {confirmations: number, run
   };
 
   return (
-    <TextField size="small" type="number" label="Share after households" value={typed} error={!valid}
+    <TextField size="small" type="number" label="Households needed" value={typed} error={!valid}
       sx={{width: 190}} slotProps={{htmlInput: {min: 1, max: MAX_HOUSEHOLDS}}}
       onChange={(event) => setTyped(event.target.value)} onBlur={save}
       onKeyDown={(event) => event.key === 'Enter' && save()} />
@@ -93,8 +93,8 @@ const Products = (props: {tab: typeof TABS[number], loaded: AsyncData<ScannedPro
           {confirmations !== undefined &&
             <ConfirmationsField key={confirmations} confirmations={confirmations} runner={runner} />}
           <Typography variant="body2" color="text.secondary">
-            Everybody sees a product once this many households entered the same. Until then only the person who
-            entered it and their household do.
+            A product becomes visible to everybody once this many households have added it with the same values. Until
+            then, only the person who added it and their household can see it.
           </Typography>
         </Stack>
       }
