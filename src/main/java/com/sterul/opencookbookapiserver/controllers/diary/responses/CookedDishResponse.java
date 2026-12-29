@@ -4,9 +4,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.DishIngredient;
 import com.sterul.opencookbookapiserver.entities.diary.DishState;
+import com.sterul.opencookbookapiserver.entities.diary.PackagedProduct;
 import com.sterul.opencookbookapiserver.services.diary.CookedDishView;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
@@ -37,11 +38,15 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
             Product product, Per100 per100, Double energyKcal, boolean worthScanning, LineStatus status, boolean warns, Written written) {
     }
 
-    public record Product(Long id, String name, Float packageSize, DiaryUnit unit) {
+    /** @param id null for one of Open Food Facts, which has its barcode instead */
+    public record Product(Long id, String openFoodFactsBarcode, String name, Float packageSize, DiaryUnit unit) {
 
-        private static Product of(DiaryProduct product) {
+        private static Product of(DishIngredient line) {
+            var product = line.usedProduct();
             return product == null ? null
-                    : new Product(product.getId(), product.fullName(), product.getPackageSize(), product.getUnit());
+                    : new Product(line.getProduct() == null ? null : line.getProduct().getId(),
+                            line.getOpenFoodFactsProduct() == null ? null : line.getOpenFoodFactsProduct().getBarcode(),
+                            product.fullName(), product.getPackageSize(), product.getUnit());
         }
     }
 
@@ -63,14 +68,14 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
     private static Ingredient ingredient(CookedDishView.Line line) {
         var used = line.ingredient();
         var counted = line.counted();
-        var per100 = per100(used.getProduct(), counted);
+        var per100 = per100(used.usedProduct(), counted);
         return new Ingredient(used.getId(), used.getIngredient().getName(), used.getAmount(), used.getUnit(), used.getNote(),
-                used.isLeftOut(), used.getStep(), Product.of(used.getProduct()), per100,
+                used.isLeftOut(), used.getStep(), Product.of(used), per100,
                 energyKcal(per100, counted), line.worthScanning(), counted == null ? null : counted.status(),
                 counted != null && counted.warns(), written(line.written()));
     }
 
-    private static Per100 per100(DiaryProduct product, LineNutrition counted) {
+    private static Per100 per100(PackagedProduct product, LineNutrition counted) {
         if (product != null) {
             return new Per100(product.nutrients().getEnergyKcal(), product.getUnit());
         }

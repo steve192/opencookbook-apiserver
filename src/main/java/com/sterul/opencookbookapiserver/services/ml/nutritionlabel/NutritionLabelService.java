@@ -1,7 +1,5 @@
 package com.sterul.opencookbookapiserver.services.ml.nutritionlabel;
 
-import java.util.Map;
-
 import org.springframework.stereotype.Service;
 
 import com.google.gson.annotations.SerializedName;
@@ -15,8 +13,6 @@ import com.sterul.opencookbookapiserver.services.ml.MlSubsystemException;
 @Service
 @ConditionalOnMlConfigured
 public class NutritionLabelService {
-
-    private static final Map<String, DiaryUnit> UNITS = Map.of("g", DiaryUnit.GRAM, "ml", DiaryUnit.MILLILITRE);
 
     /** @throws MlSubsystemException when the result cannot be read */
     public NutritionLabel read(String resultJson) {
@@ -32,7 +28,7 @@ public class NutritionLabelService {
                 .protein(values.protein())
                 .salt(values.salt())
                 .build();
-        return new NutritionLabel(nutrients, result.unit() == null ? null : UNITS.get(result.unit()));
+        return new NutritionLabel(nutrients, DiaryUnit.ofSymbol(result.unit()));
     }
 
     private static Result parse(String resultJson) {

@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.controllers.admin.responses;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,7 +22,8 @@ public record AdminInstanceResponse(
         Limits limits,
         GoogleClients googleSignIn,
         Retention retention,
-        LiveUpdates liveUpdates) {
+        LiveUpdates liveUpdates,
+        OpenFoodFacts openFoodFacts) {
 
     public record InstanceUrl(String configured, String effective) {
     }
@@ -52,6 +54,10 @@ public record AdminInstanceResponse(
     }
 
     public record Limits(long maxUploadMb, long maxImageMb) {
+    }
+
+    /** @param exported the day of the data in use; null, like the count, while there is none */
+    public record OpenFoodFacts(boolean enabled, LocalDate exported, Integer products) {
     }
 
     /** @param inactiveAccountMonths 0 when accounts are never deleted for disuse */
@@ -94,6 +100,8 @@ public record AdminInstanceResponse(
                 new Limits(overview.limits().maxUploadMb(), overview.limits().maxImageMb()),
                 overview.googleSignIn(),
                 new Retention(overview.retention().inactiveAccountMonths()),
-                liveUpdates);
+                liveUpdates,
+                new OpenFoodFacts(overview.openFoodFacts().enabled(), overview.openFoodFacts().exported(),
+                        overview.openFoodFacts().products()));
     }
 }

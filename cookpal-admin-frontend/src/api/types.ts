@@ -494,6 +494,8 @@ export interface InstanceOverview {
   /** 0 when accounts are never deleted for disuse. */
   retention: {inactiveAccountMonths: number};
   liveUpdates: LiveUpdates;
+  /** Day and count are null while there is no data. */
+  openFoodFacts: {enabled: boolean, exported: string | null, products: number | null};
 }
 
 /** Open shopping list connections at this moment; null counts when live updates are off. */

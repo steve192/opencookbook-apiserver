@@ -10,7 +10,7 @@ import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 
 /** @param picture null for a recipe, whose photo the app has, and for just calories */
 public record DiaryEntryResponse(String id, LocalDate day, DiaryMeal meal, String name, Float amount, DiaryUnit unit,
-        Nutrients nutrients, Long recipeId, Long catalogueFoodId, Long diaryFoodId, String plannedMealId,
+        Nutrients nutrients, Long recipeId, Long catalogueFoodId, Long diaryFoodId, String openFoodFactsBarcode, String plannedMealId,
         Long dishId, FoodPicture picture) {
 
     /** @param pictured null where there is no food to show */
@@ -19,7 +19,7 @@ public record DiaryEntryResponse(String id, LocalDate day, DiaryMeal meal, Strin
                 entry.getAmount(), entry.getUnit(), Nutrients.of(entry.getNutrients()),
                 entry.getRecipe() == null ? null : entry.getRecipe().getId(),
                 entry.getCatalogueFood() == null ? null : entry.getCatalogueFood().getId(),
-                entry.getProduct() == null ? null : entry.getProduct().getId(), entry.getPlannedMealId(),
+                entry.getProduct() == null ? null : entry.getProduct().getId(), entry.getOpenFoodFactsBarcode(), entry.getPlannedMealId(),
                 entry.getDish() == null ? null : entry.getDish().getId(), FoodPicture.of(pictured));
     }
 }

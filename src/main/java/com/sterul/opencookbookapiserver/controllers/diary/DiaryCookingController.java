@@ -6,6 +6,7 @@ import org.hibernate.validator.constraints.UUID;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,6 +30,7 @@ import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.diary.CookingService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -109,9 +111,10 @@ public class DiaryCookingController extends DiaryControllerBase {
     @Audited(AuditAction.DIARY_COOKING_INGREDIENT_SAVED)
     @PutMapping("/dishes/{dishId}/ingredients/{ingredientId}")
     public CookedDishResponse putIngredient(@PathVariable Long dishId, @PathVariable @UUID String ingredientId,
-            @Valid @RequestBody DishIngredientRequest request) {
+            @Valid @RequestBody DishIngredientRequest request, Version client) {
         var user = getDiaryKeeper();
-        return CookedDishResponse.of(cooking.putIngredient(dishId, ingredientId, request.toChange(), user,
+        return CookedDishResponse.of(cooking.putIngredient(dishId, ingredientId,
+                request.toChange(ApiLevel.atMost(client, ApiLevel.L10)), user,
                 planScopes.allVisibleTo(user)));
     }
 

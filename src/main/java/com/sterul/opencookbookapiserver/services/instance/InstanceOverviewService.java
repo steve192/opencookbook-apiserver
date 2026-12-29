@@ -14,6 +14,8 @@ import com.sterul.opencookbookapiserver.services.google.GoogleClients;
 import com.sterul.opencookbookapiserver.services.legal.LegalDocument;
 import com.sterul.opencookbookapiserver.services.legal.LegalDocumentService;
 import com.sterul.opencookbookapiserver.services.mail.MailAvailability;
+import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsRelease;
+import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsService;
 
 /** Gathers what the environment configured, for an administrator. Leaves every secret out. */
 @Service
@@ -27,10 +29,12 @@ public class InstanceOverviewService {
     private final MailAvailability mail;
     private final LegalDocumentService legalDocuments;
     private final MultipartProperties multipart;
+    private final OpenFoodFactsService openFoodFacts;
 
     public InstanceOverviewService(OpencookbookConfiguration configuration, Optional<BuildProperties> buildProperties,
             AppLinkFactory appLinks, InstanceSettingsService settings, MailAvailability mail,
-            LegalDocumentService legalDocuments, MultipartProperties multipart) {
+            LegalDocumentService legalDocuments, MultipartProperties multipart,
+            OpenFoodFactsService openFoodFacts) {
         this.configuration = configuration;
         this.buildProperties = buildProperties;
         this.appLinks = appLinks;
@@ -38,6 +42,7 @@ public class InstanceOverviewService {
         this.mail = mail;
         this.legalDocuments = legalDocuments;
         this.multipart = multipart;
+        this.openFoodFacts = openFoodFacts;
     }
 
     public InstanceOverview overview() {
@@ -63,7 +68,14 @@ public class InstanceOverviewService {
                 new InstanceOverview.Limits(multipart.getMaxRequestSize().toMegabytes(),
                         multipart.getMaxFileSize().toMegabytes()),
                 GoogleClients.of(configuration.getAuth().getGoogle()).orElse(null),
-                new InstanceOverview.Retention(configuration.getRetention().getInactiveAccountMonths()));
+                new InstanceOverview.Retention(configuration.getRetention().getInactiveAccountMonths()),
+                openFoodFacts());
+    }
+
+    private InstanceOverview.OpenFoodFacts openFoodFacts() {
+        var release = openFoodFacts.release();
+        return new InstanceOverview.OpenFoodFacts(configuration.getOpenFoodFacts().isEnabled(),
+                release.map(OpenFoodFactsRelease::exported).orElse(null), release.map(OpenFoodFactsRelease::products).orElse(null));
     }
 
     private InstanceOverview.Mail mail() {

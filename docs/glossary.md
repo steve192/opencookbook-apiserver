@@ -48,4 +48,5 @@ released with, since older apps and existing databases depend on them:
 | Planned meal | `PlannedMeal` | `recipes` of a week plan day, `plannedMealId` | `weekplan_day_recipe` |
 | Food | `CatalogueFood` | `catalogueFoodId`, `plainFoods` | `catalogue_food` |
 | Product | `DiaryProduct` | `diaryFoodId`, `/diary/foods` | `diary_food` |
+| Product of Open Food Facts | `OpenFoodFactsProduct` | `openFoodFactsBarcode`, `openFoodFacts` | `open_food_facts_product` |
 | Entry | `DiaryEntry` | `/diary/entries` | `diary_entry` |

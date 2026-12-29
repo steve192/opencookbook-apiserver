@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.services.instance;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.sterul.opencookbookapiserver.entities.instance.SignupMode;
@@ -22,7 +23,8 @@ public record InstanceOverview(
         Legal legal,
         Limits limits,
         GoogleClients googleSignIn,
-        Retention retention) {
+        Retention retention,
+        OpenFoodFacts openFoodFacts) {
 
     /** How an open signup is confirmed. */
     public enum Confirmation {
@@ -61,6 +63,10 @@ public record InstanceOverview(
     }
 
     public record Limits(long maxUploadMb, long maxImageMb) {
+    }
+
+    /** @param exported the day of the data in use; null, like the count, while there is none */
+    public record OpenFoodFacts(boolean enabled, LocalDate exported, Integer products) {
     }
 
     /** @param inactiveAccountMonths 0 when accounts are never deleted for disuse */

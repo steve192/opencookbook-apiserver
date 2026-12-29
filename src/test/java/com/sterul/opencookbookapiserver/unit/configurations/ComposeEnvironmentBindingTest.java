@@ -80,6 +80,16 @@ class ComposeEnvironmentBindingTest {
     }
 
     @Test
+    void theOpenFoodFactsSettingsReachTheirSettings() {
+        var openFoodFacts = bind(Map.of(
+                "OPENCOOKBOOK_OPENFOODFACTS_ENABLED", "true",
+                "OPENCOOKBOOK_OPENFOODFACTS_SOURCEURL", "https://mirror.example.com/data")).getOpenFoodFacts();
+
+        assertTrue(openFoodFacts.isEnabled());
+        assertEquals("https://mirror.example.com/data", openFoodFacts.getSourceUrl());
+    }
+
+    @Test
     void theToolSettingReachesItsSetting() {
         assertTrue(bind(Map.of("OPENCOOKBOOK_TOOLS_PUBLIC", "true")).getTools().isPublic());
     }
@@ -101,6 +111,7 @@ class ComposeEnvironmentBindingTest {
         assertFalse(configuration.getAuth().getGoogle().isEnabled());
         assertFalse(configuration.getRetention().isEnabled());
         assertFalse(configuration.getTools().isPublic());
+        assertFalse(configuration.getOpenFoodFacts().isEnabled());
     }
 
     private OpencookbookConfiguration bind(Map<String, Object> variables) {

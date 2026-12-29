@@ -80,6 +80,10 @@ public class DiaryEntry extends AuditableEntity {
     @JoinColumn(name = "diary_food_id")
     private DiaryProduct product;
 
+    /** Of the Open Food Facts product it was, which may be gone from there by now. */
+    @Column(length = 13)
+    private String openFoodFactsBarcode;
+
     /** The meal of the week plan it was, so the app no longer offers that one. */
     private String plannedMealId;
 }

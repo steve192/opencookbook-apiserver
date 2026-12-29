@@ -61,7 +61,8 @@ public class DiaryEntryService {
 
     /** What the app knows about an entry; the ids name where it came from. */
     public record Eaten(LocalDate day, DiaryMeal meal, String name, Float amount, DiaryUnit unit,
-            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long productId, String plannedMealId, Long dishId) {
+            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long productId,
+            String openFoodFactsBarcode, String plannedMealId, Long dishId) {
     }
 
     /** @param times how often in the last weeks */
@@ -97,6 +98,7 @@ public class DiaryEntryService {
         entry.setRecipe(find(eaten.recipeId(), recipeId -> recipes.findRecipeFor(recipeId, user)));
         entry.setCatalogueFood(find(eaten.catalogueFoodId(), catalogue::findById));
         entry.setProduct(find(eaten.productId(), productId -> products.findUsable(productId, user)));
+        entry.setOpenFoodFactsBarcode(eaten.openFoodFactsBarcode());
         entry.setPlannedMealId(eaten.plannedMealId());
         if (eaten.dishId() != null) {
             entry.setDish(homeDishes.find(eaten.dishId(), user, plans).orElse(null));

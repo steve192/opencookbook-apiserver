@@ -22,6 +22,7 @@ import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
+import com.sterul.opencookbookapiserver.services.VerifiedDownloads;
 import com.sterul.opencookbookapiserver.services.voice.VoiceModel;
 import com.sterul.opencookbookapiserver.services.voice.VoiceModelStore;
 import com.sun.net.httpserver.HttpServer;
@@ -60,7 +61,7 @@ class VoiceModelStoreTest {
         var configuration = new OpencookbookConfiguration();
         configuration.getVoiceModels().setDirectory(folder.resolve("voice-models").toString());
         configuration.getVoiceModels().setSourceUrl("http://localhost:" + source.getAddress().getPort());
-        store = new VoiceModelStore(configuration, Map.of("de", GERMAN, "en", ENGLISH));
+        store = new VoiceModelStore(configuration, Map.of("de", GERMAN, "en", ENGLISH), new VerifiedDownloads());
     }
 
     @AfterEach

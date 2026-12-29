@@ -32,7 +32,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
-public class DiaryProduct extends AuditableEntity {
+public class DiaryProduct extends AuditableEntity implements PackagedProduct {
 
     public static final int MAX_BRAND_LENGTH = 60;
 
@@ -77,12 +77,12 @@ public class DiaryProduct extends AuditableEntity {
         return owner == null;
     }
 
-    /** With its brand, for where there is only one line. */
+    @Override
     public String fullName() {
         return brand == null ? name : brand + " " + name;
     }
 
-    /** Per 100 g or ml, its own or the linked food's. */
+    @Override
     public NutrientValues nutrients() {
         return catalogueFood == null ? ownNutrients : ofCatalogue(catalogueFood, unit);
     }

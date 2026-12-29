@@ -140,6 +140,21 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
             )}
           </Section>
 
+          <Section title="Open Food Facts">
+            {overview.openFoodFacts.exported ? (
+              <>
+                <Row label="Data of">{overview.openFoodFacts.exported}</Row>
+                <Row label="Products">{overview.openFoodFacts.products?.toLocaleString()}</Row>
+              </>
+            ) : (
+              <Row label="Status">
+                {overview.openFoodFacts.enabled ?
+                  'On, but no data yet. The server downloads it in the background and tries again when that fails.' :
+                  'Off. Set OPEN_FOOD_FACTS_ENABLED to offer its products in the food diary.'}
+              </Row>
+            )}
+          </Section>
+
           <Section title="Data retention">
             {overview.retention.inactiveAccountMonths > 0 ? (
               <>

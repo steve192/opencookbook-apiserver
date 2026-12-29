@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.services.diary.Barcode;
 import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
 
 import jakarta.validation.Valid;
@@ -13,6 +14,7 @@ import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
@@ -31,6 +33,7 @@ public record DiaryEntryRequest(
         Long recipeId,
         Long catalogueFoodId,
         Long diaryFoodId,
+        @Pattern(regexp = Barcode.STORED) String openFoodFactsBarcode,
         @Size(max = 255) String plannedMealId,
         Long dishId) {
 
@@ -48,8 +51,14 @@ public record DiaryEntryRequest(
         return nutrients == null || nutrients.energyKcal() != null && nutrients.energyKcal() <= MOST_KCAL;
     }
 
+    @AssertTrue
+    @JsonIgnore
+    public boolean isOneProductAtMost() {
+        return diaryFoodId == null || openFoodFactsBarcode == null;
+    }
+
     public DiaryEntryService.Eaten toEaten() {
         return new DiaryEntryService.Eaten(day, meal, name, amount, unit, nutrients.toValues(), recipeId,
-                catalogueFoodId, diaryFoodId, plannedMealId, dishId);
+                catalogueFoodId, diaryFoodId, openFoodFactsBarcode, plannedMealId, dishId);
     }
 }

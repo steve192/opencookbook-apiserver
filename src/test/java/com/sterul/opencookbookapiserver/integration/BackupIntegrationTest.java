@@ -176,6 +176,9 @@ class BackupIntegrationTest extends IntegrationTestBase {
         var kept = image("kept");
         group("Before the backup");
         signIn();
+        jdbc.update("INSERT INTO open_food_facts_product (barcode, name, unit, scans, countries, energy_kcal, fat, carbohydrates, protein) "
+                + "VALUES ('4012345678901', 'Downloaded again', 'GRAM', 1, '{}', 1, 1, 1, 1)");
+        jdbc.update("INSERT INTO open_food_facts_release (sha256, exported, products, download_url) VALUES ('hash', now(), 1, 'url')");
         var backup = backUp(BackupContent.DATABASE_AND_IMAGES, null);
         assertThat(backup.encrypted()).isFalse();
 
@@ -193,6 +196,8 @@ class BackupIntegrationTest extends IntegrationTestBase {
         assertThat(imageFile(kept)).hasContent("kept");
         assertThat(imageFile(later)).doesNotExist();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM refresh_token", Long.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT (SELECT count(*) FROM open_food_facts_product) + (SELECT count(*) FROM open_food_facts_release)",
+                Long.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM audit_log WHERE action = 'ADMIN_BACKUP_RESTORED' "
                 + "AND user_id = ?", Long.class, administrator)).isEqualTo(1);
         // The sequences went back as well: the next id is free.

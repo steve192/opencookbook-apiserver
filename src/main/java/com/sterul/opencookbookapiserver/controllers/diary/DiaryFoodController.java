@@ -20,6 +20,7 @@ import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryProductR
 import com.sterul.opencookbookapiserver.controllers.diary.responses.BrandsResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.DiaryFoodSearchResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.FoodOrProductResponse;
+import com.sterul.opencookbookapiserver.controllers.diary.responses.ScannedProductResponse;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
@@ -31,6 +32,7 @@ import com.sterul.opencookbookapiserver.services.diary.DiaryProductService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
+import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -45,18 +47,21 @@ public class DiaryFoodController extends DiaryControllerBase {
 
     private static final int MOST_PLAIN_FOODS = 25;
     private static final int MOST_PRODUCTS = 25;
+    private static final int MOST_OF_OPEN_FOOD_FACTS = 25;
     private static final int MOST_BRANDS = 5;
 
     private final DiaryProductService products;
     private final CatalogueSearchService catalogue;
+    private final OpenFoodFactsService openFoodFacts;
     private final UserLanguages languages;
     private final AuditContext audit;
 
-    public DiaryFoodController(DiaryProductService products, CatalogueSearchService catalogue, UserLanguages languages,
-            AuditContext audit, SignedInUserService signedInUser) {
+    public DiaryFoodController(DiaryProductService products, CatalogueSearchService catalogue,
+            OpenFoodFactsService openFoodFacts, UserLanguages languages, AuditContext audit, SignedInUserService signedInUser) {
         super(signedInUser);
         this.products = products;
         this.catalogue = catalogue;
+        this.openFoodFacts = openFoodFacts;
         this.languages = languages;
         this.audit = audit;
     }
@@ -69,7 +74,8 @@ public class DiaryFoodController extends DiaryControllerBase {
         return new DiaryFoodSearchResponse(
                 catalogue.search(query, language, MOST_PLAIN_FOODS).stream()
                         .map(found -> FoodOrProductResponse.of(found.food(), language)).toList(),
-                products.search(query, MOST_PRODUCTS, user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList());
+                products.search(query, MOST_PRODUCTS, user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList(),
+                openFoodFacts.search(query, language, MOST_OF_OPEN_FOOD_FACTS).stream().map(FoodOrProductResponse::of).toList());
     }
 
     @Operation(summary = "The products you entered")
@@ -86,7 +92,18 @@ public class DiaryFoodController extends DiaryControllerBase {
         return new BrandsResponse(products.brands(query, MOST_BRANDS, getDiaryKeeper()));
     }
 
-    @Operation(summary = "What a scanned barcode is",
+    @Operation(summary = "What a scanned barcode is, here and at Open Food Facts",
+            description = "Own is your entry, else your household's, else the one shared with everybody.")
+    @GetMapping("/scan/{barcode}")
+    public ScannedProductResponse scan(@PathVariable String barcode) {
+        var user = getDiaryKeeper();
+        var gtin = Barcode.gtin(barcode);
+        return new ScannedProductResponse(
+                products.findByBarcode(gtin, user).map(product -> FoodOrProductResponse.of(product, user)).orElse(null),
+                openFoodFacts.find(gtin).map(FoodOrProductResponse::of).orElse(null));
+    }
+
+    @Operation(summary = "What a barcode is among the products entered here",
             description = "Your own entry, else your household's, else the one shared with everybody. RESOURCE_NOT_FOUND "
                     + "for one nobody told you about, even if others entered it.")
     @GetMapping("/barcode/{barcode}")
