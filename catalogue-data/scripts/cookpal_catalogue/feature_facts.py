@@ -5,9 +5,11 @@ its own, keyed by catalogue key, which the server imports into that feature's ta
 Facts belong to bases: a variant is found through its base.
 """
 
+import re
 from dataclasses import dataclass
 
 from cookpal_catalogue.catalogue import LANGUAGES, Food, Report
+from cookpal_catalogue.catalogue.aisles import SUBGROUP_LENGTH
 from cookpal_catalogue.catalogue.model import curated_bases
 from cookpal_catalogue.curation import Curation, InvalidCuration, Storage
 
@@ -29,13 +31,31 @@ class FeatureFacts:
     soaking: dict[str, float]
     # Catalogue key -> language -> the word a shopping list tile shows
     shopping_tiles: dict[str, dict[str, str]]
+    # Catalogue keys of foods that are the same whoever sells them, for the food diary
+    unbranded: list[str]
 
 
 def build(curation: Curation, foods: list[Food], report: Report) -> FeatureFacts:
     by_key = {food.key: food for food in foods}
     return FeatureFacts(seasonal=_seasonal(curation, by_key, report),
                         soaking=dict(_bases("soaking.yaml", curation.soaking, by_key, report)),
-                        shopping_tiles=_shopping_tiles(curation, by_key, report))
+                        shopping_tiles=_shopping_tiles(curation, by_key, report),
+                        unbranded=_unbranded(curation, by_key, report))
+
+
+def _unbranded(curation: Curation, foods: dict[str, Food], report: Report) -> list[str]:
+    rules = curation.unbranded
+    prepared = re.compile(rules.unless_named, re.IGNORECASE)
+
+    def is_raw(food: Food) -> bool:
+        return re.search(r"\broh\b", food.source_name) is not None and not prepared.search(food.source_name)
+
+    listed = {food.key for food in curated_bases("unbranded.yaml", rules.foods, foods, report)}
+    by_subgroup = {food.key for food in foods.values()
+                   if food.variant_of is None and food.source_type == "BLS"
+                   and (food.source_code[:SUBGROUP_LENGTH] in rules.all_of
+                        or food.source_code[:SUBGROUP_LENGTH] in rules.raw_of and is_raw(food))}
+    return sorted(listed | by_subgroup)
 
 
 def _shopping_tiles(curation: Curation, foods: dict[str, Food], report: Report) -> dict[str, dict[str, str]]:

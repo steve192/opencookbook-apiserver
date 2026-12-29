@@ -417,6 +417,12 @@ each release's; nothing else writes them. Their rows go with their food.
 | `catalogue_food_id` | bigint → `catalogue_food` | The primary key: a seed, flake or grain the bread tool puts into a soaker |
 | `absorption` | real | Grams of water one gram soaks up; above zero |
 
+### `unbranded_food`
+
+| Column | Type | Meaning |
+|---|---|---|
+| `catalogue_food_id` | bigint → `catalogue_food` | The primary key: a food that is the same whoever sells it, so the food diary does not suggest scanning it |
+
 ---
 
 ## Cascades in the mapping as well

@@ -37,11 +37,13 @@ import com.jayway.jsonpath.JsonPath;
 import com.sterul.opencookbookapiserver.cronjobs.IngredientDeletionJob;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
+import com.sterul.opencookbookapiserver.entities.diary.UnbrandedFood;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
+import com.sterul.opencookbookapiserver.repositories.UnbrandedFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.UserDataRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.diary.CookingService;
@@ -72,6 +74,8 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
     private CatalogueFoodRepository foodRepository;
     @Autowired
     private FeatureReleaseRepository releases;
+    @Autowired
+    private UnbrandedFoodRepository unbrandedFoods;
     @Autowired
     private CookingService cooking;
     @Autowired
@@ -176,6 +180,30 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
         assertTrue(ingredientRepository.findByNameAndOwner(coconutMilk, userRepository.findByEmailAddress(bert)).isEmpty());
         putIngredient(anna, dish, lineOf(started, 1), coconutMilk, "\"amount\":1", "\"diaryFoodId\":999999")
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void onlyWhatDiffersFromShopToShopIsWorthScanning() throws Exception {
+        var started = start(anna, TODAY, 4, false).andExpect(jsonPath("$.ingredients[0].energyKcal").value(600.0))
+                .andExpect(jsonPath("$.ingredients[0].worthScanning").value(true));
+        transaction.executeWithoutResult(status -> unbrandedFoods.save(new UnbrandedFood(
+                recipeRepository.findById(curry).orElseThrow().getNeededIngredients().get(0).getIngredient().getCatalogueFood())));
+        cook(anna, id(started)).andExpect(jsonPath("$.ingredients[0].worthScanning").value(false))
+                .andExpect(jsonPath("$.ingredients[1].worthScanning").value(true));
+
+        putIngredient(anna, id(started), lineOf(started, 0), "Something " + UUID.randomUUID(), "\"amount\":1")
+                .andExpect(jsonPath("$.ingredients[0].worthScanning").value(true))
+                .andExpect(jsonPath("$.ingredients[0].energyKcal").value(nullValue()));
+        putIngredient(anna, id(started), lineOf(started, 0), chicken, "\"leftOut\":true")
+                .andExpect(jsonPath("$.ingredients[0].worthScanning").value(false));
+
+        transaction.executeWithoutResult(status -> {
+            var guessed = ingredientRepository.findByNameAndOwner(chicken, userRepository.findByEmailAddress(anna)).orElseThrow();
+            guessed.setLinkSource(Ingredient.LinkSource.AUTO);
+            guessed.setLinkConfidence(0.1f);
+        });
+        putIngredient(anna, id(started), lineOf(started, 0), chicken, "\"amount\":1", "\"unit\":\"g\"")
+                .andExpect(jsonPath("$.ingredients[0].worthScanning").value(true));
     }
 
     @Test

@@ -128,7 +128,8 @@ public class NutritionCalculator {
         return warnings == 0 ? RecipeNutrition.Status.COMPLETE : RecipeNutrition.Status.INCOMPLETE;
     }
 
-    private static boolean isUncertainLink(Ingredient ingredient) {
+    /** Nobody has looked at the food it was linked to, and it may well be another one. */
+    public static boolean isUncertainLink(Ingredient ingredient) {
         return ingredient.getLinkSource() == Ingredient.LinkSource.AUTO && ingredient.getLinkConfidence() != null
                 && ConfidenceBand.of(ingredient.getLinkConfidence()) != ConfidenceBand.SILENT;
     }

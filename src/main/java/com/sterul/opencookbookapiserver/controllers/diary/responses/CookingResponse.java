@@ -24,15 +24,17 @@ public record CookingResponse(Long id, Long recipeId, String title, LocalDate co
         boolean remembered, Long potId, Nutrients nutrients, List<Ingredient> ingredients) {
 
     /**
-     * @param step       the step it was added in; null for the recipe's own
-     * @param product    null where the ingredient's average values count
-     * @param per100     null where no calories are known
-     * @param status     null for one left out
-     * @param warns      whether something noticeable is not counted
-     * @param written    what the recipe says; null for an added one
+     * @param step          the step it was added in; null for the recipe's own
+     * @param product       null where the ingredient's average values count
+     * @param per100        null where no calories are known
+     * @param energyKcal    of all that is used of it; null where nobody knows
+     * @param worthScanning whether its package may say something else than the average that counts
+     * @param status        null for one left out
+     * @param warns         whether something noticeable is not counted
+     * @param written       what the recipe says; null for an added one
      */
     public record Ingredient(String id, String name, Float amount, String unit, String note, boolean leftOut, Integer step,
-            Product product, Per100 per100, LineStatus status, boolean warns, Written written) {
+            Product product, Per100 per100, Double energyKcal, boolean worthScanning, LineStatus status, boolean warns, Written written) {
     }
 
     public record Product(Long id, String name, Float packageSize, DiaryUnit unit) {
@@ -61,9 +63,10 @@ public record CookingResponse(Long id, Long recipeId, String title, LocalDate co
     private static Ingredient ingredient(CookingView.Line line) {
         var used = line.ingredient();
         var counted = line.counted();
+        var per100 = per100(used.getDiaryFood(), counted);
         return new Ingredient(used.getId(), used.getIngredient().getName(), used.getAmount(), used.getUnit(), used.getNote(),
-                used.isLeftOut(), used.getStep(), Product.of(used.getDiaryFood()), per100(used.getDiaryFood(), counted),
-                counted == null ? null : counted.status(),
+                used.isLeftOut(), used.getStep(), Product.of(used.getDiaryFood()), per100,
+                energyKcal(per100, counted), line.worthScanning(), counted == null ? null : counted.status(),
                 counted != null && counted.warns(), written(line.written()));
     }
 
@@ -73,6 +76,11 @@ public record CookingResponse(Long id, Long recipeId, String title, LocalDate co
         }
         return counted == null || counted.food() == null ? null
                 : new Per100(counted.food().getNutrients().getEnergyKcal(), DiaryUnit.GRAM);
+    }
+
+    private static Double energyKcal(Per100 per100, LineNutrition counted) {
+        return per100 == null || per100.energyKcal() == null || counted == null || counted.status() != LineStatus.RESOLVED ? null
+                : counted.values().energyKcal();
     }
 
     private static Written written(CookingView.Written written) {

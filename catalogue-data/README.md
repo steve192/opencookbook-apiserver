@@ -63,6 +63,7 @@ says where a new attribute goes and how to add one):
 |---|---|---|
 | `seasonal.json` | Seasonal calendar, seasonal recipe suggestions | `category` (fruit, vegetable, salad), per region (`DE`) the growing methods per month, `storage` |
 | `soaking.json` | Bread tool soaker | `absorption`: grams of water a gram soaks up |
+| `unbranded.json` | Food diary, while cooking | only its key: it is the same whoever sells it |
 
 **Harmonisation.** BLS already follows Regulation (EU) 1169/2011. FDC is brought to it: available
 carbohydrates (by summation, else by difference minus fibre), protein as nitrogen × 6.25, salt from
@@ -265,6 +266,7 @@ dataset file (see [What the dataset is](#what-the-dataset-is)); a new one follow
 | `storage.yaml` | Where a food keeps at home and how it behaves with ethylene, as common storage advice agrees on it. Only for foods with a season | `bls-G561100: {place: COOL_DARK, coldSensitive: true, ethyleneProducer: true}` |
 | `soaking.yaml` | Grams of water a gram of seeds, flakes or grist soaks up in a soaker: the median of what baking references give | `bls-H410100: {absorption: 1.5}` |
 | `shopping-tiles.yaml` | Bases a shopping list offers as a tile to tap. A tile is named with the food's first everyday synonym per language (`synonyms/everyday.yaml`), else its display name | `- bls-G620100  # Karotte` |
+| `unbranded.yaml` | Bases that are the same whoever sells them (fresh fruit and vegetables, plain meat and fish, eggs, butter, oil, flour, sugar, spices), so the food diary does not suggest scanning them. By BLS subgroup, only what is raw where a subgroup mixes, plus single foods. When unsure, leave a food out | `rawOf: [G4]`, `- bls-R111000  # Speisesalz` |
 
 ### Foods of our own
 

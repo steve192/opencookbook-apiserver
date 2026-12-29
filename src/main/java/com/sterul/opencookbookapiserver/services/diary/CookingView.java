@@ -16,10 +16,11 @@ import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutrientA
 public record CookingView(CookedDish dish, NutrientAmounts nutrients, List<Line> lines) {
 
     /**
-     * @param written what the recipe says for these servings; null for an added ingredient
-     * @param counted null for one left out
+     * @param written       what the recipe says for these servings; null for an added ingredient
+     * @param counted       null for one left out
+     * @param worthScanning whether its package may say something else than the average that counts
      */
-    public record Line(DishIngredient ingredient, Written written, LineNutrition counted) {
+    public record Line(DishIngredient ingredient, Written written, LineNutrition counted, boolean worthScanning) {
     }
 
     /** @param index of the recipe's lines, from 0 */

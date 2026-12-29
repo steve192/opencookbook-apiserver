@@ -12,7 +12,7 @@ from cookpal_catalogue.feature_facts import FeatureFacts, SeasonalProduce
 from cookpal_catalogue.reference import Lexicon, Reference
 
 CONTENT_FILES = ("catalogue.json", "units.json", "states.json", "lexicons.json", "non-food.json", "seasonal.json",
-                 "soaking.json", "shopping-tiles.json")
+                 "soaking.json", "shopping-tiles.json", "unbranded.json")
 
 # Citations as the publisher words them, per release; a new release fails the build until it is added here.
 CITATIONS = {
@@ -56,6 +56,7 @@ def write(target: Path, label: str, foods: list[Food], non_food: list[NonFood], 
         "seasonal.json": {"produce": [_seasonal(produce) for produce in facts.seasonal]},
         "soaking.json": {"foods": [{"food": key, "absorption": absorption} for key, absorption in facts.soaking.items()]},
         "shopping-tiles.json": {"tiles": [{"food": key, "names": names} for key, names in facts.shopping_tiles.items()]},
+        "unbranded.json": {"foods": facts.unbranded},
     }
     digest = hashlib.sha256()
     for name in CONTENT_FILES:

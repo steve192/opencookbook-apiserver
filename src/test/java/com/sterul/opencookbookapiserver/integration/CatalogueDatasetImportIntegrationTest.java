@@ -29,6 +29,7 @@ import com.sterul.opencookbookapiserver.repositories.CatalogueDatasetImportRepos
 import com.sterul.opencookbookapiserver.repositories.SeasonalProduceRepository;
 import com.sterul.opencookbookapiserver.repositories.ShoppingTileRepository;
 import com.sterul.opencookbookapiserver.repositories.SoakingFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.UnbrandedFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.catalogue.CatalogueDatasetApplier;
 import com.sterul.opencookbookapiserver.services.catalogue.DatasetImportLedger;
@@ -78,6 +79,8 @@ class CatalogueDatasetImportIntegrationTest extends IntegrationTestBase {
     private SoakingFoodRepository soakingFoodRepository;
     @Autowired
     private ShoppingTileRepository shoppingTileRepository;
+    @Autowired
+    private UnbrandedFoodRepository unbrandedFoodRepository;
 
     private CookpalUser owner;
 
@@ -119,6 +122,7 @@ class CatalogueDatasetImportIntegrationTest extends IntegrationTestBase {
         assertEquals(shipped("seasonal.json", "produce"), seasonalProduceRepository.count());
         assertEquals(shipped("soaking.json", "foods"), soakingFoodRepository.count());
         assertEquals(shipped("shopping-tiles.json", "tiles"), shoppingTileRepository.count());
+        assertEquals(shipped("unbranded.json", "foods"), unbrandedFoodRepository.count());
 
         var report = applier.apply(new CatalogueDataset.Catalogue(List.of(
                 food("bls-1", null, name("de", "Kein Saisongemüse", true)))));
@@ -126,6 +130,7 @@ class CatalogueDatasetImportIntegrationTest extends IntegrationTestBase {
         assertEquals(0, seasonalProduceRepository.count());
         assertEquals(0, soakingFoodRepository.count());
         assertEquals(0, shoppingTileRepository.count());
+        assertEquals(0, unbrandedFoodRepository.count());
         assertTrue(report.stream().anyMatch(line -> line.startsWith("0 seasonal produce, ")), report.toString());
     }
 

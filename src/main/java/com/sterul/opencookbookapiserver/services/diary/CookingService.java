@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -15,6 +16,7 @@ import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
+import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
 import com.sterul.opencookbookapiserver.entities.diary.DishIngredient;
@@ -29,7 +31,9 @@ import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
+import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutrientAmounts;
+import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutritionCalculator;
 
 /** Keeps track of what goes into a dish while it is cooked. Everybody at home sees and changes the same one. */
 @Service
@@ -46,10 +50,11 @@ public class CookingService {
     private final DiaryFoodService foods;
     private final IngredientService ingredients;
     private final RecipeService recipes;
+    private final UnbrandedFoods unbranded;
 
     public CookingService(CookedDishRepository dishes, DishIngredientRepository dishIngredients, HomeDishes homeDishes,
             DishContents contents, KitchenPots pots, DiaryFoodService foods, IngredientService ingredients,
-            RecipeService recipes) {
+            RecipeService recipes, UnbrandedFoods unbranded) {
         this.dishes = dishes;
         this.dishIngredients = dishIngredients;
         this.homeDishes = homeDishes;
@@ -58,6 +63,7 @@ public class CookingService {
         this.foods = foods;
         this.ingredients = ingredients;
         this.recipes = recipes;
+        this.unbranded = unbranded;
     }
 
     /**
@@ -290,12 +296,24 @@ public class CookingService {
     private CookingView view(CookedDish dish) {
         var held = contents.of(dish);
         var written = WrittenLines.of(dish);
-        var counted = held.lines().iterator();
-        var lines = dish.getIngredients().stream()
-                .map(line -> new CookingView.Line(line, writtenOf(dish, line, written), line.isLeftOut() ? null : counted.next()))
-                .toList();
+        var unbrandedIds = unbranded.among(held.lines().stream().map(LineNutrition::food).filter(Objects::nonNull)
+                .map(CatalogueFood::base).toList());
+        var remaining = held.lines().iterator();
+        var lines = dish.getIngredients().stream().map(line -> {
+            var counted = line.isLeftOut() ? null : remaining.next();
+            return new CookingView.Line(line, writtenOf(dish, line, written), counted,
+                    counted != null && isWorthScanning(line, counted, unbrandedIds));
+        }).toList();
         var together = held.lines().stream().map(LineNutrition::values).reduce(NutrientAmounts.NONE, NutrientAmounts::plus);
         return new CookingView(dish, together, lines);
+    }
+
+    private static boolean isWorthScanning(DishIngredient line, LineNutrition counted, Set<Long> unbrandedIds) {
+        if (line.getDiaryFood() != null || counted.status() == LineStatus.EXCLUDED) {
+            return false;
+        }
+        return counted.food() == null || NutritionCalculator.isUncertainLink(line.getIngredient())
+                || !unbrandedIds.contains(counted.food().base().getId());
     }
 
     private static CookingView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
