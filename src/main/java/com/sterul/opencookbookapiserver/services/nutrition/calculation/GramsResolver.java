@@ -48,6 +48,11 @@ public class GramsResolver {
         };
     }
 
+    /** Cans, packs and the like. */
+    boolean countsPackages(String unitWord) {
+        return unitLexicon.resolveLineUnit(unitWord).filter(unit -> unit.isContainer() || unit.packaging()).isPresent();
+    }
+
     /** An amount of an ingredient in grams, through its food where it is linked; empty where it cannot be weighed. */
     public Optional<Double> gramsOf(Float amount, String unitWord, String note, Ingredient ingredient) {
         if (amount == null || ingredient == null) {
@@ -80,7 +85,7 @@ public class GramsResolver {
     }
 
     private static AmountInGrams millilitres(double millilitres, CatalogueFood food) {
-        var density = density(food);
+        var density = food.densityOrOfBase();
         return density == null
                 ? AmountInGrams.resolved(millilitres * WATER_DENSITY, EnumSet.of(LineFlag.VOLUME_WITHOUT_DENSITY))
                 : AmountInGrams.resolved(millilitres * density, EnumSet.noneOf(LineFlag.class));
@@ -143,12 +148,6 @@ public class GramsResolver {
             return Optional.of(millilitres(container.typicalMillilitres(), food));
         }
         return Optional.empty();
-    }
-
-    /** The food's density, else its base's. */
-    private static Float density(CatalogueFood food) {
-        return food.getDensityGPerMl() != null || food.getVariantOf() == null
-                ? food.getDensityGPerMl() : food.getVariantOf().getDensityGPerMl();
     }
 
     private static Optional<CatalogueFoodPortion> portion(CatalogueFood food, String unitKey) {

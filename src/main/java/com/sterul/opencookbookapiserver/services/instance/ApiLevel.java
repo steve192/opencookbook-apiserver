@@ -34,6 +34,9 @@ public final class ApiLevel {
     /** The food diary, and features only some people have. */
     public static final String L8 = "8";
 
+    /** Tracking what goes into a dish while cooking it, with or without a recipe. */
+    public static final String L9 = "9";
+
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
     public static final List<Release> SUPPORTED = List.of(
             new Release(L1, LocalDate.of(2026, 12, 14)),
@@ -43,7 +46,8 @@ public final class ApiLevel {
             new Release(L5, LocalDate.of(2026, 12, 27)),
             new Release(L6, LocalDate.of(2026, 12, 27)),
             new Release(L7, LocalDate.of(2026, 12, 27)),
-            new Release(L8, LocalDate.of(2026, 12, 28)));
+            new Release(L8, LocalDate.of(2026, 12, 28)),
+            new Release(L9, LocalDate.of(2026, 12, 28)));
 
     private ApiLevel() {
     }

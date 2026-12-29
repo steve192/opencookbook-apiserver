@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.controllers.responses;
 import java.util.List;
 
 import com.sterul.opencookbookapiserver.entities.account.StartPage;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.features.Feature;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingProvider;
 
@@ -28,4 +29,7 @@ public class UserInfoResponse {
     Boolean foodDiary;
 
     StartPage startPage;
+
+    /** The meals their diary leaves out. */
+    List<DiaryMeal> hiddenDiaryMeals;
 }

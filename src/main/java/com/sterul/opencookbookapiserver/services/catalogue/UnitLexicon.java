@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Component;
 
@@ -23,6 +24,8 @@ public class UnitLexicon {
     private final Map<String, CatalogueDataset.Unit> unitsByWord;
     /** Per language, the word it writes each unit with, by unit key. */
     private final Map<String, Map<String, String>> firstWords;
+    /** Per language, the words to choose a unit from. */
+    private final Map<String, List<String>> choices;
     private final int longestUnitWords;
 
     public UnitLexicon(CatalogueDatasetReader reader) {
@@ -40,13 +43,22 @@ public class UnitLexicon {
                         .filter(entry -> !entry.getValue().isEmpty())
                         .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey,
                                 entry -> entry.getValue().getFirst()))));
+        choices = reader.lexicons().lexicons().stream().collect(Collectors.toUnmodifiableMap(
+                CatalogueDataset.Lexicon::language,
+                lexicon -> choicesOf(firstWords.get(lexicon.language()), lexicon.commonUnits())));
     }
 
-    /** The first word of every unit in the language, alphabetical; none for a language without a lexicon. */
+    private static List<String> choicesOf(Map<String, String> wordsByUnit, List<String> commonUnits) {
+        var others = wordsByUnit.entrySet().stream()
+                .filter(entry -> !commonUnits.contains(entry.getKey()))
+                .map(Map.Entry::getValue)
+                .sorted(String.CASE_INSENSITIVE_ORDER);
+        return Stream.concat(commonUnits.stream().map(wordsByUnit::get), others).toList();
+    }
+
+    /** The first word of every unit in the language, the common ones first, the others by name; none for a language without a lexicon. */
     public List<String> wordsIn(String language) {
-        return firstWords.getOrDefault(language, Map.of()).values().stream()
-                .sorted(String.CASE_INSENSITIVE_ORDER)
-                .toList();
+        return choices.getOrDefault(language, List.of());
     }
 
     /** The unit as the language writes it: "EL" is "c. à soupe" in French; unchanged where either is unknown. */

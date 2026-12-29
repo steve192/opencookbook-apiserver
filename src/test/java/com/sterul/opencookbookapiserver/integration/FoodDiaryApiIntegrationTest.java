@@ -17,6 +17,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +37,7 @@ import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.UserService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 /** Entries, targets and what they add up to; and that nobody else ever sees them. */
 @SpringBootTest(properties = {
@@ -162,6 +165,34 @@ class FoodDiaryApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void aTargetIsDividedIntoMeals_andMoreAtTheWeekend() throws Exception {
+        target("2026-12-01", 2000).andExpect(jsonPath("$.mealShares").value(nullValue()))
+                .andExpect(jsonPath("$.weekendExtraPercent").value(0));
+        target("2026-12-20", 2000, shares(20, 30, 40, 10), "\"weekendExtraPercent\":20").andExpect(status().isOk())
+                .andExpect(jsonPath("$.mealShares.dinner").value(40)).andExpect(jsonPath("$.weekendExtraPercent").value(20));
+        days(anna).andExpect(jsonPath("$.targets[0].mealShares").value(nullValue()))
+                .andExpect(jsonPath("$.targets[1].mealShares.snack").value(10));
+
+        target("2026-12-20", 2000, shares(20, 30, 40, 20)).andExpect(status().isBadRequest());
+        target("2026-12-20", 2000, shares(-20, 30, 40, 50)).andExpect(status().isBadRequest());
+        target("2026-12-20", 2000, "\"mealShares\":{\"breakfast\":100}").andExpect(status().isBadRequest());
+        // 1200 on the other days.
+        target("2026-12-20", 1269, "\"weekendExtraPercent\":20").andExpect(status().isOk());
+        target("2026-12-20", 1260, "\"weekendExtraPercent\":20").andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void olderAppsKeepHowADayIsDivided_asFarAsEnoughIsLeft() throws Exception {
+        target("2026-12-20", 2000, shares(20, 30, 40, 10), "\"weekendExtraPercent\":20").andExpect(status().isOk());
+        olderTarget("2026-12-20", 1900).andExpect(jsonPath("$.energyKcal").value(1900))
+                .andExpect(jsonPath("$.mealShares.dinner").value(40)).andExpect(jsonPath("$.weekendExtraPercent").value(20));
+        olderTarget("2026-12-22", 1210).andExpect(status().isOk())
+                .andExpect(jsonPath("$.mealShares.dinner").value(40)).andExpect(jsonPath("$.weekendExtraPercent").value(0));
+        olderTarget("2026-12-01", 2000).andExpect(jsonPath("$.mealShares").value(nullValue()));
+        target("2026-12-20", 1900).andExpect(jsonPath("$.mealShares").value(nullValue()));
+    }
+
+    @Test
     void statisticsAddUpWhatIsKnown_andSayForHowMuch() throws Exception {
         save(UUID.randomUUID().toString(), entry(DAY, "Oats", 300));
         save(UUID.randomUUID().toString(), entry(DAY, "Oats", 200));
@@ -233,7 +264,17 @@ class FoodDiaryApiIntegrationTest extends IntegrationTestBase {
         return mockMvc.perform(get(BASE + "/days?from=2026-12-20&to=2026-12-31").with(user(keeper)));
     }
 
-    private ResultActions target(String from, int kcal) throws Exception {
-        return send(mockMvc, anna, put(BASE + "/targets/current"), "{\"validFrom\":\"" + from + "\",\"energyKcal\":" + kcal + "}");
+    private static String shares(int breakfast, int lunch, int dinner, int snack) {
+        return "\"mealShares\":{\"breakfast\":%d,\"lunch\":%d,\"dinner\":%d,\"snack\":%d}".formatted(breakfast, lunch, dinner, snack);
+    }
+
+    private ResultActions olderTarget(String from, int kcal) throws Exception {
+        return send(mockMvc, anna, put(BASE + "/targets/current").header(ApiLevel.HEADER, ApiLevel.L8),
+                "{\"validFrom\":\"" + from + "\",\"energyKcal\":" + kcal + "}");
+    }
+
+    private ResultActions target(String from, int kcal, String... fields) throws Exception {
+        var given = Stream.concat(Stream.of("\"validFrom\":\"" + from + "\"", "\"energyKcal\":" + kcal), Stream.of(fields));
+        return send(mockMvc, anna, put(BASE + "/targets/current"), given.collect(Collectors.joining(",", "{", "}")));
     }
 }

@@ -10,6 +10,9 @@ additionWords: [plus]
 # Words saying a stated size is per piece, as a container's is: "2 salmon fillets (5 oz each)". Else it is the whole line's.
 perPieceWords: [each, apiece]
 
+# Units offered first where one is chosen, in this order: what published recipes in the language use most.
+commonUnits: [cup-us, tablespoon, teaspoon, gram, kilogram, millilitre, litre, ounce, pound, piece, pinch, clove, can, bunch]
+
 units:
   gram: [g, g., gram, grams, gramme, grammes]
   kilogram: [kg, kilo, kilos, kilogram, kilograms]

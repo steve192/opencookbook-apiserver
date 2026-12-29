@@ -18,6 +18,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -27,10 +28,13 @@ import lombok.NoArgsConstructor;
  * a catalogue food, whose values it then has, or with values of its own.
  */
 @Entity
+@Table(name = "diary_food")
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
-public class DiaryFood extends AuditableEntity {
+public class DiaryProduct extends AuditableEntity {
+
+    public static final int MAX_BRAND_LENGTH = 60;
 
     @Id
     @SequenceGenerator(name = "diary_food_seq", sequenceName = "diary_food_seq", allocationSize = 1)
@@ -46,6 +50,10 @@ public class DiaryFood extends AuditableEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private CookpalUser owner;
+
+    /** Null where nobody said. */
+    @Column(length = MAX_BRAND_LENGTH)
+    private String brand;
 
     @Column(nullable = false, length = 120)
     private String name;
@@ -69,6 +77,11 @@ public class DiaryFood extends AuditableEntity {
         return owner == null;
     }
 
+    /** With its brand, for where there is only one line. */
+    public String fullName() {
+        return brand == null ? name : brand + " " + name;
+    }
+
     /** Per 100 g or ml, its own or the linked food's. */
     public NutrientValues nutrients() {
         return catalogueFood == null ? ownNutrients : ofCatalogue(catalogueFood, unit);
@@ -83,7 +96,8 @@ public class DiaryFood extends AuditableEntity {
     }
 
     /** Everything but whose it is. */
-    public void describeLike(DiaryFood other) {
+    public void describeLike(DiaryProduct other) {
+        brand = other.brand;
         name = other.name;
         packageSize = other.packageSize;
         unit = other.unit;

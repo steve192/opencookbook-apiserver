@@ -17,6 +17,7 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -61,6 +62,11 @@ public class DiaryEntry extends AuditableEntity {
     private NutrientValues nutrients;
 
     // Where it came from, as long as that exists.
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
+    private CookedDish dish;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Recipe recipe;
@@ -71,7 +77,8 @@ public class DiaryEntry extends AuditableEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private DiaryFood diaryFood;
+    @JoinColumn(name = "diary_food_id")
+    private DiaryProduct product;
 
     /** The meal of the week plan it was, so the app no longer offers that one. */
     private String plannedMealId;

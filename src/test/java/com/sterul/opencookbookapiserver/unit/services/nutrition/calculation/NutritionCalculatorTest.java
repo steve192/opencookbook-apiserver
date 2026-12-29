@@ -15,6 +15,10 @@ import org.junit.jupiter.api.Test;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
+import com.sterul.opencookbookapiserver.services.nutrition.calculation.FoodLine;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineFlag;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
@@ -137,6 +141,47 @@ class NutritionCalculatorTest {
     @Test
     void aRecipeWithoutIngredientsHasNoValues() {
         assertEquals(RecipeNutrition.Status.UNAVAILABLE, calculator.calculate(recipe(2)).status());
+    }
+
+    @Test
+    void aProductCountsInsteadOfTheIngredient_evenOfAnUnknownOne() {
+        var lentils = product(DiaryUnit.GRAM, 300);
+        var drink = product(DiaryUnit.MILLILITRE, 50);
+
+        var nutrition = calculator.calculate(List.of(new FoodLine(line(200f, "g", linked(FLOUR)), 200f, lentils),
+                new FoodLine(line(200f, "ml", unlinked("Hafertraum")), 200f, drink)), 1);
+
+        assertEquals(RecipeNutrition.Status.COMPLETE, nutrition.status());
+        assertEquals(600, nutrition.lines().get(0).values().energyKcal(), 0.01);
+        assertEquals(100, nutrition.lines().get(1).values().energyKcal(), 0.01);
+    }
+
+    @Test
+    void aCanOfAProductIsAsBigAsItsLabelSays() {
+        var coconutMilk = product(DiaryUnit.MILLILITRE, 75);
+        coconutMilk.setPackageSize(200f);
+
+        var nutrition = calculator.calculate(List.of(
+                new FoodLine(line(2f, "Dose", unlinked("Kokosmilch")), 2f, coconutMilk)), 1);
+
+        assertEquals(300, nutrition.lines().getFirst().values().energyKcal(), 0.01);
+    }
+
+    @Test
+    void theSizeInANoteIsOfTheAmountItWasWrittenFor() {
+        var need = line(3f, "", linked(EGG));
+        need.setNote("ca. 200 g");
+
+        var nutrition = calculator.calculate(List.of(new FoodLine(need, 2f, null)), 1);
+
+        assertEquals(300, nutrition.lines().getFirst().grams(), 0.01);
+    }
+
+    private static DiaryProduct product(DiaryUnit unit, float kcal) {
+        var product = new DiaryProduct();
+        product.setUnit(unit);
+        product.setOwnNutrients(NutrientValues.builder().energyKcal(kcal).build());
+        return product;
     }
 
     private static Recipe recipe(int servings, IngredientNeed... lines) {

@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryFoodRequest;
+import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryProductRequest;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 
@@ -13,7 +13,7 @@ import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 
 /** What can be on a nutrition label, checked before it is stored. */
-class DiaryFoodLabelTest {
+class DiaryProductLabelTest {
 
     private static final Validator VALIDATOR = Validation.buildDefaultValidatorFactory().getValidator();
 
@@ -34,13 +34,13 @@ class DiaryFoodLabelTest {
     @Test
     void valuesAreForWeightOrVolume_andEitherLinkedOrTyped() {
         assertFalse(isValid(DiaryUnit.SERVING, label(400, 10, 10, 50, 50)));
-        assertTrue(VALIDATOR.validate(new DiaryFoodRequest("Milk", null, DiaryUnit.GRAM, 1L, null)).isEmpty());
-        assertFalse(VALIDATOR.validate(new DiaryFoodRequest("Milk", null, DiaryUnit.GRAM, 1L, label(400, 10, 10, 50, 50))).isEmpty());
-        assertFalse(VALIDATOR.validate(new DiaryFoodRequest("Milk", null, DiaryUnit.GRAM, null, null)).isEmpty());
+        assertTrue(VALIDATOR.validate(new DiaryProductRequest(null, "Milk", null, DiaryUnit.GRAM, 1L, null)).isEmpty());
+        assertFalse(VALIDATOR.validate(new DiaryProductRequest(null, "Milk", null, DiaryUnit.GRAM, 1L, label(400, 10, 10, 50, 50))).isEmpty());
+        assertFalse(VALIDATOR.validate(new DiaryProductRequest(null, "Milk", null, DiaryUnit.GRAM, null, null)).isEmpty());
     }
 
     private static boolean isValid(DiaryUnit unit, Nutrients label) {
-        return VALIDATOR.validate(new DiaryFoodRequest("Something", null, unit, null, label)).isEmpty();
+        return VALIDATOR.validate(new DiaryProductRequest(null, "Something", null, unit, null, label)).isEmpty();
     }
 
     private static Nutrients label(float kcal, float fat, float saturatedFat, float carbohydrates, float sugar) {

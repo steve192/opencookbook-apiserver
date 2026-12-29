@@ -1,11 +1,15 @@
 package com.sterul.opencookbookapiserver.entities.account;
 
 import java.time.Instant;
+import java.util.List;
 
 import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.entities.AuditableEntity;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingProvider;
 
 import jakarta.persistence.Column;
@@ -74,6 +78,12 @@ public class CookpalUser extends AuditableEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
     private StartPage startPage = StartPage.RECIPES;
+
+    /** What they never eat, so their diary leaves it out. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private List<DiaryMeal> hiddenDiaryMeals = List.of();
 
     /** Has signed in with Google. */
     private boolean googleLinked;

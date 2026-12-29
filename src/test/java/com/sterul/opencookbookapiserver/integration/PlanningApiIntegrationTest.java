@@ -218,9 +218,9 @@ class PlanningApiIntegrationTest extends IntegrationTestBase {
 
         transactionTemplate.executeWithoutResult(status -> {
             var saturday = weekplanDayRepository.findSingleDay(MONDAY.plusDays(5), PlanScope.of(cook()));
-            assertThat(saturday.getRecipes()).hasSize(2);
-            assertThat(saturday.getRecipes().get(0).getSimpleRecipeText()).isEqualTo("Brunch bei Oma");
-            assertThat(saturday.getRecipes().get(1).getRecipe()).isNotNull();
+            assertThat(saturday.getMeals()).hasSize(2);
+            assertThat(saturday.getMeals().get(0).getSimpleRecipeText()).isEqualTo("Brunch bei Oma");
+            assertThat(saturday.getMeals().get(1).getRecipe()).isNotNull();
             assertThat(weekplanDayRepository.findSingleDay(MONDAY, PlanScope.of(cook()))).isNull();
         });
     }
@@ -243,9 +243,9 @@ class PlanningApiIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isOk());
 
         transactionTemplate.executeWithoutResult(status -> {
-            var cooked = weekplanDayRepository.findSingleDay(saturday, PlanScope.of(cook())).getRecipes().get(0);
+            var cooked = weekplanDayRepository.findSingleDay(saturday, PlanScope.of(cook())).getMeals().get(0);
             var leftover = weekplanDayRepository.findSingleDay(saturday.plusDays(1), PlanScope.of(cook()))
-                    .getRecipes().get(0);
+                    .getMeals().get(0);
             assertThat(cooked.getServings()).isEqualTo(4);
             assertThat(cooked.getLeftoverOf()).isNull();
             assertThat(leftover.getServings()).isNull();

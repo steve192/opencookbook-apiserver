@@ -1,7 +1,7 @@
 import pytest
 
 from cookpal_catalogue import curation, dataset, feature_facts, paths
-from cookpal_catalogue.curation import InvalidCuration, Season, Storage
+from cookpal_catalogue.curation import InvalidCuration, Season, Storage, Unbranded
 from tests.test_catalogue import bls_row, build
 from tests.test_catalogue import curation as curation_with
 
@@ -95,6 +95,16 @@ class TestFeatureFacts:
         tile = facts.shopping_tiles["bls-C352000"]
         assert (tile["de"], tile["en"]) == ("Reis poliert", "Rice polished")
 
+    def test_what_is_sold_raw_is_the_same_everywhere(self):
+        rules = Unbranded(raw_of=frozenset({"G4"}), unless_named="mariniert")
+        facts = facts_of([ASPARAGUS, bls_row("G450902", "Spargel Konserve, abgetropft", "Asparagus canned"),
+                          bls_row("G470100", "Porree mariniert, roh", "Leek marinated raw"), RICE], unbranded=rules)
+
+        assert facts.unbranded == ["bls-G450100"]
+
+    def test_a_listed_food_is_unbranded_whatever_its_subgroup(self):
+        assert facts_of([RICE], unbranded=Unbranded(foods=frozenset({"bls-C352000"}))).unbranded == ["bls-C352000"]
+
     def test_the_food_record_carries_no_feature_facts(self):
         foods, _ = build([ASPARAGUS], seasons={"DE": {"bls-G450100": SPRING}}, soaking={"bls-G450100": 1.5},
                          shopping_tiles=frozenset({"bls-G450100"}))
@@ -113,7 +123,8 @@ class TestFeatureFacts:
             facts_of([ASPARAGUS], storage={"bls-G450100": storage})
 
     @pytest.mark.parametrize("facts", [{"soaking": {"bls-G450132": 1.0}},
-                                       {"shopping_tiles": frozenset({"bls-G450132"})}])
+                                       {"shopping_tiles": frozenset({"bls-G450132"})},
+                                       {"unbranded": Unbranded(foods=frozenset({"bls-G450132"}))}])
     def test_a_variant_is_refused(self, facts):
         with pytest.raises(InvalidCuration, match="variant"):
             facts_of([ASPARAGUS, bls_row("G450132", "Spargel gekocht", "Asparagus boiled")], **facts)

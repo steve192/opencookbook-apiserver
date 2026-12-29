@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.planning.PlanDraft;
 import com.sterul.opencookbookapiserver.entities.planning.PlanDraftSlot;
@@ -152,7 +152,7 @@ public class PlanDraftService {
                 .collect(Collectors.groupingBy(PlanDraftSlot::getPlanDate));
         byDate.forEach((date, meals) -> {
             var day = weekplanService.dayOf(date, scope);
-            meals.forEach(meal -> day.getRecipes().add(plannedMealOf(meal)));
+            meals.forEach(meal -> day.getMeals().add(plannedMealOf(meal)));
             weekplanService.updateWeekplanDay(day);
         });
         draft.setStatus(PlanDraft.Status.ACCEPTED);
@@ -161,7 +161,7 @@ public class PlanDraftService {
     }
 
     // A leftover slot's servings count who eats it, which the weekplan does not keep.
-    private WeekplanDayRecipe plannedMealOf(PlanDraftSlot slot) {
+    private PlannedMeal plannedMealOf(PlanDraftSlot slot) {
         if (slot.getKind() == SlotKind.LEFTOVER && slot.getLeftoverOf() != null) {
             return weekplanService.plannedMeal(slot.getRecipe(), null, slot.getLeftoverOf().getPlanDate(),
                     slot.getPlanDate());
@@ -212,7 +212,7 @@ public class PlanDraftService {
     private Set<Long> recentlyPlanned(PlanScope scope, LocalDate start, int days, int cooldownWeeks) {
         var from = start.minusWeeks(cooldownWeeks);
         return weekplanService.getWeekplanDaysBetweenTime(from, start.plusDays(days - 1L), scope).stream()
-                .flatMap(day -> day.getRecipes().stream())
+                .flatMap(day -> day.getMeals().stream())
                 .filter(planned -> !planned.isSimpleRecipe() && planned.getRecipe() != null)
                 .map(planned -> planned.getRecipe().getId())
                 .collect(Collectors.toSet());

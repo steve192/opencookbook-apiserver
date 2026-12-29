@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
+import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
 import com.sterul.opencookbookapiserver.entities.diary.ServedPlate;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 
@@ -21,6 +22,11 @@ public interface ServedPlateRepository extends JpaRepository<ServedPlate, Long> 
     @Query("delete from ServedPlate plate where plate.member = :member and plate.servedOn = :day "
             + "and plate.part.id in (select part.id from CookedDishPart part where part.dish.recipe = :recipe)")
     void deleteServedTo(CookpalUser member, LocalDate day, Recipe recipe);
+
+    @Modifying(flushAutomatically = true)
+    @Query("delete from ServedPlate plate where plate.member = :member and plate.servedOn = :day "
+            + "and plate.part.id in (select part.id from CookedDishPart part where part.dish = :dish)")
+    void deleteServedFrom(CookedDish dish, CookpalUser member, LocalDate day);
 
     @Modifying
     @Query("delete from ServedPlate plate where plate.servedOn < :day")

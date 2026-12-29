@@ -103,11 +103,13 @@ public final class CatalogueDataset {
      * @param alternativeWords words starting an alternative with its own amount ("or 1 cup cheddar")
      * @param additionWords    words adding to an amount ("1/2 cup plus 2 tbsp") or starting a note ("plus extra")
      * @param perPieceWords    words saying a stated size is per piece ("je 150 g")
+     * @param commonUnits      units offered first where one is chosen, by key, in this order
      */
     public record Lexicon(String language, Map<String, List<String>> units, Map<String, List<String>> states,
             List<String> sparingUses, List<String> descriptions,
             List<String> connectors, Map<String, Double> numbers, List<String> rangeWords,
-            List<String> alternativeWords, List<String> additionWords, List<String> perPieceWords) {
+            List<String> alternativeWords, List<String> additionWords, List<String> perPieceWords,
+            List<String> commonUnits) {
 
         public Lexicon {
             units = units == null ? Map.of() : units;
@@ -120,6 +122,7 @@ public final class CatalogueDataset {
             alternativeWords = alternativeWords == null ? List.of() : alternativeWords;
             additionWords = additionWords == null ? List.of() : additionWords;
             perPieceWords = perPieceWords == null ? List.of() : perPieceWords;
+            commonUnits = commonUnits == null ? List.of() : commonUnits;
         }
     }
 }

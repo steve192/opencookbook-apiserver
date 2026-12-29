@@ -52,7 +52,7 @@ public class WeekplanDay extends AuditableEntity implements ScopedEntity {
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "weekplan_day_id")
     @OrderColumn(name = "recipe_order")
-    private List<WeekplanDayRecipe> recipes;
+    private List<PlannedMeal> meals;
 
     /**
      * The day's meals become the planned ones, in order. A planned meal whose requested id is one of the day's
@@ -61,14 +61,14 @@ public class WeekplanDay extends AuditableEntity implements ScopedEntity {
      *
      * @param requestedIds the id sent for each planned meal, at the same index; null for a meal planned now
      */
-    public void replaceMeals(List<WeekplanDayRecipe> planned, List<String> requestedIds) {
-        var stored = recipes.stream().collect(Collectors.toMap(WeekplanDayRecipe::getId, Function.identity()));
-        var meals = new ArrayList<WeekplanDayRecipe>();
+    public void replaceMeals(List<PlannedMeal> planned, List<String> requestedIds) {
+        var stored = meals.stream().collect(Collectors.toMap(PlannedMeal::getId, Function.identity()));
+        var changed = new ArrayList<PlannedMeal>();
         for (var index = 0; index < planned.size(); index++) {
             var kept = stored.remove(requestedIds.get(index));
-            meals.add(kept == null ? planned.get(index) : kept.takeOver(planned.get(index)));
+            changed.add(kept == null ? planned.get(index) : kept.takeOver(planned.get(index)));
         }
-        recipes.clear();
-        recipes.addAll(meals);
+        meals.clear();
+        meals.addAll(changed);
     }
 }

@@ -27,6 +27,15 @@ public class ProductNames {
         return analyses.stream().anyMatch(analysis -> alike(words(one, analysis), words(other, analysis), analysis));
     }
 
+    /** Whether two people mean the same brand, spelled or typed a little differently ("Dr. Oetker", "dr oetker"). */
+    public boolean sameBrand(String one, String other) {
+        return one.equals(other) || analyses.stream().anyMatch(analysis -> {
+            var letters = String.join("", analysis.typedWords(one));
+            var otherLetters = String.join("", analysis.typedWords(other));
+            return !letters.isEmpty() && letters.equals(otherLetters) || TextAnalysis.similarity(letters, otherLetters) > 0;
+        });
+    }
+
     private static boolean alike(List<String> one, List<String> other, TextAnalysis analysis) {
         var shorter = one.size() <= other.size() ? one : other;
         var longer = shorter == one ? other : one;

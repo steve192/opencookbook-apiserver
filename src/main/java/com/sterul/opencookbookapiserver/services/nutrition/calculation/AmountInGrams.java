@@ -12,6 +12,10 @@ public record AmountInGrams(LineStatus status, Double grams, Set<LineFlag> flags
         flags = Set.copyOf(flags);
     }
 
+    AmountInGrams times(double factor) {
+        return grams == null ? this : new AmountInGrams(status, grams * factor, flags, ownPortion);
+    }
+
     static AmountInGrams resolved(double grams, Set<LineFlag> flags) {
         return new AmountInGrams(LineStatus.RESOLVED, grams, flags, false);
     }

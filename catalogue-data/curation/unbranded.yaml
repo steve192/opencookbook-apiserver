@@ -1,0 +1,248 @@
+# Foods that are the same whoever sells them, so scanning a package tells the food diary nothing new.
+# Read by feature_facts.py into unbranded.json, bases only.
+#
+# Leave out whatever may differ from one package to the next, and whatever you are not sure about: a food
+# listed by mistake hides that its product could be scanned, a missing one only offers it needlessly.
+
+# BLS subgroups (the first two characters of a code) of which every food counts.
+allOf:
+  - C2  # flour, semolina and bran
+  - Q1  # pure oils
+  - Q2
+  - Q3
+
+# BLS subgroups of which only what is sold raw counts: not canned, dried, frozen or as a juice.
+rawOf:
+  - F1  # fruit
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - G0  # vegetables, herbs, potatoes and mushrooms
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  - G7
+  - K1
+  - K4
+  - K7
+  - E1  # eggs
+  - T0  # fish and seafood
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  - T7
+  - U1  # meat; minced meat is U0 and differs
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+
+# Raw, but prepared: a marinade or a mixture is the maker's own.
+unlessNamed: 'mariniert|mischung|pökel|hack|brät'
+
+foods:
+  # Salt, spices and dried herbs
+  - bls-R111000  # Speisesalz/Siedesalz/Tafelsalz
+  - bls-R111100  # Steinsalz
+  - bls-R112000  # Meersalz
+  - bls-R113000  # Speisesalz jodiert/Jodsalz, mit Fluorid
+  - bls-R113100  # Speisesalz jodiert/Jodsalz, mit Fluorid und Folsäure
+  - bls-R114000  # Speisesalz jodiert/Jodsalz
+  - bls-R231000  # Basilikum getrocknet
+  - bls-R258100  # Pfeffer schwarz, getrocknet
+  - bls-G081400  # Schnittlauch getrocknet
+  - bls-G250200  # Petersilienblatt tiefgefroren
+  - bls-G250400  # Petersilienblatt getrocknet
+  - bls-G480500  # Speisezwiebel Pulver
+  - bls-G490400  # Knoblauch getrocknet
+  - bls-G490500  # Knoblauch Pulver
+  # Sugar and honey
+  - bls-S111000  # Zucker weiß (Raffinadezucker/Weißzucker)
+  - bls-S111100  # Puderzucker
+  - bls-S112000  # Zucker braun (Kandisfarin/Rohzucker)
+  - bls-S114000  # Vanillezucker
+  - bls-S115100  # Traubenzucker (Dextrose/Glukose)
+  - bls-S118000  # Fruchtzucker (Fruktose)
+  - bls-S120000  # Honig
+  - bls-S121000  # Blütenhonig (Nektarhonig)
+  - bls-S122000  # Honigtauhonig (Waldhonig)
+  - bls-R452000  # Vanillinzucker
+  # Flour and starch
+  - bls-C413000  # Grünkern Vollkornmehl
+  - bls-C421000  # Buchweizen Vollkornmehl
+  - bls-C424000  # Buchweizen Mehl
+  - bls-C433000  # Hirse Mehl
+  - bls-C443000  # Mais Mehl
+  - bls-C446000  # Mais Stärke
+  - bls-C453000  # Reis Mehl
+  - bls-C456000  # Reis Stärke
+  - bls-K230000  # Kartoffelstärke (Kartoffelmehl)
+  - bls-K512000  # Tapioka/Tapiokastärke
+  - bls-K550000  # Pfeilwurzelmehl/Marantastärke
+  # Baking agents
+  - bls-R421100  # Backpulver
+  - bls-R421200  # Hirschhornsalz (Ammoniumhydrogencarbonat, E 503)
+  - bls-R458000  # Backhefe getrocknet (Trockenbackhefe)
+  - bls-R459000  # Backhefe frisch (Frischbackhefe)
+  - bls-R468000  # Gelatine/Speisegelatine
+  # Butter
+  - bls-Q611000  # Butter mild gesäuert
+  - bls-Q620000  # Sauerrahmbutter
+  - bls-Q630000  # Süßrahmbutter
+  - bls-Q683000  # Butterschmalz
+  - bls-Q6A4000  # Butter gesalzen
+  # Nuts and seeds, neither roasted nor salted
+  - bls-H120100  # Walnuss
+  - bls-H120400  # Walnuss gemahlen
+  - bls-H130100  # Haselnuss
+  - bls-H130400  # Haselnuss gemahlen
+  - bls-H150400  # Kokos Fruchtfleisch, geraspelt, getrocknet
+  - bls-H160100  # Pekannuss
+  - bls-H170100  # Cashewkern
+  - bls-H180100  # Paranuss
+  - bls-H190100  # Macadamianuss
+  - bls-H210100  # Mandel süß
+  - bls-H210400  # Mandel süß, gemahlen
+  - bls-H250100  # Pistazie
+  - bls-H310100  # Kürbiskern
+  - bls-H320100  # Pinienkern
+  - bls-H410100  # Leinsamen
+  - bls-H410400  # Leinsamen geschrotet
+  - bls-H420100  # Sesam
+  - bls-H430100  # Sonnenblumenkern
+  - bls-H450100  # Mohn
+  - bls-H450400  # Mohn gemahlen
+  - bls-H480100  # Chia-Samen
+  # Squeezed lemons and limes
+  - bls-F601600  # Zitronensaft
+  - bls-F602600  # Limettensaft
+  # Ginger, rhubarb, fresh coconut and sprouts, which BLS files elsewhere
+  - bls-R211200  # Ingwer/Ingwerwurzel, roh
+  - bls-F081100  # Rhabarber roh
+  - bls-H150100  # Kokos Fruchtfleisch, roh
+  - bls-H610100  # Bambussprossen roh
+  - bls-H620100  # Sojabohnensprossen/Sojabohnenkeimlinge, roh
+  - bls-H640100  # Alfalfasprossen/Alfalfakeimlinge, roh
+  - bls-H650100  # Mungbohnensprossen/Mungbohnenkeimlinge, roh
+  - bls-H662100  # Linsensprossen/Linsenkeimlinge, roh
+  # Water
+  - bls-N110000  # Trinkwasser
+  - bls-N120000  # Natürliches Mineralwasser
+  - bls-N127000  # Natürliches Mineralwasser mit Kohlensäure
+  - bls-N128000  # Natürliches Mineralwasser still
+  # What only FDC has: spices, and fresh produce, fish and meat
+  - fdc-168393  # Balsam-pear (bitter gourd), pods, raw
+  - fdc-2747653  # Beet greens, raw
+  - fdc-169974  # Burdock root, raw
+  - fdc-2685574  # Collards, raw
+  - fdc-169997  # Coriander (cilantro) leaves, raw
+  - fdc-2710835  # Corn flour, masa harina, white or yellow, dry, raw
+  - fdc-172233  # Dill weed, fresh
+  - fdc-171962  # Fish, grouper, mixed species, raw
+  - fdc-2684442  # Fish, tilapia, farm raised, raw
+  - fdc-168148  # Frog legs, raw
+  - fdc-175040  # Leavening agents, baking soda
+  - fdc-168573  # Lemon grass (citronella), raw
+  - fdc-167749  # Lemon peel, raw
+  - fdc-169089  # Longans, raw
+  - fdc-169250  # Lotus root, raw
+  - fdc-174218  # Mollusks, octopus, common, raw
+  - fdc-174223  # Mollusks, squid, mixed species, raw
+  - fdc-2003603  # Mushroom, beech
+  - fdc-2003600  # Mushroom, enoki
+  - fdc-2003599  # Mushroom, king oyster
+  - fdc-1999626  # Mushroom, lion's mane
+  - fdc-2003602  # Mushroom, maitake
+  - fdc-2003604  # Mushroom, pioppini
+  - fdc-169256  # Mustard greens, raw
+  - fdc-168571  # Nopales, raw
+  - fdc-169103  # Orange peel, raw
+  - fdc-172844  # Ostrich, round, raw
+  - fdc-173474  # Peppermint, fresh
+  - fdc-2747660  # Peppers, banana or Hungarian wax, seeded, raw
+  - fdc-168570  # Peppers, hot chile, sun-dried
+  - fdc-2747662  # Peppers, poblano, seeded, raw
+  - fdc-173473  # Rosemary, fresh
+  - fdc-170496  # Seaweed, wakame, raw
+  - fdc-2710840  # Sorghum flour, white, pearled, unenriched, dry, raw
+  - fdc-172239  # Spearmint, dried
+  - fdc-173475  # Spearmint, fresh
+  - fdc-171315  # Spices, allspice, ground
+  - fdc-171316  # Spices, anise seed
+  - fdc-170917  # Spices, bay leaf
+  - fdc-170918  # Spices, caraway seed
+  - fdc-170919  # Spices, cardamom
+  - fdc-170920  # Spices, celery seed
+  - fdc-171318  # Spices, chervil, dried
+  - fdc-171319  # Spices, chili powder
+  - fdc-171320  # Spices, cinnamon, ground
+  - fdc-171321  # Spices, cloves, ground
+  - fdc-170921  # Spices, coriander leaf, dried
+  - fdc-170922  # Spices, coriander seed
+  - fdc-170923  # Spices, cumin seed
+  - fdc-170924  # Spices, curry powder
+  - fdc-170925  # Spices, dill seed
+  - fdc-171322  # Spices, dill weed, dried
+  - fdc-171323  # Spices, fennel seed
+  - fdc-171324  # Spices, fenugreek seed
+  - fdc-170926  # Spices, ginger, ground
+  - fdc-170927  # Spices, mace, ground
+  - fdc-170928  # Spices, marjoram, dried
+  - fdc-170929  # Spices, mustard seed, ground
+  - fdc-171326  # Spices, nutmeg, ground
+  - fdc-171328  # Spices, oregano, dried
+  - fdc-171329  # Spices, paprika
+  - fdc-170932  # Spices, pepper, red or cayenne
+  - fdc-170933  # Spices, pepper, white
+  - fdc-171331  # Spices, poultry seasoning
+  - fdc-171332  # Spices, pumpkin pie spice
+  - fdc-171333  # Spices, rosemary, dried
+  - fdc-170934  # Spices, saffron
+  - fdc-170935  # Spices, sage, ground
+  - fdc-170936  # Spices, savory, ground
+  - fdc-170937  # Spices, tarragon, dried
+  - fdc-170938  # Spices, thyme, dried
+  - fdc-172231  # Spices, turmeric, ground
+  - fdc-168472  # Squash, winter, acorn, raw
+  - fdc-169295  # Squash, winter, butternut, raw
+  - fdc-169298  # Squash, winter, spaghetti, raw
+  - fdc-167763  # Tamarinds, raw
+  - fdc-169308  # Taro, raw
+  - fdc-173470  # Thyme, fresh
+  - fdc-168566  # Tomatillos, raw
+  - fdc-169301  # Water convolvulus,raw
+  - fdc-170066  # Waterchestnuts, chinese, (matai), raw
+  - fdc-170068  # Watercress, raw
+  - fdc-170073  # Yambean (jicama), raw
+  - fdc-169222  # Yardlong bean, raw
+  # Of our own
+  - cookpal-bread-spice
+  - cookpal-curry-leaves
+  - cookpal-five-spice
+  - cookpal-fresh-herbs
+  - cookpal-galangal
+  - cookpal-garam-masala
+  - cookpal-juniper-berries
+  - cookpal-lovage
+  - cookpal-mixed-herbs
+  - cookpal-ras-el-hanout
+  - cookpal-sichuan-pepper
+  - cookpal-sumac
+  - cookpal-vanilla-bean

@@ -11,15 +11,15 @@ import org.springframework.data.jpa.repository.Query;
 
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryEntry;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 
 public interface DiaryEntryRepository extends JpaRepository<DiaryEntry, String> {
 
     /** In the order they were added, with what their pictures need. */
     @Query("select entry from DiaryEntry entry left join fetch entry.catalogueFood food left join fetch food.variantOf "
-            + "left join fetch entry.diaryFood product left join fetch product.catalogueFood linked "
-            + "left join fetch linked.variantOf "
+            + "left join fetch entry.product product left join fetch product.catalogueFood linked "
+            + "left join fetch linked.variantOf left join fetch entry.dish "
             + "where entry.userId = :userId and entry.eatenOn between :from and :to order by entry.eatenOn, entry.createdOn")
     List<DiaryEntry> findBetween(Long userId, LocalDate from, LocalDate to);
 
@@ -34,8 +34,8 @@ public interface DiaryEntryRepository extends JpaRepository<DiaryEntry, String> 
     void deleteAllOf(Long userId);
 
     @Modifying(flushAutomatically = true)
-    @Query("update DiaryEntry entry set entry.diaryFood = :target where entry.diaryFood in :sources")
-    void moveToFood(Collection<DiaryFood> sources, DiaryFood target);
+    @Query("update DiaryEntry entry set entry.product = :target where entry.product in :sources")
+    void moveToProduct(Collection<DiaryProduct> sources, DiaryProduct target);
 
     @Modifying
     @Query("update DiaryEntry entry set entry.catalogueFood = :target where entry.catalogueFood = :source")

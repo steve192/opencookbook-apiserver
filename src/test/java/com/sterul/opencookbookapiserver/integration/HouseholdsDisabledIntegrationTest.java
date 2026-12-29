@@ -23,8 +23,8 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.household.Household;
 import com.sterul.opencookbookapiserver.entities.household.HouseholdMembership;
@@ -124,8 +124,8 @@ class HouseholdsDisabledIntegrationTest extends IntegrationTestBase {
         var day = new WeekplanDay();
         day.setOwner(userRepository.findByEmailAddress(BERT));
         day.setPlanDate(LocalDate.parse(DAY));
-        day.setRecipes(new ArrayList<>(List.of(
-                WeekplanDayRecipe.cooked(recipeRepository.findById(annasRecipeId).orElseThrow(), null))));
+        day.setMeals(new ArrayList<>(List.of(
+                PlannedMeal.cooked(recipeRepository.findById(annasRecipeId).orElseThrow(), null))));
         weekplanDayRepository.save(day);
 
         mockMvc.perform(get("/api/v1/weekplan/" + DAY + "/to/" + DAY))

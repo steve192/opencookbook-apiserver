@@ -10,8 +10,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 
 class WeekplanDayTest {
 
@@ -20,15 +20,15 @@ class WeekplanDayTest {
         var pasta = meal("pasta-id", "Pasta");
         var soup = meal("soup-id", "Suppe");
         var day = new WeekplanDay();
-        day.setRecipes(new ArrayList<>(List.of(pasta, soup)));
+        day.setMeals(new ArrayList<>(List.of(pasta, soup)));
 
-        day.replaceMeals(List.of(WeekplanDayRecipe.simple("Pizza"), WeekplanDayRecipe.simple("Salat"),
-                WeekplanDayRecipe.simple("Curry"), WeekplanDayRecipe.simple("Brot")),
+        day.replaceMeals(List.of(PlannedMeal.simple("Pizza"), PlannedMeal.simple("Salat"),
+                PlannedMeal.simple("Curry"), PlannedMeal.simple("Brot")),
                 Arrays.asList("pasta-id", "foreign-id", "pasta-id", null));
 
-        var meals = day.getRecipes();
+        var meals = day.getMeals();
         assertEquals(List.of("Pizza", "Salat", "Curry", "Brot"),
-                meals.stream().map(WeekplanDayRecipe::getSimpleRecipeText).toList());
+                meals.stream().map(PlannedMeal::getSimpleRecipeText).toList());
         assertSame(pasta, meals.get(0));
         assertEquals("pasta-id", meals.get(0).getId());
         assertNull(meals.get(1).getId());
@@ -36,8 +36,8 @@ class WeekplanDayTest {
         assertNull(meals.get(3).getId());
     }
 
-    private static WeekplanDayRecipe meal(String id, String title) {
-        var meal = WeekplanDayRecipe.simple(title);
+    private static PlannedMeal meal(String id, String title) {
+        var meal = PlannedMeal.simple(title);
         meal.setId(id);
         return meal;
     }

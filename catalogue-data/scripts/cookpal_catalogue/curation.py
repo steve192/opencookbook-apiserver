@@ -134,6 +134,19 @@ class OwnFood:
 
 
 @dataclass(frozen=True)
+class Unbranded:
+    """Which foods are the same whoever sells them."""
+    # Two-character BLS subgroups of which every food counts.
+    all_of: frozenset[str] = frozenset()
+    # Two-character BLS subgroups of which only raw foods count.
+    raw_of: frozenset[str] = frozenset()
+    # Words in a source name of raw foods that do not count after all.
+    unless_named: str = r"(?!)"
+    # Catalogue keys of bases that count whatever their subgroup.
+    foods: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
 class Curation:
     label: str
     bls: SourceInclusion
@@ -162,6 +175,7 @@ class Curation:
     storage: dict[str, Storage] = field(default_factory=dict)
     # Catalogue key -> grams of water a gram soaks up in a soaker.
     soaking: dict[str, float] = field(default_factory=dict)
+    unbranded: Unbranded = Unbranded()
     # Code of a food of our own -> what it is made of
     own_foods: dict[str, OwnFood] = field(default_factory=dict)
 
@@ -190,6 +204,7 @@ def load(curation: Path) -> Curation:
                  for path in sorted(curation.glob("seasons-*.yaml"))},
         storage=_storage(yaml_files.read(curation / "storage.yaml")),
         soaking=_soaking(yaml_files.read(curation / "soaking.yaml")),
+        unbranded=_unbranded(yaml_files.read(curation / "unbranded.yaml")),
         own_foods=_own_foods(yaml_files.read(curation / "foods.yaml")),
     )
 
@@ -338,6 +353,11 @@ def _soaking(document: dict) -> dict[str, float]:
             raise InvalidCuration(f"soaking.yaml: {key} must soak up some water")
         soaking[str(key)] = absorption
     return soaking
+
+
+def _unbranded(document: dict) -> Unbranded:
+    return Unbranded(all_of=frozenset(document["allOf"]), raw_of=frozenset(document["rawOf"]),
+                     unless_named=str(document["unlessNamed"]), foods=frozenset(str(key) for key in document["foods"]))
 
 
 def _own_foods(document: dict) -> dict[str, OwnFood]:

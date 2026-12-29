@@ -79,7 +79,7 @@ public class RecipeService {
 
         var weekplanDays = weekplanService.getWeekplanDaysByRecipe(id);
         for (var weekplanDay : weekplanDays) {
-            var iterator = weekplanDay.getRecipes().iterator();
+            var iterator = weekplanDay.getMeals().iterator();
             while (iterator.hasNext()) {
                 var planned = iterator.next();
                 if (planned.getRecipe() != null && planned.getRecipe().getId().equals(id)) {

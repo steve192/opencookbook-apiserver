@@ -12,6 +12,8 @@ public interface DiaryTargetRepository extends JpaRepository<DiaryTarget, Long> 
 
     Optional<DiaryTarget> findByUserIdAndValidFrom(Long userId, LocalDate validFrom);
 
+    Optional<DiaryTarget> findFirstByUserIdAndValidFromLessThanEqualOrderByValidFromDesc(Long userId, LocalDate day);
+
     List<DiaryTarget> findAllByUserIdOrderByValidFrom(Long userId);
 
     void deleteAllByUserId(Long userId);

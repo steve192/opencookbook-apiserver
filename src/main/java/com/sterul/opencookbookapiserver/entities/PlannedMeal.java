@@ -10,17 +10,19 @@ import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(name = "weekplan_day_recipe")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class WeekplanDayRecipe {
+public class PlannedMeal {
 
     @Id
     @UuidGenerator
@@ -41,21 +43,21 @@ public class WeekplanDayRecipe {
     private LocalDate leftoverOf;
 
     /** Null servings: as the recipe is written. */
-    public static WeekplanDayRecipe cooked(Recipe recipe, @Nullable Integer servings) {
+    public static PlannedMeal cooked(Recipe recipe, @Nullable Integer servings) {
         return builder().isSimpleRecipe(false).recipe(recipe)
                 .servings(servings != null ? servings : recipe.writtenServings()).build();
     }
 
-    public static WeekplanDayRecipe leftover(Recipe recipe, LocalDate cookedOn) {
+    public static PlannedMeal leftover(Recipe recipe, LocalDate cookedOn) {
         return builder().isSimpleRecipe(false).recipe(recipe).leftoverOf(cookedOn).build();
     }
 
-    public static WeekplanDayRecipe simple(String text) {
+    public static PlannedMeal simple(String text) {
         return builder().isSimpleRecipe(true).simpleRecipeText(text).build();
     }
 
     /** Becomes what was planned in its place, keeping its id. */
-    WeekplanDayRecipe takeOver(WeekplanDayRecipe planned) {
+    PlannedMeal takeOver(PlannedMeal planned) {
         recipe = planned.recipe;
         isSimpleRecipe = planned.isSimpleRecipe;
         simpleRecipeText = planned.simpleRecipeText;

@@ -2,12 +2,14 @@ package com.sterul.opencookbookapiserver.services.nutrition.calculation;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
 import com.sterul.opencookbookapiserver.entities.Ingredient;
-import com.sterul.opencookbookapiserver.entities.IngredientNeed;
-import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.services.catalogue.matching.ConfidenceBand;
 
@@ -36,11 +38,14 @@ public class NutritionCalculator {
     }
 
     public RecipeNutrition calculate(Recipe recipe) {
-        var provisional = recipe.getNeededIngredients().stream().map(this::line).toList();
+        return calculate(recipe.getNeededIngredients().stream().map(FoodLine::of).toList(), recipe.getServings());
+    }
+
+    public RecipeNutrition calculate(List<FoodLine> foods, int servings) {
+        var provisional = foods.stream().map(this::line).toList();
         var total = provisional.stream().map(LineNutrition::values).reduce(NutrientAmounts.NONE, NutrientAmounts::plus);
         var lines = provisional.stream().map(line -> byImpact(line, total.energyKcal())).toList();
         var warnings = (int) lines.stream().filter(LineNutrition::warns).count();
-        var servings = recipe.getServings();
         return new RecipeNutrition(
                 servings > 0 ? RecipeNutrition.Basis.SERVING : RecipeNutrition.Basis.RECIPE,
                 status(lines, warnings),
@@ -51,42 +56,67 @@ public class NutritionCalculator {
 
     private LineNutrition byImpact(LineNutrition line, double recipeKcal) {
         if (line.status() == LineStatus.RESOLVED && !line.flags().isEmpty()) {
-            return withWarning(line, recipeKcal > 0 && line.values().energyKcal() >= NOTICEABLE_SHARE * recipeKcal);
+            return line.warning(recipeKcal > 0 && line.values().energyKcal() >= NOTICEABLE_SHARE * recipeKcal);
         }
         if (line.status() == LineStatus.UNLINKED && line.warns()) {
             var need = line.need();
             return gramsResolver.weightWithoutFood(need.getAmount(), need.getUnit())
-                    .map(grams -> withWarning(line, recipeKcal <= 0 || grams * RICHEST_KCAL_PER_GRAM >= NOTICEABLE_SHARE * recipeKcal))
+                    .map(grams -> line.warning(recipeKcal <= 0 || grams * RICHEST_KCAL_PER_GRAM >= NOTICEABLE_SHARE * recipeKcal))
                     .orElse(line);
         }
         return line;
     }
 
-    private LineNutrition line(IngredientNeed need) {
-        var ingredient = need.getIngredient();
-        if (ingredient.isExcludedFromNutrition()) {
-            return unresolved(need, LineStatus.EXCLUDED, false);
+    private LineNutrition line(FoodLine line) {
+        var ingredient = line.need().getIngredient();
+        if (line.product() == null && ingredient.isExcludedFromNutrition()) {
+            return unresolved(line, LineStatus.EXCLUDED, false);
         }
-        var food = ingredient.getCatalogueFood();
+        var food = line.food();
         var sparing = sparingUses.isSparing(ingredient.getName());
-        if (food == null) {
-            return unresolved(need, LineStatus.UNLINKED, !sparing);
+        if (food == null && line.product() == null) {
+            return unresolved(line, LineStatus.UNLINKED, !sparing);
         }
-        var amount = gramsResolver.resolve(need.getAmount(), need.getUnit(), need.getNote(), food,
-                ingredient.getPortionOverrides());
+        var negligible = food != null && food.isNegligible();
+        var per100g = line.valuesPer100g();
+        var amount = weigh(line);
         return switch (amount.status()) {
-            case RESOLVED -> {
-                var flags = EnumSet.noneOf(LineFlag.class);
-                flags.addAll(amount.flags());
-                if (isUncertainLink(ingredient)) {
-                    flags.add(LineFlag.LOW_CONFIDENCE);
-                }
-                yield new LineNutrition(need, LineStatus.RESOLVED, amount.grams(),
-                        NutrientAmounts.of(food.getNutrients(), amount.grams()), flags, amount.ownPortion(), false);
-            }
-            case NO_AMOUNT -> unresolved(need, LineStatus.NO_AMOUNT, !food.isNegligible() && isRich(food) && !sparing);
-            default -> unresolved(need, amount.status(), !food.isNegligible());
+            case RESOLVED -> new LineNutrition(line.need(), food, LineStatus.RESOLVED, amount.grams(),
+                    NutrientAmounts.of(per100g, amount.grams()), flagsOf(line, amount), amount.ownPortion(), false);
+            case NO_AMOUNT -> unresolved(line, LineStatus.NO_AMOUNT, !negligible && isRich(per100g) && !sparing);
+            default -> unresolved(line, amount.status(), !negligible);
         };
+    }
+
+    /** Through what the note was written for, as sizes in it are often of all pieces together. */
+    private AmountInGrams weigh(FoodLine line) {
+        if (line.hasKnownPackage() && gramsResolver.countsPackages(line.need().getUnit())) {
+            return weigh(line.inPackages());
+        }
+        var need = line.need();
+        var ofNote = line.noteAmount() == null || need.getAmount() == null || line.noteAmount() == 0
+                ? need.getAmount() : line.noteAmount();
+        var weight = line.food() == null
+                ? gramsResolver.weightWithoutFood(ofNote, need.getUnit())
+                        .map(grams -> AmountInGrams.resolved(grams, EnumSet.noneOf(LineFlag.class)))
+                        .orElseGet(() -> AmountInGrams.unresolved(ofNote == null ? LineStatus.NO_AMOUNT : LineStatus.NO_PORTION))
+                : gramsResolver.resolve(ofNote, need.getUnit(), need.getNote(), line.food(),
+                        need.getIngredient().getPortionOverrides());
+        return Objects.equals(ofNote, need.getAmount()) ? weight : weight.times((double) need.getAmount() / ofNote);
+    }
+
+    private static Set<LineFlag> flagsOf(FoodLine line, AmountInGrams amount) {
+        var flags = EnumSet.noneOf(LineFlag.class);
+        flags.addAll(amount.flags());
+        if (line.product() == null) {
+            if (isUncertainLink(line.need().getIngredient())) {
+                flags.add(LineFlag.LOW_CONFIDENCE);
+            }
+        } else if (line.product().getUnit() == DiaryUnit.MILLILITRE) {
+            // Its values are for millilitres, so nobody has to know what they weigh.
+            flags.remove(LineFlag.VOLUME_WITHOUT_DENSITY);
+        }
+        return flags;
     }
 
     /** UNAVAILABLE when at least half of the lines that matter (resolved or warning) warn. */
@@ -98,21 +128,19 @@ public class NutritionCalculator {
         return warnings == 0 ? RecipeNutrition.Status.COMPLETE : RecipeNutrition.Status.INCOMPLETE;
     }
 
-    private static boolean isUncertainLink(Ingredient ingredient) {
+    /** Nobody has looked at the food it was linked to, and it may well be another one. */
+    public static boolean isUncertainLink(Ingredient ingredient) {
         return ingredient.getLinkSource() == Ingredient.LinkSource.AUTO && ingredient.getLinkConfidence() != null
                 && ConfidenceBand.of(ingredient.getLinkConfidence()) != ConfidenceBand.SILENT;
     }
 
-    private static boolean isRich(CatalogueFood food) {
-        var energy = food.getNutrients().getEnergyKcal();
+    private static boolean isRich(NutrientValues per100g) {
+        var energy = per100g.getEnergyKcal();
         return energy != null && energy >= RICH_KCAL_PER_100_G;
     }
 
-    private static LineNutrition unresolved(IngredientNeed need, LineStatus status, boolean warns) {
-        return new LineNutrition(need, status, null, NutrientAmounts.NONE, EnumSet.noneOf(LineFlag.class), false, warns);
-    }
-
-    private static LineNutrition withWarning(LineNutrition line, boolean warns) {
-        return new LineNutrition(line.need(), line.status(), line.grams(), line.values(), line.flags(), line.ownPortion(), warns);
+    private static LineNutrition unresolved(FoodLine line, LineStatus status, boolean warns) {
+        return new LineNutrition(line.need(), line.food(), status, null, NutrientAmounts.NONE, EnumSet.noneOf(LineFlag.class),
+                false, warns);
     }
 }

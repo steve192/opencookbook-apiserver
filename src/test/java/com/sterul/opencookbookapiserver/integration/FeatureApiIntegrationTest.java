@@ -110,6 +110,17 @@ class FeatureApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void mealsNobodyEatsAreHidden_butNeverAllOfThem() throws Exception {
+        audience("EVERYBODY");
+        self().andExpect(jsonPath("$.hiddenDiaryMeals").isEmpty());
+        answer("hidden-diary-meals", "{\"meals\":[\"SNACK\",\"BREAKFAST\"]}").andExpect(status().isOk())
+                .andExpect(jsonPath("$.hiddenDiaryMeals[0]").value("BREAKFAST"))
+                .andExpect(jsonPath("$.hiddenDiaryMeals[1]").value("SNACK"));
+        answer("hidden-diary-meals", "{\"meals\":[\"SNACK\",\"BREAKFAST\",\"LUNCH\",\"DINNER\"]}").andExpect(status().isBadRequest());
+        self().andExpect(jsonPath("$.hiddenDiaryMeals.length()").value(2));
+    }
+
+    @Test
     void agreeingIsRememberedWithItsTime_andStoppingOpensTheAppWithRecipesAgain() throws Exception {
         audience("EVERYBODY");
         answer("food-diary", "{\"enabled\":true}");

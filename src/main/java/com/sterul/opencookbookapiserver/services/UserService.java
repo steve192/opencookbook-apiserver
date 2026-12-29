@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,6 +19,7 @@ import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.account.PasswordResetLink;
 import com.sterul.opencookbookapiserver.entities.account.Role;
 import com.sterul.opencookbookapiserver.entities.account.StartPage;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.shopping.ShoppingProvider;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
@@ -277,6 +279,11 @@ public class UserService {
 
     public CookpalUser setStartPage(CookpalUser user, StartPage startPage) {
         user.setStartPage(startPage);
+        return userRepository.save(user);
+    }
+
+    public CookpalUser setHiddenDiaryMeals(CookpalUser user, Set<DiaryMeal> meals) {
+        user.setHiddenDiaryMeals(meals.stream().sorted().toList());
         return userRepository.save(user);
     }
 

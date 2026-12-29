@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
+import com.sterul.opencookbookapiserver.repositories.DishIngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.repositories.projections.RecipeLine;
@@ -33,12 +34,14 @@ public class IngredientNameCleanupService {
 
     private final IngredientRepository ingredientRepository;
     private final RecipeRepository recipeRepository;
+    private final DishIngredientRepository dishIngredients;
     private final IngredientLineReader lineReader;
 
     public IngredientNameCleanupService(IngredientRepository ingredientRepository, RecipeRepository recipeRepository,
-            IngredientLineReader lineReader) {
+            DishIngredientRepository dishIngredients, IngredientLineReader lineReader) {
         this.ingredientRepository = ingredientRepository;
         this.recipeRepository = recipeRepository;
+        this.dishIngredients = dishIngredients;
         this.lineReader = lineReader;
     }
 
@@ -124,6 +127,8 @@ public class IngredientNameCleanupService {
         lines.forEach(line -> line.need().setIngredient(kept));
         kept.adoptLinkOf(merged);
         merged.getPortionOverrides().forEach(kept.getPortionOverrides()::putIfAbsent);
+        dishIngredients.moveToIngredient(merged, kept);
+        dishIngredients.moveToRecipeIngredient(merged, kept);
         ingredientRepository.delete(merged);
     }
 

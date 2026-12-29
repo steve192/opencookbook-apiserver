@@ -41,6 +41,8 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
      */
     @Query("select ingredient from Ingredient ingredient where ingredient.createdOn < :createdBefore "
             + "and not exists (select need from IngredientNeed need where need.ingredient = ingredient) "
+            + "and not exists (select line from DishIngredient line where line.ingredient = ingredient "
+            + "or line.recipeIngredient = ingredient) "
             + "and ingredient.id not in (select avoided from PlanningProfile profile "
             + "join profile.avoidedIngredientIds avoided) "
             + "and ingredient.id not in (select pantryItem.ingredientId from PlanningProfile profile "
@@ -49,8 +51,12 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
 
     long countByCatalogueFood(CatalogueFood catalogueFood);
 
-    @Query("select count(need) > 0 from IngredientNeed need where need.ingredient = :ingredient")
-    boolean isUsedByARecipe(@Param("ingredient") Ingredient ingredient);
+    /** In a recipe, or in something cooked. */
+    @Query("select count(ingredient) > 0 from Ingredient ingredient where ingredient = :ingredient "
+            + "and (exists (select need from IngredientNeed need where need.ingredient = ingredient) "
+            + "or exists (select line from DishIngredient line where line.ingredient = ingredient "
+            + "or line.recipeIngredient = ingredient))")
+    boolean isUsed(@Param("ingredient") Ingredient ingredient);
 
     void deleteAllByOwner(CookpalUser owner);
 

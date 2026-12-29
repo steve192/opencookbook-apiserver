@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.controllers.diary;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,18 +16,20 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
-import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryFoodRequest;
-import com.sterul.opencookbookapiserver.controllers.diary.responses.DiaryFoodResponse;
+import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryProductRequest;
+import com.sterul.opencookbookapiserver.controllers.diary.responses.BrandsResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.DiaryFoodSearchResponse;
+import com.sterul.opencookbookapiserver.controllers.diary.responses.FoodOrProductResponse;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.CatalogueSearchService;
 import com.sterul.opencookbookapiserver.services.diary.Barcode;
-import com.sterul.opencookbookapiserver.services.diary.DiaryFoodService;
+import com.sterul.opencookbookapiserver.services.diary.DiaryProductService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -42,16 +45,17 @@ public class DiaryFoodController extends DiaryControllerBase {
 
     private static final int MOST_PLAIN_FOODS = 25;
     private static final int MOST_PRODUCTS = 25;
+    private static final int MOST_BRANDS = 5;
 
-    private final DiaryFoodService foods;
+    private final DiaryProductService products;
     private final CatalogueSearchService catalogue;
     private final UserLanguages languages;
     private final AuditContext audit;
 
-    public DiaryFoodController(DiaryFoodService foods, CatalogueSearchService catalogue, UserLanguages languages,
+    public DiaryFoodController(DiaryProductService products, CatalogueSearchService catalogue, UserLanguages languages,
             AuditContext audit, SignedInUserService signedInUser) {
         super(signedInUser);
-        this.foods = foods;
+        this.products = products;
         this.catalogue = catalogue;
         this.languages = languages;
         this.audit = audit;
@@ -64,24 +68,31 @@ public class DiaryFoodController extends DiaryControllerBase {
         var language = languages.forUser(user).getLanguage();
         return new DiaryFoodSearchResponse(
                 catalogue.search(query, language, MOST_PLAIN_FOODS).stream()
-                        .map(found -> DiaryFoodResponse.of(found.food(), language)).toList(),
-                foods.search(query, MOST_PRODUCTS, user).stream().map(food -> DiaryFoodResponse.of(food, user)).toList());
+                        .map(found -> FoodOrProductResponse.of(found.food(), language)).toList(),
+                products.search(query, MOST_PRODUCTS, user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList());
     }
 
-    @Operation(summary = "The products and foods you entered")
+    @Operation(summary = "The products you entered")
     @GetMapping("/mine")
-    public List<DiaryFoodResponse> getMine() {
+    public List<FoodOrProductResponse> getMine() {
         var user = getDiaryKeeper();
-        return foods.enteredBy(user).stream().map(food -> DiaryFoodResponse.of(food, user)).toList();
+        return products.enteredBy(user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList();
+    }
+
+    @Operation(summary = "Brands to choose from while typing one",
+            description = "Your own, your household's, and those enough households entered.")
+    @GetMapping("/brands")
+    public BrandsResponse getBrands(@RequestParam @NotBlank @Size(max = DiaryProduct.MAX_BRAND_LENGTH) String query) {
+        return new BrandsResponse(products.brands(query, MOST_BRANDS, getDiaryKeeper()));
     }
 
     @Operation(summary = "What a scanned barcode is",
             description = "Your own entry, else your household's, else the one shared with everybody. RESOURCE_NOT_FOUND "
                     + "for one nobody told you about, even if others entered it.")
     @GetMapping("/barcode/{barcode}")
-    public DiaryFoodResponse getByBarcode(@PathVariable String barcode) {
+    public FoodOrProductResponse getByBarcode(@PathVariable String barcode) {
         var user = getDiaryKeeper();
-        return foods.findByBarcode(Barcode.gtin(barcode), user).map(food -> DiaryFoodResponse.of(food, user))
+        return products.findByBarcode(Barcode.gtin(barcode), user).map(product -> FoodOrProductResponse.of(product, user))
                 .orElseThrow(ElementNotFound::new);
     }
 
@@ -89,38 +100,42 @@ public class DiaryFoodController extends DiaryControllerBase {
             description = "Seen by you and your household, and by everybody once enough households entered the same.")
     @Audited(AuditAction.DIARY_PRODUCT_SAVED)
     @PutMapping("/barcode/{barcode}")
-    public DiaryFoodResponse saveProduct(@PathVariable String barcode, @Valid @RequestBody DiaryFoodRequest request) {
+    public FoodOrProductResponse saveProduct(@PathVariable String barcode, @Valid @RequestBody DiaryProductRequest request, Version client) {
         var user = getDiaryKeeper();
-        return saved(foods.enterProduct(Barcode.gtin(barcode), request.toDescription(), user), user);
+        return saved(products.enterProduct(Barcode.gtin(barcode), request.toDescription(knowsNoBrands(client)), user), user);
     }
 
-    @Operation(summary = "Add a food of your own without a barcode")
+    @Operation(summary = "Add a product of your own without a barcode")
     @Audited(AuditAction.DIARY_FOOD_ADDED)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public DiaryFoodResponse add(@Valid @RequestBody DiaryFoodRequest request) {
+    public FoodOrProductResponse add(@Valid @RequestBody DiaryProductRequest request, Version client) {
         var user = getDiaryKeeper();
-        return saved(foods.add(request.toDescription(), user), user);
+        return saved(products.add(request.toDescription(knowsNoBrands(client)), user), user);
     }
 
-    @Operation(summary = "Change a product or food you entered")
+    @Operation(summary = "Change a product you entered")
     @Audited(AuditAction.DIARY_FOOD_UPDATED)
     @PutMapping("/{id}")
-    public DiaryFoodResponse update(@PathVariable Long id, @Valid @RequestBody DiaryFoodRequest request) {
+    public FoodOrProductResponse update(@PathVariable Long id, @Valid @RequestBody DiaryProductRequest request, Version client) {
         var user = getDiaryKeeper();
-        return saved(foods.update(id, request.toDescription(), user), user);
+        return saved(products.update(id, request.toDescription(knowsNoBrands(client)), user), user);
     }
 
-    @Operation(summary = "Delete a product or food you entered", description = "Diary entries of it stay.")
+    @Operation(summary = "Delete a product you entered", description = "Diary entries of it stay.")
     @Audited(AuditAction.DIARY_FOOD_DELETED)
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
-        foods.delete(id, getDiaryKeeper());
+        products.delete(id, getDiaryKeeper());
     }
 
-    private DiaryFoodResponse saved(DiaryFood food, CookpalUser user) {
-        audit.target(food.getId());
-        return DiaryFoodResponse.of(food, user);
+    private static boolean knowsNoBrands(Version client) {
+        return ApiLevel.atMost(client, ApiLevel.L8);
+    }
+
+    private FoodOrProductResponse saved(DiaryProduct product, CookpalUser user) {
+        audit.target(product.getId());
+        return FoodOrProductResponse.of(product, user);
     }
 }
