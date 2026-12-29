@@ -6,7 +6,7 @@ import java.util.stream.Stream;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
-import com.sterul.opencookbookapiserver.services.diary.DiaryFoodService;
+import com.sterul.opencookbookapiserver.services.diary.DiaryProductService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
@@ -21,7 +21,7 @@ import jakarta.validation.constraints.Size;
  *
  * @param nutrients per 100 of the unit; fibre is the only one a label may leave out
  */
-public record DiaryFoodRequest(
+public record DiaryProductRequest(
         @NotBlank @Size(max = 120) String name,
         @Positive @Max(100_000) Float packageSize,
         @NotNull DiaryUnit unit,
@@ -65,8 +65,8 @@ public record DiaryFoodRequest(
                 + (nutrients.fibre() == null ? 0 : nutrients.fibre());
     }
 
-    public DiaryFoodService.Description toDescription() {
-        return new DiaryFoodService.Description(name, packageSize, unit, catalogueFoodId,
+    public DiaryProductService.Description toDescription() {
+        return new DiaryProductService.Description(name, packageSize, unit, catalogueFoodId,
                 nutrients == null ? null : nutrients.toValues());
     }
 }

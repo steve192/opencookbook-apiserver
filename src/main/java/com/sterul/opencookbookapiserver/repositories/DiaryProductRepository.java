@@ -12,28 +12,28 @@ import org.springframework.data.jpa.repository.Query;
 
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 
-public interface DiaryFoodRepository extends JpaRepository<DiaryFood, Long> {
+public interface DiaryProductRepository extends JpaRepository<DiaryProduct, Long> {
 
-    List<DiaryFood> findAllByGtin(String gtin);
-
-    @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
-    List<DiaryFood> findAllByOwnerOrderByName(CookpalUser owner);
-
-    Optional<DiaryFood> findByIdAndOwner(Long id, CookpalUser owner);
-
-    Optional<DiaryFood> findByGtinAndOwner(String gtin, CookpalUser owner);
+    List<DiaryProduct> findAllByGtin(String gtin);
 
     @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
-    List<DiaryFood> findAllByGtinIsNotNullOrderByName();
+    List<DiaryProduct> findAllByOwnerOrderByName(CookpalUser owner);
+
+    Optional<DiaryProduct> findByIdAndOwner(Long id, CookpalUser owner);
+
+    Optional<DiaryProduct> findByGtinAndOwner(String gtin, CookpalUser owner);
+
+    @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
+    List<DiaryProduct> findAllByGtinIsNotNullOrderByName();
 
     /** What somebody can use whose name holds the text: their own first, then their fellows', then everybody's. */
     @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
-    @Query("select food from DiaryFood food where (food.owner is null or food.owner = :user or food.owner.userId in :fellowIds) "
-            + "and lower(food.name) like concat('%', lower(:text), '%') escape '!' "
-            + "order by case when food.owner = :user then 0 when food.owner is not null then 1 else 2 end, food.lastChange desc")
-    List<DiaryFood> findUsableNamed(String text, CookpalUser user, Collection<Long> fellowIds, Limit limit);
+    @Query("select product from DiaryProduct product where (product.owner is null or product.owner = :user or product.owner.userId in :fellowIds) "
+            + "and lower(product.name) like concat('%', lower(:text), '%') escape '!' "
+            + "order by case when product.owner = :user then 0 when product.owner is not null then 1 else 2 end, product.lastChange desc")
+    List<DiaryProduct> findUsableNamed(String text, CookpalUser user, Collection<Long> fellowIds, Limit limit);
 
     boolean existsByCatalogueFood(CatalogueFood food);
 
@@ -42,6 +42,6 @@ public interface DiaryFoodRepository extends JpaRepository<DiaryFood, Long> {
     int lockBarcode(String gtin);
 
     @Modifying
-    @Query("update DiaryFood food set food.catalogueFood = :target where food.catalogueFood = :source")
+    @Query("update DiaryProduct product set product.catalogueFood = :target where product.catalogueFood = :source")
     void moveToCatalogueFood(CatalogueFood source, CatalogueFood target);
 }

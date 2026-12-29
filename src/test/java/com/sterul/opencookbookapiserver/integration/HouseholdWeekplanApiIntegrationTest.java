@@ -342,7 +342,7 @@ class HouseholdWeekplanApiIntegrationTest extends IntegrationTestBase {
     private void assertOwnWeekIsEmpty(String emailAddress) {
         var owner = userRepository.findByEmailAddress(emailAddress);
         transactionTemplate.executeWithoutResult(status -> assertThat(
-                weekplanDayRepository.findSingleDay(LocalDate.parse(DAY), PlanScope.of(owner)).getRecipes())
+                weekplanDayRepository.findSingleDay(LocalDate.parse(DAY), PlanScope.of(owner)).getMeals())
                 .isEmpty());
     }
 

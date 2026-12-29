@@ -19,7 +19,7 @@ public record DiaryEntryResponse(String id, LocalDate day, DiaryMeal meal, Strin
                 entry.getAmount(), entry.getUnit(), Nutrients.of(entry.getNutrients()),
                 entry.getRecipe() == null ? null : entry.getRecipe().getId(),
                 entry.getCatalogueFood() == null ? null : entry.getCatalogueFood().getId(),
-                entry.getDiaryFood() == null ? null : entry.getDiaryFood().getId(), entry.getPlannedMealId(),
+                entry.getProduct() == null ? null : entry.getProduct().getId(), entry.getPlannedMealId(),
                 entry.getDish() == null ? null : entry.getDish().getId(), FoodPicture.of(pictured));
     }
 }

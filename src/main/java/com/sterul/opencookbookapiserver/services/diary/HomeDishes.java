@@ -9,8 +9,8 @@ import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Component;
 
 import com.sterul.opencookbookapiserver.entities.PlanScope;
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.ScopedEntity;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
 import com.sterul.opencookbookapiserver.entities.household.Household;
@@ -55,16 +55,19 @@ class HomeDishes {
         return dishes.findForUpdateById(id).filter(dish -> isVisible(dish, user, plans)).orElseThrow(ElementNotFound::new);
     }
 
-    /** As it is stored, or new and not stored yet. */
+    /** The latest of that day as it is stored, or new and not stored yet. */
     CookedDish of(Recipe recipe, LocalDate cookedOn, CookpalUser user, List<PlanScope> plans) {
-        return dishes.findOn(recipe, cookedOn, user, householdsOf(plans)).orElseGet(() -> {
-            var dish = new CookedDish();
-            scopeFor(recipe, cookedOn, plans).assignTo(dish);
-            dish.setRecipe(recipe);
-            dish.setCookedOn(cookedOn);
-            dish.setServings(plannedServings(recipe, cookedOn, plans));
-            return dish;
-        });
+        return dishes.findOn(recipe, cookedOn, user, householdsOf(plans))
+                .orElseGet(() -> notStored(recipe, cookedOn, plans));
+    }
+
+    CookedDish notStored(Recipe recipe, LocalDate cookedOn, List<PlanScope> plans) {
+        var dish = new CookedDish();
+        scopeFor(recipe, cookedOn, plans).assignTo(dish);
+        dish.setRecipe(recipe);
+        dish.setCookedOn(cookedOn);
+        dish.setServings(plannedServings(recipe, cookedOn, plans));
+        return dish;
     }
 
     /** Like {@link #of}, for storing it: two members at once would otherwise both store the first dish of the day. */
@@ -115,13 +118,13 @@ class HomeDishes {
 
     private int plannedServings(Recipe recipe, LocalDate cookedOn, List<PlanScope> plans) {
         return plans.stream().flatMap(plan -> plannedIn(plan, recipe, cookedOn).stream())
-                .map(WeekplanDayRecipe::getServings).findFirst().orElse(recipe.writtenServings());
+                .map(PlannedMeal::getServings).findFirst().orElse(recipe.writtenServings());
     }
 
     /** Leftovers were cooked on another day. */
-    private List<WeekplanDayRecipe> plannedIn(PlanScope plan, Recipe recipe, LocalDate day) {
+    private List<PlannedMeal> plannedIn(PlanScope plan, Recipe recipe, LocalDate day) {
         return weekplan.getWeekplanDaysBetweenTime(day, day, plan).stream()
-                .flatMap(planned -> planned.getRecipes().stream())
+                .flatMap(planned -> planned.getMeals().stream())
                 .filter(meal -> meal.getRecipe() != null && meal.getRecipe().getId().equals(recipe.getId())
                         && meal.getLeftoverOf() == null)
                 .toList();

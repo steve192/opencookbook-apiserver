@@ -22,8 +22,8 @@ import com.sterul.opencookbookapiserver.controllers.diary.requests.DishChangeReq
 import com.sterul.opencookbookapiserver.controllers.diary.requests.DishIngredientRequest;
 import com.sterul.opencookbookapiserver.controllers.diary.requests.DishPotRequest;
 import com.sterul.opencookbookapiserver.controllers.diary.requests.NewDishRequest;
-import com.sterul.opencookbookapiserver.controllers.diary.responses.CookingResponse;
-import com.sterul.opencookbookapiserver.controllers.diary.responses.RecipeCookingResponse;
+import com.sterul.opencookbookapiserver.controllers.diary.responses.CookedDishResponse;
+import com.sterul.opencookbookapiserver.controllers.diary.responses.RecipeDishesResponse;
 import com.sterul.opencookbookapiserver.controllers.support.PlanScopes;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
@@ -54,10 +54,10 @@ public class DiaryCookingController extends DiaryControllerBase {
     @Operation(summary = "What is known before cooking a recipe",
             description = "Whether somebody at home is cooking it that day already, and what to remember from the last time.")
     @GetMapping("/recipes/{recipeId}/cooking")
-    public RecipeCookingResponse getCooking(@PathVariable Long recipeId,
+    public RecipeDishesResponse getCooking(@PathVariable Long recipeId,
             @RequestParam @DateTimeFormat(iso = ISO.DATE) LocalDate day) {
         var user = getDiaryKeeper();
-        return RecipeCookingResponse.of(cooking.ofRecipe(recipeId, day, user, planScopes.allVisibleTo(user)));
+        return RecipeDishesResponse.of(cooking.ofRecipe(recipeId, day, user, planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Start tracking what goes into a dish",
@@ -65,34 +65,34 @@ public class DiaryCookingController extends DiaryControllerBase {
                     + "started that day already.")
     @Audited(AuditAction.DIARY_COOKING_STARTED)
     @PostMapping("/dishes")
-    public CookingResponse start(@Valid @RequestBody NewDishRequest request) {
+    public CookedDishResponse start(@Valid @RequestBody NewDishRequest request) {
         var user = getDiaryKeeper();
-        var started = CookingResponse.of(cooking.start(request.toNewDish(), user, planScopes.allVisibleTo(user)));
+        var started = CookedDishResponse.of(cooking.start(request.toNewDish(), user, planScopes.allVisibleTo(user)));
         audit.target(started.id());
         return started;
     }
 
     @Operation(summary = "What went into a dish so far")
     @GetMapping("/dishes/{dishId}")
-    public CookingResponse get(@PathVariable Long dishId) {
+    public CookedDishResponse get(@PathVariable Long dishId) {
         var user = getDiaryKeeper();
-        return CookingResponse.of(cooking.get(dishId, user, planScopes.allVisibleTo(user)));
+        return CookedDishResponse.of(cooking.get(dishId, user, planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Change a dish, but not its ingredients", description = "What is left out stays as it is.")
     @Audited(AuditAction.DIARY_COOKING_CHANGED)
     @PutMapping("/dishes/{dishId}")
-    public CookingResponse change(@PathVariable Long dishId, @Valid @RequestBody DishChangeRequest request) {
+    public CookedDishResponse change(@PathVariable Long dishId, @Valid @RequestBody DishChangeRequest request) {
         var user = getDiaryKeeper();
-        return CookingResponse.of(cooking.change(dishId, request.toChange(), user, planScopes.allVisibleTo(user)));
+        return CookedDishResponse.of(cooking.change(dishId, request.toChange(), user, planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Say which pot a dish is cooked in")
     @Audited(AuditAction.DIARY_COOKING_CHANGED)
     @PutMapping("/dishes/{dishId}/pot")
-    public CookingResponse changePot(@PathVariable Long dishId, @RequestBody DishPotRequest request) {
+    public CookedDishResponse changePot(@PathVariable Long dishId, @RequestBody DishPotRequest request) {
         var user = getDiaryKeeper();
-        return CookingResponse.of(cooking.changePot(dishId, request.potId(), user, planScopes.allVisibleTo(user)));
+        return CookedDishResponse.of(cooking.changePot(dishId, request.potId(), user, planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Delete a dish", description = "Diary entries of it stay.")
@@ -108,19 +108,19 @@ public class DiaryCookingController extends DiaryControllerBase {
             description = "The app chooses the id of what it adds, so sending it again is harmless.")
     @Audited(AuditAction.DIARY_COOKING_INGREDIENT_SAVED)
     @PutMapping("/dishes/{dishId}/ingredients/{ingredientId}")
-    public CookingResponse putIngredient(@PathVariable Long dishId, @PathVariable @UUID String ingredientId,
+    public CookedDishResponse putIngredient(@PathVariable Long dishId, @PathVariable @UUID String ingredientId,
             @Valid @RequestBody DishIngredientRequest request) {
         var user = getDiaryKeeper();
-        return CookingResponse.of(cooking.putIngredient(dishId, ingredientId, request.toChange(), user,
+        return CookedDishResponse.of(cooking.putIngredient(dishId, ingredientId, request.toChange(), user,
                 planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Remove an ingredient that was added", description = "One of the recipe is left out instead.")
     @Audited(AuditAction.DIARY_COOKING_INGREDIENT_REMOVED)
     @DeleteMapping("/dishes/{dishId}/ingredients/{ingredientId}")
-    public CookingResponse removeIngredient(@PathVariable Long dishId, @PathVariable @UUID String ingredientId) {
+    public CookedDishResponse removeIngredient(@PathVariable Long dishId, @PathVariable @UUID String ingredientId) {
         var user = getDiaryKeeper();
-        return CookingResponse.of(cooking.removeIngredient(dishId, ingredientId, user, planScopes.allVisibleTo(user)));
+        return CookedDishResponse.of(cooking.removeIngredient(dishId, ingredientId, user, planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Make a recipe of a dish cooked without one", description = "Only the first time, and it is yours.")

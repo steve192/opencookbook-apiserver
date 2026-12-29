@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.FoodLine;
@@ -177,8 +177,8 @@ class NutritionCalculatorTest {
         assertEquals(300, nutrition.lines().getFirst().grams(), 0.01);
     }
 
-    private static DiaryFood product(DiaryUnit unit, float kcal) {
-        var product = new DiaryFood();
+    private static DiaryProduct product(DiaryUnit unit, float kcal) {
+        var product = new DiaryProduct();
         product.setUnit(unit);
         product.setOwnNutrients(NutrientValues.builder().energyKcal(kcal).build());
         return product;

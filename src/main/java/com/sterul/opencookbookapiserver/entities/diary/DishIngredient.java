@@ -59,7 +59,8 @@ public class DishIngredient extends AuditableEntity {
     /** The product that was used; null where the ingredient's average values count. */
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private DiaryFood diaryFood;
+    @JoinColumn(name = "diary_food_id")
+    private DiaryProduct product;
 
     /** The recipe's ingredient it stands for, whatever was used instead; null for an added one. */
     @ManyToOne(fetch = FetchType.LAZY)
@@ -79,7 +80,7 @@ public class DishIngredient extends AuditableEntity {
         copy.unit = unit;
         copy.note = note;
         copy.noteAmount = noteAmount;
-        copy.diaryFood = diaryFood;
+        copy.product = product;
         copy.recipeIngredient = recipeIngredient;
         copy.step = step;
         copy.leftOut = leftOut;

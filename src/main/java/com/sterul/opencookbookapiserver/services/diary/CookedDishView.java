@@ -13,7 +13,7 @@ import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutrientA
  *
  * @param nutrients of the whole dish, as far as they are known
  */
-public record CookingView(CookedDish dish, NutrientAmounts nutrients, List<Line> lines) {
+public record CookedDishView(CookedDish dish, NutrientAmounts nutrients, List<Line> lines) {
 
     /**
      * @param written       what the recipe says for these servings; null for an added ingredient

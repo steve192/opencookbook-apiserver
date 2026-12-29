@@ -4,10 +4,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.diary.DishState;
-import com.sterul.opencookbookapiserver.services.diary.CookingView;
+import com.sterul.opencookbookapiserver.services.diary.CookedDishView;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
 
@@ -20,7 +20,7 @@ import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatu
  * @param nutrients   of the whole dish, as far as they are known
  * @param ingredients none for a recipe cooked as written
  */
-public record CookingResponse(Long id, Long recipeId, String title, LocalDate cookedOn, int servings, DishState state,
+public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate cookedOn, int servings, DishState state,
         boolean remembered, Long potId, Nutrients nutrients, List<Ingredient> ingredients) {
 
     /**
@@ -39,9 +39,9 @@ public record CookingResponse(Long id, Long recipeId, String title, LocalDate co
 
     public record Product(Long id, String name, Float packageSize, DiaryUnit unit) {
 
-        private static Product of(DiaryFood food) {
-            return food == null ? null
-                    : new Product(food.getId(), food.getName(), food.getPackageSize(), food.getUnit());
+        private static Product of(DiaryProduct product) {
+            return product == null ? null
+                    : new Product(product.getId(), product.getName(), product.getPackageSize(), product.getUnit());
         }
     }
 
@@ -52,25 +52,25 @@ public record CookingResponse(Long id, Long recipeId, String title, LocalDate co
     public record Written(int index, String name, Float amount, String unit) {
     }
 
-    public static CookingResponse of(CookingView cooking) {
+    public static CookedDishResponse of(CookedDishView cooking) {
         var dish = cooking.dish();
-        return new CookingResponse(dish.getId(), dish.getRecipe() == null ? null : dish.getRecipe().getId(), dish.name(),
+        return new CookedDishResponse(dish.getId(), dish.getRecipe() == null ? null : dish.getRecipe().getId(), dish.name(),
                 dish.getCookedOn(), dish.getServings(), dish.getState(), dish.isRemembered(),
                 dish.getPot() == null ? null : dish.getPot().getId(), Nutrients.of(cooking.nutrients()),
-                cooking.lines().stream().map(CookingResponse::ingredient).toList());
+                cooking.lines().stream().map(CookedDishResponse::ingredient).toList());
     }
 
-    private static Ingredient ingredient(CookingView.Line line) {
+    private static Ingredient ingredient(CookedDishView.Line line) {
         var used = line.ingredient();
         var counted = line.counted();
-        var per100 = per100(used.getDiaryFood(), counted);
+        var per100 = per100(used.getProduct(), counted);
         return new Ingredient(used.getId(), used.getIngredient().getName(), used.getAmount(), used.getUnit(), used.getNote(),
-                used.isLeftOut(), used.getStep(), Product.of(used.getDiaryFood()), per100,
+                used.isLeftOut(), used.getStep(), Product.of(used.getProduct()), per100,
                 energyKcal(per100, counted), line.worthScanning(), counted == null ? null : counted.status(),
                 counted != null && counted.warns(), written(line.written()));
     }
 
-    private static Per100 per100(DiaryFood product, LineNutrition counted) {
+    private static Per100 per100(DiaryProduct product, LineNutrition counted) {
         if (product != null) {
             return new Per100(product.nutrients().getEnergyKcal(), product.getUnit());
         }
@@ -83,7 +83,7 @@ public record CookingResponse(Long id, Long recipeId, String title, LocalDate co
                 : counted.values().energyKcal();
     }
 
-    private static Written written(CookingView.Written written) {
+    private static Written written(CookedDishView.Written written) {
         return written == null ? null : new Written(written.index(), written.need().getIngredient().getName(),
                 written.amount(), written.need().getUnit());
     }

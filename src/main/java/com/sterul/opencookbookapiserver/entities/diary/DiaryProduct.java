@@ -18,6 +18,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -27,10 +28,11 @@ import lombok.NoArgsConstructor;
  * a catalogue food, whose values it then has, or with values of its own.
  */
 @Entity
+@Table(name = "diary_food")
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
-public class DiaryFood extends AuditableEntity {
+public class DiaryProduct extends AuditableEntity {
 
     @Id
     @SequenceGenerator(name = "diary_food_seq", sequenceName = "diary_food_seq", allocationSize = 1)
@@ -83,7 +85,7 @@ public class DiaryFood extends AuditableEntity {
     }
 
     /** Everything but whose it is. */
-    public void describeLike(DiaryFood other) {
+    public void describeLike(DiaryProduct other) {
         name = other.name;
         packageSize = other.packageSize;
         unit = other.unit;

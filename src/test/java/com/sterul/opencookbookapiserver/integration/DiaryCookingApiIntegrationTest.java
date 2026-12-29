@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.integration;
 import static com.sterul.opencookbookapiserver.integration.TestDiary.BASE;
 import static com.sterul.opencookbookapiserver.integration.TestDiary.send;
 import static org.hamcrest.Matchers.closeTo;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -133,6 +134,32 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
         start(bert, TODAY, 2, false).andExpect(jsonPath("$.id").value(dish)).andExpect(jsonPath("$.servings").value(4));
         mockMvc.perform(get(BASE + "/recipes/" + curry + "/cooking?day=" + TODAY).with(user(bert)))
                 .andExpect(jsonPath("$.current.id").value(dish)).andExpect(jsonPath("$.remembered").value(nullValue()));
+    }
+
+    @Test
+    void cookingAgainIsANewDish_andTheFirstStaysAsItIs() throws Exception {
+        var started = start(anna, TODAY, 4, false);
+        var eaten = id(started);
+        putIngredient(anna, eaten, lineOf(started, 0), chicken, "\"amount\":100", "\"unit\":\"g\"");
+        eat(anna, TODAY, eaten, 100);
+        cookingOf(curry).andExpect(jsonPath("$.current").value(nullValue()));
+
+        var again = start(bert, TODAY, 4, false).andExpect(status().isOk()).andExpect(jsonPath("$.id").value(not(eaten.intValue())))
+                .andExpect(jsonPath("$.ingredients[0].amount").value(600.0));
+        cook(anna, eaten).andExpect(jsonPath("$.ingredients[0].amount").value(100.0)).andExpect(jsonPath("$.state").value("FINISHED"));
+        cookingOf(curry).andExpect(jsonPath("$.current.id").value(id(again)));
+
+        change(anna, id(again), "\"notEatingYet\":true");
+        cookingOf(curry).andExpect(jsonPath("$.current").value(nullValue()));
+        start(anna, TODAY, 4, false).andExpect(jsonPath("$.id").value(not(id(again).intValue())));
+        open(anna, TODAY).andExpect(jsonPath("$.length()").value(3));
+    }
+
+    @Test
+    void aDishThatWasOnlyWeighedIsTheOneBeingCooked() throws Exception {
+        send(mockMvc, anna, put(BASE + "/recipes/" + curry + "/dishes/" + TODAY),
+                "{\"servings\":4,\"pots\":[{\"ingredientIds\":[],\"grams\":800}]}").andExpect(status().isOk());
+        weight(anna, id(start(anna, TODAY, 4, false))).andExpect(jsonPath("$.pots[0].source").value("WEIGHED"));
     }
 
     @Test
@@ -291,13 +318,15 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void aMealThatIsOnlyANameIsCookedOnce() throws Exception {
+    void aMealThatIsOnlyANameIsCookedTogether() throws Exception {
         var planned = send(mockMvc, anna, put("/api/v1/weekplan/" + TODAY + "?household=" + household),
                 "{\"recipes\":[{\"type\":\"SIMPLE_RECIPE\",\"title\":\"Stir-fry\"}]}").andExpect(status().isOk());
         String meal = JsonPath.read(planned.andReturn().getResponse().getContentAsString(), "$.recipes[0].id");
         var dish = id(startFreely(anna, "\"title\":\"Stir-fry\"", "\"servings\":2", "\"plannedMealId\":\"" + meal + "\""));
         startFreely(bert, "\"servings\":3", "\"plannedMealId\":\"" + meal + "\"").andExpect(jsonPath("$.id").value(dish));
         open(bert, TODAY).andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].plannedMealId").value(meal));
+        eat(bert, TODAY, dish, 100);
+        startFreely(anna, "\"servings\":2", "\"plannedMealId\":\"" + meal + "\"").andExpect(jsonPath("$.id").value(not(dish.intValue())));
     }
 
     @Test
@@ -505,6 +534,10 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
 
     private ResultActions cook(String reader, Long dish) throws Exception {
         return mockMvc.perform(get(path(dish)).with(user(reader)));
+    }
+
+    private ResultActions cookingOf(Long recipe) throws Exception {
+        return mockMvc.perform(get(BASE + "/recipes/" + recipe + "/cooking?day=" + TODAY).with(user(anna))).andExpect(status().isOk());
     }
 
     private ResultActions weight(String reader, Long dish) throws Exception {

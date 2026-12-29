@@ -5,7 +5,7 @@ import java.util.List;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 
 /**
@@ -17,7 +17,7 @@ import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
  * @param portions        what pieces of it weigh, by unit key; none for products
  * @param origin          whose entry it is; null for a plain food
  */
-public record DiaryFoodResponse(Long catalogueFoodId, Long diaryFoodId, String barcode, String name, Float packageSize,
+public record FoodOrProductResponse(Long catalogueFoodId, Long diaryFoodId, String barcode, String name, Float packageSize,
         DiaryUnit unit, Nutrients nutrients, List<Portion> portions, Origin origin, FoodPicture picture) {
 
     public enum Origin {
@@ -27,15 +27,15 @@ public record DiaryFoodResponse(Long catalogueFoodId, Long diaryFoodId, String b
     public record Portion(String unitKey, float grams) {
     }
 
-    public static DiaryFoodResponse of(CatalogueFood food, String language) {
-        return new DiaryFoodResponse(food.getId(), null, null, food.displayName(language).orElse(food.getSourceName()), null,
+    public static FoodOrProductResponse of(CatalogueFood food, String language) {
+        return new FoodOrProductResponse(food.getId(), null, null, food.displayName(language).orElse(food.getSourceName()), null,
                 DiaryUnit.GRAM, Nutrients.of(food.getNutrients()), portionsOf(food), null, FoodPicture.of(food));
     }
 
-    public static DiaryFoodResponse of(DiaryFood food, CookpalUser reader) {
-        var linked = food.getCatalogueFood();
-        return new DiaryFoodResponse(linked == null ? null : linked.getId(), food.getId(), food.getGtin(), food.getName(),
-                food.getPackageSize(), food.getUnit(), Nutrients.of(food.nutrients()), List.of(), originOf(food, reader),
+    public static FoodOrProductResponse of(DiaryProduct product, CookpalUser reader) {
+        var linked = product.getCatalogueFood();
+        return new FoodOrProductResponse(linked == null ? null : linked.getId(), product.getId(), product.getGtin(), product.getName(),
+                product.getPackageSize(), product.getUnit(), Nutrients.of(product.nutrients()), List.of(), originOf(product, reader),
                 FoodPicture.of(linked));
     }
 
@@ -43,10 +43,10 @@ public record DiaryFoodResponse(Long catalogueFoodId, Long diaryFoodId, String b
         return food.getPortions().stream().map(portion -> new Portion(portion.getUnitKey(), portion.getGrams())).toList();
     }
 
-    private static Origin originOf(DiaryFood food, CookpalUser reader) {
-        if (food.isShared()) {
+    private static Origin originOf(DiaryProduct product, CookpalUser reader) {
+        if (product.isShared()) {
             return Origin.EVERYBODY;
         }
-        return food.getOwner().getUserId().equals(reader.getUserId()) ? Origin.MINE : Origin.HOUSEHOLD;
+        return product.getOwner().getUserId().equals(reader.getUserId()) ? Origin.MINE : Origin.HOUSEHOLD;
     }
 }

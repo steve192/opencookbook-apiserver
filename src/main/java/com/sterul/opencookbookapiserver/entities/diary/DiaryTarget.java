@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import com.sterul.opencookbookapiserver.entities.AuditableEntity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -40,4 +41,11 @@ public class DiaryTarget extends AuditableEntity {
     private Integer carbohydrates;
 
     private Integer fat;
+
+    /** Null where the day isn't divided. */
+    @Embedded
+    private MealShares mealShares;
+
+    /** How much more Saturday and Sunday get than the other days, whose share shrinks so the week stays the same. */
+    private int weekendExtraPercent;
 }

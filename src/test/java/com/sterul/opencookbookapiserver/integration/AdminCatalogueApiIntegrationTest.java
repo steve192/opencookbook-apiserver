@@ -29,13 +29,13 @@ import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodName;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueNameRule;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.CatalogueNameRuleRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
-import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryProductRepository;
 import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
@@ -68,7 +68,7 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
     private CatalogueFood potato;
 
     @Autowired
-    private DiaryFoodRepository diaryFoodRepository;
+    private DiaryProductRepository diaryFoodRepository;
     @Autowired
     private DiaryEntryRepository diaryEntryRepository;
     @Autowired
@@ -217,7 +217,7 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
         var id = Long.parseLong(createBread());
         var bread = foodRepository.findById(id).orElseThrow();
         var keeper = userRepository.findByEmailAddress(TestDiary.keeper(userRepository, "baker"));
-        var product = new DiaryFood();
+        var product = new DiaryProduct();
         product.setOwner(keeper);
         product.setName("Omas Brot");
         product.setUnit(DiaryUnit.GRAM);

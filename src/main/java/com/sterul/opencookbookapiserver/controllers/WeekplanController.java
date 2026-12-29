@@ -15,8 +15,8 @@ import com.sterul.opencookbookapiserver.controllers.requests.WeekplanDayPut;
 import com.sterul.opencookbookapiserver.controllers.responses.WeekplanDayResponse;
 import com.sterul.opencookbookapiserver.controllers.support.PlanScopes;
 import com.sterul.opencookbookapiserver.entities.PlanScope;
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.SignedInUserService;
@@ -77,12 +77,12 @@ public class WeekplanController extends BaseController {
         var weekplanDayEntity = weekplanService.dayOf(date, scope);
         populateWeekplanDayWithRecipes(weekplanDayPut, weekplanDayEntity, scope);
         weekplanDayEntity = weekplanService.updateWeekplanDay(weekplanDayEntity);
-        weekplanDayEntity.getRecipes().forEach(meal -> audit.count(mealCount(meal)));
+        weekplanDayEntity.getMeals().forEach(meal -> audit.count(mealCount(meal)));
 
         return entityToResponse(weekplanDayEntity, weekplanService.shownIn(scope));
     }
 
-    private static AuditDetail mealCount(WeekplanDayRecipe meal) {
+    private static AuditDetail mealCount(PlannedMeal meal) {
         if (meal.isSimpleRecipe()) {
             return AuditDetail.MEALS_QUICK;
         }
@@ -96,7 +96,7 @@ public class WeekplanController extends BaseController {
     }
 
     /** Only meals the plan's readers may open; a stored meal is never proof of access. */
-    private WeekplanDayResponse entityToResponse(WeekplanDay weekplanDayEntity, Predicate<WeekplanDayRecipe> shown) {
+    private WeekplanDayResponse entityToResponse(WeekplanDay weekplanDayEntity, Predicate<PlannedMeal> shown) {
         var response = new WeekplanDayResponse();
         response.setDay(weekplanDayEntity.getPlanDate());
         var household = weekplanDayEntity.getHousehold();
@@ -104,21 +104,21 @@ public class WeekplanController extends BaseController {
             response.setHouseholdId(household.getId());
             response.setHouseholdName(household.getName());
         }
-        for (var recipe : weekplanDayEntity.getRecipes().stream().filter(shown).toList()) {
-            if (recipe.isSimpleRecipe()) {
+        for (var meal : weekplanDayEntity.getMeals().stream().filter(shown).toList()) {
+            if (meal.isSimpleRecipe()) {
                 var simpleRecipe = new WeekplanDayResponse.SimpleRecipe();
-                simpleRecipe.setId(recipe.getId());
-                simpleRecipe.setTitle(recipe.getSimpleRecipeText());
+                simpleRecipe.setId(meal.getId());
+                simpleRecipe.setTitle(meal.getSimpleRecipeText());
                 response.getRecipes().add(simpleRecipe);
             } else {
                 var normalRecipe = new WeekplanDayResponse.NormalRecipe();
-                normalRecipe.setId(recipe.getId());
-                normalRecipe.setRecipeId(recipe.getRecipe().getId());
-                normalRecipe.setTitle(recipe.getRecipe().getTitle());
-                normalRecipe.setServings(recipe.getServings());
-                normalRecipe.setLeftoverOf(recipe.getLeftoverOf());
-                if (!recipe.getRecipe().getImages().isEmpty()) {
-                    normalRecipe.setTitleImageUuid(recipe.getRecipe().getImages().get(0).getUuid());
+                normalRecipe.setId(meal.getId());
+                normalRecipe.setRecipeId(meal.getRecipe().getId());
+                normalRecipe.setTitle(meal.getRecipe().getTitle());
+                normalRecipe.setServings(meal.getServings());
+                normalRecipe.setLeftoverOf(meal.getLeftoverOf());
+                if (!meal.getRecipe().getImages().isEmpty()) {
+                    normalRecipe.setTitleImageUuid(meal.getRecipe().getImages().get(0).getUuid());
                 }
                 response.getRecipes().add(normalRecipe);
             }
@@ -139,14 +139,14 @@ public class WeekplanController extends BaseController {
                 weekplanDayPut.getRecipes().stream().map(WeekplanDayPut.Recipe::getId).toList());
     }
 
-    private WeekplanDayRecipe plannedMealOf(WeekplanDayPut.Recipe meal, LocalDate day, PlanScope scope) {
+    private PlannedMeal plannedMealOf(WeekplanDayPut.Recipe meal, LocalDate day, PlanScope scope) {
         return switch (meal.getType()) {
             case NORMAL_RECIPE -> {
                 var normal = (WeekplanDayPut.NormalRecipe) meal;
                 var recipe = recipeService.getPlannableRecipe(normal.getRecipeId(), scope);
                 yield weekplanService.plannedMeal(recipe, normal.getServings(), normal.getLeftoverOf(), day);
             }
-            case SIMPLE_RECIPE -> WeekplanDayRecipe.simple(((WeekplanDayPut.SimpleRecipe) meal).getTitle());
+            case SIMPLE_RECIPE -> PlannedMeal.simple(((WeekplanDayPut.SimpleRecipe) meal).getTitle());
         };
     }
 }

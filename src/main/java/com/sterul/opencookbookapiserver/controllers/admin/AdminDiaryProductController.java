@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.requests.AdminProductConfirmationsRequest;
-import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminDiaryFoodsResponse;
+import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminDiaryProductsResponse;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.diary.ProductSharing;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
@@ -22,27 +22,27 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping(AdminPaths.BASE + "/diary-foods")
 @Tag(name = "Scanned products", description = "What people entered for barcodes, and when everybody sees it")
-public class AdminDiaryFoodController {
+public class AdminDiaryProductController {
 
     private final ProductSharing sharing;
     private final InstanceSettingsService settings;
 
-    public AdminDiaryFoodController(ProductSharing sharing, InstanceSettingsService settings) {
+    public AdminDiaryProductController(ProductSharing sharing, InstanceSettingsService settings) {
         this.sharing = sharing;
         this.settings = settings;
     }
 
     @Operation(summary = "Every scanned product", description = "Never says who entered one.")
     @GetMapping
-    public AdminDiaryFoodsResponse getProducts() {
-        return new AdminDiaryFoodsResponse(settings.getProductConfirmations(),
-                sharing.products().stream().map(AdminDiaryFoodsResponse.Product::of).toList());
+    public AdminDiaryProductsResponse getProducts() {
+        return new AdminDiaryProductsResponse(settings.getProductConfirmations(),
+                sharing.products().stream().map(AdminDiaryProductsResponse.Product::of).toList());
     }
 
     @Operation(summary = "Share a product with everybody now")
     @Audited(AuditAction.ADMIN_PRODUCT_SHARED)
     @PostMapping("/{id}/share")
-    public AdminDiaryFoodsResponse shareNow(@PathVariable Long id) {
+    public AdminDiaryProductsResponse shareNow(@PathVariable Long id) {
         sharing.shareNow(id);
         return getProducts();
     }
@@ -51,7 +51,7 @@ public class AdminDiaryFoodController {
             description = "Lowering it shares the products that now have enough; raising it takes none back.")
     @Audited(AuditAction.ADMIN_PRODUCT_CONFIRMATIONS_CHANGED)
     @PutMapping("/confirmations")
-    public AdminDiaryFoodsResponse setConfirmations(@Valid @RequestBody AdminProductConfirmationsRequest request) {
+    public AdminDiaryProductsResponse setConfirmations(@Valid @RequestBody AdminProductConfirmationsRequest request) {
         sharing.setConfirmations(request.households());
         return getProducts();
     }

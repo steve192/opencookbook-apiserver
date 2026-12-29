@@ -36,7 +36,7 @@ public class DiaryEntryService {
 
     private final DiaryEntryRepository entries;
     private final DiaryTargetRepository targets;
-    private final DiaryFoodService foods;
+    private final DiaryProductService products;
     private final CatalogueFoodRepository catalogue;
     private final RecipeService recipes;
     private final ServedPlateRepository plates;
@@ -44,12 +44,12 @@ public class DiaryEntryService {
     private final HomeDishes homeDishes;
     private final DishContents contents;
 
-    public DiaryEntryService(DiaryEntryRepository entries, DiaryTargetRepository targets, DiaryFoodService foods,
+    public DiaryEntryService(DiaryEntryRepository entries, DiaryTargetRepository targets, DiaryProductService products,
             CatalogueFoodRepository catalogue, RecipeService recipes, ServedPlateRepository plates,
             CookedDishRepository dishes, HomeDishes homeDishes, DishContents contents) {
         this.entries = entries;
         this.targets = targets;
-        this.foods = foods;
+        this.products = products;
         this.catalogue = catalogue;
         this.recipes = recipes;
         this.plates = plates;
@@ -60,7 +60,7 @@ public class DiaryEntryService {
 
     /** What the app knows about an entry; the ids name where it came from. */
     public record Eaten(LocalDate day, DiaryMeal meal, String name, Float amount, DiaryUnit unit,
-            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long diaryFoodId, String plannedMealId, Long dishId) {
+            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long productId, String plannedMealId, Long dishId) {
     }
 
     /** @param times how often in the last weeks */
@@ -95,7 +95,7 @@ public class DiaryEntryService {
         entry.setNutrients(eaten.nutrients());
         entry.setRecipe(find(eaten.recipeId(), recipeId -> recipes.findRecipeFor(recipeId, user)));
         entry.setCatalogueFood(find(eaten.catalogueFoodId(), catalogue::findById));
-        entry.setDiaryFood(find(eaten.diaryFoodId(), foodId -> foods.findUsable(foodId, user)));
+        entry.setProduct(find(eaten.productId(), productId -> products.findUsable(productId, user)));
         entry.setPlannedMealId(eaten.plannedMealId());
         if (eaten.dishId() != null) {
             entry.setDish(homeDishes.find(eaten.dishId(), user, plans).orElse(null));
@@ -119,8 +119,8 @@ public class DiaryEntryService {
     /** What an entry can show a picture of; null for a recipe, whose photo the app has, and for just calories. */
     @Transactional(readOnly = true)
     public CatalogueFood pictured(DiaryEntry entry) {
-        if (entry.getDiaryFood() != null) {
-            return entry.getDiaryFood().getCatalogueFood();
+        if (entry.getProduct() != null) {
+            return entry.getProduct().getCatalogueFood();
         }
         return entry.getDish() == null ? entry.getCatalogueFood() : contents.mainFood(entry.getDish()).orElse(null);
     }

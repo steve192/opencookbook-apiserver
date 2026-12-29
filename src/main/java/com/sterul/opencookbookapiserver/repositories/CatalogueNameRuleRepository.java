@@ -24,5 +24,5 @@ public interface CatalogueNameRuleRepository extends JpaRepository<CatalogueName
     @Query("update CatalogueNameRule rule set rule.catalogueFood = :target where rule.catalogueFood = :source "
             + "and not exists (select other from CatalogueNameRule other "
             + "where other.catalogueFood = :target and other.name = rule.name and other.kind = rule.kind)")
-    int moveToFood(@Param("source") CatalogueFood source, @Param("target") CatalogueFood target);
+    int moveToProduct(@Param("source") CatalogueFood source, @Param("target") CatalogueFood target);
 }

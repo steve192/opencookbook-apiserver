@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.repositories.CatalogueNameRuleRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
-import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryProductRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 
 /** What refers to a catalogue food and follows it when it is merged into another. */
@@ -14,11 +14,11 @@ public class CatalogueFoodReferences {
 
     private final IngredientRepository ingredientRepository;
     private final CatalogueNameRuleRepository nameRuleRepository;
-    private final DiaryFoodRepository diaryFoodRepository;
+    private final DiaryProductRepository diaryFoodRepository;
     private final DiaryEntryRepository diaryEntryRepository;
 
     public CatalogueFoodReferences(IngredientRepository ingredientRepository, CatalogueNameRuleRepository nameRuleRepository,
-            DiaryFoodRepository diaryFoodRepository, DiaryEntryRepository diaryEntryRepository) {
+            DiaryProductRepository diaryFoodRepository, DiaryEntryRepository diaryEntryRepository) {
         this.ingredientRepository = ingredientRepository;
         this.nameRuleRepository = nameRuleRepository;
         this.diaryFoodRepository = diaryFoodRepository;
@@ -32,7 +32,7 @@ public class CatalogueFoodReferences {
 
     /** @return how many ingredients were relinked */
     public int move(CatalogueFood source, CatalogueFood target) {
-        nameRuleRepository.moveToFood(source, target);
+        nameRuleRepository.moveToProduct(source, target);
         diaryFoodRepository.moveToCatalogueFood(source, target);
         diaryEntryRepository.moveToCatalogueFood(source, target);
         return ingredientRepository.relink(source, target);

@@ -18,7 +18,7 @@ import com.sterul.opencookbookapiserver.entities.PlanScope;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DishIngredient;
 import com.sterul.opencookbookapiserver.entities.diary.DishState;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
@@ -47,30 +47,30 @@ public class CookingService {
     private final HomeDishes homeDishes;
     private final DishContents contents;
     private final KitchenPots pots;
-    private final DiaryFoodService foods;
+    private final DiaryProductService products;
     private final IngredientService ingredients;
     private final RecipeService recipes;
     private final UnbrandedFoods unbranded;
 
     public CookingService(CookedDishRepository dishes, DishIngredientRepository dishIngredients, HomeDishes homeDishes,
-            DishContents contents, KitchenPots pots, DiaryFoodService foods, IngredientService ingredients,
+            DishContents contents, KitchenPots pots, DiaryProductService products, IngredientService ingredients,
             RecipeService recipes, UnbrandedFoods unbranded) {
         this.dishes = dishes;
         this.dishIngredients = dishIngredients;
         this.homeDishes = homeDishes;
         this.contents = contents;
         this.pots = pots;
-        this.foods = foods;
+        this.products = products;
         this.ingredients = ingredients;
         this.recipes = recipes;
         this.unbranded = unbranded;
     }
 
     /**
-     * @param current    what is tracked of the recipe that day already; null for nothing
+     * @param current    what somebody is cooking of the recipe that day; null for nothing
      * @param remembered the last time somebody wanted it remembered; null for never
      */
-    public record RecipeCooking(CookingView current, CookingView remembered) {
+    public record RecipeDishes(CookedDishView current, CookedDishView remembered) {
     }
 
     /**
@@ -90,33 +90,33 @@ public class CookingService {
     }
 
     /**
-     * @param diaryFoodId the product that is used; null for the ingredient's average values
-     * @param step        where it was added; only counts for a new ingredient
+     * @param productId the product that is used; null for the ingredient's average values
+     * @param step      where it was added; only counts for a new ingredient
      */
-    public record IngredientChange(String name, Float amount, String unit, Long diaryFoodId, Integer step, boolean leftOut) {
+    public record IngredientChange(String name, Float amount, String unit, Long productId, Integer step, boolean leftOut) {
     }
 
     /** @param plans every plan the person can see, their own first */
     @Transactional(readOnly = true)
-    public RecipeCooking ofRecipe(Long recipeId, LocalDate day, CookpalUser user, List<PlanScope> plans) {
+    public RecipeDishes ofRecipe(Long recipeId, LocalDate day, CookpalUser user, List<PlanScope> plans) {
         var recipe = recipes.getRecipeFor(recipeId, user);
         var current = homeDishes.of(recipe, day, user, plans);
-        return new RecipeCooking(
-                current.isCookedAsWritten() ? null : view(current),
+        return new RecipeDishes(
+                current.getState() == DishState.COOKING ? view(current) : null,
                 lastRemembered(recipe, user, plans).map(this::view).orElse(null));
     }
 
     @Transactional(readOnly = true)
-    public CookingView get(Long dishId, CookpalUser user, List<PlanScope> plans) {
+    public CookedDishView get(Long dishId, CookpalUser user, List<PlanScope> plans) {
         return view(homeDishes.get(dishId, user, plans));
     }
 
-    /** Whoever starts second at home joins the first. */
-    public CookingView start(NewDish started, CookpalUser user, List<PlanScope> plans) {
+    /** Whoever starts second at home joins the first. A dish that is done stays as it is: cooking again is a new one. */
+    public CookedDishView start(NewDish started, CookpalUser user, List<PlanScope> plans) {
         return view(started.recipeId() == null ? withoutRecipe(started, user, plans) : ofRecipe(started, user, plans));
     }
 
-    public CookingView change(Long dishId, DishChange change, CookpalUser user, List<PlanScope> plans) {
+    public CookedDishView change(Long dishId, DishChange change, CookpalUser user, List<PlanScope> plans) {
         var dish = homeDishes.getForUpdate(dishId, user, plans);
         if (dish.getRecipe() == null && change.title() != null) {
             dish.setTitle(change.title().strip());
@@ -133,21 +133,21 @@ public class CookingService {
         return view(dish);
     }
 
-    public CookingView changePot(Long dishId, Long potId, CookpalUser user, List<PlanScope> plans) {
+    public CookedDishView changePot(Long dishId, Long potId, CookpalUser user, List<PlanScope> plans) {
         var dish = homeDishes.getForUpdate(dishId, user, plans);
         dish.setPot(potId == null ? null : pots.get(potId, user, plans));
         return view(dish);
     }
 
     /** Whoever changes an ingredient last is right. */
-    public CookingView putIngredient(Long dishId, String lineId, IngredientChange change, CookpalUser user,
+    public CookedDishView putIngredient(Long dishId, String lineId, IngredientChange change, CookpalUser user,
             List<PlanScope> plans) {
         var dish = homeDishes.getForUpdate(dishId, user, plans);
         var line = lineOf(dish, lineId).orElseGet(() -> newLine(dish, lineId, change.step()));
         line.setIngredient(ingredientOf(line, change.name(), user));
         line.setAmount(change.amount());
         line.setUnit(change.unit());
-        line.setDiaryFood(productOf(line, change.diaryFoodId(), user));
+        line.setProduct(productOf(line, change.productId(), user));
         line.setLeftOut(change.leftOut());
         noteFromRecipe(line, WrittenLines.of(dish).needOf(line));
         if (line.getDish() == null) {
@@ -158,7 +158,7 @@ public class CookingService {
     }
 
     /** The recipe's own ingredients can only be left out, or the next time would bring them back. */
-    public CookingView removeIngredient(Long dishId, String lineId, CookpalUser user, List<PlanScope> plans) {
+    public CookedDishView removeIngredient(Long dishId, String lineId, CookpalUser user, List<PlanScope> plans) {
         var dish = homeDishes.getForUpdate(dishId, user, plans);
         lineOf(dish, lineId).ifPresent(line -> {
             if (line.getRecipeIngredient() != null) {
@@ -193,10 +193,11 @@ public class CookingService {
     }
 
     private CookedDish ofRecipe(NewDish started, CookpalUser user, List<PlanScope> plans) {
-        var dish = homeDishes.ofForUpdate(started.recipeId(), started.cookedOn(), user, plans);
-        if (!dish.isCookedAsWritten()) {
-            return dish;
+        var latest = homeDishes.ofForUpdate(started.recipeId(), started.cookedOn(), user, plans);
+        if (latest.getState() == DishState.COOKING) {
+            return latest;
         }
+        var dish = latest.isCookedAsWritten() ? latest : homeDishes.notStored(latest.getRecipe(), started.cookedOn(), plans);
         dish.setServings(started.servings());
         dish.setState(DishState.COOKING);
         var last = started.likeLastTime() ? lastRemembered(dish.getRecipe(), user, plans) : Optional.<CookedDish>empty();
@@ -208,7 +209,8 @@ public class CookingService {
         var home = started.plannedMealId() == null ? HomeDishes.homeOf(plans)
                 : homeDishes.scopeForUpdateOf(started.plannedMealId(), user, plans);
         var known = started.plannedMealId() == null ? Optional.<CookedDish>empty()
-                : dishes.findOfMeal(started.plannedMealId(), user, HomeDishes.householdsOf(plans));
+                : dishes.findOfMeal(started.plannedMealId(), user, HomeDishes.householdsOf(plans))
+                        .filter(dish -> dish.getState() == DishState.COOKING);
         return known.orElseGet(() -> {
             var dish = new CookedDish();
             home.assignTo(dish);
@@ -274,12 +276,12 @@ public class CookingService {
     }
 
     /** One that is there already may be somebody else's by now. */
-    private DiaryFood productOf(DishIngredient line, Long diaryFoodId, CookpalUser cook) {
-        if (diaryFoodId == null) {
+    private DiaryProduct productOf(DishIngredient line, Long productId, CookpalUser cook) {
+        if (productId == null) {
             return null;
         }
-        return line.getDiaryFood() != null && line.getDiaryFood().getId().equals(diaryFoodId) ? line.getDiaryFood()
-                : foods.findUsable(diaryFoodId, cook).orElseThrow(ElementNotFound::new);
+        return line.getProduct() != null && line.getProduct().getId().equals(productId) ? line.getProduct()
+                : products.findUsable(productId, cook).orElseThrow(ElementNotFound::new);
     }
 
     /** The recipe's note is about its own ingredient, and what it says about sizes about the recipe's unit. */
@@ -293,7 +295,7 @@ public class CookingService {
         return dishes.findLastRemembered(recipe, user, HomeDishes.householdsOf(plans));
     }
 
-    private CookingView view(CookedDish dish) {
+    private CookedDishView view(CookedDish dish) {
         var held = contents.of(dish);
         var written = WrittenLines.of(dish);
         var unbrandedIds = unbranded.among(held.lines().stream().map(LineNutrition::food).filter(Objects::nonNull)
@@ -301,24 +303,24 @@ public class CookingService {
         var remaining = held.lines().iterator();
         var lines = dish.getIngredients().stream().map(line -> {
             var counted = line.isLeftOut() ? null : remaining.next();
-            return new CookingView.Line(line, writtenOf(dish, line, written), counted,
+            return new CookedDishView.Line(line, writtenOf(dish, line, written), counted,
                     counted != null && isWorthScanning(line, counted, unbrandedIds));
         }).toList();
         var together = held.lines().stream().map(LineNutrition::values).reduce(NutrientAmounts.NONE, NutrientAmounts::plus);
-        return new CookingView(dish, together, lines);
+        return new CookedDishView(dish, together, lines);
     }
 
     private static boolean isWorthScanning(DishIngredient line, LineNutrition counted, Set<Long> unbrandedIds) {
-        if (line.getDiaryFood() != null || counted.status() == LineStatus.EXCLUDED) {
+        if (line.getProduct() != null || counted.status() == LineStatus.EXCLUDED) {
             return false;
         }
         return counted.food() == null || NutritionCalculator.isUncertainLink(line.getIngredient())
                 || !unbrandedIds.contains(counted.food().base().getId());
     }
 
-    private static CookingView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
+    private static CookedDishView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
         var need = written.needOf(line);
-        return need == null ? null : new CookingView.Written(written.indexOf(line), need,
+        return need == null ? null : new CookedDishView.Written(written.indexOf(line), need,
                 need.getAmount() == null ? null : (float) (need.getAmount() * dish.timesTheRecipe()));
     }
 

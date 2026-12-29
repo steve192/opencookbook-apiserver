@@ -11,8 +11,8 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import com.sterul.opencookbookapiserver.entities.PlanScope;
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
@@ -53,16 +53,16 @@ public class WeekplanService {
             var day = new WeekplanDay();
             scope.assignTo(day);
             day.setPlanDate(date);
-            day.setRecipes(new ArrayList<>());
+            day.setMeals(new ArrayList<>());
             return day;
         });
     }
 
     /** A recipe planned on the day: cooked there, or eaten as leftovers of an earlier day. */
-    public WeekplanDayRecipe plannedMeal(Recipe recipe, @Nullable Integer servings, @Nullable LocalDate leftoverOf,
+    public PlannedMeal plannedMeal(Recipe recipe, @Nullable Integer servings, @Nullable LocalDate leftoverOf,
             LocalDate day) {
         if (leftoverOf == null) {
-            return WeekplanDayRecipe.cooked(recipe, servings);
+            return PlannedMeal.cooked(recipe, servings);
         }
         if (servings != null) {
             throw new ApiException(ApiErrorCode.VALIDATION_FAILED, "Leftovers are not cooked for servings");
@@ -70,7 +70,7 @@ public class WeekplanService {
         if (!leftoverOf.isBefore(day)) {
             throw new ApiException(ApiErrorCode.VALIDATION_FAILED, "Leftovers come from a day before");
         }
-        return WeekplanDayRecipe.leftover(recipe, leftoverOf);
+        return PlannedMeal.leftover(recipe, leftoverOf);
     }
 
     public WeekplanDay updateWeekplanDay(WeekplanDay weekplanDay) {
@@ -79,7 +79,7 @@ public class WeekplanService {
     }
 
     public List<WeekplanDay> getWeekplanDaysByRecipe(Long id) {
-        return weekplanDayRepository.findAllByRecipes_Recipe_Id(id);
+        return weekplanDayRepository.findAllByMeals_Recipe_Id(id);
     }
 
     public long countPlannedUses(Long recipeId) {
@@ -91,11 +91,11 @@ public class WeekplanService {
     }
 
     /** Checked on every read, so a meal never leaks its title before the cleanup has removed it. */
-    public Predicate<WeekplanDayRecipe> shownIn(PlanScope plan) {
+    public Predicate<PlannedMeal> shownIn(PlanScope plan) {
         return openableBy(cookbookAccess.plannableOwnerIds(plan));
     }
 
-    private static Predicate<WeekplanDayRecipe> openableBy(Set<Long> readableOwners) {
+    private static Predicate<PlannedMeal> openableBy(Set<Long> readableOwners) {
         return meal -> meal.isSimpleRecipe() || (meal.getRecipe() != null
                 && readableOwners.contains(meal.getRecipe().getOwner().getUserId()));
     }
@@ -105,7 +105,7 @@ public class WeekplanService {
         var readableOwners = cookbookAccess.plannableOwnerIds(plan);
         var affected = weekplanDayRepository.findPlanningRecipesOutside(plan, readableOwners);
         for (var day : affected) {
-            day.getRecipes().removeIf(openableBy(readableOwners).negate());
+            day.getMeals().removeIf(openableBy(readableOwners).negate());
             weekplanDayRepository.save(day);
         }
         return affected.size();

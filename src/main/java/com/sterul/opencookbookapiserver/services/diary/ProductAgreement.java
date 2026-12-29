@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 
 /**
@@ -19,7 +19,7 @@ final class ProductAgreement {
     private ProductAgreement() {
     }
 
-    static boolean sameContent(DiaryFood one, DiaryFood other) {
+    static boolean sameContent(DiaryProduct one, DiaryProduct other) {
         if (one.getCatalogueFood() != null || other.getCatalogueFood() != null) {
             return Objects.equals(one.getCatalogueFood(), other.getCatalogueFood());
         }

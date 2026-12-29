@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.entities.PlanScope;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
@@ -71,7 +71,7 @@ public class OpenDishService {
         var open = new ArrayList<OpenDish>();
         for (var plan : plans) {
             weekplan.getWeekplanDaysBetweenTime(day, day, plan).stream()
-                    .flatMap(planned -> planned.getRecipes().stream())
+                    .flatMap(planned -> planned.getMeals().stream())
                     .filter(weekplan.shownIn(plan))
                     .filter(meal -> !meal.isSimpleRecipe())
                     .forEach(meal -> open.add(plannedDish(meal, day, waiting)));
@@ -84,7 +84,7 @@ public class OpenDishService {
         return open;
     }
 
-    private OpenDish plannedDish(WeekplanDayRecipe meal, LocalDate day, WaitingDishes waiting) {
+    private OpenDish plannedDish(PlannedMeal meal, LocalDate day, WaitingDishes waiting) {
         var cookedOn = meal.getLeftoverOf() == null ? day : meal.getLeftoverOf();
         return openDish(waiting.take(meal.getRecipe(), cookedOn), meal.getRecipe(), meal.getId(), cookedOn, meal.getServings());
     }

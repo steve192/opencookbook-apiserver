@@ -32,9 +32,9 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import com.jayway.jsonpath.JsonPath;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryFood;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
-import com.sterul.opencookbookapiserver.repositories.DiaryFoodRepository;
+import com.sterul.opencookbookapiserver.repositories.DiaryProductRepository;
 import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 
@@ -57,7 +57,7 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
     @Autowired
     private CatalogueFoodRepository foodRepository;
     @Autowired
-    private DiaryFoodRepository diaryFoods;
+    private DiaryProductRepository diaryFoods;
     @Autowired
     private FeatureReleaseRepository releases;
 
@@ -134,7 +134,7 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
         enter(cleo, muesli("Muesli", 448, 16));
         scan(dora).andExpect(status().isNotFound());
         enter(dora, muesli("Muesli", 448, 61));
-        assertTrue(diaryFoods.findAllByGtin(barcode).stream().noneMatch(DiaryFood::isShared));
+        assertTrue(diaryFoods.findAllByGtin(barcode).stream().noneMatch(DiaryProduct::isShared));
         enter(dora, muesli("Muesli", 448, 16)).andExpect(jsonPath("$.origin").value("EVERYBODY"));
     }
 

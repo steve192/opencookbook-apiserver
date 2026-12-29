@@ -33,7 +33,7 @@ class DishContents {
             return new Contents(recipe.status(), recipe.lines().stream().map(line -> line.times(dish.timesTheRecipe())).toList());
         }
         var entered = calculator.calculate(dish.usedIngredients().stream()
-                .map(line -> new FoodLine(line.asNeed(), line.getNoteAmount(), line.getDiaryFood())).toList(), dish.getServings());
+                .map(line -> new FoodLine(line.asNeed(), line.getNoteAmount(), line.getProduct())).toList(), dish.getServings());
         return new Contents(entered.status(), entered.lines());
     }
 

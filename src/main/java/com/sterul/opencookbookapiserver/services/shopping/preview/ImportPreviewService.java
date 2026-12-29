@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.entities.PlanScope;
+import com.sterul.opencookbookapiserver.entities.PlannedMeal;
 import com.sterul.opencookbookapiserver.entities.WeekplanDay;
-import com.sterul.opencookbookapiserver.entities.WeekplanDayRecipe;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.WeekplanService;
@@ -42,7 +42,7 @@ public class ImportPreviewService {
         var staples = stapleService.stapleKeysOf(viewer);
         return weekplanService.getWeekplanDaysBetweenTime(from, to, scope).stream()
                 .sorted(Comparator.comparing(WeekplanDay::getPlanDate))
-                .flatMap(day -> day.getRecipes().stream().filter(shown)
+                .flatMap(day -> day.getMeals().stream().filter(shown)
                         .map(meal -> mealOf(day.getPlanDate(), meal, viewer, staples)))
                 .toList();
     }
@@ -53,7 +53,7 @@ public class ImportPreviewService {
                 previewLines.of(recipe, viewer, stapleService.stapleKeysOf(viewer)));
     }
 
-    private PreviewMeal mealOf(LocalDate date, WeekplanDayRecipe meal, CookpalUser viewer, Set<String> staples) {
+    private PreviewMeal mealOf(LocalDate date, PlannedMeal meal, CookpalUser viewer, Set<String> staples) {
         if (meal.isSimpleRecipe()) {
             return PreviewMeal.spontaneous(meal.getId(), date, meal.getSimpleRecipeText());
         }
