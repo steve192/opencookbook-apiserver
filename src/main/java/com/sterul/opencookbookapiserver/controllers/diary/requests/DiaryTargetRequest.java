@@ -30,7 +30,7 @@ public record DiaryTargetRequest(
     @AssertTrue
     @JsonIgnore
     public boolean isEnoughOnEveryDay() {
-        return energyKcal == null || DiaryTargetService.weekdayEnergyKcal(energyKcal, weekendExtra()) >= DiaryTargetService.LOWEST_ENERGY_KCAL;
+        return DiaryTargetService.isEnoughOnEveryDay(energyKcal, weekendExtra());
     }
 
     public DiaryTargetService.Goal toGoal() {

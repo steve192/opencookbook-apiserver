@@ -16,6 +16,7 @@ import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryEntry;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.DishState;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.CookedDishRepository;
@@ -101,17 +102,22 @@ public class DiaryEntryService {
             entry.setDish(homeDishes.find(eaten.dishId(), user, plans).orElse(null));
         }
         if (known.isEmpty()) {
-            takeFromDish(entry, user);
+            takeFromDish(entry, user, plans);
         }
         return entries.save(entry);
     }
 
     /** The dish is no longer waiting to be eaten, and a plate somebody filled is taken. */
-    private void takeFromDish(DiaryEntry entry, CookpalUser eater) {
+    private void takeFromDish(DiaryEntry entry, CookpalUser eater, List<PlanScope> plans) {
         if (entry.getDish() != null) {
             entry.getDish().eatenFrom(entry.getEatenOn());
             plates.deleteServedFrom(entry.getDish(), eater, entry.getEatenOn());
         } else if (entry.getRecipe() != null) {
+            // Not every entry says which dish it was.
+            dishes.findTracked(entry.getEatenOn(), entry.getEatenOn(), eater, HomeDishes.householdsOf(plans)).stream()
+                    .filter(dish -> dish.getState() == DishState.KEPT && dish.getRecipe() != null
+                            && dish.getRecipe().getId().equals(entry.getRecipe().getId()))
+                    .findFirst().ifPresent(dish -> dish.eatenFrom(entry.getEatenOn()));
             plates.deleteServedTo(eater, entry.getEatenOn(), entry.getRecipe());
         }
     }

@@ -1,8 +1,8 @@
-# Database: recipe classification, diets, weekplan generation and shopping lists
+# Database: recipe classification, diets, weekplan generation, shopping lists and the food diary
 
-What the migrations `V21`-`V25`, `V31` and `V32` added, and why each column is there. This is
-not a full schema reference; it covers the tables and columns behind recipe suggestion, recipe
-diets, the catalogue's diet classes, generated weekplans and shopping lists. For the food
+What the later migrations, from `V21` on, added, and why each column is there. This is not a full
+schema reference; it covers the tables and columns behind recipe suggestion, recipe diets, the
+catalogue's diet classes, generated weekplans, shopping lists and the food diary. For the food
 catalogue itself see [`catalogue.md`](catalogue.md).
 
 Schema changes are Flyway migrations in `src/main/resources/db/migration/`, applied at startup and
@@ -422,6 +422,42 @@ each release's; nothing else writes them. Their rows go with their food.
 | Column | Type | Meaning |
 |---|---|---|
 | `catalogue_food_id` | bigint → `catalogue_food` | The primary key: a food that is the same whoever sells it, so the food diary does not suggest scanning it |
+
+## Food diary (`V58`-`V63`)
+
+Values are copied into an entry when it is made, so changing a recipe or a product later leaves the past alone.
+`cookpal_user.food_diary` says whether somebody keeps one (null: not asked yet), `cookpal_user.hidden_diary_meals`
+which meals it leaves out.
+
+### `diary_entry`, `diary_target` and `diary_food`
+
+| Column | Type | Meaning |
+|---|---|---|
+| `diary_entry.id` | varchar(36) | Chosen by the device, so an entry made offline can be sent twice |
+| `diary_entry.recipe_id`, `catalogue_food_id`, `diary_food_id`, `dish_id` | bigint | Where it came from; set null when that is deleted |
+| `diary_target.valid_from` | date | The day a target starts on; days before keep theirs |
+| `diary_target.breakfast_percent` and the other meals | integer | All four add up to 100, or all are null where the day isn't divided |
+| `diary_target.weekend_extra_percent` | integer | How much more Saturday and Sunday get; the other days get less, so the week stays the same |
+| `diary_food.owner_user_id` | bigint → `cookpal_user` | Null for a product shared with everybody, once `instance_settings.product_confirmations` households entered the same |
+| `diary_food.brand` | varchar(60) | Null where nobody said, or where it is still part of the name |
+| `diary_food.catalogue_food_id` | bigint → `catalogue_food` | The food whose values it takes; exactly this or values of its own |
+
+### `cooked_dish` and `cooked_dish_ingredient`
+
+| Column | Type | Meaning |
+|---|---|---|
+| `owner_user_id`, `household_id` | bigint, varchar(36) | Exactly one is set, as for weekplan days. Both cascade |
+| `recipe_id`, `title` | bigint, varchar(255) | Exactly one is set. The same recipe may be cooked more than once a day |
+| `state` | varchar(16) | `COOKING`, `KEPT` for later or `FINISHED` |
+| `finished_on` | date | When somebody first ate from it; null where nobody tracked it while cooking |
+| `remembered` | boolean | Kept on purpose for the recipe's next time |
+| `pot_id` | bigint → `kitchen_pot` | What it is weighed in; the pot's own weight is taken off |
+| `cooked_dish_ingredient.recipe_ingredient_id` | bigint → `ingredient` | The recipe's ingredient it stands for; null for an added one |
+| `cooked_dish_ingredient.diary_food_id` | bigint → `diary_food` | The product that was used; null: the ingredient's average values count |
+
+A dish has no ingredients of its own when it was cooked as its recipe says. `cooked_dish_part` holds its pots where
+more than one was weighed, the first with whatever has no pot of its own; `served_plate` what somebody put on another
+member's plate, until that member adds it.
 
 ---
 

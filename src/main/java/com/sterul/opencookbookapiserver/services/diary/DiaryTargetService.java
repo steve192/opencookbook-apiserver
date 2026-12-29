@@ -35,10 +35,22 @@ public class DiaryTargetService {
      */
     public record Goal(Integer energyKcal, Integer protein, Integer carbohydrates, Integer fat, MealShares mealShares,
             int weekendExtraPercent) {
+
+        /** The weekend's extra only where that still leaves enough for the other days. */
+        private Goal dividedLike(DiaryTarget before) {
+            var extra = before.getWeekendExtraPercent();
+            return new Goal(energyKcal, protein, carbohydrates, fat, before.getMealShares(),
+                    isEnoughOnEveryDay(energyKcal, extra) ? extra : 0);
+        }
+    }
+
+    /** @param averageKcal null for somebody who just keeps track */
+    public static boolean isEnoughOnEveryDay(Integer averageKcal, int weekendExtraPercent) {
+        return averageKcal == null || weekdayEnergyKcal(averageKcal, weekendExtraPercent) >= LOWEST_ENERGY_KCAL;
     }
 
     /** What is left for Monday to Friday, so a week with more at the weekend adds up to seven average days. */
-    public static long weekdayEnergyKcal(int averageKcal, int weekendExtraPercent) {
+    private static long weekdayEnergyKcal(int averageKcal, int weekendExtraPercent) {
         return Math.round(averageKcal * DAYS_OF_THE_WEEK / (DAYS_OF_THE_WEEK + DAYS_OF_THE_WEEKEND * weekendExtraPercent / 100.0));
     }
 
@@ -46,6 +58,12 @@ public class DiaryTargetService {
     @Transactional(readOnly = true)
     public List<DiaryTarget> all(CookpalUser user) {
         return targets.findAllByUserIdOrderByValidFrom(user.getUserId());
+    }
+
+    /** For an app that can't say how a day is divided: as it was until then. */
+    public DiaryTarget setDividedAsBefore(LocalDate validFrom, Goal goal, CookpalUser user) {
+        var before = targets.findFirstByUserIdAndValidFromLessThanEqualOrderByValidFromDesc(user.getUserId(), validFrom);
+        return set(validFrom, before.map(goal::dividedLike).orElse(goal), user);
     }
 
     public DiaryTarget set(LocalDate validFrom, Goal goal, CookpalUser user) {

@@ -37,6 +37,7 @@ import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.RecipeRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.UserService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 /** Entries, targets and what they add up to; and that nobody else ever sees them. */
 @SpringBootTest(properties = {
@@ -181,6 +182,17 @@ class FoodDiaryApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void olderAppsKeepHowADayIsDivided_asFarAsEnoughIsLeft() throws Exception {
+        target("2026-12-20", 2000, shares(20, 30, 40, 10), "\"weekendExtraPercent\":20").andExpect(status().isOk());
+        olderTarget("2026-12-20", 1900).andExpect(jsonPath("$.energyKcal").value(1900))
+                .andExpect(jsonPath("$.mealShares.dinner").value(40)).andExpect(jsonPath("$.weekendExtraPercent").value(20));
+        olderTarget("2026-12-22", 1210).andExpect(status().isOk())
+                .andExpect(jsonPath("$.mealShares.dinner").value(40)).andExpect(jsonPath("$.weekendExtraPercent").value(0));
+        olderTarget("2026-12-01", 2000).andExpect(jsonPath("$.mealShares").value(nullValue()));
+        target("2026-12-20", 1900).andExpect(jsonPath("$.mealShares").value(nullValue()));
+    }
+
+    @Test
     void statisticsAddUpWhatIsKnown_andSayForHowMuch() throws Exception {
         save(UUID.randomUUID().toString(), entry(DAY, "Oats", 300));
         save(UUID.randomUUID().toString(), entry(DAY, "Oats", 200));
@@ -254,6 +266,11 @@ class FoodDiaryApiIntegrationTest extends IntegrationTestBase {
 
     private static String shares(int breakfast, int lunch, int dinner, int snack) {
         return "\"mealShares\":{\"breakfast\":%d,\"lunch\":%d,\"dinner\":%d,\"snack\":%d}".formatted(breakfast, lunch, dinner, snack);
+    }
+
+    private ResultActions olderTarget(String from, int kcal) throws Exception {
+        return send(mockMvc, anna, put(BASE + "/targets/current").header(ApiLevel.HEADER, ApiLevel.L8),
+                "{\"validFrom\":\"" + from + "\",\"energyKcal\":" + kcal + "}");
     }
 
     private ResultActions target(String from, int kcal, String... fields) throws Exception {

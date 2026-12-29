@@ -2,8 +2,8 @@ package com.sterul.opencookbookapiserver.services.diary;
 
 import java.time.LocalDate;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.springframework.data.domain.Limit;
@@ -48,13 +48,7 @@ public class EarlierDishService {
     public record EarlierDish(CookedDish dish, Recipe recipe, LocalDate cookedOn, CatalogueFood food) {
     }
 
-    /** The recipe tells them apart, and the dish where there is none. */
-    private record Source(Long recipeId, Long dishId, LocalDate cookedOn) {
-
-        static Source of(EarlierDish earlier) {
-            return earlier.recipe() == null ? new Source(null, earlier.dish().getId(), earlier.cookedOn())
-                    : new Source(earlier.recipe().getId(), null, earlier.cookedOn());
-        }
+    private record CookedRecipe(Long recipeId, LocalDate day) {
     }
 
     /**
@@ -65,13 +59,19 @@ public class EarlierDishService {
      */
     public List<EarlierDish> before(LocalDate day, String text, CookpalUser user, List<PlanScope> plans) {
         var pattern = SqlLike.literally(text.strip());
-        var cooked = dishes.findNamedBefore(day, pattern, user, HomeDishes.householdsOf(plans),
-                cookbookAccess.visibleOwnerIds(user), MOST_FOUND).stream()
-                .map(dish -> new EarlierDish(dish, dish.getRecipe(), dish.getCookedOn(), contents.mainFood(dish).orElse(null)));
+        var stored = dishes.findNamedBefore(day, pattern, user, HomeDishes.householdsOf(plans),
+                cookbookAccess.visibleOwnerIds(user), MOST_FOUND);
+        var known = stored.stream().filter(dish -> dish.getRecipe() != null)
+                .map(dish -> new CookedRecipe(dish.getRecipe().getId(), dish.getCookedOn())).collect(Collectors.toSet());
         var marked = cookedRecipes.cookedBefore(day, pattern, user, MOST_FOUND).stream()
+                .filter(recipe -> !known.contains(new CookedRecipe(recipe.recipe().getId(), recipe.day())))
                 .map(recipe -> new EarlierDish(null, recipe.recipe(), recipe.day(), null));
-        var seen = new HashSet<Source>();
-        return Stream.concat(cooked, marked).filter(earlier -> seen.add(Source.of(earlier)))
+        return Stream.concat(stored.stream().map(this::earlier), marked)
                 .sorted(Comparator.comparing(EarlierDish::cookedOn).reversed()).limit(MOST_FOUND.max()).toList();
+    }
+
+    private EarlierDish earlier(CookedDish dish) {
+        return new EarlierDish(dish, dish.getRecipe(), dish.getCookedOn(),
+                dish.getRecipe() == null ? contents.mainFood(dish).orElse(null) : null);
     }
 }

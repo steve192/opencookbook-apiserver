@@ -130,7 +130,7 @@ public class UserDataRepository {
                                     WHERE pi.part_id = p.id)) ORDER BY p.position)
                             FROM cooked_dish_part p WHERE p.cooked_dish_id = d.id),
                         'ingredients', (SELECT jsonb_agg(to_jsonb(l) - 'cooked_dish_id'
-                                || jsonb_build_object('name', i.name, 'product', f.name) ORDER BY l.position)
+                                || jsonb_build_object('name', i.name, 'product', nullif(concat_ws(' ', f.brand, f.name), '')) ORDER BY l.position)
                             FROM cooked_dish_ingredient l JOIN ingredient i ON i.id = l.ingredient_id
                             LEFT JOIN diary_food f ON f.id = l.diary_food_id WHERE l.cooked_dish_id = d.id))
                     FROM cooked_dish d LEFT JOIN recipe r ON r.id = d.recipe_id

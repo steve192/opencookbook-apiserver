@@ -14,26 +14,26 @@ public class CatalogueFoodReferences {
 
     private final IngredientRepository ingredientRepository;
     private final CatalogueNameRuleRepository nameRuleRepository;
-    private final DiaryProductRepository diaryFoodRepository;
+    private final DiaryProductRepository diaryProductRepository;
     private final DiaryEntryRepository diaryEntryRepository;
 
     public CatalogueFoodReferences(IngredientRepository ingredientRepository, CatalogueNameRuleRepository nameRuleRepository,
-            DiaryProductRepository diaryFoodRepository, DiaryEntryRepository diaryEntryRepository) {
+            DiaryProductRepository diaryProductRepository, DiaryEntryRepository diaryEntryRepository) {
         this.ingredientRepository = ingredientRepository;
         this.nameRuleRepository = nameRuleRepository;
-        this.diaryFoodRepository = diaryFoodRepository;
+        this.diaryProductRepository = diaryProductRepository;
         this.diaryEntryRepository = diaryEntryRepository;
     }
 
     /** Whether deleting the food would take something from somebody; a diary entry only loses its picture. */
     public boolean stillNeed(CatalogueFood food) {
-        return ingredientRepository.countByCatalogueFood(food) > 0 || diaryFoodRepository.existsByCatalogueFood(food);
+        return ingredientRepository.countByCatalogueFood(food) > 0 || diaryProductRepository.existsByCatalogueFood(food);
     }
 
     /** @return how many ingredients were relinked */
     public int move(CatalogueFood source, CatalogueFood target) {
-        nameRuleRepository.moveToProduct(source, target);
-        diaryFoodRepository.moveToCatalogueFood(source, target);
+        nameRuleRepository.moveToFood(source, target);
+        diaryProductRepository.moveToCatalogueFood(source, target);
         diaryEntryRepository.moveToCatalogueFood(source, target);
         return ingredientRepository.relink(source, target);
     }

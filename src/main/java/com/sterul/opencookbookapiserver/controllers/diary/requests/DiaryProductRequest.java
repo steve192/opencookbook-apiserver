@@ -20,7 +20,7 @@ import jakarta.validation.constraints.Size;
 /**
  * Either linked to a plain food, whose values it then has, or with the values on its label.
  *
- * @param brand     left out where nobody said, and by older apps
+ * @param brand     left out where nobody said
  * @param nutrients per 100 of the unit; fibre is the only one a label may leave out
  */
 public record DiaryProductRequest(
@@ -68,8 +68,8 @@ public record DiaryProductRequest(
                 + (nutrients.fibre() == null ? 0 : nutrients.fibre());
     }
 
-    public DiaryProductService.Description toDescription() {
-        return new DiaryProductService.Description(brand, name, packageSize, unit, catalogueFoodId,
+    public DiaryProductService.Description toDescription(boolean keepsBrand) {
+        return new DiaryProductService.Description(brand, keepsBrand, name, packageSize, unit, catalogueFoodId,
                 nutrients == null ? null : nutrients.toValues());
     }
 }

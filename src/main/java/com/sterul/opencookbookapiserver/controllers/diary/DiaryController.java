@@ -11,6 +11,7 @@ import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -39,6 +40,7 @@ import com.sterul.opencookbookapiserver.services.diary.DiaryCsv;
 import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
 import com.sterul.opencookbookapiserver.services.diary.DiaryStatisticsService;
 import com.sterul.opencookbookapiserver.services.diary.DiaryTargetService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -107,8 +109,12 @@ public class DiaryController extends DiaryControllerBase {
     @Operation(summary = "Set your target from a day on", description = "The days before keep theirs.")
     @Audited(AuditAction.DIARY_TARGET_CHANGED)
     @PutMapping("/targets/current")
-    public DiaryTargetResponse setTarget(@Valid @RequestBody DiaryTargetRequest request) {
-        return DiaryTargetResponse.of(targets.set(request.validFrom(), request.toGoal(), getDiaryKeeper()));
+    public DiaryTargetResponse setTarget(@Valid @RequestBody DiaryTargetRequest request, Version client) {
+        var user = getDiaryKeeper();
+        // Apps of level 8 know nothing about dividing a day.
+        return DiaryTargetResponse.of(ApiLevel.atMost(client, ApiLevel.L8)
+                ? targets.setDividedAsBefore(request.validFrom(), request.toGoal(), user)
+                : targets.set(request.validFrom(), request.toGoal(), user));
     }
 
     @Operation(summary = "What a period adds up to")

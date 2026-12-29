@@ -40,10 +40,12 @@ public class DiaryProductService {
 
     /**
      * @param brand           null where nobody said
+     * @param keepsBrand      for an app that can't say one: the product keeps what it has
      * @param catalogueFoodId the food it is, whose values it takes; null with values of its own
      * @param nutrients       per 100 of the unit; null for one linked to a food
      */
-    public record Description(String brand, String name, Float packageSize, DiaryUnit unit, Long catalogueFoodId, NutrientValues nutrients) {
+    public record Description(String brand, boolean keepsBrand, String name, Float packageSize, DiaryUnit unit, Long catalogueFoodId,
+            NutrientValues nutrients) {
     }
 
     /** What a scan finds: their own entry, else their household's, else the one everybody sees. */
@@ -66,7 +68,7 @@ public class DiaryProductService {
     public List<String> brands(String text, int limit, CookpalUser user) {
         var fellows = memberships.fellowMemberIdsOf(user);
         return sharing.brandsKnownTo(products.findAllOfBrandsNamed(SqlLike.literally(text.strip())),
-                product -> isUsable(product, user, fellows)).stream().limit(limit).toList();
+                product -> isUsable(product, user, fellows), limit);
     }
 
     public List<DiaryProduct> enteredBy(CookpalUser user) {
@@ -82,7 +84,7 @@ public class DiaryProductService {
     public DiaryProduct enterProduct(String gtin, Description description, CookpalUser user) {
         // Sent twice at once, both would find nothing yet.
         products.lockBarcode(gtin);
-        var product = products.findByGtinAndOwner(gtin, user).orElseGet(DiaryProduct::new);
+        var product = products.findByGtinAndOwner(gtin, user).orElseGet(() -> brandedLike(findByBarcode(gtin, user)));
         product.setGtin(gtin);
         return save(product, description, user);
     }
@@ -106,9 +108,17 @@ public class DiaryProductService {
         products.delete(products.findByIdAndOwner(id, user).orElseThrow(ElementNotFound::new));
     }
 
+    private static DiaryProduct brandedLike(Optional<DiaryProduct> known) {
+        var product = new DiaryProduct();
+        known.ifPresent(found -> product.setBrand(found.getBrand()));
+        return product;
+    }
+
     private DiaryProduct save(DiaryProduct product, Description description, CookpalUser user) {
         product.setOwner(user);
-        product.setBrand(description.brand() == null || description.brand().isBlank() ? null : description.brand().strip());
+        if (!description.keepsBrand()) {
+            product.setBrand(description.brand() == null || description.brand().isBlank() ? null : description.brand().strip());
+        }
         product.setName(description.name().strip());
         product.setPackageSize(description.packageSize());
         product.setUnit(description.unit());

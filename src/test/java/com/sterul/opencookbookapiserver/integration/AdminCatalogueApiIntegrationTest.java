@@ -68,7 +68,7 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
     private CatalogueFood potato;
 
     @Autowired
-    private DiaryProductRepository diaryFoodRepository;
+    private DiaryProductRepository diaryProductRepository;
     @Autowired
     private DiaryEntryRepository diaryEntryRepository;
     @Autowired
@@ -222,7 +222,7 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
         product.setName("Omas Brot");
         product.setUnit(DiaryUnit.GRAM);
         product.setCatalogueFood(bread);
-        var productId = diaryFoodRepository.save(product).getId();
+        var productId = diaryProductRepository.save(product).getId();
         mockMvc.perform(delete("/api/v1/admin/catalogue/foods/" + id).with(operator())).andExpect(status().isConflict());
 
         var entryId = UUID.randomUUID().toString();
@@ -234,9 +234,9 @@ class AdminCatalogueApiIntegrationTest extends IntegrationTestBase {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"targetId\":" + potato.getId() + "}"))
                 .andExpect(status().isOk());
-        assertEquals(potato.getId(), diaryFoodRepository.findById(productId).orElseThrow().getCatalogueFood().getId());
+        assertEquals(potato.getId(), diaryProductRepository.findById(productId).orElseThrow().getCatalogueFood().getId());
         assertEquals(potato.getId(), diaryEntryRepository.findById(entryId).orElseThrow().getCatalogueFood().getId());
-        diaryFoodRepository.deleteById(productId);
+        diaryProductRepository.deleteById(productId);
     }
 
     @Test

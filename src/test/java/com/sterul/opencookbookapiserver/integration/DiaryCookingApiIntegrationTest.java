@@ -418,6 +418,25 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void aRecipeCookedTwiceOnADayIsFoundTwice() throws Exception {
+        var noon = id(start(anna, "2026-12-12", 4, false));
+        eat(anna, "2026-12-12", noon, 100);
+        var evening = id(start(anna, "2026-12-12", 2, false));
+        eat(anna, "2026-12-12", evening, 100);
+        earlier(bert, "").andExpect(jsonPath("$.length()").value(2)).andExpect(jsonPath("$[0].dishId").value(evening))
+                .andExpect(jsonPath("$[1].dishId").value(noon));
+    }
+
+    @Test
+    void anOlderAppEatsFromADishByItsRecipe() throws Exception {
+        var dish = id(start(anna, TODAY, 4, false));
+        change(anna, dish, "\"notEatingYet\":true");
+        send(mockMvc, bert, put(BASE + "/entries/" + UUID.randomUUID()),
+                TestDiary.entry(TOMORROW, "Curry", 100, "\"recipeId\":" + curry)).andExpect(status().isOk());
+        cook(anna, dish).andExpect(jsonPath("$.state").value("FINISHED"));
+    }
+
+    @Test
     void strangersFindNothing() throws Exception {
         var stranger = TestDiary.keeper(userRepository, "stranger");
         var started = start(anna, TODAY, 4, false);

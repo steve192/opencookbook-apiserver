@@ -6,6 +6,7 @@ import static com.sterul.opencookbookapiserver.integration.TestDiary.send;
 import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -37,6 +38,7 @@ import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryProductRepository;
 import com.sterul.opencookbookapiserver.repositories.FeatureReleaseRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 /** Barcodes: who sees an entry, and when everybody does. */
 @SpringBootTest(properties = {
@@ -224,6 +226,33 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
         barcode = "5449000000996";
         enter(cleo, branded("dr oetker", "Pudding")).andExpect(status().isOk());
         brands(dora, "oetk").andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0]").value("Dr. Oetker"));
+    }
+
+    @Test
+    void aBrandReachesASharedProductWithoutOne_onceEnoughHouseholdsSayIt() throws Exception {
+        for (var keeper : List.of(anna, bert, cleo)) {
+            enter(keeper, muesli("Oat drink", 448, 16));
+        }
+        enter(anna, branded("Oatly", "Oat drink")).andExpect(jsonPath("$.origin").value("MINE"))
+                .andExpect(jsonPath("$.brand").value("Oatly"));
+        enter(bert, branded("Oatly", "Oat drink"));
+        scan(dora).andExpect(jsonPath("$.brand").value(nullValue()));
+        enter(cleo, branded("Oatly", "Oat drink")).andExpect(jsonPath("$.origin").value("EVERYBODY"));
+        scan(dora).andExpect(jsonPath("$.brand").value("Oatly"));
+    }
+
+    @Test
+    void olderAppsKeepTheBrand() throws Exception {
+        var id = JsonPath.<Integer>read(enter(anna, branded("Oatly", "Oat drink"))
+                .andReturn().getResponse().getContentAsString(), "$.diaryFoodId");
+        for (var request : List.of(put(FOODS + "/barcode/" + barcode), put(FOODS + "/" + id))) {
+            send(mockMvc, anna, request.header(ApiLevel.HEADER, ApiLevel.L8), muesli("Oat drink 1 l", 448, 16))
+                    .andExpect(jsonPath("$.name").value("Oat drink 1 l")).andExpect(jsonPath("$.brand").value("Oatly"));
+        }
+        confirmations(1);
+        send(mockMvc, bert, put(FOODS + "/barcode/" + barcode).header(ApiLevel.HEADER, ApiLevel.L8), muesli("Oat drink", 430, 14))
+                .andExpect(jsonPath("$.nutrients.fat").value(14.0)).andExpect(jsonPath("$.brand").value("Oatly"));
+        enter(anna, muesli("Oat drink", 448, 14)).andExpect(jsonPath("$.brand").value(nullValue()));
     }
 
     private ResultActions brands(String keeper, String query) throws Exception {

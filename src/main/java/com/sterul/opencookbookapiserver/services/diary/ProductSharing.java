@@ -67,7 +67,7 @@ public class ProductSharing {
         var shared = known.stream().filter(DiaryProduct::isShared).findFirst();
         var waiting = new ArrayList<>(known.stream().filter(product -> !product.isShared()).toList());
         shared.ifPresent(product -> {
-            var same = agreeingWith(product, waiting);
+            var same = agreeingWith(product, waiting).stream().filter(own -> !addsBrand(own, product)).toList();
             replace(same, product);
             waiting.removeAll(same);
         });
@@ -136,14 +136,14 @@ public class ProductSharing {
      * @return the brands in their most frequent spelling, the most frequent brand first
      */
     @Transactional(readOnly = true)
-    public List<String> brandsKnownTo(List<DiaryProduct> ofBrands, Predicate<DiaryProduct> isUsable) {
+    public List<String> brandsKnownTo(List<DiaryProduct> ofBrands, Predicate<DiaryProduct> isUsable, int limit) {
         var needed = settings.getProductConfirmations();
         var households = memberships.householdsOfPeople(ownersOf(ofBrands.stream().filter(product -> !product.isShared()).toList()));
         var spellings = new ArrayList<>(ofBrands.stream().collect(Collectors.groupingBy(DiaryProduct::getBrand, TreeMap::new, Collectors.toList()))
                 .values());
         spellings.sort(Comparator.comparing(List::size, Comparator.reverseOrder()));
         var brands = new ArrayList<String>();
-        while (!spellings.isEmpty()) {
+        while (!spellings.isEmpty() && brands.size() < limit) {
             var brand = spellings.getFirst().getFirst().getBrand();
             var same = spellings.stream().filter(spelled -> names.sameBrand(brand, spelled.getFirst().getBrand())).toList();
             spellings.removeAll(same);
@@ -157,6 +157,11 @@ public class ProductSharing {
             }
         }
         return brands;
+    }
+
+    /** Said by enough households, everybody gets the brand as well. */
+    private static boolean addsBrand(DiaryProduct own, DiaryProduct shared) {
+        return own.getBrand() != null && shared.getBrand() == null;
     }
 
     private List<DiaryProduct> agreeingWith(DiaryProduct product, List<DiaryProduct> others) {
