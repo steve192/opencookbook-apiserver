@@ -57,10 +57,15 @@ public class MlJobService {
         return submit(MlJobTypes.INGREDIENT_SCAN, owner, List.of(image), Map.of(), false);
     }
 
+    /** Never donated for training, and with an allowance of its own: people scan a whole shopping bag. */
+    public MlJob submitNutritionLabel(CookpalUser owner, MultipartFile image) {
+        return submit(MlJobTypes.NUTRITION_LABEL, owner, List.of(image), Map.of(), false);
+    }
+
     private MlJob submit(String jobType, CookpalUser owner, List<MultipartFile> images, Object payload,
             boolean trainingConsent) {
 
-        requireRemainingQuota(owner);
+        requireRemainingQuota(owner, ScanAllowance.of(jobType));
         var job = createQueuedJob(owner, jobType);
 
         try {
@@ -246,16 +251,16 @@ public class MlJobService {
                 .build());
     }
 
-    private void requireRemainingQuota(CookpalUser owner) {
-        var limit = dailyQuota();
-        if (limit > 0 && usedToday(owner) >= limit) {
+    private void requireRemainingQuota(CookpalUser owner, ScanAllowance allowance) {
+        var limit = dailyQuota(allowance);
+        if (limit > 0 && usedToday(owner, allowance) >= limit) {
             throw new MlSubsystemException(ApiErrorCode.SCAN_DAILY_LIMIT_REACHED,
                     "The daily allowance of " + limit + " scans is used up");
         }
     }
 
-    private long usedToday(CookpalUser owner) {
-        return mlJobRepository.countUsageSince(owner, startOfToday());
+    private long usedToday(CookpalUser owner, ScanAllowance allowance) {
+        return mlJobRepository.countUsageSince(owner, allowance.jobTypes(), startOfToday());
     }
 
     /** How many photographs one recipe may span. */
@@ -292,18 +297,22 @@ public class MlJobService {
         return jobsByStatus;
     }
 
-    /** What each person has used today. */
-    public record QuotaUsage(Long userId, String emailAddress, long used) {
+    /** What somebody has used today, of each allowance they used at all. */
+    public record QuotaUsage(Long userId, String emailAddress, Map<ScanAllowance, Long> used) {
     }
 
     public List<QuotaUsage> usageToday() {
-        return mlJobRepository.findUsagePerUserSince(startOfToday()).stream()
-                .map(usage -> new QuotaUsage(usage.getOwner().getUserId(),
-                        usage.getOwner().getEmailAddress(), usage.getUsed()))
+        var byOwner = mlJobRepository.findUsagePerUserSince(startOfToday()).stream()
+                .collect(Collectors.groupingBy(MlJobRepository.QuotaUsage::getOwner,
+                        Collectors.groupingBy(usage -> ScanAllowance.of(usage.getJobType()),
+                                Collectors.summingLong(MlJobRepository.QuotaUsage::getUsed))));
+        return byOwner.entrySet().stream()
+                .map(usage -> new QuotaUsage(usage.getKey().getUserId(), usage.getKey().getEmailAddress(),
+                        usage.getValue()))
                 .toList();
     }
 
-    /** Gives back today's allowance, returning how many scans stopped counting. */
+    /** Gives back all of today's allowances, returning how many scans stopped counting. */
     @Transactional
     public int resetQuota(CookpalUser owner) {
         var counted = mlJobRepository.findUsageSince(owner, startOfToday());
@@ -314,9 +323,13 @@ public class MlJobService {
         return counted.size();
     }
 
-    /** The daily allowance, or 0 when there is none. */
-    public int dailyQuota() {
-        return Math.max(0, configuration.getMl().getJobsPerUserPerDay());
+    /** How many a day, or 0 when there is no limit. */
+    public int dailyQuota(ScanAllowance allowance) {
+        var ml = configuration.getMl();
+        return Math.max(0, switch (allowance) {
+            case SCANS -> ml.getJobsPerUserPerDay();
+            case NUTRITION_LABELS -> ml.getNutritionLabel().getJobsPerUserPerDay();
+        });
     }
 
     private Instant startOfToday() {

@@ -155,7 +155,7 @@ class AdminMlJobApiIntegrationTest extends IntegrationTestBase {
     void theQuotaOverviewCountsWhatWasRunToday() throws Exception {
         mockMvc.perform(get("/api/v1/admin/ml/quota").with(operator()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.users[?(@.emailAddress=='" + SCANNER + "')].used").value(2));
+                .andExpect(jsonPath("$.users[?(@.emailAddress=='" + SCANNER + "')].used.SCANS").value(2));
 
         mockMvc.perform(post("/api/v1/admin/ml/quota/" + scanner.getUserId() + "/reset").with(operator()))
                 .andExpect(status().isOk())

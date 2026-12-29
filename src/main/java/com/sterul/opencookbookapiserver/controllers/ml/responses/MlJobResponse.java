@@ -32,6 +32,9 @@ public class MlJobResponse {
     /** The caller's own ingredients that were recognised, once an ingredient scan is done. */
     private List<IngredientResponse> ingredients;
 
+    /** What was read off a package, once a scan of its nutrition table is done. */
+    private NutritionLabelResponse nutritionLabel;
+
     /** How many scans are ahead of this one, while it is still waiting. */
     private Integer queuePosition;
 

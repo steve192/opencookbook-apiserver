@@ -23,7 +23,8 @@ import com.sterul.opencookbookapiserver.unit.MovableClock;
 
 class MlAvailabilityServiceTest {
 
-    private static final Set<String> EVERYTHING = Set.of(MlJobTypes.RECIPE_OCR, MlJobTypes.INGREDIENT_SCAN);
+    private static final Set<String> EVERYTHING = Set.of(MlJobTypes.RECIPE_OCR, MlJobTypes.INGREDIENT_SCAN,
+            MlJobTypes.NUTRITION_LABEL);
 
     private final MlSubsystemProxy proxy = mock(MlSubsystemProxy.class);
     private final OpencookbookConfiguration configuration = new OpencookbookConfiguration();
@@ -49,6 +50,7 @@ class MlAvailabilityServiceTest {
         when(proxy.health()).thenReturn(Set.of(MlJobTypes.RECIPE_OCR));
 
         assertFalse(cut.isIngredientScanAvailable());
+        assertFalse(cut.isNutritionLabelScanAvailable());
         assertTrue(cut.isRecipeOcrAvailable());
     }
 
@@ -58,7 +60,17 @@ class MlAvailabilityServiceTest {
         configuration.getMl().getIngredientScan().setEnabled(false);
 
         assertFalse(cut.isIngredientScanAvailable());
+        assertTrue(cut.isNutritionLabelScanAvailable());
         assertTrue(cut.isRecipeOcrAvailable());
+    }
+
+    @Test
+    void nutritionLabelScansCanBeSwitchedOffAlone() {
+        when(proxy.health()).thenReturn(EVERYTHING);
+        configuration.getMl().getNutritionLabel().setEnabled(false);
+
+        assertFalse(cut.isNutritionLabelScanAvailable());
+        assertTrue(cut.isIngredientScanAvailable());
     }
 
     @Test

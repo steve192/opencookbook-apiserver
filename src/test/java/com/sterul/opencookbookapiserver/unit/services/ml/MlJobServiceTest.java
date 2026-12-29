@@ -40,6 +40,7 @@ import com.sterul.opencookbookapiserver.repositories.MlJobRepository;
 import com.sterul.opencookbookapiserver.services.ml.MlAvailabilityService;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
 import com.sterul.opencookbookapiserver.services.ml.MlJobTypes;
+import com.sterul.opencookbookapiserver.services.ml.ScanAllowance;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemException;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemProxy;
 import com.sterul.opencookbookapiserver.services.ml.MlUnavailableException;
@@ -97,7 +98,7 @@ class MlJobServiceTest {
     @Test
     void aResetAllowanceLetsSomebodyScanAgain() {
         // The point of the feature: the count is what has to change, not just a flag.
-        when(repository.countUsageSince(eq(owner), any()))
+        when(repository.countUsageSince(eq(owner), any(), any()))
                 .thenReturn(2L, 0L);
         assertThrows(MlSubsystemException.class,
                 this::submitRecipeOcr);
@@ -127,8 +128,26 @@ class MlJobServiceTest {
         verify(proxy).submit(eq(MlJobTypes.INGREDIENT_SCAN), any(), eq(List.of(photograph)), eq(false),
                 eq(OWNER_ID));
 
-        when(repository.countUsageSince(eq(owner), any())).thenReturn(2L);
+        when(repository.countUsageSince(eq(owner), any(), any())).thenReturn(2L);
         assertThrows(MlSubsystemException.class, () -> cut.submitIngredientScan(owner, photograph));
+    }
+
+    @Test
+    void aNutritionLabelHasItsOwnAllowanceAndIsNeverDonated() {
+        var photograph = new MockMultipartFile("image", new byte[] {1});
+        configuration.getMl().getNutritionLabel().setJobsPerUserPerDay(1);
+        when(submitted()).thenReturn(REMOTE_ID);
+        when(repository.countUsageSince(eq(owner), eq(ScanAllowance.SCANS.jobTypes()), any())).thenReturn(2L);
+
+        var job = cut.submitNutritionLabel(owner, photograph);
+
+        assertEquals(MlJobTypes.NUTRITION_LABEL, job.getJobType());
+        verify(proxy).submit(eq(MlJobTypes.NUTRITION_LABEL), any(), eq(List.of(photograph)), eq(false),
+                eq(OWNER_ID));
+
+        when(repository.countUsageSince(eq(owner), eq(ScanAllowance.NUTRITION_LABELS.jobTypes()), any()))
+                .thenReturn(1L);
+        assertThrows(MlSubsystemException.class, () -> cut.submitNutritionLabel(owner, photograph));
     }
 
     @Test
@@ -144,7 +163,7 @@ class MlJobServiceTest {
 
     @Test
     void aUserWhoHasUsedTodaysAllowanceIsRefusedBeforeAnythingIsUploaded() {
-        when(repository.countUsageSince(eq(owner), any()))
+        when(repository.countUsageSince(eq(owner), any(), any()))
                 .thenReturn(2L);
 
         var thrown = assertThrows(MlSubsystemException.class,
@@ -162,14 +181,14 @@ class MlJobServiceTest {
 
         submitRecipeOcr();
 
-        verify(repository).countUsageSince(owner,
+        verify(repository).countUsageSince(owner, ScanAllowance.SCANS.jobTypes(),
                 Instant.parse("2026-09-02T00:00:00Z"));
     }
 
     @Test
     void anAllowanceOfZeroMeansUnlimited() {
         configuration.getMl().setJobsPerUserPerDay(0);
-        when(repository.countUsageSince(eq(owner), any())).thenReturn(9999L);
+        when(repository.countUsageSince(eq(owner), any(), any())).thenReturn(9999L);
         when(submitted()).thenReturn(REMOTE_ID);
 
         assertEquals(REMOTE_ID,

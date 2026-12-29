@@ -57,7 +57,8 @@ class MlDisabledIntegrationTest extends IntegrationTestBase {
         mockMvc.perform(get("/api/v1/instance"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ocrImportEnabled").value(false))
-                .andExpect(jsonPath("$.ingredientScanEnabled").value(false));
+                .andExpect(jsonPath("$.ingredientScanEnabled").value(false))
+                .andExpect(jsonPath("$.nutritionLabelScanEnabled").value(false));
     }
 
     @Test

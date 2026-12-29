@@ -158,7 +158,8 @@ class MlConfiguredIntegrationTest extends IntegrationTestBase {
         mockMvc.perform(get("/api/v1/instance"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ocrImportEnabled").value(false))
-                .andExpect(jsonPath("$.ingredientScanEnabled").value(false));
+                .andExpect(jsonPath("$.ingredientScanEnabled").value(false))
+                .andExpect(jsonPath("$.nutritionLabelScanEnabled").value(false));
     }
 
     @Test
@@ -173,7 +174,7 @@ class MlConfiguredIntegrationTest extends IntegrationTestBase {
     void anOperatorCanSeeWhoHasUsedTodaysScanAllowance() throws Exception {
         mockMvc.perform(get("/api/v1/admin/ml/quota").with(TestAccounts.operator("operator@example.com")))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.dailyLimit").exists())
+                .andExpect(jsonPath("$.dailyLimits.SCANS").exists())
                 .andExpect(jsonPath("$.users").isArray());
     }
 

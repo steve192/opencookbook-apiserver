@@ -4,12 +4,14 @@ import org.springframework.stereotype.Component;
 
 import com.sterul.opencookbookapiserver.configurations.ml.ConditionalOnMlConfigured;
 import com.sterul.opencookbookapiserver.controllers.ml.responses.MlJobResponse;
+import com.sterul.opencookbookapiserver.controllers.ml.responses.NutritionLabelResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.IngredientResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.entities.ml.MlJob;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.services.ml.MlJobTypes;
 import com.sterul.opencookbookapiserver.services.ml.ingredientscan.IngredientScanService;
+import com.sterul.opencookbookapiserver.services.ml.nutritionlabel.NutritionLabelService;
 import com.sterul.opencookbookapiserver.services.ml.recipeocr.RecipeOcrImportService;
 
 /** A job with what was read from its photographs, once it is done. */
@@ -19,10 +21,13 @@ public class MlJobResponses {
 
     private final RecipeOcrImportService recipeScans;
     private final IngredientScanService ingredientScans;
+    private final NutritionLabelService nutritionLabels;
 
-    public MlJobResponses(RecipeOcrImportService recipeScans, IngredientScanService ingredientScans) {
+    public MlJobResponses(RecipeOcrImportService recipeScans, IngredientScanService ingredientScans,
+            NutritionLabelService nutritionLabels) {
         this.recipeScans = recipeScans;
         this.ingredientScans = ingredientScans;
+        this.nutritionLabels = nutritionLabels;
     }
 
     public MlJobResponse of(MlJob job) {
@@ -31,6 +36,8 @@ public class MlJobResponses {
             switch (job.getJobType()) {
                 case MlJobTypes.RECIPE_OCR -> addRecipe(response, job);
                 case MlJobTypes.INGREDIENT_SCAN -> addIngredients(response, job);
+                case MlJobTypes.NUTRITION_LABEL ->
+                    response.setNutritionLabel(NutritionLabelResponse.of(nutritionLabels.read(job.getResult())));
                 default -> throw new IllegalStateException("Unknown job type " + job.getJobType());
             }
         }

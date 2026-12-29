@@ -5,6 +5,7 @@ public final class MlJobTypes {
 
     public static final String RECIPE_OCR = "recipe_ocr";
     public static final String INGREDIENT_SCAN = "ingredient_scan";
+    public static final String NUTRITION_LABEL = "nutrition_label";
 
     private MlJobTypes() {
     }

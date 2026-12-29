@@ -2,7 +2,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import {Alert, Box, Button, Chip, LinearProgress, Paper, Stack, Typography} from '@mui/material';
 import {useCallback, useMemo} from 'react';
-import {MlApi, MlJob, MlJobStatus, MlQuota, MlStatistics} from '../api';
+import {MlApi, MlJob, MlJobStatus, MlQuota, MlStatistics, ScanAllowance} from '../api';
 import {CollectionScreen} from '../components/collection/CollectionScreen';
 import {BulkAction, FieldDefinition, RowAction} from '../components/collection/types';
 import {StatTiles} from '../components/StatTiles';
@@ -16,7 +16,12 @@ const NO_STATISTICS: MlStatistics = {
   recentFailures: [],
 };
 
-const NO_QUOTA: MlQuota = {dailyLimit: 0, users: []};
+const NO_QUOTA: MlQuota = {dailyLimits: {SCANS: 0, NUTRITION_LABELS: 0}, users: []};
+
+const ALLOWANCES: {allowance: ScanAllowance, label: string}[] = [
+  {allowance: 'SCANS', label: 'Recipes and ingredients'},
+  {allowance: 'NUTRITION_LABELS', label: 'Nutrition labels'},
+];
 
 const STATUS_COLOURS: Record<MlJobStatus, 'default' | 'info' | 'success' | 'error' | 'warning'> = {
   QUEUED: 'info',
@@ -27,7 +32,11 @@ const STATUS_COLOURS: Record<MlJobStatus, 'default' | 'info' | 'success' | 'erro
 };
 
 /** The scan service's names for what it was asked to read. */
-const KINDS: Record<string, string> = {recipe_ocr: 'Recipe', ingredient_scan: 'Ingredients'};
+const KINDS: Record<string, string> = {
+  recipe_ocr: 'Recipe',
+  ingredient_scan: 'Ingredients',
+  nutrition_label: 'Nutrition label',
+};
 
 const fields: FieldDefinition<MlJob>[] = [
   {key: 'ownerEmailAddress', label: 'Scanned by', width: 220, filter: 'options'},
@@ -153,13 +162,15 @@ const QuotaPanel = (props: {
   quota: AsyncData<MlQuota>,
   onReset: (userId: number, emailAddress: string) => void,
 }) => {
-  const {dailyLimit, users} = props.quota.data;
+  const {dailyLimits, users} = props.quota.data;
 
   return (
     <Paper variant="outlined" sx={{p: 2, mb: 2}}>
       <Stack direction="row" spacing={1} sx={{alignItems: 'center', mb: 1}}>
-        <Typography variant="subtitle1">Today&apos;s allowance</Typography>
-        <Chip size="small" label={dailyLimit > 0 ? dailyLimit + ' scans per person' : 'No limit'} />
+        <Typography variant="subtitle1">Today&apos;s allowances per person</Typography>
+        {ALLOWANCES.map(({allowance, label}) => (
+          <Chip key={allowance} size="small" label={label + ': ' + (dailyLimits[allowance] || 'no limit')} />
+        ))}
       </Stack>
       {props.quota.loading && <LinearProgress />}
       {users.length === 0 ? (
@@ -170,24 +181,20 @@ const QuotaPanel = (props: {
             <Stack
               key={usage.userId}
               direction={{xs: 'column', sm: 'row'}}
-              spacing={1}
+              spacing={3}
               sx={{alignItems: {xs: 'stretch', sm: 'center'}}}
             >
               <Typography variant="body2" sx={{flexGrow: 1, wordBreak: 'break-word'}}>
                 {usage.emailAddress}
               </Typography>
-              <Box sx={{minWidth: 140}}>
-                <Typography variant="body2" color={usage.exhausted ? 'error.main' : undefined}>
-                  {usage.used}{dailyLimit > 0 ? ' of ' + dailyLimit : ''} used
-                </Typography>
-                {dailyLimit > 0 && (
-                  <LinearProgress
-                    variant="determinate"
-                    color={usage.exhausted ? 'error' : 'primary'}
-                    value={Math.min(100, (usage.used / dailyLimit) * 100)}
-                  />
-                )}
-              </Box>
+              {ALLOWANCES.map(({allowance, label}) => (
+                <AllowanceUse
+                  key={allowance}
+                  label={label}
+                  used={usage.used[allowance] ?? 0}
+                  dailyLimit={dailyLimits[allowance]}
+                />
+              ))}
               <Button
                 size="small"
                 startIcon={<RestartAltIcon />}
@@ -200,5 +207,25 @@ const QuotaPanel = (props: {
         </Stack>
       )}
     </Paper>
+  );
+};
+
+const AllowanceUse = (props: {label: string, used: number, dailyLimit: number}) => {
+  const {label, used, dailyLimit} = props;
+  const exhausted = dailyLimit > 0 && used >= dailyLimit;
+
+  return (
+    <Box sx={{minWidth: 200}}>
+      <Typography variant="body2" color={exhausted ? 'error.main' : undefined}>
+        {label}: {used}{dailyLimit > 0 ? ' of ' + dailyLimit : ''} used
+      </Typography>
+      {dailyLimit > 0 && (
+        <LinearProgress
+          variant="determinate"
+          color={exhausted ? 'error' : 'primary'}
+          value={Math.min(100, (used / dailyLimit) * 100)}
+        />
+      )}
+    </Box>
   );
 };

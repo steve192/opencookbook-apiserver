@@ -8,9 +8,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import java.io.IOException;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.AfterAll;
@@ -31,8 +28,6 @@ import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.repositories.MlJobRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
 
 /** Against a stand-in subsystem, on an instance that reads ingredients but no recipes. */
 @SpringBootTest(properties = {
@@ -47,8 +42,8 @@ class IngredientScanApiIntegrationTest extends IntegrationTestBase {
     private static final String COOK = "ingredient-scan-cook@example.com";
     private static final String SOMEBODY_ELSE = "ingredient-scan-other@example.com";
 
-    private static final HttpServer SUBSYSTEM = subsystem();
-    private static volatile String submitted;
+    private static final StandInSubsystem SUBSYSTEM = new StandInSubsystem("ingredient_scan",
+            "{\"ingredients\": [\"eggs\", \"a thing nobody owns\"]}");
 
     @Autowired
     private MockMvc mockMvc;
@@ -63,12 +58,12 @@ class IngredientScanApiIntegrationTest extends IntegrationTestBase {
 
     @DynamicPropertySource
     static void pointAtTheStandIn(DynamicPropertyRegistry registry) {
-        registry.add("opencookbook.ml.service-url", () -> "http://127.0.0.1:" + SUBSYSTEM.getAddress().getPort());
+        registry.add("opencookbook.ml.service-url", SUBSYSTEM::url);
     }
 
     @AfterAll
     static void stopTheStandIn() {
-        SUBSYSTEM.stop(0);
+        SUBSYSTEM.stop();
     }
 
     @BeforeEach
@@ -93,7 +88,7 @@ class IngredientScanApiIntegrationTest extends IntegrationTestBase {
     @Test
     void aPhotographNamesTheCooksOwnIngredients() throws Exception {
         var job = startScan();
-        assertThat(submitted).contains("ingredient_scan");
+        assertThat(SUBSYSTEM.submitted()).contains("ingredient_scan");
 
         mlJobs.refreshUnfinishedJobs();
 
@@ -139,32 +134,5 @@ class IngredientScanApiIntegrationTest extends IntegrationTestBase {
     private static MockMultipartFile photograph() {
         return new MockMultipartFile("image", "fridge.jpg", "image/jpeg",
                 "not-really-a-jpeg".getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static HttpServer subsystem() {
-        try {
-            var server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
-            server.createContext("/api/v1/health",
-                    exchange -> answer(exchange, "{\"job_types\": [{\"job_type\": \"ingredient_scan\"}]}"));
-            server.createContext("/api/v1/jobs", exchange -> {
-                if ("POST".equals(exchange.getRequestMethod())) {
-                    submitted = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-                }
-                answer(exchange, "{\"job_id\": \"remote-1\", \"status\": \"completed\", "
-                        + "\"result\": {\"ingredients\": [\"eggs\", \"a thing nobody owns\"]}}");
-            });
-            server.start();
-            return server;
-        } catch (IOException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    private static void answer(HttpExchange exchange, String json) throws IOException {
-        var body = json.getBytes(StandardCharsets.UTF_8);
-        exchange.sendResponseHeaders(200, body.length);
-        try (var out = exchange.getResponseBody()) {
-            out.write(body);
-        }
     }
 }
