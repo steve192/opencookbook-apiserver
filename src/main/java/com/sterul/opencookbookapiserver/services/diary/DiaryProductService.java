@@ -39,10 +39,11 @@ public class DiaryProductService {
     }
 
     /**
+     * @param brand           null where nobody said
      * @param catalogueFoodId the food it is, whose values it takes; null with values of its own
      * @param nutrients       per 100 of the unit; null for one linked to a food
      */
-    public record Description(String name, Float packageSize, DiaryUnit unit, Long catalogueFoodId, NutrientValues nutrients) {
+    public record Description(String brand, String name, Float packageSize, DiaryUnit unit, Long catalogueFoodId, NutrientValues nutrients) {
     }
 
     /** What a scan finds: their own entry, else their household's, else the one everybody sees. */
@@ -59,6 +60,13 @@ public class DiaryProductService {
         return products.findUsableNamed(SqlLike.literally(text.strip()), user, memberships.fellowMemberIdsOf(user), Limit.of(limit)).stream()
                 .filter(product -> product.getGtin() == null || seen.add(product.getGtin()))
                 .toList();
+    }
+
+    /** Brands to choose from while typing one: their own and their fellows', and those enough households entered. */
+    public List<String> brands(String text, int limit, CookpalUser user) {
+        var fellows = memberships.fellowMemberIdsOf(user);
+        return sharing.brandsKnownTo(products.findAllOfBrandsNamed(SqlLike.literally(text.strip())),
+                product -> isUsable(product, user, fellows)).stream().limit(limit).toList();
     }
 
     public List<DiaryProduct> enteredBy(CookpalUser user) {
@@ -100,6 +108,7 @@ public class DiaryProductService {
 
     private DiaryProduct save(DiaryProduct product, Description description, CookpalUser user) {
         product.setOwner(user);
+        product.setBrand(description.brand() == null || description.brand().isBlank() ? null : description.brand().strip());
         product.setName(description.name().strip());
         product.setPackageSize(description.packageSize());
         product.setUnit(description.unit());

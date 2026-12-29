@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryProductRequest;
+import com.sterul.opencookbookapiserver.controllers.diary.responses.BrandsResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.DiaryFoodSearchResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.FoodOrProductResponse;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
@@ -42,6 +43,7 @@ public class DiaryFoodController extends DiaryControllerBase {
 
     private static final int MOST_PLAIN_FOODS = 25;
     private static final int MOST_PRODUCTS = 25;
+    private static final int MOST_BRANDS = 5;
 
     private final DiaryProductService products;
     private final CatalogueSearchService catalogue;
@@ -73,6 +75,13 @@ public class DiaryFoodController extends DiaryControllerBase {
     public List<FoodOrProductResponse> getMine() {
         var user = getDiaryKeeper();
         return products.enteredBy(user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList();
+    }
+
+    @Operation(summary = "Brands to choose from while typing one",
+            description = "Your own, your household's, and those enough households entered.")
+    @GetMapping("/brands")
+    public BrandsResponse getBrands(@RequestParam @NotBlank @Size(max = DiaryProduct.MAX_BRAND_LENGTH) String query) {
+        return new BrandsResponse(products.brands(query, MOST_BRANDS, getDiaryKeeper()));
     }
 
     @Operation(summary = "What a scanned barcode is",

@@ -219,6 +219,7 @@ language. The unit words and those that join a line count in lines of any langua
 | Key | What it lists | Example |
 |---|---|---|
 | `units` | Words for every unit, covering every unit string the app and the recipe importers produce | `{tablespoon: [EL, Esslöffel]}` |
+| `commonUnits` | Units offered first where one is chosen, in this order; the others follow by name. What published recipes in the language use most | `[gram, tablespoon]` |
 | `states` | Words for every state | `{DRIED: [getrocknet]}` |
 | `descriptions` | Words saying how a food is cut, served or used. A description a food's name lacks is not held against it; one it shares still counts for it. Only words that never tell two catalogue foods apart, so not "frisch" or "gemahlen" | `[gehackt, lauwarm, Form]` |
 | `sparingUses` | Phrases for ingredients used only a little | `[für die Form]` |

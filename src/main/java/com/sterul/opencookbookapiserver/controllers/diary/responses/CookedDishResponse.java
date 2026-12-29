@@ -41,7 +41,7 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
 
         private static Product of(DiaryProduct product) {
             return product == null ? null
-                    : new Product(product.getId(), product.getName(), product.getPackageSize(), product.getUnit());
+                    : new Product(product.getId(), product.fullName(), product.getPackageSize(), product.getUnit());
         }
     }
 

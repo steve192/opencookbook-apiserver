@@ -26,6 +26,7 @@ public enum AuditAction {
     ONBOARDING_COMPLETED(null),
     FOOD_DIARY_SET(null),
     START_PAGE_CHANGED(null),
+    HIDDEN_DIARY_MEALS_CHANGED(null),
     ACCOUNT_DELETED(null),
     API_KEY_CREATED(API_KEY),
     API_KEY_REVOKED(API_KEY, "id"),

@@ -56,6 +56,8 @@ class Lexicon:
     addition_words: tuple[str, ...] = ()
     # Words saying a stated size is per piece ("je 150 g"), as a container's is; else it is the whole line's.
     per_piece_words: tuple[str, ...] = ()
+    # Unit keys offered first where a unit is chosen, in this order.
+    common_units: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -92,6 +94,7 @@ def load(curation: Path) -> Reference:
     for path in sorted((curation / "lexicon").glob("*.yaml")):
         lexicon = _lexicon(yaml_files.read(path))
         _require_known(lexicon.units, units, f"unit in {path.name}")
+        _require_known(lexicon.common_units, lexicon.units, f"common unit in {path.name}")
         _require_known(lexicon.states, states, f"state in {path.name}")
         _require_plain_descriptions(lexicon, path.name)
         lexicons[lexicon.language] = lexicon
@@ -152,6 +155,7 @@ def _lexicon(document: dict) -> Lexicon:
         alternative_words=tuple(str(word) for word in document.get("alternativeWords") or ()),
         addition_words=tuple(str(word) for word in document.get("additionWords") or ()),
         per_piece_words=tuple(str(word) for word in document.get("perPieceWords") or ()),
+        common_units=tuple(document.get("commonUnits") or ()),
     )
 
 

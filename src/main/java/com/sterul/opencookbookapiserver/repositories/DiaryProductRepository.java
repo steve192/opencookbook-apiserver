@@ -31,9 +31,13 @@ public interface DiaryProductRepository extends JpaRepository<DiaryProduct, Long
     /** What somebody can use whose name holds the text: their own first, then their fellows', then everybody's. */
     @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
     @Query("select product from DiaryProduct product where (product.owner is null or product.owner = :user or product.owner.userId in :fellowIds) "
-            + "and lower(product.name) like concat('%', lower(:text), '%') escape '!' "
+            + "and lower(concat(coalesce(product.brand, ''), ' ', product.name)) like concat('%', lower(:text), '%') escape '!' "
             + "order by case when product.owner = :user then 0 when product.owner is not null then 1 else 2 end, product.lastChange desc")
     List<DiaryProduct> findUsableNamed(String text, CookpalUser user, Collection<Long> fellowIds, Limit limit);
+
+    /** With a brand that holds the text, whoever entered it. */
+    @Query("select product from DiaryProduct product where lower(product.brand) like concat('%', lower(:text), '%') escape '!'")
+    List<DiaryProduct> findAllOfBrandsNamed(String text);
 
     boolean existsByCatalogueFood(CatalogueFood food);
 

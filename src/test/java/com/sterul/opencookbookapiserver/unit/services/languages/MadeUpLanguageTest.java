@@ -53,7 +53,7 @@ class MadeUpLanguageTest {
             var lexicons = new ArrayList<>(ShippedCatalogueDataset.READER.lexicons().lexicons());
             lexicons.add(new CatalogueDataset.Lexicon(LANGUAGE, Map.of("tablespoon", List.of("kupi")), null, null, null,
                     List.of("ze"), Map.of("oni", 1.0, "dua", 2.0), List.of("tu"), List.of("ata"), List.of("plas"),
-                    List.of("eka")));
+                    List.of("eka"), null));
             return new CatalogueDataset.Lexicons(lexicons);
         }
     };

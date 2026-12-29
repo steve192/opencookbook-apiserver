@@ -27,6 +27,7 @@ import com.sterul.opencookbookapiserver.configurations.security.NotForDemoAccoun
 import com.sterul.opencookbookapiserver.controllers.exceptions.UnauthorizedException;
 import com.sterul.opencookbookapiserver.controllers.requests.DisplayNameRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.FoodDiaryRequest;
+import com.sterul.opencookbookapiserver.controllers.requests.HiddenDiaryMealsRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.LanguageRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.LogoutRequest;
 import com.sterul.opencookbookapiserver.controllers.requests.PasswordChangeRequest;
@@ -183,6 +184,7 @@ public class UserController extends BaseController {
         response.setFeatures(features.of(user));
         response.setFoodDiary(user.getFoodDiary());
         response.setStartPage(user.getStartPage());
+        response.setHiddenDiaryMeals(user.getHiddenDiaryMeals());
         // The account's role, not the request's authorities, which also say how it signed in.
         response.setRoles(Stream.ofNullable(user.getRoles()).map(Role::name).toList());
         return response;
@@ -235,6 +237,15 @@ public class UserController extends BaseController {
     @PutMapping("/self/start-page")
     public UserInfoResponse setStartPage(@Valid @RequestBody StartPageRequest request) {
         userService.setStartPage(getLoggedInUser(), request.startPage());
+        return getOwnUserInfo();
+    }
+
+    @Operation(summary = "Choose the meals the diary leaves out", description = "What was entered for them stays.")
+    @RequiresFeature(Feature.FOOD_DIARY)
+    @Audited(AuditAction.HIDDEN_DIARY_MEALS_CHANGED)
+    @PutMapping("/self/hidden-diary-meals")
+    public UserInfoResponse setHiddenDiaryMeals(@Valid @RequestBody HiddenDiaryMealsRequest request) {
+        userService.setHiddenDiaryMeals(getLoggedInUser(), request.meals());
         return getOwnUserInfo();
     }
 

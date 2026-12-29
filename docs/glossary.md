@@ -16,7 +16,7 @@ or a short hint, not with a term that has to be learned: "Curry, not finished ye
 | Meal | Mahlzeit | Repas | Breakfast, lunch, dinner or snacks |
 | Ingredient | Zutat | Ingrédient | A line of a recipe or a dish: how much of what |
 | Food | Lebensmittel | Aliment | An entry of the food catalogue, such as "butter". Its values are averages |
-| Product | Produkt | Produit | Something that was bought or entered by hand, with the values of its package |
+| Product | Produkt | Produit | Something that was bought or entered by hand, with its brand and the values of its package |
 | Serving | Portion | Portion | What one person gets of a recipe or a dish |
 | Entry | Eintrag | Entrée | What one person ate, as it stands in the food diary |
 

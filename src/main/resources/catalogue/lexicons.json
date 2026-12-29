@@ -7,6 +7,20 @@
    "alternativeWords": [
     "oder"
    ],
+   "commonUnits": [
+    "gram",
+    "kilogram",
+    "millilitre",
+    "litre",
+    "tablespoon",
+    "teaspoon",
+    "piece",
+    "pinch",
+    "pack",
+    "bunch",
+    "clove",
+    "can"
+   ],
    "descriptions": [
     "gehackt",
     "fein",
@@ -539,6 +553,22 @@
    "alternativeWords": [
     "or"
    ],
+   "commonUnits": [
+    "cup-us",
+    "tablespoon",
+    "teaspoon",
+    "gram",
+    "kilogram",
+    "millilitre",
+    "litre",
+    "ounce",
+    "pound",
+    "piece",
+    "pinch",
+    "clove",
+    "can",
+    "bunch"
+   ],
    "connectors": [
     "of"
    ],
@@ -1003,6 +1033,22 @@
   {
    "alternativeWords": [
     "ou"
+   ],
+   "commonUnits": [
+    "gram",
+    "kilogram",
+    "millilitre",
+    "centilitre",
+    "litre",
+    "tablespoon",
+    "teaspoon",
+    "piece",
+    "pinch",
+    "pack",
+    "clove",
+    "slice",
+    "can",
+    "bunch"
    ],
    "connectors": [
     "de",

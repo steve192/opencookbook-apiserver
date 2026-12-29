@@ -204,6 +204,36 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
         mockMvc.perform(get(FOODS + "/mine").with(user(anna))).andExpect(jsonPath("$").isEmpty());
     }
 
+    @Test
+    void aBrandIsApartFromTheName_andFoundWithIt() throws Exception {
+        enter(anna, branded("Oatly", "Oat drink")).andExpect(jsonPath("$.brand").value("Oatly")).andExpect(jsonPath("$.name").value("Oat drink"));
+        search(anna, "oatly oat").andExpect(jsonPath("$.products[0].name").value("Oat drink"));
+        enter(bert, muesli("Oatly oat drink", 448, 16));
+        enter(cleo, branded("Oatly", "Oat drink")).andExpect(jsonPath("$.origin").value("EVERYBODY"))
+                .andExpect(jsonPath("$.brand").value("Oatly"));
+    }
+
+    @Test
+    void aBrandIsSuggestedToEverybody_onceEnoughHouseholdsEnteredIt() throws Exception {
+        for (var entered : List.of(List.of(anna, "4006381333931", "Dr. Oetker"), List.of(bert, "4000417025005", "Dr. Oetker"))) {
+            barcode = entered.get(1);
+            enter(entered.getFirst(), branded(entered.getLast(), "Pizza")).andExpect(status().isOk());
+        }
+        brands(anna, "oetk").andExpect(jsonPath("$[0]").value("Dr. Oetker"));
+        brands(dora, "oetk").andExpect(jsonPath("$").isEmpty());
+        barcode = "5449000000996";
+        enter(cleo, branded("dr oetker", "Pudding")).andExpect(status().isOk());
+        brands(dora, "oetk").andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0]").value("Dr. Oetker"));
+    }
+
+    private ResultActions brands(String keeper, String query) throws Exception {
+        return mockMvc.perform(get(FOODS + "/brands").param("query", query).with(user(keeper))).andExpect(status().isOk());
+    }
+
+    private static String branded(String brand, String name) {
+        return muesli(name, 448, 16).replaceFirst("\\{", "{\"brand\":\"" + brand + "\",");
+    }
+
     private ResultActions scan(String keeper) throws Exception {
         return mockMvc.perform(get(FOODS + "/barcode/" + barcode).with(user(keeper)));
     }

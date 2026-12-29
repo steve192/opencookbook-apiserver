@@ -20,6 +20,9 @@ perPieceWords: [chacun, chacune, pièce]
 # No addition words of its own: "plus" mostly means "more" ("un peu plus de sel"). Lines read every
 # language's words, so "plus" before an amount ("plus 2 c. à soupe") still adds, as "+" does.
 
+# Units offered first where one is chosen, in this order: what published recipes in the language use most.
+commonUnits: [gram, kilogram, millilitre, centilitre, litre, tablespoon, teaspoon, piece, pinch, pack, clove, slice, can, bunch]
+
 units:
   gram: [g, g., gr, gr., gramme, grammes]
   kilogram: [kg, kilo, kilos, kilogramme, kilogrammes]

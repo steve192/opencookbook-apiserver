@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -175,6 +177,17 @@ class UnitLexiconTest {
         assertEquals("Schnapsglas", lexicon.inLanguage("Schnapsglas", "fr"));
         assertEquals("EL", lexicon.inLanguage("EL", "xx"));
         assertEquals("EL", lexicon.inLanguage("EL", null));
+    }
+
+    @Test
+    void theCommonUnitsAreOfferedFirst_theOthersByName() {
+        var words = lexicon.wordsIn("de");
+        assertEquals(List.of("g", "kg", "ml", "l", "EL", "TL", "Stück", "Prise"), words.subList(0, 8));
+        var others = words.subList(12, words.size());
+        assertEquals(others.stream().sorted(String.CASE_INSENSITIVE_ORDER).toList(), others);
+        assertEquals(words.size(), Set.copyOf(words).size());
+        assertEquals("cup", lexicon.wordsIn("en").getFirst());
+        assertEquals(List.of(), lexicon.wordsIn("xx"));
     }
 
     @Test

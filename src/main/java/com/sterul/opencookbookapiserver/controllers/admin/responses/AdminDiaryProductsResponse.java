@@ -17,7 +17,7 @@ public record AdminDiaryProductsResponse(int confirmations, List<Product> produc
 
         public static Product of(ProductSharing.Product product) {
             var entered = product.product();
-            return new Product(entered.getId(), entered.getGtin(), entered.getName(),
+            return new Product(entered.getId(), entered.getGtin(), entered.fullName(),
                     entered.getCatalogueFood() == null ? null : AdminFoodReference.of(entered.getCatalogueFood()),
                     Nutrients.of(entered.nutrients()), product.progress(), product.households());
         }

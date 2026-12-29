@@ -55,7 +55,7 @@ public class CatalogueController extends BaseController {
     }
 
     @Operation(summary = "Unit words for the recipe editor",
-            description = "One word per unit the catalogue knows in lang, in alphabetical order; none for a language it lacks.")
+            description = "One word per unit the catalogue knows in lang, the common ones first, the others in alphabetical order; none for a language it lacks.")
     @RateLimited(RateLimitTier.CHEAP)
     @GetMapping(CataloguePaths.UNITS)
     public ResponseEntity<UnitWordsResponse> units(

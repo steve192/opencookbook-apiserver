@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
@@ -123,13 +124,44 @@ public class ProductSharing {
                                 households));
                     }
                 });
-        entered.sort(Comparator.comparing(product -> product.product().getName(), String.CASE_INSENSITIVE_ORDER));
+        entered.sort(Comparator.comparing(product -> product.product().fullName(), String.CASE_INSENSITIVE_ORDER));
         return entered;
+    }
+
+    /**
+     * Like a product, a brand is for everybody once enough households entered it, however they spelled it.
+     *
+     * @param ofBrands products that all have a brand
+     * @param isUsable whether somebody sees a product anyway, and so its brand
+     * @return the brands in their most frequent spelling, the most frequent brand first
+     */
+    @Transactional(readOnly = true)
+    public List<String> brandsKnownTo(List<DiaryProduct> ofBrands, Predicate<DiaryProduct> isUsable) {
+        var needed = settings.getProductConfirmations();
+        var households = memberships.householdsOfPeople(ownersOf(ofBrands.stream().filter(product -> !product.isShared()).toList()));
+        var spellings = new ArrayList<>(ofBrands.stream().collect(Collectors.groupingBy(DiaryProduct::getBrand, TreeMap::new, Collectors.toList()))
+                .values());
+        spellings.sort(Comparator.comparing(List::size, Comparator.reverseOrder()));
+        var brands = new ArrayList<String>();
+        while (!spellings.isEmpty()) {
+            var brand = spellings.getFirst().getFirst().getBrand();
+            var same = spellings.stream().filter(spelled -> names.sameBrand(brand, spelled.getFirst().getBrand())).toList();
+            spellings.removeAll(same);
+            var entered = same.stream().flatMap(List::stream).toList();
+            var usable = entered.stream().filter(isUsable).toList();
+            var owners = ownersOf(entered.stream().filter(product -> !product.isShared()).toList());
+            if (households.countDistinct(owners) >= needed) {
+                brands.add(brand);
+            } else if (!usable.isEmpty()) {
+                brands.add(usable.getFirst().getBrand());
+            }
+        }
+        return brands;
     }
 
     private List<DiaryProduct> agreeingWith(DiaryProduct product, List<DiaryProduct> others) {
         return others.stream()
-                .filter(other -> ProductAgreement.sameContent(product, other) && names.alike(product.getName(), other.getName()))
+                .filter(other -> ProductAgreement.sameContent(product, other) && names.alike(product.fullName(), other.fullName()))
                 .toList();
     }
 
@@ -157,7 +189,7 @@ public class ProductSharing {
     }
 
     private static DiaryProduct withMostFrequentName(List<DiaryProduct> same) {
-        var uses = same.stream().collect(Collectors.groupingBy(DiaryProduct::getName, Collectors.counting()));
-        return Collections.max(same, Comparator.comparing(product -> uses.get(product.getName())));
+        var uses = same.stream().collect(Collectors.groupingBy(DiaryProduct::fullName, Collectors.counting()));
+        return Collections.max(same, Comparator.comparing(product -> uses.get(product.fullName())));
     }
 }

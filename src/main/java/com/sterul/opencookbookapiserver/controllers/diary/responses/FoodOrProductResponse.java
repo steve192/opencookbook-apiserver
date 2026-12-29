@@ -13,11 +13,12 @@ import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
  *
  * @param catalogueFoodId the plain food it is or is linked to
  * @param diaryFoodId     null for a plain food
+ * @param brand           null for a plain food, or where nobody said
  * @param nutrients       per 100 of the unit
  * @param portions        what pieces of it weigh, by unit key; none for products
  * @param origin          whose entry it is; null for a plain food
  */
-public record FoodOrProductResponse(Long catalogueFoodId, Long diaryFoodId, String barcode, String name, Float packageSize,
+public record FoodOrProductResponse(Long catalogueFoodId, Long diaryFoodId, String barcode, String brand, String name, Float packageSize,
         DiaryUnit unit, Nutrients nutrients, List<Portion> portions, Origin origin, FoodPicture picture) {
 
     public enum Origin {
@@ -28,14 +29,14 @@ public record FoodOrProductResponse(Long catalogueFoodId, Long diaryFoodId, Stri
     }
 
     public static FoodOrProductResponse of(CatalogueFood food, String language) {
-        return new FoodOrProductResponse(food.getId(), null, null, food.displayName(language).orElse(food.getSourceName()), null,
+        return new FoodOrProductResponse(food.getId(), null, null, null, food.displayName(language).orElse(food.getSourceName()), null,
                 DiaryUnit.GRAM, Nutrients.of(food.getNutrients()), portionsOf(food), null, FoodPicture.of(food));
     }
 
     public static FoodOrProductResponse of(DiaryProduct product, CookpalUser reader) {
         var linked = product.getCatalogueFood();
-        return new FoodOrProductResponse(linked == null ? null : linked.getId(), product.getId(), product.getGtin(), product.getName(),
-                product.getPackageSize(), product.getUnit(), Nutrients.of(product.nutrients()), List.of(), originOf(product, reader),
+        return new FoodOrProductResponse(linked == null ? null : linked.getId(), product.getId(), product.getGtin(),
+                product.getBrand(), product.getName(), product.getPackageSize(), product.getUnit(), Nutrients.of(product.nutrients()), List.of(), originOf(product, reader),
                 FoodPicture.of(linked));
     }
 

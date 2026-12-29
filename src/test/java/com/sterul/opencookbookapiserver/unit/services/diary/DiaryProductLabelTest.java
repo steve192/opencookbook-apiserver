@@ -34,13 +34,13 @@ class DiaryProductLabelTest {
     @Test
     void valuesAreForWeightOrVolume_andEitherLinkedOrTyped() {
         assertFalse(isValid(DiaryUnit.SERVING, label(400, 10, 10, 50, 50)));
-        assertTrue(VALIDATOR.validate(new DiaryProductRequest("Milk", null, DiaryUnit.GRAM, 1L, null)).isEmpty());
-        assertFalse(VALIDATOR.validate(new DiaryProductRequest("Milk", null, DiaryUnit.GRAM, 1L, label(400, 10, 10, 50, 50))).isEmpty());
-        assertFalse(VALIDATOR.validate(new DiaryProductRequest("Milk", null, DiaryUnit.GRAM, null, null)).isEmpty());
+        assertTrue(VALIDATOR.validate(new DiaryProductRequest(null, "Milk", null, DiaryUnit.GRAM, 1L, null)).isEmpty());
+        assertFalse(VALIDATOR.validate(new DiaryProductRequest(null, "Milk", null, DiaryUnit.GRAM, 1L, label(400, 10, 10, 50, 50))).isEmpty());
+        assertFalse(VALIDATOR.validate(new DiaryProductRequest(null, "Milk", null, DiaryUnit.GRAM, null, null)).isEmpty());
     }
 
     private static boolean isValid(DiaryUnit unit, Nutrients label) {
-        return VALIDATOR.validate(new DiaryProductRequest("Something", null, unit, null, label)).isEmpty();
+        return VALIDATOR.validate(new DiaryProductRequest(null, "Something", null, unit, null, label)).isEmpty();
     }
 
     private static Nutrients label(float kcal, float fat, float saturatedFat, float carbohydrates, float sugar) {
