@@ -3,7 +3,7 @@ import DownloadIcon from '@mui/icons-material/Download';
 import RestoreIcon from '@mui/icons-material/Restore';
 import UploadIcon from '@mui/icons-material/Upload';
 import {Alert, LinearProgress, Stack, Typography} from '@mui/material';
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useMemo, useState} from 'react';
 import {Backup, BackupContent, BackupsApi, BackupsOverview, User, UsersApi} from '../api';
 import {AutomaticBackups} from '../components/backups/AutomaticBackups';
 import {CONTENT_OPTIONS, contentLabel, PASSWORD_HINT} from '../components/backups/contents';
@@ -20,6 +20,7 @@ import {EntityFormDialog} from '../components/form/EntityFormDialog';
 import {FormFieldDefinition} from '../components/form/types';
 import {useActionRunner} from '../hooks/useActionRunner';
 import {useAsyncData, useCollection} from '../hooks/useAsyncData';
+import {useReloadWhile} from '../hooks/useReloadWhile';
 
 interface BackupForm {
   content: BackupContent;
@@ -27,8 +28,6 @@ interface BackupForm {
   encrypted: boolean;
   password: string;
 }
-
-const POLL_MILLIS = 2000;
 
 const loadOverview = () => BackupsApi.overview();
 
@@ -83,14 +82,7 @@ export const BackupsScreen = () => {
   const [waiting, setWaiting] = useState(false);
   const {sent, pick, input} = useBackupUpload(BackupsApi, runner);
 
-  // Depends on the answer itself, so each one that still says "running" asks again.
-  useEffect(() => {
-    if (!data?.running || waiting) {
-      return undefined;
-    }
-    const timer = setTimeout(reload, POLL_MILLIS);
-    return () => clearTimeout(timer);
-  }, [data, reload, waiting]);
+  useReloadWhile(Boolean(data?.running) && !waiting, data, reload);
 
   const finishRestore = useCallback(() => {
     setWaiting(false);

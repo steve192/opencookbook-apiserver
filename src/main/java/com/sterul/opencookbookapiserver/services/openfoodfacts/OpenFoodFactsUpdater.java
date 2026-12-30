@@ -14,9 +14,12 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.task.TaskExecutor;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.TransactionException;
@@ -26,6 +29,7 @@ import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
 import com.sterul.opencookbookapiserver.entities.diary.PortionSize;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
+import com.sterul.opencookbookapiserver.services.BackgroundUpdate;
 import com.sterul.opencookbookapiserver.services.VerifiedDownloads;
 
 import lombok.extern.slf4j.Slf4j;
@@ -46,16 +50,20 @@ public class OpenFoodFactsUpdater {
     private final VerifiedDownloads downloads;
     private final ObjectMapper json;
     private final OpencookbookConfiguration.OpenFoodFacts configuration;
+    private final TaskExecutor taskExecutor;
     private final Clock clock;
-    private volatile Failure lastFailure;
+    private final BackgroundUpdate update;
+    private final AtomicReference<Failure> lastFailure = new AtomicReference<>();
 
     public OpenFoodFactsUpdater(OpenFoodFactsStore store, VerifiedDownloads downloads, ObjectMapper json,
-            OpencookbookConfiguration configuration, Clock clock) {
+            OpencookbookConfiguration configuration, @Qualifier("applicationTaskExecutor") TaskExecutor taskExecutor, Clock clock) {
         this.store = store;
         this.downloads = downloads;
         this.json = json;
         this.configuration = configuration.getOpenFoodFacts();
+        this.taskExecutor = taskExecutor;
         this.clock = clock;
+        this.update = new BackgroundUpdate(clock);
     }
 
     private record Manifest(String file, String sha256, LocalDate exported, int products, String downloadPage) {
@@ -88,11 +96,31 @@ public class OpenFoodFactsUpdater {
         }
     }
 
+    public BackgroundUpdate.Status status() {
+        return update.status();
+    }
+
+    /** Loading takes minutes. */
+    public void updateInBackground() {
+        taskExecutor.execute(this::update);
+    }
+
+    /** Also loads what failed lately. */
+    public void retryInBackground() {
+        if (update.begin()) {
+            lastFailure.set(null);
+            updateInBackground();
+        }
+    }
+
     public void update() {
+        update.begin();
         try {
             store.oneAtATime(this::updateNow);
         } catch (DataAccessException e) {
             tryLater(e);
+        } finally {
+            update.end();
         }
     }
 
@@ -103,15 +131,20 @@ public class OpenFoodFactsUpdater {
                 return;
             }
             var offered = json.readValue(downloads.text(configuration.getSourceUrl() + "/" + MANIFEST), Manifest.class);
-            if (!isLoaded(offered) && !failedLately(offered)) {
+            if (!isLoaded(offered)) {
+                if (failedLately(offered)) {
+                    return;
+                }
                 load(offered);
             }
+            update.succeeded();
         } catch (IOException | JacksonException | DataAccessException | TransactionException e) {
             tryLater(e);
         }
     }
 
-    private static void tryLater(Exception failure) {
+    private void tryLater(Exception failure) {
+        update.failed(failure);
         log.warn("Could not update the data of Open Food Facts, trying again later: {}", failure.toString());
     }
 
@@ -121,8 +154,9 @@ public class OpenFoodFactsUpdater {
 
     /** Loading it again every hour would fill a disk that is too small again and again. */
     private boolean failedLately(Manifest offered) {
-        return lastFailure != null && lastFailure.sha256().equals(offered.sha256())
-                && clock.instant().isBefore(lastFailure.at().plus(PAUSE_AFTER_FAILURE));
+        var failure = lastFailure.get();
+        return failure != null && failure.sha256().equals(offered.sha256())
+                && clock.instant().isBefore(failure.at().plus(PAUSE_AFTER_FAILURE));
     }
 
     private void removeData() {
@@ -133,26 +167,28 @@ public class OpenFoodFactsUpdater {
 
     private void load(Manifest offered) throws IOException {
         try {
-            downloads.file(configuration.getSourceUrl() + "/" + offered.file(), offered.sha256(), DOWNLOAD);
-            lastFailure = new Failure(offered.sha256(), clock.instant());
+            downloads.file(configuration.getSourceUrl() + "/" + offered.file(), offered.sha256(), DOWNLOAD, update.downloading(offered.file()));
+            lastFailure.set(new Failure(offered.sha256(), clock.instant()));
             store.replace(new OpenFoodFactsRelease(offered.sha256(), offered.exported(), offered.products(), offered.downloadPage()),
-                    this::read);
-            lastFailure = null;
+                    target -> read(target, offered.products()));
+            lastFailure.set(null);
             log.info("Loaded {} products of Open Food Facts, exported on {}", offered.products(), offered.exported());
         } finally {
             Files.deleteIfExists(DOWNLOAD);
         }
     }
 
-    private void read(OpenFoodFactsStore.Target target) throws IOException {
+    private void read(OpenFoodFactsStore.Target target, int products) throws IOException {
         try (var lines = new BufferedReader(new InputStreamReader(new GZIPInputStream(Files.newInputStream(DOWNLOAD)), StandardCharsets.UTF_8))) {
             var sourceAndLicence = lines.readLine();
             if (sourceAndLicence == null) {
                 throw new EOFException("The file with the products is empty");
             }
+            var stored = 0;
             for (var line = lines.readLine(); line != null; line = lines.readLine()) {
                 var product = json.readValue(line, Line.class);
                 target.accept(product.toProduct(), product.scans(), Objects.requireNonNullElse(product.countries(), List.of()));
+                update.storing(++stored, products);
             }
         }
     }

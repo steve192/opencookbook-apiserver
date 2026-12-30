@@ -23,17 +23,21 @@ public class OpenFoodFactsService {
         this.configuration = configuration.getOpenFoodFacts();
     }
 
+    public boolean isEnabled() {
+        return configuration.isEnabled();
+    }
+
     /** Empty also until the first download is through. */
     public Optional<OpenFoodFactsRelease> release() {
-        return configuration.isEnabled() ? store.release() : Optional.empty();
+        return isEnabled() ? store.release() : Optional.empty();
     }
 
     public Optional<OpenFoodFactsProduct> find(String barcode) {
-        return configuration.isEnabled() ? store.find(barcode) : Optional.empty();
+        return isEnabled() ? store.find(barcode) : Optional.empty();
     }
 
     /** What is sold where people speak the language comes first, and of that the most scanned. */
     public List<OpenFoodFactsProduct> search(String text, String language, int limit) {
-        return configuration.isEnabled() ? store.search(text, countries.getOrDefault(language, new String[0]), limit) : List.of();
+        return isEnabled() ? store.search(text, countries.getOrDefault(language, new String[0]), limit) : List.of();
     }
 }

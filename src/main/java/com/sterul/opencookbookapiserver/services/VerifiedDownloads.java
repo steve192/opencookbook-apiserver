@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.services;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -27,6 +28,14 @@ public class VerifiedDownloads {
 
     private static final Timeout TIMEOUT = Timeout.ofSeconds(30);
     private static final int MOST_BYTES_OF_TEXT = 64 * 1024;
+    private static final int BUFFER_BYTES = 64 * 1024;
+
+    /** Hears how far a download is. */
+    public interface Listener {
+
+        /** @param total null when the source does not say */
+        void received(long bytes, Long total);
+    }
 
     private interface Reader<T> {
 
@@ -45,12 +54,12 @@ public class VerifiedDownloads {
     }
 
     /** Only a complete file with the expected checksum gets the target's name. */
-    public void file(String url, String expectedSha256, Path target) throws IOException {
+    public void file(String url, String expectedSha256, Path target, Listener listener) throws IOException {
         var unfinished = target.resolveSibling(target.getFileName() + ".part");
         try {
             var sha256 = get(url, content -> {
                 try (var file = new DigestOutputStream(Files.newOutputStream(unfinished), sha256())) {
-                    content.writeTo(file);
+                    copy(content, file, listener);
                     return HexFormat.of().formatHex(file.getMessageDigest().digest());
                 }
             });
@@ -60,6 +69,19 @@ public class VerifiedDownloads {
             Files.move(unfinished, target, StandardCopyOption.ATOMIC_MOVE);
         } finally {
             Files.deleteIfExists(unfinished);
+        }
+    }
+
+    private static void copy(HttpEntity content, OutputStream file, Listener listener) throws IOException {
+        var total = content.getContentLength() < 0 ? null : content.getContentLength();
+        var buffer = new byte[BUFFER_BYTES];
+        var received = 0L;
+        try (var stream = content.getContent()) {
+            for (var read = stream.read(buffer); read >= 0; read = stream.read(buffer)) {
+                file.write(buffer, 0, read);
+                received += read;
+                listener.received(received, total);
+            }
         }
     }
 

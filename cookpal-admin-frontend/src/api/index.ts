@@ -14,6 +14,7 @@ import {
   CatalogueFoodSummary,
   Coverage,
   CustomFoodDraft,
+  Downloads,
   Ingredient,
   MlJob,
   MlQuota,
@@ -189,6 +190,12 @@ export const MlApi = {
   getJobs: () => http.get<MlJob[]>('/admin/ml/jobs'),
   resetJob: (id: string) => http.post<MlJob>(`/admin/ml/jobs/${id}/reset`),
   deleteJob: (id: string) => http.delete<void>(`/admin/ml/jobs/${id}`),
+};
+
+export const DownloadsApi = {
+  overview: () => http.get<Downloads>('/admin/downloads'),
+  updateOpenFoodFacts: () => http.post<void>('/admin/downloads/open-food-facts'),
+  downloadVoiceModels: () => http.post<void>('/admin/downloads/voice-models'),
 };
 
 export const InstanceApi = {

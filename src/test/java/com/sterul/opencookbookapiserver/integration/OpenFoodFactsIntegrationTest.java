@@ -1,8 +1,10 @@
 package com.sterul.opencookbookapiserver.integration;
 
+import static com.sterul.opencookbookapiserver.integration.TestAccounts.operator;
 import static com.sterul.opencookbookapiserver.integration.TestDiary.BASE;
 import static com.sterul.opencookbookapiserver.integration.TestDiary.send;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -59,6 +61,7 @@ import com.sun.net.httpserver.HttpServer;
 @ActiveProfiles("integration-test")
 class OpenFoodFactsIntegrationTest extends IntegrationTestBase {
 
+    private static final String DOWNLOADS = "/api/v1/admin/downloads";
     private static final String MUESLI = "4006381333931";
     private static final String DRINK = "4012345678901";
     private static final String MUESLI_LINE = """
@@ -218,6 +221,46 @@ class OpenFoodFactsIntegrationTest extends IntegrationTestBase {
         offer("2026-12-05", DRINK_LINE);
         updater.update();
         scan(MUESLI).andExpect(jsonPath("$.openFoodFacts").value(nullValue()));
+    }
+
+    @Test
+    void anAdministratorFollowsAnUpdateAndTriesAFailedOneAgain() throws Exception {
+        offer("2026-12-04", DRINK_LINE, "{\"barcode\":");
+        updater.update();
+        downloads().andExpect(jsonPath("$.openFoodFacts.exported").value("2026-12-01"))
+                .andExpect(jsonPath("$.openFoodFacts.products").value(2))
+                .andExpect(jsonPath("$.openFoodFacts.update.running").value(nullValue()))
+                .andExpect(jsonPath("$.openFoodFacts.update.lastCheck.failure").isNotEmpty());
+        updater.update();
+        downloads().andExpect(jsonPath("$.openFoodFacts.update.lastCheck.failure").isNotEmpty());
+
+        DOWNLOADED.clear();
+        try (var backup = dataSource.getConnection()) {
+            offer("2026-12-07", DRINK_LINE);
+            backup.setAutoCommit(false);
+            backup.createStatement().execute("LOCK TABLE open_food_facts_product IN ACCESS SHARE MODE");
+            startUpdate();
+            await().untilAsserted(() -> downloads()
+                    .andExpect(jsonPath("$.openFoodFacts.update.running.step").value("STORING"))
+                    .andExpect(jsonPath("$.openFoodFacts.update.running.done").value(1))
+                    .andExpect(jsonPath("$.openFoodFacts.update.running.total").value(1)));
+            startUpdate();
+            backup.rollback();
+        }
+        await().atMost(Duration.ofSeconds(30)).untilAsserted(() -> downloads()
+                .andExpect(jsonPath("$.openFoodFacts.exported").value("2026-12-07"))
+                .andExpect(jsonPath("$.openFoodFacts.update.running").value(nullValue()))
+                .andExpect(jsonPath("$.openFoodFacts.update.lastCheck.failure").value(nullValue())));
+        assertThat(DOWNLOADED).containsExactly("/products.json", "/data.gz");
+        mockMvc.perform(get(DOWNLOADS).with(user(anna))).andExpect(status().isForbidden());
+    }
+
+    private ResultActions downloads() throws Exception {
+        return mockMvc.perform(get(DOWNLOADS).with(operator("admin@example.com"))).andExpect(status().isOk());
+    }
+
+    private void startUpdate() throws Exception {
+        mockMvc.perform(post(DOWNLOADS + "/open-food-facts").with(operator("admin@example.com"))).andExpect(status().isAccepted());
     }
 
     @Test

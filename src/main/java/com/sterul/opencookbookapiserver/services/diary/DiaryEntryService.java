@@ -171,21 +171,26 @@ public class DiaryEntryService {
     @Transactional(readOnly = true)
     public LastAmounts lastAmounts(Collection<CatalogueFood> foods, Collection<DiaryProduct> ofProducts,
             Collection<OpenFoodFactsProduct> ofOpenFoodFacts, CookpalUser user) {
+        return eatenLately(foods, ofProducts, ofOpenFoodFacts, user);
+    }
+
+    @Transactional(readOnly = true)
+    public Float lastAmount(DiaryProduct product, CookpalUser user) {
+        return eatenLately(List.of(), List.of(product), List.of(), user).of(product);
+    }
+
+    @Transactional(readOnly = true)
+    public Float lastAmount(OpenFoodFactsProduct product, CookpalUser user) {
+        return eatenLately(List.of(), List.of(), List.of(product), user).of(product);
+    }
+
+    private LastAmounts eatenLately(Collection<CatalogueFood> foods, Collection<DiaryProduct> ofProducts,
+            Collection<OpenFoodFactsProduct> ofOpenFoodFacts, CookpalUser user) {
         return new LastAmounts(entries.findEaten(user.getUserId(), LocalDate.now(clock).minus(LAST_AMOUNTS),
                 foods.stream().map(CatalogueFood::getId).toList(),
                 ofProducts.stream().map(DiaryProduct::getId).toList(),
                 ofProducts.stream().map(DiaryProduct::getGtin).filter(Objects::nonNull).toList(),
                 ofOpenFoodFacts.stream().map(OpenFoodFactsProduct::barcode).toList()));
-    }
-
-    @Transactional(readOnly = true)
-    public Float lastAmount(DiaryProduct product, CookpalUser user) {
-        return lastAmounts(List.of(), List.of(product), List.of(), user).of(product);
-    }
-
-    @Transactional(readOnly = true)
-    public Float lastAmount(OpenFoodFactsProduct product, CookpalUser user) {
-        return lastAmounts(List.of(), List.of(), List.of(product), user).of(product);
     }
 
     /**
