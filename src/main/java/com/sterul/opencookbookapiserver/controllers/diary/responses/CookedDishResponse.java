@@ -42,11 +42,16 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
     public record Product(Long id, String openFoodFactsBarcode, String name, Float packageSize, DiaryUnit unit) {
 
         private static Product of(DishIngredient line) {
-            var product = line.usedProduct();
-            return product == null ? null
-                    : new Product(line.getProduct() == null ? null : line.getProduct().getId(),
-                            line.getOpenFoodFactsProduct() == null ? null : line.getOpenFoodFactsProduct().getBarcode(),
-                            product.fullName(), product.getPackageSize(), product.getUnit());
+            var own = line.getProduct();
+            if (own != null) {
+                return of(own.getId(), null, own);
+            }
+            var openFoodFacts = line.getOpenFoodFactsProduct();
+            return openFoodFacts == null ? null : of(null, openFoodFacts.getBarcode(), openFoodFacts);
+        }
+
+        private static Product of(Long id, String openFoodFactsBarcode, PackagedProduct product) {
+            return new Product(id, openFoodFactsBarcode, product.fullName(), product.getPackageSize(), product.getUnit());
         }
     }
 

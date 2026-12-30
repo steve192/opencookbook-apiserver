@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.services.openfoodfacts;
 
 import java.io.BufferedReader;
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -124,8 +125,10 @@ public class OpenFoodFactsUpdater {
 
     private void read(OpenFoodFactsStore.Target target) throws IOException {
         try (var lines = new BufferedReader(new InputStreamReader(new GZIPInputStream(Files.newInputStream(DOWNLOAD)), StandardCharsets.UTF_8))) {
-            // The first one is about the source and its licence.
-            lines.readLine();
+            var sourceAndLicence = lines.readLine();
+            if (sourceAndLicence == null) {
+                throw new EOFException("The file with the products is empty");
+            }
             for (var line = lines.readLine(); line != null; line = lines.readLine()) {
                 var product = json.readValue(line, Line.class);
                 target.accept(product.toProduct(), product.scans(), Objects.requireNonNullElse(product.countries(), List.of()));
