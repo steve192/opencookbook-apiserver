@@ -19,7 +19,7 @@
     "@mui/material": "9.6.0",
     "@mui/x-charts": "9.20.0",
     "@mui/x-data-grid": "9.20.0",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "buffer": "6.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
