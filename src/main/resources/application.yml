@@ -66,9 +66,9 @@ opencookbook:
       maxPages: 6
     ingredientScan:
       enabled: true
-    # For the food diary, with an allowance of its own.
-    nutritionLabel:
-      enabled: true
+    # Nutrition tables, brands and names for the food diary, with an allowance of their own.
+    packageScan:
+      enabled: false
       jobsPerUserPerDay: 50
 server:
   request:

@@ -135,7 +135,7 @@ class MlJobServiceTest {
     @Test
     void aNutritionLabelHasItsOwnAllowanceAndIsNeverDonated() {
         var photograph = new MockMultipartFile("image", new byte[] {1});
-        configuration.getMl().getNutritionLabel().setJobsPerUserPerDay(1);
+        configuration.getMl().getPackageScan().setJobsPerUserPerDay(1);
         when(submitted()).thenReturn(REMOTE_ID);
         when(repository.countUsageSince(eq(owner), eq(ScanAllowance.SCANS.jobTypes()), any())).thenReturn(2L);
 
@@ -145,9 +145,25 @@ class MlJobServiceTest {
         verify(proxy).submit(eq(MlJobTypes.NUTRITION_LABEL), any(), eq(List.of(photograph)), eq(false),
                 eq(OWNER_ID));
 
-        when(repository.countUsageSince(eq(owner), eq(ScanAllowance.NUTRITION_LABELS.jobTypes()), any()))
+        when(repository.countUsageSince(eq(owner), eq(ScanAllowance.PACKAGES.jobTypes()), any()))
                 .thenReturn(1L);
         assertThrows(MlSubsystemException.class, () -> cut.submitNutritionLabel(owner, photograph));
+    }
+
+    @Test
+    void theFrontOfAPackageGoesWithItsBarcodeAndSharesTheAllowanceOfNutritionLabels() {
+        var photograph = new MockMultipartFile("image", new byte[] {1});
+        configuration.getMl().getPackageScan().setJobsPerUserPerDay(1);
+        when(submitted()).thenReturn(REMOTE_ID);
+
+        cut.submitPackageFront(owner, photograph, "4000001000004");
+        verify(proxy).submit(MlJobTypes.PACKAGE_FRONT, Map.of("barcode", "4000001000004"), List.of(photograph), false,
+                OWNER_ID);
+        cut.submitPackageFront(owner, photograph, null);
+        verify(proxy).submit(MlJobTypes.PACKAGE_FRONT, Map.of(), List.of(photograph), false, OWNER_ID);
+
+        when(repository.countUsageSince(eq(owner), eq(ScanAllowance.PACKAGES.jobTypes()), any())).thenReturn(1L);
+        assertThrows(MlSubsystemException.class, () -> cut.submitPackageFront(owner, photograph, null));
     }
 
     @Test

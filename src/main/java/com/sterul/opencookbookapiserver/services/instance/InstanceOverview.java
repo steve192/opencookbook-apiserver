@@ -46,7 +46,7 @@ public record InstanceOverview(
     }
 
     public record Features(boolean sharing, boolean households, boolean apiKeys, boolean scanningConfigured,
-            boolean recipeScanEnabled, boolean ingredientScanEnabled, boolean nutritionLabelScanEnabled,
+            boolean recipeScanEnabled, boolean ingredientScanEnabled, boolean packageScanEnabled,
             boolean publicTools) {
     }
 

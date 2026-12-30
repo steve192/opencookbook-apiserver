@@ -50,7 +50,9 @@ and are cheap are not limited either.
   mails to one inbox, whoever asks. Not an endpoint limit, and spent silently, so an answer never tells whether an
   account exists.
 - **Scans** (`opencookbook.ml.jobs-per-user-per-day`, 20): recipe scans and ingredient photos share a daily quota,
-  counted from the stored jobs, as scans are the most expensive work and must survive a restart.
+  counted from the stored jobs, as scans are the most expensive work and must survive a restart. Photos of a
+  package, its nutrition table and its front, have a quota of their own
+  (`opencookbook.ml.package-scan.jobs-per-user-per-day`, 50).
 - **Caps on counts**: households per account, open invites per household, shopping lists, API keys. They limit how
   much exists, not how often something is asked.
 

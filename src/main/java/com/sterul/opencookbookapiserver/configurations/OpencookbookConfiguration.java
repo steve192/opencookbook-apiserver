@@ -219,9 +219,9 @@ public class OpencookbookConfiguration {
         private IngredientScan ingredientScan = new IngredientScan();
 
         /**
-         * Settings for reading the nutrition table on a package.
+         * Settings for reading packages: the nutrition table, brand and name.
          */
-        private NutritionLabel nutritionLabel = new NutritionLabel();
+        private PackageScan packageScan = new PackageScan();
 
         /**
          * Whether this instance has a subsystem at all. The url is the switch, so that there
@@ -258,12 +258,13 @@ public class OpencookbookConfiguration {
 
         @Getter
         @Setter
-        public static class NutritionLabel {
+        public static class PackageScan {
 
             /**
-             * Whether nutrition tables may be read from photographs. Off takes the endpoint away.
+             * Whether packages may be read from photographs. Off, the default as it still misreads
+             * too much, takes the endpoints away and hides it in the app.
              */
-            private boolean enabled = true;
+            private boolean enabled = false;
 
             /**
              * How many of them one user may start per day, apart from their other scans.

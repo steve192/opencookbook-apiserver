@@ -59,7 +59,15 @@ public class MlAvailabilityService {
     }
 
     public boolean isNutritionLabelScanAvailable() {
-        return configuration.getMl().getNutritionLabel().isEnabled() && canRun(MlJobTypes.NUTRITION_LABEL);
+        return canReadPackages(MlJobTypes.NUTRITION_LABEL);
+    }
+
+    public boolean isPackageFrontScanAvailable() {
+        return canReadPackages(MlJobTypes.PACKAGE_FRONT);
+    }
+
+    private boolean canReadPackages(String jobType) {
+        return configuration.getMl().getPackageScan().isEnabled() && canRun(jobType);
     }
 
     /** An older subsystem is reachable without knowing every kind of scan. */

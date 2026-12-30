@@ -5,11 +5,13 @@ import org.springframework.stereotype.Component;
 import com.sterul.opencookbookapiserver.configurations.ml.ConditionalOnMlConfigured;
 import com.sterul.opencookbookapiserver.controllers.ml.responses.MlJobResponse;
 import com.sterul.opencookbookapiserver.controllers.ml.responses.NutritionLabelResponse;
+import com.sterul.opencookbookapiserver.controllers.ml.responses.PackageFrontResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.IngredientResponse;
 import com.sterul.opencookbookapiserver.controllers.responses.RecipeResponse;
 import com.sterul.opencookbookapiserver.entities.ml.MlJob;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.services.ml.MlJobTypes;
+import com.sterul.opencookbookapiserver.services.ml.MlResults;
 import com.sterul.opencookbookapiserver.services.ml.ingredientscan.IngredientScanService;
 import com.sterul.opencookbookapiserver.services.ml.nutritionlabel.NutritionLabelService;
 import com.sterul.opencookbookapiserver.services.ml.recipeocr.RecipeOcrImportService;
@@ -38,6 +40,8 @@ public class MlJobResponses {
                 case MlJobTypes.INGREDIENT_SCAN -> addIngredients(response, job);
                 case MlJobTypes.NUTRITION_LABEL ->
                     response.setNutritionLabel(NutritionLabelResponse.of(nutritionLabels.read(job.getResult())));
+                case MlJobTypes.PACKAGE_FRONT -> response.setPackageFront(
+                        MlResults.read(job.getResult(), PackageFrontResponse.class).orElseThrow(MlResults::incomplete));
                 default -> throw new IllegalStateException("Unknown job type " + job.getJobType());
             }
         }

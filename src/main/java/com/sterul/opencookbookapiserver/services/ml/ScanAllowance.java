@@ -8,7 +8,8 @@ public enum ScanAllowance {
 
     /** Recipes and ingredients. */
     SCANS(MlJobTypes.RECIPE_OCR, MlJobTypes.INGREDIENT_SCAN),
-    NUTRITION_LABELS(MlJobTypes.NUTRITION_LABEL);
+    /** Nutrition tables and fronts of packages. */
+    PACKAGES(MlJobTypes.NUTRITION_LABEL, MlJobTypes.PACKAGE_FRONT);
 
     private final Set<String> jobTypes;
 

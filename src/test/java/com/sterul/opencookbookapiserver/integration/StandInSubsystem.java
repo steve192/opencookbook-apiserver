@@ -4,29 +4,38 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
-/** A machine learning subsystem that runs one type of job and finishes each with the same result. */
+/** A machine learning subsystem that finishes every job at once, with the same result for each of its type. */
 final class StandInSubsystem {
 
     private final HttpServer server;
     private volatile String submitted;
+    private volatile String result;
 
-    StandInSubsystem(String jobType, String resultJson) {
+    /** @param results as JSON, by type of job; any other job gets an empty one */
+    StandInSubsystem(Map<String, String> results) {
         try {
             server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
-        server.createContext("/api/v1/health",
-                exchange -> answer(exchange, "{\"job_types\": [{\"job_type\": \"" + jobType + "\"}]}"));
+        var jobTypes = results.keySet().stream()
+                .map(jobType -> "{\"job_type\": \"" + jobType + "\"}")
+                .collect(Collectors.joining(","));
+        server.createContext("/api/v1/health", exchange -> answer(exchange, "{\"job_types\": [" + jobTypes + "]}"));
         server.createContext("/api/v1/jobs", exchange -> {
             if ("POST".equals(exchange.getRequestMethod())) {
                 submitted = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+                result = results.entrySet().stream()
+                        .filter(jobType -> submitted.contains(jobType.getKey()))
+                        .findFirst().map(Map.Entry::getValue).orElse("{}");
             }
-            answer(exchange, "{\"job_id\": \"remote-1\", \"status\": \"completed\", \"result\": " + resultJson + "}");
+            answer(exchange, "{\"job_id\": \"remote-1\", \"status\": \"completed\", \"result\": " + result + "}");
         });
         server.start();
     }

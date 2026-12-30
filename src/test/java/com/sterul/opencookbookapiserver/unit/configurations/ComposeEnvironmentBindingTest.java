@@ -50,13 +50,13 @@ class ComposeEnvironmentBindingTest {
     }
 
     @Test
-    void theNutritionLabelScanHasSettingsOfItsOwn() {
-        var nutritionLabel = bind(Map.of(
-                "OPENCOOKBOOK_ML_NUTRITIONLABEL_ENABLED", "false",
-                "OPENCOOKBOOK_ML_NUTRITIONLABEL_JOBSPERUSERPERDAY", "7")).getMl().getNutritionLabel();
+    void readingPackagesHasSettingsOfItsOwn() {
+        var packageScan = bind(Map.of(
+                "OPENCOOKBOOK_ML_PACKAGESCAN_ENABLED", "true",
+                "OPENCOOKBOOK_ML_PACKAGESCAN_JOBSPERUSERPERDAY", "7")).getMl().getPackageScan();
 
-        assertFalse(nutritionLabel.isEnabled());
-        assertEquals(7, nutritionLabel.getJobsPerUserPerDay());
+        assertTrue(packageScan.isEnabled());
+        assertEquals(7, packageScan.getJobsPerUserPerDay());
     }
 
     @Test
@@ -95,8 +95,8 @@ class ComposeEnvironmentBindingTest {
         assertTrue(ml.getRecipeOcr().isEnabled());
         assertEquals(20, ml.getJobsPerUserPerDay());
         assertTrue(ml.getIngredientScan().isEnabled());
-        assertTrue(ml.getNutritionLabel().isEnabled());
-        assertEquals(50, ml.getNutritionLabel().getJobsPerUserPerDay());
+        assertFalse(ml.getPackageScan().isEnabled());
+        assertEquals(50, ml.getPackageScan().getJobsPerUserPerDay());
         assertEquals(6, ml.getRecipeOcr().getMaxPages());
         assertFalse(configuration.getAuth().getGoogle().isEnabled());
         assertFalse(configuration.getRetention().isEnabled());

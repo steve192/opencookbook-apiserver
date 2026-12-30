@@ -16,11 +16,11 @@ const NO_STATISTICS: MlStatistics = {
   recentFailures: [],
 };
 
-const NO_QUOTA: MlQuota = {dailyLimits: {SCANS: 0, NUTRITION_LABELS: 0}, users: []};
+const NO_QUOTA: MlQuota = {dailyLimits: {SCANS: 0, PACKAGES: 0}, users: []};
 
 const ALLOWANCES: {allowance: ScanAllowance, label: string}[] = [
   {allowance: 'SCANS', label: 'Recipes and ingredients'},
-  {allowance: 'NUTRITION_LABELS', label: 'Nutrition labels'},
+  {allowance: 'PACKAGES', label: 'Packages'},
 ];
 
 const STATUS_COLOURS: Record<MlJobStatus, 'default' | 'info' | 'success' | 'error' | 'warning'> = {
@@ -36,6 +36,7 @@ const KINDS: Record<string, string> = {
   recipe_ocr: 'Recipe',
   ingredient_scan: 'Ingredients',
   nutrition_label: 'Nutrition label',
+  package_front: 'Brand and name',
 };
 
 const fields: FieldDefinition<MlJob>[] = [

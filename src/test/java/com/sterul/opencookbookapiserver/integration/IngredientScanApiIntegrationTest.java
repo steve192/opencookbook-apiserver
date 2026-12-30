@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,8 +43,8 @@ class IngredientScanApiIntegrationTest extends IntegrationTestBase {
     private static final String COOK = "ingredient-scan-cook@example.com";
     private static final String SOMEBODY_ELSE = "ingredient-scan-other@example.com";
 
-    private static final StandInSubsystem SUBSYSTEM = new StandInSubsystem("ingredient_scan",
-            "{\"ingredients\": [\"eggs\", \"a thing nobody owns\"]}");
+    private static final StandInSubsystem SUBSYSTEM = new StandInSubsystem(Map.of("ingredient_scan",
+            "{\"ingredients\": [\"eggs\", \"a thing nobody owns\"]}"));
 
     @Autowired
     private MockMvc mockMvc;

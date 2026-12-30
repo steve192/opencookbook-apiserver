@@ -35,6 +35,9 @@ public class MlJobResponse {
     /** What was read off a package, once a scan of its nutrition table is done. */
     private NutritionLabelResponse nutritionLabel;
 
+    /** The brand and name of a product, once a scan of the front of its package is done. */
+    private PackageFrontResponse packageFront;
+
     /** How many scans are ahead of this one, while it is still waiting. */
     private Integer queuePosition;
 

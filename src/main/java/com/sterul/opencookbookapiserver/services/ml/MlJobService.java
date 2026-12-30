@@ -62,6 +62,16 @@ public class MlJobService {
         return submit(MlJobTypes.NUTRITION_LABEL, owner, List.of(image), Map.of(), false);
     }
 
+    /**
+     * Shares the allowance of nutrition labels and is never donated either.
+     *
+     * @param gtin null for a product without a barcode; with one the brand is recognised more often
+     */
+    public MlJob submitPackageFront(CookpalUser owner, MultipartFile image, String gtin) {
+        var payload = gtin == null ? Map.of() : Map.of("barcode", gtin);
+        return submit(MlJobTypes.PACKAGE_FRONT, owner, List.of(image), payload, false);
+    }
+
     private MlJob submit(String jobType, CookpalUser owner, List<MultipartFile> images, Object payload,
             boolean trainingConsent) {
 
@@ -328,7 +338,7 @@ public class MlJobService {
         var ml = configuration.getMl();
         return Math.max(0, switch (allowance) {
             case SCANS -> ml.getJobsPerUserPerDay();
-            case NUTRITION_LABELS -> ml.getNutritionLabel().getJobsPerUserPerDay();
+            case PACKAGES -> ml.getPackageScan().getJobsPerUserPerDay();
         });
     }
 

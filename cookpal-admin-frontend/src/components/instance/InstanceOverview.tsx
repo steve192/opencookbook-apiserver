@@ -103,9 +103,9 @@ export const InstanceOverview = (props: {overview?: Overview, loading: boolean, 
                 note={overview.features.ingredientScan.configured ? undefined : 'not configured'}
               />
               <Flag
-                label="Nutrition label scan"
-                on={overview.features.nutritionLabelScan.enabled}
-                note={overview.features.nutritionLabelScan.configured ? undefined : 'not configured'}
+                label="Package scan"
+                on={overview.features.packageScan.enabled}
+                note={overview.features.packageScan.configured ? undefined : 'not configured'}
               />
               <Flag label="Public kitchen tools" on={overview.features.publicTools} />
             </Stack>

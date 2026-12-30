@@ -53,7 +53,7 @@ public class InstanceOverviewService {
                 new InstanceOverview.Features(configuration.getSharing().isEnabled(),
                         configuration.getHouseholds().isEnabled(), configuration.getApiKeys().isEnabled(),
                         ml.isConfigured(), ml.getRecipeOcr().isEnabled(), ml.getIngredientScan().isEnabled(),
-                        ml.getNutritionLabel().isEnabled(), configuration.getTools().isPublic()),
+                        ml.getPackageScan().isEnabled(), configuration.getTools().isPublic()),
                 new InstanceOverview.Services(withoutCredentials(configuration.getRecipeScaperServiceUrl()),
                         ml.isConfigured() ? withoutCredentials(ml.getServiceUrl()) : null),
                 new InstanceOverview.Legal(configuration.getLegalDirectory(), Stream.of(LegalDocument.values())

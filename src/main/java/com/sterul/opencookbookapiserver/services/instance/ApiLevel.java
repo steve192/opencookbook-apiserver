@@ -37,7 +37,7 @@ public final class ApiLevel {
     /** Tracking what goes into a dish while cooking it, with or without a recipe. */
     public static final String L9 = "9";
 
-    /** Reading the nutrition table on a package. */
+    /** Reading the nutrition table, brand and name on a package. */
     public static final String L10 = "10";
 
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */
