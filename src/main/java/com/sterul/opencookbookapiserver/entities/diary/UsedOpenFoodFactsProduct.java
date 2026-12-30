@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.entities.diary;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 
+import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
@@ -31,6 +32,11 @@ public class UsedOpenFoodFactsProduct implements PackagedProduct {
 
     @Column(name = "open_food_facts_package_size")
     private Float packageSize;
+
+    @Embedded
+    @AttributeOverride(name = "kind", column = @Column(name = "open_food_facts_portion_kind", length = 16))
+    @AttributeOverride(name = "amount", column = @Column(name = "open_food_facts_portion_amount"))
+    private PortionSize portion;
 
     @Embedded
     private NutrientValues ownNutrients;

@@ -61,6 +61,10 @@ public class DiaryProduct extends AuditableEntity implements PackagedProduct {
     /** In {@link #unit}; null where nobody said. */
     private Float packageSize;
 
+    /** Null where nobody said. */
+    @Embedded
+    private PortionSize portion;
+
     /** What the values are for 100 of: GRAM or MILLILITRE. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
@@ -100,6 +104,7 @@ public class DiaryProduct extends AuditableEntity implements PackagedProduct {
         brand = other.brand;
         name = other.name;
         packageSize = other.packageSize;
+        portion = other.portion;
         unit = other.unit;
         catalogueFood = other.catalogueFood;
         ownNutrients = other.ownNutrients;

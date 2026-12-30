@@ -57,6 +57,14 @@ public class DiaryEntry extends AuditableEntity {
     @Column(length = 16)
     private DiaryUnit unit;
 
+    /** Three slices, of which the amount says what they weigh. Null, like what they are, for something weighed. */
+    @Column(name = "piece_count")
+    private Float count;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 16)
+    private PortionKind countedAs;
+
     /** Of the whole amount; all but the energy may be unknown. */
     @Embedded
     private NutrientValues nutrients;

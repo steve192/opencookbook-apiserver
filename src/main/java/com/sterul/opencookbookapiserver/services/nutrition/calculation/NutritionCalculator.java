@@ -90,10 +90,13 @@ public class NutritionCalculator {
 
     /** Through what the note was written for, as sizes in it are often of all pieces together. */
     private AmountInGrams weigh(FoodLine line) {
-        if (line.hasKnownPackage() && gramsResolver.countsPackages(line.need().getUnit())) {
-            return weigh(line.inPackages());
-        }
         var need = line.need();
+        if (line.product() != null && need.getAmount() != null) {
+            var size = gramsResolver.sizeOfOne(need.getUnit(), line.product());
+            if (size.isPresent()) {
+                return weigh(line.holding(size.get()));
+            }
+        }
         var ofNote = line.noteAmount() == null || need.getAmount() == null || line.noteAmount() == 0
                 ? need.getAmount() : line.noteAmount();
         var weight = line.food() == null

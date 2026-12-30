@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -66,17 +68,54 @@ public class ProductSharing {
         var known = products.findAllByGtin(gtin);
         var shared = known.stream().filter(DiaryProduct::isShared).findFirst();
         var waiting = new ArrayList<>(known.stream().filter(product -> !product.isShared()).toList());
+        var isEnough = enoughHouseholdsOf(waiting);
         shared.ifPresent(product -> {
-            var same = agreeingWith(product, waiting).stream().filter(own -> !addsBrand(own, product)).toList();
-            replace(same, product);
+            var same = agreeingWith(product, waiting);
             waiting.removeAll(same);
+            var branded = same.stream().filter(own -> addsBrand(own, product)).toList();
+            firstAgreed(branded, isEnough).map(ProductSharing::withMostFrequentName).ifPresent(named -> {
+                product.setBrand(named.getBrand());
+                product.setName(named.getName());
+            });
+            takeAgreedSizes(product, same, isEnough);
+            replace(same, product);
         });
+        firstAgreed(waiting, isEnough).ifPresent(same -> {
+            var product = shared.orElseGet(DiaryProduct::new);
+            describe(product, withMostFrequentName(same));
+            takeAgreedSizes(product, same, isEnough);
+            publish(product, gtin, same);
+        });
+    }
+
+    private Predicate<List<DiaryProduct>> enoughHouseholdsOf(List<DiaryProduct> waiting) {
         var needed = settings.getProductConfirmations();
         var households = memberships.householdsOfPeople(ownersOf(waiting));
-        waiting.stream().map(product -> agreeingWith(product, waiting))
-                .filter(same -> households.countDistinct(ownersOf(same)) >= needed)
-                .findFirst()
-                .ifPresent(same -> share(same, shared.orElseGet(DiaryProduct::new)));
+        return same -> households.countDistinct(ownersOf(same)) >= needed;
+    }
+
+    private Optional<List<DiaryProduct>> firstAgreed(List<DiaryProduct> waiting, Predicate<List<DiaryProduct>> isEnough) {
+        return waiting.stream().map(product -> agreeingWith(product, waiting)).filter(isEnough).findFirst();
+    }
+
+    /** People weigh a piece themselves, so what one of them says is not yet true for everybody. */
+    private static void takeAgreedSizes(DiaryProduct shared, List<DiaryProduct> same, Predicate<List<DiaryProduct>> isEnough) {
+        agreed(same, DiaryProduct::getPackageSize, isEnough).ifPresent(shared::setPackageSize);
+        agreed(same, DiaryProduct::getPortion, isEnough).ifPresent(shared::setPortion);
+    }
+
+    private static <T> Optional<T> agreed(List<DiaryProduct> same, Function<DiaryProduct, T> said, Predicate<List<DiaryProduct>> isEnough) {
+        return same.stream().filter(product -> said.apply(product) != null).collect(Collectors.groupingBy(said)).values().stream()
+                .filter(isEnough).max(Comparator.comparing(List::size)).map(saying -> said.apply(saying.getFirst()));
+    }
+
+    /** Its sizes stay, as they are agreed on by themselves. */
+    private static void describe(DiaryProduct shared, DiaryProduct like) {
+        var packageSize = shared.getPackageSize();
+        var portion = shared.getPortion();
+        shared.describeLike(like);
+        shared.setPackageSize(packageSize);
+        shared.setPortion(portion);
     }
 
     /** An administrator's decision, whatever the names and the number of households. */
@@ -86,7 +125,8 @@ public class ProductSharing {
         products.lockBarcode(chosen.getGtin());
         var known = products.findAllByGtin(chosen.getGtin());
         var shared = known.stream().filter(DiaryProduct::isShared).findFirst().orElseGet(DiaryProduct::new);
-        shared.describeLike(chosen);
+        describe(shared, chosen);
+        takeAgreedSizes(shared, List.of(chosen), same -> true);
         publish(shared, chosen.getGtin(), known.stream()
                 .filter(product -> !product.isShared() && ProductAgreement.sameContent(chosen, product)).toList());
     }
@@ -119,8 +159,10 @@ public class ProductSharing {
                         var first = waiting.getFirst();
                         var same = waiting.stream().filter(product -> ProductAgreement.sameContent(first, product)).toList();
                         waiting.removeAll(same);
+                        // Then only its brand or a size is still waiting.
+                        var isShared = known.stream().anyMatch(product -> product.isShared() && ProductAgreement.sameContent(first, product));
                         var households = householdsOfOwners.countDistinct(ownersOf(same));
-                        entered.add(new Product(first, households >= needed ? Progress.DIFFERENT_NAMES : Progress.WAITING,
+                        entered.add(new Product(first, households >= needed && !isShared ? Progress.DIFFERENT_NAMES : Progress.WAITING,
                                 households));
                     }
                 });
@@ -164,6 +206,15 @@ public class ProductSharing {
         return own.getBrand() != null && shared.getBrand() == null;
     }
 
+    private static boolean saysMore(DiaryProduct own, DiaryProduct shared) {
+        return addsBrand(own, shared) || saysOther(own.getPackageSize(), shared.getPackageSize())
+                || saysOther(own.getPortion(), shared.getPortion());
+    }
+
+    private static boolean saysOther(Object own, Object shared) {
+        return own != null && !own.equals(shared);
+    }
+
     private List<DiaryProduct> agreeingWith(DiaryProduct product, List<DiaryProduct> others) {
         return others.stream()
                 .filter(other -> ProductAgreement.sameContent(product, other) && names.alike(product.fullName(), other.fullName()))
@@ -174,22 +225,19 @@ public class ProductSharing {
         return entered.stream().map(product -> product.getOwner().getUserId()).collect(Collectors.toSet());
     }
 
-    private void share(List<DiaryProduct> same, DiaryProduct shared) {
-        shared.describeLike(withMostFrequentName(same));
-        publish(shared, same.getFirst().getGtin(), same);
-    }
-
     private void publish(DiaryProduct shared, String gtin, List<DiaryProduct> same) {
         shared.setGtin(gtin);
         log.info("Product {} is now shared with everybody", gtin);
         replace(same, products.saveAndFlush(shared));
     }
 
+    /** Somebody who said more than the shared one does keeps theirs, for themselves and their household. */
     private void replace(List<DiaryProduct> same, DiaryProduct shared) {
-        if (!same.isEmpty()) {
-            entries.moveToProduct(same, shared);
-            dishIngredients.moveToProduct(same, shared);
-            products.deleteAll(same);
+        var replaced = same.stream().filter(own -> !saysMore(own, shared)).toList();
+        if (!replaced.isEmpty()) {
+            entries.moveToProduct(replaced, shared);
+            dishIngredients.moveToProduct(replaced, shared);
+            products.deleteAll(replaced);
         }
     }
 

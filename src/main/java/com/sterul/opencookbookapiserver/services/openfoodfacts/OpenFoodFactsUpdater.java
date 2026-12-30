@@ -22,6 +22,8 @@ import org.springframework.transaction.TransactionException;
 
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
+import com.sterul.opencookbookapiserver.entities.diary.PortionSize;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.services.VerifiedDownloads;
 
@@ -69,12 +71,13 @@ public class OpenFoodFactsUpdater {
     private record Failure(String sha256, Instant at) {
     }
 
-    private record Line(String barcode, String name, String brand, String unit, Float packageSize, int scans,
-            List<String> countries, Float energyKcal, Float fat, Float saturatedFat, Float carbohydrates, Float sugar,
+    private record Line(String barcode, String name, String brand, String unit, Float packageSize, String servingKind,
+            Float servingSize, int scans, List<String> countries, Float energyKcal, Float fat, Float saturatedFat, Float carbohydrates, Float sugar,
             Float fibre, Float protein, Float salt) {
 
         OpenFoodFactsProduct toProduct() {
             return new OpenFoodFactsProduct(barcode, name, brand, DiaryUnit.ofSymbol(unit), packageSize,
+                    servingKind == null ? null : new PortionSize(PortionKind.ofUnitKey(servingKind).orElseThrow(), servingSize),
                     new NutrientValues(energyKcal, null, fat, saturatedFat, carbohydrates, sugar, fibre, protein, salt));
         }
     }

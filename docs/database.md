@@ -436,12 +436,14 @@ which meals it leaves out.
 | `diary_entry.id` | varchar(36) | Chosen by the device, so an entry made offline can be sent twice |
 | `diary_entry.recipe_id`, `catalogue_food_id`, `diary_food_id`, `dish_id` | bigint | Where it came from; set null when that is deleted |
 | `diary_entry.open_food_facts_barcode` | varchar(13) | Or the Open Food Facts product it was. No foreign key: the product may be gone from there |
+| `diary_entry.piece_count`, `counted_as` | real, varchar(16) | "3 slices", where somebody counted; `amount` then holds the weight of all of them |
 | `diary_target.valid_from` | date | The day a target starts on; days before keep theirs |
 | `diary_target.breakfast_percent` and the other meals | integer | All four add up to 100, or all are null where the day isn't divided |
 | `diary_target.weekend_extra_percent` | integer | How much more Saturday and Sunday get; the other days get less, so the week stays the same |
 | `diary_food.owner_user_id` | bigint → `cookpal_user` | Null for a product shared with everybody, once `instance_settings.product_confirmations` households entered the same |
 | `diary_food.brand` | varchar(60) | Null where nobody said, or where it is still part of the name |
 | `diary_food.catalogue_food_id` | bigint → `catalogue_food` | The food whose values it takes; exactly this or values of its own |
+| `diary_food.portion_kind`, `portion_amount` | varchar(16), real | How people usually have it and what one holds; no amount for `PACKAGE`, the whole package, and `WEIGHED`, always different |
 
 ### `cooked_dish` and `cooked_dish_ingredient`
 

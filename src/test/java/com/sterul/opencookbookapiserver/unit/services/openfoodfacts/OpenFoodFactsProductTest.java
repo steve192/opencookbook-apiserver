@@ -22,7 +22,7 @@ class OpenFoodFactsProductTest {
             ',',                                Müsli,              ,             Müsli
             """)
     void isNamedWithTheBrandOnItsPackageOnce(String brand, String name, String shownBrand, String fullName) {
-        var product = new OpenFoodFactsProduct("4006381333931", name, brand, DiaryUnit.GRAM, null, new NutrientValues());
+        var product = new OpenFoodFactsProduct("4006381333931", name, brand, DiaryUnit.GRAM, null, null, new NutrientValues());
 
         assertThat(product.shownBrand()).isEqualTo(shownBrand);
         assertThat(product.asUsed().fullName()).isEqualTo(fullName);

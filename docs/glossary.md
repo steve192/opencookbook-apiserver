@@ -17,6 +17,7 @@ or a short hint, not with a term that has to be learned: "Curry, not finished ye
 | Ingredient | Zutat | Ingrédient | A line of a recipe or a dish: how much of what |
 | Food | Lebensmittel | Aliment | An entry of the food catalogue, such as "butter". Its values are averages |
 | Product | Produkt | Produit | Something that was bought or entered by hand, with its brand and the values of its package |
+| Portion size | Portionsgröße | Taille des portions | How people usually have a product: by the piece, slice, bar or portion, and what one weighs |
 | Serving | Portion | Portion | What one person gets of a recipe or a dish |
 | Entry | Eintrag | Entrée | What one person ate, as it stands in the food diary |
 
@@ -33,6 +34,8 @@ or a short hint, not with a term that has to be learned: "Curry, not finished ye
 - **Dish and recipe.** Changing an amount while cooking changes the dish. Texts say so where it matters: "The recipe
   stays."
 - **Food and product.** Lists keep them apart by their heading: "average values" and "values from the package".
+- **Serving and portion.** A serving is a share of a recipe or a dish. A portion size says how much of a product people
+  take at once, such as 40 g of muesli. German calls both "Portion", and English texts say "serving" for both.
 - **Meal and planned meal.** "Meal" alone is the time of the day. Say what is planned with its name.
 - **Dish in a sentence.** Where "dish" sounds stiff, everyday words are fine, such as "How much does the food weigh?".
 
@@ -48,5 +51,6 @@ released with, since older apps and existing databases depend on them:
 | Planned meal | `PlannedMeal` | `recipes` of a week plan day, `plannedMealId` | `weekplan_day_recipe` |
 | Food | `CatalogueFood` | `catalogueFoodId`, `plainFoods` | `catalogue_food` |
 | Product | `DiaryProduct` | `diaryFoodId`, `/diary/foods` | `diary_food` |
+| Portion size | `PortionSize`, `PortionKind` | `portion` | `portion_kind`, `portion_amount` |
 | Product of Open Food Facts | `OpenFoodFactsProduct` | `openFoodFactsBarcode`, `openFoodFacts` | `open_food_facts_product` |
 | Entry | `DiaryEntry` | `/diary/entries` | `diary_entry` |

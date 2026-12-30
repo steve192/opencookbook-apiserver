@@ -26,13 +26,15 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
+import com.sterul.opencookbookapiserver.entities.diary.PortionSize;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 
 /** The only place that reads and writes the data of Open Food Facts, so that it never mixes with our own. */
 @Repository
 class OpenFoodFactsStore {
 
-    private static final String COLUMNS = "barcode, name, brand, unit, package_size, scans, countries, energy_kcal, fat, saturated_fat, "
+    private static final String COLUMNS = "barcode, name, brand, unit, package_size, portion_kind, portion_amount, scans, countries, energy_kcal, fat, saturated_fat, "
             + "carbohydrates, sugar, fibre, protein, salt";
     /** As its index has them. */
     private static final String WORDS = "to_tsvector('simple', open_food_facts_plain(coalesce(brand, '') || ' ' || name))";
@@ -159,7 +161,9 @@ class OpenFoodFactsStore {
 
     private static String line(OpenFoodFactsProduct product, int scans, List<String> countries) {
         var nutrients = product.nutrients();
-        return Stream.of(product.barcode(), quoted(product.name()), quoted(product.brand()), product.unit(), product.packageSize(), scans,
+        var portion = product.portion() == null ? new PortionSize() : product.portion();
+        return Stream.of(product.barcode(), quoted(product.name()), quoted(product.brand()), product.unit(), product.packageSize(),
+                        portion.getKind(), portion.getAmount(), scans,
                         quoted(countries.stream().map(OpenFoodFactsStore::arrayElement).collect(Collectors.joining(",", "{", "}"))),
                         nutrients.getEnergyKcal(), nutrients.getFat(), nutrients.getSaturatedFat(), nutrients.getCarbohydrates(),
                         nutrients.getSugar(), nutrients.getFibre(), nutrients.getProtein(), nutrients.getSalt())
@@ -175,8 +179,10 @@ class OpenFoodFactsStore {
     }
 
     private static OpenFoodFactsProduct product(ResultSet row, int index) throws SQLException {
+        var portionKind = row.getString("portion_kind");
         return new OpenFoodFactsProduct(row.getString("barcode"), row.getString("name"), row.getString("brand"),
                 DiaryUnit.valueOf(row.getString("unit")), row.getObject("package_size", Float.class),
+                portionKind == null ? null : new PortionSize(PortionKind.valueOf(portionKind), row.getFloat("portion_amount")),
                 NutrientValues.builder()
                         .energyKcal(row.getFloat("energy_kcal"))
                         .fat(row.getFloat("fat"))

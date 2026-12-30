@@ -24,15 +24,11 @@ public record FoodLine(IngredientNeed need, Float noteAmount, PackagedProduct pr
                 ? need.getIngredient().getCatalogueFood() : product.getCatalogueFood();
     }
 
-    /** What is in the packages, as a can of a product is as big as its label says. */
-    FoodLine inPackages() {
-        var contents = IngredientNeed.builder().ingredient(need.getIngredient()).amount(need.getAmount() * product.getPackageSize())
+    /** What is in all of them, where its product says how much one holds. */
+    FoodLine holding(float size) {
+        var contents = IngredientNeed.builder().ingredient(need.getIngredient()).amount(need.getAmount() * size)
                 .unit(product.getUnit().getSymbol()).build();
         return new FoodLine(contents, null, product);
-    }
-
-    boolean hasKnownPackage() {
-        return product != null && product.getPackageSize() != null && need.getAmount() != null;
     }
 
     NutrientValues valuesPer100g() {

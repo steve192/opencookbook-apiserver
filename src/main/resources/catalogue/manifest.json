@@ -17,7 +17,7 @@
    "text": "Additional data: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (foundation 2026-04-30, sr legacy 2018-04), fdc.nal.usda.gov."
   }
  ],
- "checksum": "cdf356eb4031557859307e636ef3de8d939462abf43723508e682916120d588b",
+ "checksum": "6e8b579d4027c22c676a029e438594ddeb55234e4a7cda8db55ad0659e67fc22",
  "files": [
   "catalogue.json",
   "units.json",
@@ -30,7 +30,7 @@
   "unbranded.json"
  ],
  "foods": 5348,
- "label": "2026.8",
+ "label": "2026.9",
  "languages": [
   "de",
   "en",

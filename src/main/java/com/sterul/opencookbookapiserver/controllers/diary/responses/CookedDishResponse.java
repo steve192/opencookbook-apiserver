@@ -39,7 +39,7 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
     }
 
     /** @param id null for one of Open Food Facts, which has its barcode instead */
-    public record Product(Long id, String openFoodFactsBarcode, String name, Float packageSize, DiaryUnit unit) {
+    public record Product(Long id, String openFoodFactsBarcode, String name, Float packageSize, UsualPortion portion, DiaryUnit unit) {
 
         private static Product of(DishIngredient line) {
             var own = line.getProduct();
@@ -51,7 +51,8 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
         }
 
         private static Product of(Long id, String openFoodFactsBarcode, PackagedProduct product) {
-            return new Product(id, openFoodFactsBarcode, product.fullName(), product.getPackageSize(), product.getUnit());
+            return new Product(id, openFoodFactsBarcode, product.fullName(), product.getPackageSize(),
+                    UsualPortion.of(product.getPortion()), product.getUnit());
         }
     }
 

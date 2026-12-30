@@ -12,6 +12,9 @@ public interface PackagedProduct {
     /** In {@link #getUnit()}; null where nobody said. */
     Float getPackageSize();
 
+    /** How people usually have it; null where nobody said. */
+    PortionSize getPortion();
+
     /** What the values are for 100 of: GRAM or MILLILITRE. */
     DiaryUnit getUnit();
 

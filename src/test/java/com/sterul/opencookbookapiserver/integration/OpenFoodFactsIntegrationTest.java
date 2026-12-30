@@ -62,7 +62,7 @@ class OpenFoodFactsIntegrationTest extends IntegrationTestBase {
     private static final String MUESLI = "4006381333931";
     private static final String DRINK = "4012345678901";
     private static final String MUESLI_LINE = """
-            {"barcode":"4006381333931","name":"Müsli \\"Früchte\\", süß","brand":"Example Mill","unit":"g","packageSize":500,"scans":7,\
+            {"barcode":"4006381333931","name":"Müsli \\"Früchte\\", süß","brand":"Example Mill","unit":"g","packageSize":500,"servingKind":"piece","servingSize":12.5,"scans":7,\
             "energyKcal":372,"fat":7,"saturatedFat":1.3,"carbohydrates":58.7,"sugar":0.7,"fibre":10,"protein":13.5,"salt":0.02}""";
     private static final String DRINK_LINE = """
             {"barcode":"4012345678901","name":"Muesli drink","unit":"ml","scans":90,"energyKcal":45,"fat":1,"carbohydrates":7,"protein":1}""";
@@ -304,6 +304,26 @@ class OpenFoodFactsIntegrationTest extends IntegrationTestBase {
         send(mockMvc, anna, put(line), ingredient(50, null)).andExpect(jsonPath("$.ingredients[0].product").value(nullValue()));
         send(mockMvc, anna, put(line), ingredient(50, MUESLI)).andExpect(status().isNotFound());
         send(mockMvc, anna, put(line), ingredient(50, "1")).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void whatItCallsAServingCanBeCounted() throws Exception {
+        scan(MUESLI).andExpect(jsonPath("$.openFoodFacts.portion.kind").value("PIECE"))
+                .andExpect(jsonPath("$.openFoodFacts.portion.amount").value(12.5));
+        scan(DRINK).andExpect(jsonPath("$.openFoodFacts.portion").value(nullValue()));
+        send(mockMvc, anna, put(BASE + "/entries/" + UUID.randomUUID()), TestDiary.entry("2026-12-28", "Müsli", 186,
+                "\"openFoodFactsBarcode\":\"" + MUESLI + "\"", "\"amount\":35", "\"unit\":\"GRAM\"")).andExpect(status().isOk());
+        scan(MUESLI).andExpect(jsonPath("$.openFoodFacts.lastAmount").value(35.0));
+
+        var dish = JsonPath.<Integer>read(send(mockMvc, anna, post(BASE + "/dishes"),
+                "{\"title\":\"Cake\",\"servings\":2,\"cookedOn\":\"2026-12-28\"}").andReturn().getResponse().getContentAsString(), "$.id");
+        var line = BASE + "/dishes/" + dish + "/ingredients/" + UUID.randomUUID();
+        send(mockMvc, anna, put(line), ingredient(8, MUESLI).replace("\"g\"", "\"Stück\"")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.ingredients[0].product.portion.amount").value(12.5))
+                .andExpect(jsonPath("$.nutrients.energyKcal").value(372.0));
+        offer("2026-12-06", DRINK_LINE);
+        updater.update();
+        send(mockMvc, anna, put(line), ingredient(16, MUESLI).replace("\"g\"", "\"Stück\"")).andExpect(jsonPath("$.nutrients.energyKcal").value(744.0));
     }
 
     private long unfinishedTables() {

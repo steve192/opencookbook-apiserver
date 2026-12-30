@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.PortionSize;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.DiaryProductRepository;
 import com.sterul.opencookbookapiserver.repositories.SqlLike;
@@ -75,7 +76,7 @@ public class DiaryProductService {
         return products.findAllByOwnerOrderByName(user);
     }
 
-    Optional<DiaryProduct> findUsable(Long id, CookpalUser user) {
+    public Optional<DiaryProduct> findUsable(Long id, CookpalUser user) {
         return products.findById(id).filter(product -> isUsable(product, user, memberships.fellowMemberIdsOf(user)));
     }
 
@@ -84,7 +85,7 @@ public class DiaryProductService {
     public DiaryProduct enterProduct(String gtin, Description description, CookpalUser user) {
         // Sent twice at once, both would find nothing yet.
         products.lockBarcode(gtin);
-        var product = products.findByGtinAndOwner(gtin, user).orElseGet(() -> brandedLike(findByBarcode(gtin, user)));
+        var product = products.findByGtinAndOwner(gtin, user).orElseGet(() -> startedFrom(findByBarcode(gtin, user)));
         product.setGtin(gtin);
         return save(product, description, user);
     }
@@ -103,14 +104,40 @@ public class DiaryProductService {
         return save(product, description, user);
     }
 
+    /**
+     * Counts for somebody's household, whoever of them entered the product. The one everybody sees stays as it is until
+     * enough households say the same.
+     */
+    @Transactional
+    public DiaryProduct setSizes(Long id, Float packageSize, PortionSize portion, CookpalUser user) {
+        var product = findUsable(id, user).orElseThrow(ElementNotFound::new);
+        if (product.getGtin() != null) {
+            products.lockBarcode(product.getGtin());
+        }
+        var changed = product.isShared() ? products.findByGtinAndOwner(product.getGtin(), user).orElseGet(() -> ownLike(product, user))
+                : product;
+        changed.setPackageSize(packageSize);
+        changed.setPortion(portion);
+        return reviewed(changed, user);
+    }
+
+    private static DiaryProduct ownLike(DiaryProduct shared, CookpalUser user) {
+        var product = new DiaryProduct();
+        product.describeLike(shared);
+        product.setGtin(shared.getGtin());
+        product.setOwner(user);
+        return product;
+    }
+
     @Transactional
     public void delete(Long id, CookpalUser user) {
         products.delete(products.findByIdAndOwner(id, user).orElseThrow(ElementNotFound::new));
     }
 
-    private static DiaryProduct brandedLike(Optional<DiaryProduct> known) {
+    /** With what the product of a barcode is known for, as a description may leave some of it out. */
+    private static DiaryProduct startedFrom(Optional<DiaryProduct> known) {
         var product = new DiaryProduct();
-        known.ifPresent(found -> product.setBrand(found.getBrand()));
+        known.ifPresent(product::describeLike);
         return product;
     }
 
@@ -124,6 +151,10 @@ public class DiaryProductService {
         product.setUnit(description.unit());
         product.setCatalogueFood(description.catalogueFoodId() == null ? null : catalogue.getFood(description.catalogueFoodId()));
         product.setOwnNutrients(description.nutrients());
+        return reviewed(product, user);
+    }
+
+    private DiaryProduct reviewed(DiaryProduct product, CookpalUser user) {
         var saved = products.saveAndFlush(product);
         if (saved.getGtin() == null) {
             return saved;

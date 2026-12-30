@@ -2,8 +2,10 @@ package com.sterul.opencookbookapiserver.services.diary;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.LongFunction;
 
@@ -15,8 +17,10 @@ import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryEntry;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
+import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.diary.DishState;
+import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.CookedDishRepository;
@@ -25,6 +29,7 @@ import com.sterul.opencookbookapiserver.repositories.DiaryTargetRepository;
 import com.sterul.opencookbookapiserver.repositories.ServedPlateRepository;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
+import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsProduct;
 
 /** What somebody ate. Nobody but them reads it: not their household, not an administrator. */
 @Service
@@ -61,7 +66,7 @@ public class DiaryEntryService {
 
     /** What the app knows about an entry; the ids name where it came from. */
     public record Eaten(LocalDate day, DiaryMeal meal, String name, Float amount, DiaryUnit unit,
-            NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long productId,
+            Float count, PortionKind countedAs, NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long productId,
             String openFoodFactsBarcode, String plannedMealId, Long dishId) {
     }
 
@@ -94,6 +99,8 @@ public class DiaryEntryService {
         entry.setName(eaten.name().strip());
         entry.setAmount(eaten.amount());
         entry.setUnit(eaten.unit());
+        entry.setCount(eaten.count());
+        entry.setCountedAs(eaten.countedAs());
         entry.setNutrients(eaten.nutrients());
         entry.setRecipe(find(eaten.recipeId(), recipeId -> recipes.findRecipeFor(recipeId, user)));
         entry.setCatalogueFood(find(eaten.catalogueFoodId(), catalogue::findById));
@@ -148,6 +155,16 @@ public class DiaryEntryService {
                 .sorted(Comparator.comparingLong(Habit::times).reversed())
                 .limit(OFTEN_LIMIT)
                 .toList();
+    }
+
+    /** To offer the same amount again. */
+    @Transactional(readOnly = true)
+    public LastAmounts lastAmounts(Collection<CatalogueFood> foods, Collection<DiaryProduct> ofProducts,
+            Collection<OpenFoodFactsProduct> ofOpenFoodFacts, CookpalUser user) {
+        return new LastAmounts(entries.findEaten(user.getUserId(), foods.stream().map(CatalogueFood::getId).toList(),
+                ofProducts.stream().map(DiaryProduct::getId).toList(),
+                ofProducts.stream().map(DiaryProduct::getGtin).filter(Objects::nonNull).toList(),
+                ofOpenFoodFacts.stream().map(OpenFoodFactsProduct::barcode).toList()));
     }
 
     /**

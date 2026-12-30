@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.diary.requests.DiaryProductRequest;
+import com.sterul.opencookbookapiserver.controllers.diary.requests.ProductSizesRequest;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.BrandsResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.DiaryFoodSearchResponse;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.FoodOrProductResponse;
@@ -28,6 +29,7 @@ import com.sterul.opencookbookapiserver.services.SignedInUserService;
 import com.sterul.opencookbookapiserver.services.audit.AuditContext;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.CatalogueSearchService;
 import com.sterul.opencookbookapiserver.services.diary.Barcode;
+import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
 import com.sterul.opencookbookapiserver.services.diary.DiaryProductService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
@@ -51,15 +53,17 @@ public class DiaryFoodController extends DiaryControllerBase {
     private static final int MOST_BRANDS = 5;
 
     private final DiaryProductService products;
+    private final DiaryEntryService entries;
     private final CatalogueSearchService catalogue;
     private final OpenFoodFactsService openFoodFacts;
     private final UserLanguages languages;
     private final AuditContext audit;
 
-    public DiaryFoodController(DiaryProductService products, CatalogueSearchService catalogue,
+    public DiaryFoodController(DiaryProductService products, DiaryEntryService entries, CatalogueSearchService catalogue,
             OpenFoodFactsService openFoodFacts, UserLanguages languages, AuditContext audit, SignedInUserService signedInUser) {
         super(signedInUser);
         this.products = products;
+        this.entries = entries;
         this.catalogue = catalogue;
         this.openFoodFacts = openFoodFacts;
         this.languages = languages;
@@ -71,18 +75,23 @@ public class DiaryFoodController extends DiaryControllerBase {
     public DiaryFoodSearchResponse search(@RequestParam @NotBlank @Size(max = 120) String query) {
         var user = getDiaryKeeper();
         var language = languages.forUser(user).getLanguage();
+        var plainFoods = catalogue.search(query, language, MOST_PLAIN_FOODS).stream().map(CatalogueSearchService.Found::food).toList();
+        var found = products.search(query, MOST_PRODUCTS, user);
+        var foundThere = openFoodFacts.search(query, language, MOST_OF_OPEN_FOOD_FACTS);
+        var last = entries.lastAmounts(plainFoods, found, foundThere, user);
         return new DiaryFoodSearchResponse(
-                catalogue.search(query, language, MOST_PLAIN_FOODS).stream()
-                        .map(found -> FoodOrProductResponse.of(found.food(), language)).toList(),
-                products.search(query, MOST_PRODUCTS, user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList(),
-                openFoodFacts.search(query, language, MOST_OF_OPEN_FOOD_FACTS).stream().map(FoodOrProductResponse::of).toList());
+                plainFoods.stream().map(food -> FoodOrProductResponse.of(food, language, last.of(food))).toList(),
+                found.stream().map(product -> FoodOrProductResponse.of(product, user, last.of(product))).toList(),
+                foundThere.stream().map(product -> FoodOrProductResponse.of(product, last.of(product))).toList());
     }
 
     @Operation(summary = "The products you entered")
     @GetMapping("/mine")
     public List<FoodOrProductResponse> getMine() {
         var user = getDiaryKeeper();
-        return products.enteredBy(user).stream().map(product -> FoodOrProductResponse.of(product, user)).toList();
+        var mine = products.enteredBy(user);
+        var last = entries.lastAmounts(List.of(), mine, List.of(), user);
+        return mine.stream().map(product -> FoodOrProductResponse.of(product, user, last.of(product))).toList();
     }
 
     @Operation(summary = "Brands to choose from while typing one",
@@ -99,8 +108,9 @@ public class DiaryFoodController extends DiaryControllerBase {
         var user = getDiaryKeeper();
         var gtin = Barcode.gtin(barcode);
         return new ScannedProductResponse(
-                products.findByBarcode(gtin, user).map(product -> FoodOrProductResponse.of(product, user)).orElse(null),
-                openFoodFacts.find(gtin).map(FoodOrProductResponse::of).orElse(null));
+                products.findByBarcode(gtin, user).map(product -> response(product, user)).orElse(null),
+                openFoodFacts.find(gtin).map(product -> FoodOrProductResponse.of(product,
+                        entries.lastAmounts(List.of(), List.of(), List.of(product), user).of(product))).orElse(null));
     }
 
     @Operation(summary = "What a barcode is among the products entered here",
@@ -109,8 +119,25 @@ public class DiaryFoodController extends DiaryControllerBase {
     @GetMapping("/barcode/{barcode}")
     public FoodOrProductResponse getByBarcode(@PathVariable String barcode) {
         var user = getDiaryKeeper();
-        return products.findByBarcode(Barcode.gtin(barcode), user).map(product -> FoodOrProductResponse.of(product, user))
+        return products.findByBarcode(Barcode.gtin(barcode), user).map(product -> response(product, user))
                 .orElseThrow(ElementNotFound::new);
+    }
+
+    @Operation(summary = "A product you can use")
+    @GetMapping("/{id}")
+    public FoodOrProductResponse get(@PathVariable Long id) {
+        var user = getDiaryKeeper();
+        return products.findUsable(id, user).map(product -> response(product, user)).orElseThrow(ElementNotFound::new);
+    }
+
+    @Operation(summary = "Say how big a package and a piece of a product are",
+            description = "Counts for you and your household, and for everybody once enough households said the same. "
+                    + "The answer may be another product: your own version of one shared with everybody.")
+    @Audited(AuditAction.DIARY_FOOD_UPDATED)
+    @PutMapping("/{id}/sizes")
+    public FoodOrProductResponse setSizes(@PathVariable Long id, @Valid @RequestBody ProductSizesRequest request) {
+        var user = getDiaryKeeper();
+        return saved(products.setSizes(id, request.packageSize(), request.portion() == null ? null : request.portion().toPortionSize(), user), user);
     }
 
     @Operation(summary = "Say what a barcode is",
@@ -153,6 +180,10 @@ public class DiaryFoodController extends DiaryControllerBase {
 
     private FoodOrProductResponse saved(DiaryProduct product, CookpalUser user) {
         audit.target(product.getId());
-        return FoodOrProductResponse.of(product, user);
+        return response(product, user);
+    }
+
+    private FoodOrProductResponse response(DiaryProduct product, CookpalUser user) {
+        return FoodOrProductResponse.of(product, user, entries.lastAmounts(List.of(), List.of(product), List.of(), user).of(product));
     }
 }

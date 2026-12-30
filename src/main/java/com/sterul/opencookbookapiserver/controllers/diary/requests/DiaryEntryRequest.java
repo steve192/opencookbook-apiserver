@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
 import com.sterul.opencookbookapiserver.services.diary.Barcode;
 import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
 
@@ -20,6 +21,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * @param amount    null, like the unit, where only the calories are known
+ * @param count     how many of what countedAs says the amount is; left out for something weighed
  * @param nutrients of the whole amount, as the app showed them
  * @param dishId    left out, the entry keeps the dish it has
  */
@@ -29,6 +31,8 @@ public record DiaryEntryRequest(
         @NotBlank @Size(max = 255) String name,
         @Positive @Max(100_000) Float amount,
         DiaryUnit unit,
+        @Positive @Max(100_000) Float count,
+        PortionKind countedAs,
         @NotNull @Valid Nutrients nutrients,
         Long recipeId,
         Long catalogueFoodId,
@@ -47,6 +51,12 @@ public record DiaryEntryRequest(
 
     @AssertTrue
     @JsonIgnore
+    public boolean isCountOfSomething() {
+        return count == null ? countedAs == null : amount != null && countedAs != null && countedAs != PortionKind.WEIGHED;
+    }
+
+    @AssertTrue
+    @JsonIgnore
     public boolean isEnergyPlausible() {
         return nutrients == null || nutrients.energyKcal() != null && nutrients.energyKcal() <= MOST_KCAL;
     }
@@ -58,7 +68,7 @@ public record DiaryEntryRequest(
     }
 
     public DiaryEntryService.Eaten toEaten() {
-        return new DiaryEntryService.Eaten(day, meal, name, amount, unit, nutrients.toValues(), recipeId,
+        return new DiaryEntryService.Eaten(day, meal, name, amount, unit, count, countedAs, nutrients.toValues(), recipeId,
                 catalogueFoodId, diaryFoodId, openFoodFactsBarcode, plannedMealId, dishId);
     }
 }

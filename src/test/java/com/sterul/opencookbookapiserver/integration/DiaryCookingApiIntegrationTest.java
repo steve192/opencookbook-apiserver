@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
@@ -207,6 +208,28 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
         assertTrue(ingredientRepository.findByNameAndOwner(coconutMilk, userRepository.findByEmailAddress(bert)).isEmpty());
         putIngredient(anna, dish, lineOf(started, 1), coconutMilk, "\"amount\":1", "\"diaryFoodId\":999999")
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void aProductIsCountedBySizesOfItsOwn_inEveryLanguage() throws Exception {
+        var started = start(anna, TODAY, 4, false);
+        var dish = id(started);
+        var product = number(send(mockMvc, anna, post(BASE + "/foods"),
+                "{\"name\":\"Light\",\"unit\":\"GRAM\",\"nutrients\":{\"energyKcal\":100,"
+                        + "\"fat\":7,\"saturatedFat\":6,\"carbohydrates\":2,\"sugar\":1,\"protein\":1,\"salt\":0.1}}"), "$.diaryFoodId");
+        for (var words : Map.of("PIECE", List.of("Stück", "piece", "pieces", "pièce", "pièces"),
+                "SLICE", List.of("Scheibe", "Scheiben", "slice", "slices", "tranche", "tranches"),
+                "BAR", List.of("Riegel", "bar", "bars", "barre", "barres"),
+                "PORTION", List.of("Portion", "Portionen", "portion", "portions"),
+                "PACKAGE", List.of("Packung", "Packungen", "package", "packages", "paquet", "paquets")).entrySet()) {
+            var amount = "PACKAGE".equals(words.getKey()) ? "" : ",\"amount\":20";
+            send(mockMvc, anna, put(BASE + "/foods/" + product + "/sizes"),
+                    "{\"packageSize\":150,\"portion\":{\"kind\":\"" + words.getKey() + "\"" + amount + "}}").andExpect(status().isOk());
+            for (var word : words.getValue()) {
+                putIngredient(anna, dish, lineOf(started, 1), coconutMilk, "\"amount\":3", "\"unit\":\"" + word + "\"", "\"diaryFoodId\":" + product)
+                        .andExpect(jsonPath("$.ingredients[1].energyKcal").value("PACKAGE".equals(words.getKey()) ? 450.0 : 60.0));
+            }
+        }
     }
 
     @Test
