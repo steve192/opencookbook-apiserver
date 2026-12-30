@@ -33,6 +33,7 @@ import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
 import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsProduct;
 import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsService;
+import com.sterul.opencookbookapiserver.services.nutrition.calculation.GramsResolver;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutrientAmounts;
@@ -55,10 +56,11 @@ public class CookingService {
     private final RecipeService recipes;
     private final UnbrandedFoods unbranded;
     private final OpenFoodFactsService openFoodFacts;
+    private final GramsResolver grams;
 
     public CookingService(CookedDishRepository dishes, DishIngredientRepository dishIngredients, HomeDishes homeDishes,
             DishContents contents, KitchenPots pots, DiaryProductService products, IngredientService ingredients,
-            RecipeService recipes, UnbrandedFoods unbranded, OpenFoodFactsService openFoodFacts) {
+            RecipeService recipes, UnbrandedFoods unbranded, OpenFoodFactsService openFoodFacts, GramsResolver grams) {
         this.dishes = dishes;
         this.dishIngredients = dishIngredients;
         this.homeDishes = homeDishes;
@@ -69,6 +71,7 @@ public class CookingService {
         this.recipes = recipes;
         this.unbranded = unbranded;
         this.openFoodFacts = openFoodFacts;
+        this.grams = grams;
     }
 
     /**
@@ -340,10 +343,14 @@ public class CookingService {
                 || !unbrandedIds.contains(counted.food().base().getId());
     }
 
-    private static CookedDishView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
+    private CookedDishView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
         var need = written.needOf(line);
-        return need == null ? null : new CookedDishView.Written(written.indexOf(line), need,
-                need.getAmount() == null ? null : (float) (need.getAmount() * dish.timesTheRecipe()));
+        if (need == null) {
+            return null;
+        }
+        var times = dish.timesTheRecipe();
+        return new CookedDishView.Written(written.indexOf(line), need, need.getAmount() == null ? null : (float) (need.getAmount() * times),
+                grams.gramsOf(need.getAmount(), need.getUnit(), need.getNote(), need.getIngredient()).map(weight -> weight * times).orElse(null));
     }
 
     private static ApiException invalid(String message) {

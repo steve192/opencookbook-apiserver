@@ -32,9 +32,9 @@ public interface DiaryEntryRepository extends JpaRepository<DiaryEntry, String> 
     @Query("select new com.sterul.opencookbookapiserver.repositories.projections.EatenAmount(entry.catalogueFood.id, product.id, product.gtin, "
             + "entry.openFoodFactsBarcode, entry.amount, entry.unit, entry.countedAs) "
             + "from DiaryEntry entry left join entry.product product where entry.userId = :userId "
-            + "and (entry.catalogueFood.id in :foodIds or product.id in :productIds or product.gtin in :gtins "
+            + "and entry.eatenOn >= :since and (entry.catalogueFood.id in :foodIds or product.id in :productIds or product.gtin in :gtins "
             + "or entry.openFoodFactsBarcode in :openFoodFactsBarcodes) order by entry.eatenOn desc, entry.createdOn desc")
-    List<EatenAmount> findEaten(Long userId, Collection<Long> foodIds, Collection<Long> productIds, Collection<String> gtins,
+    List<EatenAmount> findEaten(Long userId, LocalDate since, Collection<Long> foodIds, Collection<Long> productIds, Collection<String> gtins,
             Collection<String> openFoodFactsBarcodes);
 
     List<DiaryEntry> findAllByUserIdOrderByEatenOnAscCreatedOnAsc(Long userId);

@@ -13,6 +13,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 
@@ -46,7 +47,7 @@ public class OpenFoodFactsUpdater {
     private final ObjectMapper json;
     private final OpencookbookConfiguration.OpenFoodFacts configuration;
     private final Clock clock;
-    private Failure lastFailure;
+    private volatile Failure lastFailure;
 
     public OpenFoodFactsUpdater(OpenFoodFactsStore store, VerifiedDownloads downloads, ObjectMapper json,
             OpencookbookConfiguration configuration, Clock clock) {
@@ -77,12 +78,25 @@ public class OpenFoodFactsUpdater {
 
         OpenFoodFactsProduct toProduct() {
             return new OpenFoodFactsProduct(barcode, name, brand, DiaryUnit.ofSymbol(unit), packageSize,
-                    servingKind == null ? null : new PortionSize(PortionKind.ofUnitKey(servingKind).orElseThrow(), servingSize),
+                    portion(),
                     new NutrientValues(energyKcal, null, fat, saturatedFat, carbohydrates, sugar, fibre, protein, salt));
+        }
+
+        /** A newer file may count in something this server does not know yet. */
+        private PortionSize portion() {
+            return Optional.ofNullable(servingKind).flatMap(PortionKind::ofUnitKey).map(kind -> new PortionSize(kind, servingSize)).orElse(null);
         }
     }
 
-    public synchronized void update() {
+    public void update() {
+        try {
+            store.oneAtATime(this::updateNow);
+        } catch (DataAccessException e) {
+            tryLater(e);
+        }
+    }
+
+    private void updateNow() {
         try {
             if (!configuration.isEnabled()) {
                 removeData();
@@ -93,8 +107,12 @@ public class OpenFoodFactsUpdater {
                 load(offered);
             }
         } catch (IOException | JacksonException | DataAccessException | TransactionException e) {
-            log.warn("Could not update the data of Open Food Facts, trying again later: {}", e.toString());
+            tryLater(e);
         }
+    }
+
+    private static void tryLater(Exception failure) {
+        log.warn("Could not update the data of Open Food Facts, trying again later: {}", failure.toString());
     }
 
     private boolean isLoaded(Manifest offered) {

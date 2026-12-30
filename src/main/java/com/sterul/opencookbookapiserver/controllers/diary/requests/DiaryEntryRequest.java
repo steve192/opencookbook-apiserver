@@ -2,6 +2,8 @@ package com.sterul.opencookbookapiserver.controllers.diary.requests;
 
 import java.time.LocalDate;
 
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryMeal;
@@ -9,6 +11,7 @@ import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
 import com.sterul.opencookbookapiserver.services.diary.Barcode;
 import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
@@ -67,8 +70,10 @@ public record DiaryEntryRequest(
         return diaryFoodId == null || openFoodFactsBarcode == null;
     }
 
-    public DiaryEntryService.Eaten toEaten() {
-        return new DiaryEntryService.Eaten(day, meal, name, amount, unit, count, countedAs, nutrients.toValues(), recipeId,
-                catalogueFoodId, diaryFoodId, openFoodFactsBarcode, plannedMealId, dishId);
+    public DiaryEntryService.Eaten toEaten(Version client) {
+        // Apps up to level 10 send back the count they got, whatever they did to the amount.
+        var canCount = !ApiLevel.atMost(client, ApiLevel.L10);
+        return new DiaryEntryService.Eaten(day, meal, name, amount, unit, canCount ? count : null, canCount ? countedAs : null, !canCount, nutrients.toValues(),
+                recipeId, catalogueFoodId, diaryFoodId, openFoodFactsBarcode, plannedMealId, dishId);
     }
 }

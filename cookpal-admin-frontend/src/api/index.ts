@@ -25,6 +25,7 @@ import {
   NameRuleKind,
   NutritionDataset,
   PagedModel,
+  ProductSizes,
   Recipe,
   RecipeCollection,
   RecipeCollectionStatistics,
@@ -282,6 +283,8 @@ export const FeaturesApi = {
 export const ScannedProductsApi = {
   getAll: () => http.get<ScannedProducts>('/admin/diary-foods'),
   shareNow: (id: number) => http.post<ScannedProducts>(`/admin/diary-foods/${id}/share`),
+  setSizes: (id: number, sizes: ProductSizes) => http.put<ScannedProducts>(`/admin/diary-foods/${id}/sizes`, sizes),
+  delete: (id: number) => http.delete<ScannedProducts>(`/admin/diary-foods/${id}`),
   setConfirmations: (households: number) =>
     http.put<ScannedProducts>('/admin/diary-foods/confirmations', {households}),
 };

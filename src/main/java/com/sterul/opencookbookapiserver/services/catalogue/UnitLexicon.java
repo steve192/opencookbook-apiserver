@@ -26,7 +26,12 @@ public class UnitLexicon {
     private final Map<String, Map<String, String>> firstWords;
     /** Per language, the words to choose a unit from. */
     private final Map<String, List<String>> choices;
+    private final List<CountUnit> countUnits;
     private final int longestUnitWords;
+
+    /** @param words in every language */
+    public record CountUnit(CatalogueDataset.Unit unit, List<String> words) {
+    }
 
     public UnitLexicon(CatalogueDatasetReader reader) {
         unitsByKey = reader.units().units().stream()
@@ -36,6 +41,10 @@ public class UnitLexicon {
             lexicon.units().forEach((key, words) -> words.forEach(word -> byWord.put(IngredientNames.normalise(word), unitsByKey.get(key))));
         }
         unitsByWord = Map.copyOf(byWord);
+        countUnits = reader.units().units().stream().filter(unit -> unit.kind() == CatalogueDataset.UnitKind.COUNT)
+                .map(unit -> new CountUnit(unit, reader.lexicons().lexicons().stream()
+                        .flatMap(lexicon -> lexicon.units().getOrDefault(unit.key(), List.of()).stream()).distinct().toList()))
+                .toList();
         longestUnitWords = unitsByWord.keySet().stream().mapToInt(word -> word.split(" ").length).max().orElse(1);
         firstWords = reader.lexicons().lexicons().stream().collect(Collectors.toUnmodifiableMap(
                 CatalogueDataset.Lexicon::language,
@@ -59,6 +68,11 @@ public class UnitLexicon {
     /** The first word of every unit in the language, the common ones first, the others by name; none for a language without a lexicon. */
     public List<String> wordsIn(String language) {
         return choices.getOrDefault(language, List.of());
+    }
+
+    /** Units like a slice or a can, whose weight depends on the food. */
+    public List<CountUnit> countUnits() {
+        return countUnits;
     }
 
     /** The unit as the language writes it: "EL" is "c. à soupe" in French; unchanged where either is unknown. */

@@ -3,6 +3,7 @@ package com.sterul.opencookbookapiserver.controllers.diary.requests;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.controllers.diary.responses.UsualPortion;
 import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
+import com.sterul.opencookbookapiserver.entities.diary.PortionSize;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
@@ -19,5 +20,9 @@ public record ProductSizesRequest(@Positive @Max(100_000) Float packageSize, @Va
     @JsonIgnore
     public boolean isPackageKnownWhereItCounts() {
         return packageSize != null || portion == null || portion.kind() != PortionKind.PACKAGE;
+    }
+
+    public PortionSize portionSize() {
+        return portion == null ? null : portion.toPortionSize();
     }
 }

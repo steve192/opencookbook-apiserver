@@ -192,7 +192,7 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
         var started = start(anna, TODAY, 4, false);
         var dish = id(started);
         var light = number(send(mockMvc, anna, post(BASE + "/foods"),
-                "{\"name\":\"Light\",\"packageSize\":400,\"unit\":\"MILLILITRE\",\"nutrients\":{\"energyKcal\":75,"
+                "{\"name\":\"Light\",\"unit\":\"MILLILITRE\",\"nutrients\":{\"energyKcal\":75,"
                         + "\"fat\":7,\"saturatedFat\":6,\"carbohydrates\":2,\"sugar\":1,\"protein\":1,\"salt\":0.1}}"), "$.diaryFoodId");
         putIngredient(anna, dish, lineOf(started, 1), coconutMilk, "\"amount\":400", "\"unit\":\"ml\"", "\"diaryFoodId\":" + light)
                 .andExpect(jsonPath("$.ingredients[1].product.name").value("Light"))
@@ -208,6 +208,16 @@ class DiaryCookingApiIntegrationTest extends IntegrationTestBase {
         assertTrue(ingredientRepository.findByNameAndOwner(coconutMilk, userRepository.findByEmailAddress(bert)).isEmpty());
         putIngredient(anna, dish, lineOf(started, 1), coconutMilk, "\"amount\":1", "\"diaryFoodId\":999999")
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void theRecipeSaysWhatItsAmountWeighs_forAsManyAsAreCookedFor() throws Exception {
+        jdbc.update("UPDATE ingredient_need SET amount = 2, unit = 'Dose', note = '400 g' WHERE ingredient_id IN (SELECT id FROM ingredient WHERE name = ?)", chicken);
+        jdbc.update("UPDATE ingredient_need SET amount = 1, unit = 'Scheibe' WHERE ingredient_id IN (SELECT id FROM ingredient WHERE name = ?)", coconutMilk);
+
+        start(anna, TODAY, 2, false).andExpect(jsonPath("$.ingredients[0].written.amount").value(1.0))
+                .andExpect(jsonPath("$.ingredients[0].written.grams").value(400.0))
+                .andExpect(jsonPath("$.ingredients[1].written.grams").value(nullValue()));
     }
 
     @Test

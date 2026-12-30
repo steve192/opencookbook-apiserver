@@ -37,7 +37,8 @@ export function EntityFormDialog<V extends FormValues<V>>(props: {
     setValues((current) => ({...current, [name]: value} as V));
 
   const fields = props.fields.filter((field) => field.visible?.(values) ?? true);
-  const missing = fields.filter((field) => field.required && isEmpty(values[field.name]));
+  const missing = fields.filter(({name, required}) =>
+    (typeof required === 'function' ? required(values) : required) && isEmpty(values[name]));
 
   const submit = async () => {
     setTouched(true);
@@ -74,7 +75,7 @@ export function EntityFormDialog<V extends FormValues<V>>(props: {
                 <FormField
                   field={field}
                   value={values[field.name]}
-                  invalid={touched && field.required === true && isEmpty(values[field.name])}
+                  invalid={touched && missing.includes(field)}
                   onChange={(value) => set(field.name, value)}
                 />
               </Fragment>

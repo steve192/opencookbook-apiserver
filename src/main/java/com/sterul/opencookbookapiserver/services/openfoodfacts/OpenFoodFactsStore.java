@@ -22,6 +22,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -66,6 +67,23 @@ class OpenFoodFactsStore {
     interface Target {
 
         void accept(OpenFoodFactsProduct product, int scans, List<String> countries) throws IOException;
+    }
+
+    /**
+     * Several servers on one database would load into the same table, so one waits for the other. A server that is
+     * killed frees the lock by disconnecting.
+     */
+    void oneAtATime(Runnable update) {
+        connections.execute((ConnectionCallback<Void>) connection -> {
+            var session = JdbcClient.create(new SingleConnectionDataSource(connection, true));
+            session.sql("SELECT pg_advisory_lock(hashtext('open_food_facts'))").query().singleRow();
+            try {
+                update.run();
+            } finally {
+                session.sql("SELECT pg_advisory_unlock(hashtext('open_food_facts'))").query().singleRow();
+            }
+            return null;
+        });
     }
 
     Optional<OpenFoodFactsRelease> release() {

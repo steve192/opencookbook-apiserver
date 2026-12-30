@@ -423,7 +423,7 @@ each release's; nothing else writes them. Their rows go with their food.
 |---|---|---|
 | `catalogue_food_id` | bigint → `catalogue_food` | The primary key: a food that is the same whoever sells it, so the food diary does not suggest scanning it |
 
-## Food diary (`V58`-`V65`)
+## Food diary (`V58`-`V67`)
 
 Values are copied into an entry when it is made, so changing a recipe or a product later leaves the past alone.
 `cookpal_user.food_diary` says whether somebody keeps one (null: not asked yet), `cookpal_user.hidden_diary_meals`

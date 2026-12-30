@@ -32,7 +32,6 @@ import com.sterul.opencookbookapiserver.services.diary.Barcode;
 import com.sterul.opencookbookapiserver.services.diary.DiaryEntryService;
 import com.sterul.opencookbookapiserver.services.diary.DiaryProductService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
-import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 import com.sterul.opencookbookapiserver.services.languages.UserLanguages;
 import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsService;
 
@@ -109,8 +108,8 @@ public class DiaryFoodController extends DiaryControllerBase {
         var gtin = Barcode.gtin(barcode);
         return new ScannedProductResponse(
                 products.findByBarcode(gtin, user).map(product -> response(product, user)).orElse(null),
-                openFoodFacts.find(gtin).map(product -> FoodOrProductResponse.of(product,
-                        entries.lastAmounts(List.of(), List.of(), List.of(product), user).of(product))).orElse(null));
+                openFoodFacts.find(gtin).map(product -> FoodOrProductResponse.of(product, entries.lastAmount(product, user)))
+                        .orElse(null));
     }
 
     @Operation(summary = "What a barcode is among the products entered here",
@@ -137,7 +136,7 @@ public class DiaryFoodController extends DiaryControllerBase {
     @PutMapping("/{id}/sizes")
     public FoodOrProductResponse setSizes(@PathVariable Long id, @Valid @RequestBody ProductSizesRequest request) {
         var user = getDiaryKeeper();
-        return saved(products.setSizes(id, request.packageSize(), request.portion() == null ? null : request.portion().toPortionSize(), user), user);
+        return saved(products.setSizes(id, request.packageSize(), request.portionSize(), user), user);
     }
 
     @Operation(summary = "Say what a barcode is",
@@ -146,7 +145,7 @@ public class DiaryFoodController extends DiaryControllerBase {
     @PutMapping("/barcode/{barcode}")
     public FoodOrProductResponse saveProduct(@PathVariable String barcode, @Valid @RequestBody DiaryProductRequest request, Version client) {
         var user = getDiaryKeeper();
-        return saved(products.enterProduct(Barcode.gtin(barcode), request.toDescription(knowsNoBrands(client)), user), user);
+        return saved(products.enterProduct(Barcode.gtin(barcode), request.toDescription(client), user), user);
     }
 
     @Operation(summary = "Add a product of your own without a barcode")
@@ -155,7 +154,7 @@ public class DiaryFoodController extends DiaryControllerBase {
     @ResponseStatus(HttpStatus.CREATED)
     public FoodOrProductResponse add(@Valid @RequestBody DiaryProductRequest request, Version client) {
         var user = getDiaryKeeper();
-        return saved(products.add(request.toDescription(knowsNoBrands(client)), user), user);
+        return saved(products.add(request.toDescription(client), user), user);
     }
 
     @Operation(summary = "Change a product you entered")
@@ -163,7 +162,7 @@ public class DiaryFoodController extends DiaryControllerBase {
     @PutMapping("/{id}")
     public FoodOrProductResponse update(@PathVariable Long id, @Valid @RequestBody DiaryProductRequest request, Version client) {
         var user = getDiaryKeeper();
-        return saved(products.update(id, request.toDescription(knowsNoBrands(client)), user), user);
+        return saved(products.update(id, request.toDescription(client), user), user);
     }
 
     @Operation(summary = "Delete a product you entered", description = "Diary entries of it stay.")
@@ -174,16 +173,12 @@ public class DiaryFoodController extends DiaryControllerBase {
         products.delete(id, getDiaryKeeper());
     }
 
-    private static boolean knowsNoBrands(Version client) {
-        return ApiLevel.atMost(client, ApiLevel.L8);
-    }
-
     private FoodOrProductResponse saved(DiaryProduct product, CookpalUser user) {
         audit.target(product.getId());
         return response(product, user);
     }
 
     private FoodOrProductResponse response(DiaryProduct product, CookpalUser user) {
-        return FoodOrProductResponse.of(product, user, entries.lastAmounts(List.of(), List.of(product), List.of(), user).of(product));
+        return FoodOrProductResponse.of(product, user, entries.lastAmount(product, user));
     }
 }

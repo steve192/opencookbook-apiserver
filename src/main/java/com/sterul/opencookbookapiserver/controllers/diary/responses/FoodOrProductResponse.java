@@ -50,7 +50,7 @@ public record FoodOrProductResponse(Long catalogueFoodId, Long diaryFoodId, Stri
     }
 
     private static List<Portion> portionsOf(CatalogueFood food) {
-        return food.getPortions().stream().map(portion -> new Portion(portion.getUnitKey(), portion.getGrams())).toList();
+        return food.portionsWithBase().stream().map(portion -> new Portion(portion.getUnitKey(), portion.getGrams())).toList();
     }
 
     private static Origin originOf(DiaryProduct product, CookpalUser reader) {

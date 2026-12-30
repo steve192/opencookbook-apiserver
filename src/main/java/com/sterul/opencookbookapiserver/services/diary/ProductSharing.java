@@ -1,9 +1,12 @@
 package com.sterul.opencookbookapiserver.services.diary;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
@@ -15,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
+import com.sterul.opencookbookapiserver.entities.diary.PortionSize;
 import com.sterul.opencookbookapiserver.repositories.DiaryEntryRepository;
 import com.sterul.opencookbookapiserver.repositories.DiaryProductRepository;
 import com.sterul.opencookbookapiserver.repositories.DishIngredientRepository;
@@ -82,7 +86,7 @@ public class ProductSharing {
         });
         firstAgreed(waiting, isEnough).ifPresent(same -> {
             var product = shared.orElseGet(DiaryProduct::new);
-            describe(product, withMostFrequentName(same));
+            product.describeLike(withMostFrequentName(same));
             takeAgreedSizes(product, same, isEnough);
             publish(product, gtin, same);
         });
@@ -100,8 +104,8 @@ public class ProductSharing {
 
     /** People weigh a piece themselves, so what one of them says is not yet true for everybody. */
     private static void takeAgreedSizes(DiaryProduct shared, List<DiaryProduct> same, Predicate<List<DiaryProduct>> isEnough) {
-        agreed(same, DiaryProduct::getPackageSize, isEnough).ifPresent(shared::setPackageSize);
-        agreed(same, DiaryProduct::getPortion, isEnough).ifPresent(shared::setPortion);
+        shared.setSizes(agreed(same, DiaryProduct::getPackageSize, isEnough).orElse(shared.getPackageSize()),
+                agreed(same, DiaryProduct::getPortion, isEnough).orElse(shared.getPortion()));
     }
 
     private static <T> Optional<T> agreed(List<DiaryProduct> same, Function<DiaryProduct, T> said, Predicate<List<DiaryProduct>> isEnough) {
@@ -109,41 +113,48 @@ public class ProductSharing {
                 .filter(isEnough).max(Comparator.comparing(List::size)).map(saying -> said.apply(saying.getFirst()));
     }
 
-    /** Its sizes stay, as they are agreed on by themselves. */
-    private static void describe(DiaryProduct shared, DiaryProduct like) {
-        var packageSize = shared.getPackageSize();
-        var portion = shared.getPortion();
-        shared.describeLike(like);
-        shared.setPackageSize(packageSize);
-        shared.setPortion(portion);
-    }
-
     /** An administrator's decision, whatever the names and the number of households. */
     public void shareNow(Long foodId) {
-        var chosen = products.findById(foodId).filter(product -> product.getGtin() != null && !product.isShared())
+        var chosen = products.findLocked(foodId).filter(product -> product.getGtin() != null && !product.isShared())
                 .orElseThrow(ElementNotFound::new);
-        products.lockBarcode(chosen.getGtin());
         var known = products.findAllByGtin(chosen.getGtin());
         var shared = known.stream().filter(DiaryProduct::isShared).findFirst().orElseGet(DiaryProduct::new);
-        describe(shared, chosen);
+        shared.describeLike(chosen);
         takeAgreedSizes(shared, List.of(chosen), same -> true);
         publish(shared, chosen.getGtin(), known.stream()
                 .filter(product -> !product.isShared() && ProductAgreement.sameContent(chosen, product)).toList());
     }
 
+    /**
+     * An administrator's decision, which holds until enough households say something else. Whoever changed only one of
+     * the sizes never said the other, so theirs is corrected too.
+     */
+    public void setSizes(Long foodId, Float packageSize, PortionSize portion) {
+        var shared = findShared(foodId);
+        var same = agreeingWith(shared, products.findAllByGtin(shared.getGtin()).stream().filter(product -> !product.isShared()).toList());
+        same.forEach(own -> own.setSizes(
+                Objects.equals(own.getPackageSize(), shared.getPackageSize()) ? packageSize : own.getPackageSize(),
+                Objects.equals(own.getPortion(), shared.getPortion()) ? portion : own.getPortion()));
+        shared.setSizes(packageSize, portion);
+        replace(same, products.saveAndFlush(shared));
+    }
+
+    /** What people ate stays in their diaries, and so does an entry of their own for the barcode. */
+    public void deleteShared(Long foodId) {
+        products.delete(findShared(foodId));
+    }
+
+    private DiaryProduct findShared(Long foodId) {
+        return products.findLocked(foodId).filter(DiaryProduct::isShared).orElseThrow(ElementNotFound::new);
+    }
+
     /** Products waiting for enough households are shared at once where they now have them. */
     public void setConfirmations(int households) {
         settings.setProductConfirmations(households);
-        products.findAllByGtinIsNotNullOrderByName().stream().filter(product -> !product.isShared())
-                .collect(Collectors.groupingBy(DiaryProduct::getGtin, TreeMap::new, Collectors.counting()))
-                .forEach((gtin, entered) -> {
-                    if (entered >= households) {
-                        review(gtin);
-                    }
-                });
+        products.findGtinsEnteredBy(households).forEach(this::review);
     }
 
-    /** One per barcode and different content; never whose they are. */
+    /** One per barcode, different content and different sizes; never whose they are. */
     @Transactional(readOnly = true)
     public List<Product> products() {
         var needed = settings.getProductConfirmations();
@@ -155,19 +166,27 @@ public class ProductSharing {
                     known.stream().filter(DiaryProduct::isShared)
                             .forEach(product -> entered.add(new Product(product, Progress.SHARED, 0)));
                     var waiting = new ArrayList<>(known.stream().filter(product -> !product.isShared()).toList());
+                    // Of these only a size or the brand is waiting, and each size for itself.
+                    known.stream().filter(DiaryProduct::isShared).map(product -> agreeingWith(product, waiting)).toList().forEach(same -> {
+                        waiting.removeAll(same);
+                        bySizes(same).forEach(alike -> entered.add(new Product(alike.getFirst(), Progress.WAITING,
+                                householdsOfOwners.countDistinct(ownersOf(alike)))));
+                    });
                     while (!waiting.isEmpty()) {
                         var first = waiting.getFirst();
                         var same = waiting.stream().filter(product -> ProductAgreement.sameContent(first, product)).toList();
                         waiting.removeAll(same);
-                        // Then only its brand or a size is still waiting.
-                        var isShared = known.stream().anyMatch(product -> product.isShared() && ProductAgreement.sameContent(first, product));
                         var households = householdsOfOwners.countDistinct(ownersOf(same));
-                        entered.add(new Product(first, households >= needed && !isShared ? Progress.DIFFERENT_NAMES : Progress.WAITING,
-                                households));
+                        var progress = households >= needed ? Progress.DIFFERENT_NAMES : Progress.WAITING;
+                        bySizes(same).forEach(alike -> entered.add(new Product(alike.getFirst(), progress, households)));
                     }
                 });
         entered.sort(Comparator.comparing(product -> product.product().fullName(), String.CASE_INSENSITIVE_ORDER));
         return entered;
+    }
+
+    private static Collection<List<DiaryProduct>> bySizes(List<DiaryProduct> same) {
+        return same.stream().collect(Collectors.groupingBy(product -> Arrays.asList(product.getPackageSize(), product.getPortion()))).values();
     }
 
     /**

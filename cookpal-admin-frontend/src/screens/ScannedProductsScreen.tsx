@@ -1,10 +1,15 @@
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import LayersClearIcon from '@mui/icons-material/LayersClear';
 import PublicIcon from '@mui/icons-material/Public';
 import {Stack, TextField, Typography} from '@mui/material';
 import {useMemo, useState} from 'react';
-import {ProductProgress, ScannedProduct, ScannedProducts, ScannedProductsApi} from '../api';
+import {ProductProgress, ProductSizes, ScannedProduct, ScannedProducts, ScannedProductsApi} from '../api';
 import {CollectionScreen} from '../components/collection/CollectionScreen';
 import {FieldDefinition, RowAction} from '../components/collection/types';
 import {foodName} from '../components/foodLabels';
+import {ProductSizesDialog} from '../components/ProductSizesDialog';
+import {portionLabel, unitOf} from '../components/productSizes';
 import {TabbedScreen} from '../components/TabbedScreen';
 import {ActionRunner, useActionRunner} from '../hooks/useActionRunner';
 import {AsyncData, useAsyncData} from '../hooks/useAsyncData';
@@ -16,16 +21,19 @@ const TABS: {progress: ProductProgress, label: string, empty: string}[] = [
 ];
 
 const fieldsFor = (progress: ProductProgress, confirmations: number): FieldDefinition<ScannedProduct>[] => [
-  {key: 'name', label: 'Name', width: 260},
-  {key: 'barcode', label: 'Barcode', width: 160},
+  {key: 'name', label: 'Name', width: 210},
+  {key: 'barcode', label: 'Barcode', width: 140},
   {
     key: 'linkedFood',
     label: 'Values',
-    width: 260,
+    importance: 'reference',
     value: ({linkedFood}) => linkedFood ? 'Linked: ' + foodName(linkedFood) : 'From the package',
   },
-  {key: 'energyKcal', label: 'kcal per 100 g or ml', kind: 'number', width: 160,
+  {key: 'energyKcal', label: 'kcal per 100 g or ml', kind: 'number', width: 150, importance: 'secondary',
     value: ({nutrients}) => nutrients.energyKcal},
+  {key: 'portion', label: 'Portion size', width: 190, value: portionLabel},
+  {key: 'packageSize', label: 'Package', width: 100,
+    value: (product) => product.packageSize ? `${product.packageSize} ${unitOf(product)}` : undefined},
   ...(progress === 'SHARED' ? [] : [{
     key: 'households',
     label: 'Matching entries',
@@ -71,6 +79,7 @@ const ConfirmationsField = ({confirmations, runner}: {confirmations: number, run
 const Products = (props: {tab: typeof TABS[number], loaded: AsyncData<ScannedProducts | undefined>}) => {
   const {tab, loaded} = props;
   const runner = useActionRunner(loaded.reload);
+  const [sizing, setSizing] = useState<ScannedProduct>();
   const confirmations = loaded.data?.confirmations;
   const fields = useMemo(() => fieldsFor(tab.progress, confirmations ?? 0), [tab.progress, confirmations]);
   const products = useMemo(() => ({
@@ -78,7 +87,32 @@ const Products = (props: {tab: typeof TABS[number], loaded: AsyncData<ScannedPro
     data: (loaded.data?.products ?? []).filter((product) => product.progress === tab.progress),
   }), [loaded, tab.progress]);
 
-  const rowActions = useMemo<RowAction<ScannedProduct>[]>(() => tab.progress === 'SHARED' ? [] : [{
+  const saveSizes = async (product: ScannedProduct, sizes: ProductSizes) => {
+    if (await runner.run('Changed the sizes of ' + product.name, () => ScannedProductsApi.setSizes(product.id, sizes))) {
+      setSizing(undefined);
+    }
+  };
+
+  const rowActions = useMemo<RowAction<ScannedProduct>[]>(() => tab.progress === 'SHARED' ? [
+    {label: 'Edit sizes', icon: <EditIcon fontSize="small" />, onRun: setSizing},
+    {
+      label: 'Remove portion size',
+      icon: <LayersClearIcon fontSize="small" />,
+      hidden: ({portion}) => portion === null,
+      confirm: (product) => 'Remove the portion size of "' + product.name + '" for everybody? The package size stays, and so does ' +
+        'the size of anyone who set their own.',
+      onRun: (product) => runner.run('Removed the portion size of ' + product.name,
+          () => ScannedProductsApi.setSizes(product.id, {packageSize: product.packageSize, portion: null})),
+    },
+    {
+      label: 'Delete product',
+      icon: <DeleteIcon fontSize="small" />,
+      color: 'error',
+      confirm: (product) => 'Delete "' + product.name + '" for everybody? Diaries keep what was eaten. Dishes cooked with it count ' +
+        'average values instead. It is shared again once enough households have a version of their own.',
+      onRun: (product) => runner.run('Deleted ' + product.name, () => ScannedProductsApi.delete(product.id)),
+    },
+  ] : [{
     label: 'Share now',
     icon: <PublicIcon fontSize="small" />,
     confirm: (product) => 'Show "' + product.name + '" to everybody who scans ' + product.barcode + '?',
@@ -86,25 +120,28 @@ const Products = (props: {tab: typeof TABS[number], loaded: AsyncData<ScannedPro
   }], [runner, tab.progress]);
 
   return (
-    <CollectionScreen
-      title="Scanned products"
-      header={
-        <Stack direction="row" spacing={2} sx={{mb: 2, mt: 1, alignItems: 'center', flexWrap: 'wrap', rowGap: 1}}>
-          {confirmations !== undefined &&
-            <ConfirmationsField key={confirmations} confirmations={confirmations} runner={runner} />}
-          <Typography variant="body2" color="text.secondary">
-            A product becomes visible to everybody once this many households have added it with the same values. Until
-            then, only the person who added it and their household can see it.
-          </Typography>
-        </Stack>
-      }
-      fields={fields}
-      data={products}
-      getRowId={(product) => product.id}
-      detailsTitle={(product) => product.name}
-      rowActions={rowActions}
-      emptyMessage={tab.empty}
-    />
+    <>
+      <CollectionScreen
+        title="Scanned products"
+        header={
+          <Stack direction="row" spacing={2} sx={{mb: 2, mt: 1, alignItems: 'center', flexWrap: 'wrap', rowGap: 1}}>
+            {confirmations !== undefined &&
+              <ConfirmationsField key={confirmations} confirmations={confirmations} runner={runner} />}
+            <Typography variant="body2" color="text.secondary">
+              A product becomes visible to everybody once this many households have added it with the same values. Until
+              then, only the person who added it and their household can see it.
+            </Typography>
+          </Stack>
+        }
+        fields={fields}
+        data={products}
+        getRowId={(product) => product.id}
+        detailsTitle={(product) => product.name}
+        rowActions={rowActions}
+        emptyMessage={tab.empty}
+      />
+      <ProductSizesDialog product={sizing} onSave={saveSizes} onClose={() => setSizing(undefined)} />
+    </>
   );
 };
 

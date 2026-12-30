@@ -42,11 +42,12 @@ public class DiaryProductService {
     /**
      * @param brand           null where nobody said
      * @param keepsBrand      for an app that can't say one: the product keeps what it has
+     * @param keepsSizes      for an app that says them by themselves
      * @param catalogueFoodId the food it is, whose values it takes; null with values of its own
      * @param nutrients       per 100 of the unit; null for one linked to a food
      */
-    public record Description(String brand, boolean keepsBrand, String name, Float packageSize, DiaryUnit unit, Long catalogueFoodId,
-            NutrientValues nutrients) {
+    public record Description(String brand, boolean keepsBrand, String name, Float packageSize, boolean keepsSizes, DiaryUnit unit,
+            Long catalogueFoodId, NutrientValues nutrients) {
     }
 
     /** What a scan finds: their own entry, else their household's, else the one everybody sees. */
@@ -85,7 +86,10 @@ public class DiaryProductService {
     public DiaryProduct enterProduct(String gtin, Description description, CookpalUser user) {
         // Sent twice at once, both would find nothing yet.
         products.lockBarcode(gtin);
-        var product = products.findByGtinAndOwner(gtin, user).orElseGet(() -> startedFrom(findByBarcode(gtin, user)));
+        var product = products.findByGtinAndOwner(gtin, user)
+                // A description may leave some of it out.
+                .or(() -> findByBarcode(gtin, user).map(known -> ownLike(known, user)))
+                .orElseGet(DiaryProduct::new);
         product.setGtin(gtin);
         return save(product, description, user);
     }
@@ -97,11 +101,7 @@ public class DiaryProductService {
 
     @Transactional
     public DiaryProduct update(Long id, Description description, CookpalUser user) {
-        var product = products.findByIdAndOwner(id, user).orElseThrow(ElementNotFound::new);
-        if (product.getGtin() != null) {
-            products.lockBarcode(product.getGtin());
-        }
-        return save(product, description, user);
+        return save(findOwn(id, user), description, user);
     }
 
     /**
@@ -110,34 +110,29 @@ public class DiaryProductService {
      */
     @Transactional
     public DiaryProduct setSizes(Long id, Float packageSize, PortionSize portion, CookpalUser user) {
-        var product = findUsable(id, user).orElseThrow(ElementNotFound::new);
-        if (product.getGtin() != null) {
-            products.lockBarcode(product.getGtin());
-        }
+        var product = products.findLocked(id).filter(known -> isUsable(known, user, memberships.fellowMemberIdsOf(user)))
+                .orElseThrow(ElementNotFound::new);
         var changed = product.isShared() ? products.findByGtinAndOwner(product.getGtin(), user).orElseGet(() -> ownLike(product, user))
                 : product;
-        changed.setPackageSize(packageSize);
-        changed.setPortion(portion);
+        changed.setSizes(packageSize, portion);
         return reviewed(changed, user);
-    }
-
-    private static DiaryProduct ownLike(DiaryProduct shared, CookpalUser user) {
-        var product = new DiaryProduct();
-        product.describeLike(shared);
-        product.setGtin(shared.getGtin());
-        product.setOwner(user);
-        return product;
     }
 
     @Transactional
     public void delete(Long id, CookpalUser user) {
-        products.delete(products.findByIdAndOwner(id, user).orElseThrow(ElementNotFound::new));
+        products.delete(findOwn(id, user));
     }
 
-    /** With what the product of a barcode is known for, as a description may leave some of it out. */
-    private static DiaryProduct startedFrom(Optional<DiaryProduct> known) {
+    private DiaryProduct findOwn(Long id, CookpalUser user) {
+        return products.findLocked(id).filter(product -> isOwn(product, user)).orElseThrow(ElementNotFound::new);
+    }
+
+    private static DiaryProduct ownLike(DiaryProduct known, CookpalUser user) {
         var product = new DiaryProduct();
-        known.ifPresent(product::describeLike);
+        product.describeLike(known);
+        product.setSizes(known.getPackageSize(), known.getPortion());
+        product.setGtin(known.getGtin());
+        product.setOwner(user);
         return product;
     }
 
@@ -147,8 +142,10 @@ public class DiaryProductService {
             product.setBrand(description.brand() == null || description.brand().isBlank() ? null : description.brand().strip());
         }
         product.setName(description.name().strip());
-        product.setPackageSize(description.packageSize());
         product.setUnit(description.unit());
+        if (!description.keepsSizes()) {
+            product.setSizes(description.packageSize(), product.getPortion());
+        }
         product.setCatalogueFood(description.catalogueFoodId() == null ? null : catalogue.getFood(description.catalogueFoodId()));
         product.setOwnNutrients(description.nutrients());
         return reviewed(product, user);
@@ -175,6 +172,6 @@ public class DiaryProductService {
     }
 
     private static boolean isOwn(DiaryProduct product, CookpalUser user) {
-        return product.getOwner().getUserId().equals(user.getUserId());
+        return !product.isShared() && product.getOwner().getUserId().equals(user.getUserId());
     }
 }

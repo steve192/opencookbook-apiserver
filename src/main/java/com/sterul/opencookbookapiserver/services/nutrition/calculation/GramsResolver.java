@@ -57,7 +57,7 @@ public class GramsResolver {
             if (portion != null && PortionKind.ofUnitKey(unit.key()).filter(portion.getKind()::equals).isPresent()) {
                 return Optional.of(portion.getAmount());
             }
-            return Optional.ofNullable(unit.isContainer() || unit.packaging() ? product.getPackageSize() : null);
+            return Optional.ofNullable(unit.isPackage() ? product.getPackageSize() : null);
         });
     }
 
@@ -159,8 +159,7 @@ public class GramsResolver {
     }
 
     private static Optional<CatalogueFoodPortion> portion(CatalogueFood food, String unitKey) {
-        var own = food.getPortions().stream().filter(portion -> portion.getUnitKey().equals(unitKey)).findFirst();
-        return own.isPresent() || food.getVariantOf() == null ? own : portion(food.getVariantOf(), unitKey);
+        return food.portionsWithBase().stream().filter(portion -> portion.getUnitKey().equals(unitKey)).findFirst();
     }
 
     private static EnumSet<LineFlag> portionFlags(CatalogueFoodPortion portion) {

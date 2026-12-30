@@ -888,13 +888,23 @@ export interface ScannedProducts {
 
 export type ProductProgress = 'WAITING' | 'DIFFERENT_NAMES' | 'SHARED';
 
-export interface ScannedProduct {
+export type PortionKind = 'PIECE' | 'SLICE' | 'BAR' | 'PORTION' | 'PACKAGE' | 'WEIGHED';
+
+/** In the unit of the product. */
+export interface ProductSizes {
+  packageSize: number | null;
+  /** How people usually have it, and how much one is; no amount for PACKAGE and WEIGHED. */
+  portion: {kind: PortionKind, amount: number | null} | null;
+}
+
+export interface ScannedProduct extends ProductSizes {
   id: number;
   barcode: string;
   name: string;
   /** Null for one with values of its own. */
   linkedFood: FoodReference | null;
   nutrients: Nutrients;
+  unit: 'GRAM' | 'MILLILITRE';
   progress: ProductProgress;
   /** How many entered the same; 0 once it is shared. */
   households: number;

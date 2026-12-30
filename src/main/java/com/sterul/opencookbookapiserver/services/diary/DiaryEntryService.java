@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.services.diary;
 
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Collection;
@@ -39,6 +40,7 @@ public class DiaryEntryService {
     /** Long enough to know somebody's habits, short enough to forget last season's. */
     private static final Period HABITS = Period.ofWeeks(8);
     private static final int OFTEN_LIMIT = 30;
+    private static final Period LAST_AMOUNTS = Period.ofYears(1);
 
     private final DiaryEntryRepository entries;
     private final DiaryTargetRepository targets;
@@ -49,10 +51,11 @@ public class DiaryEntryService {
     private final CookedDishRepository dishes;
     private final HomeDishes homeDishes;
     private final DishContents contents;
+    private final Clock clock;
 
     public DiaryEntryService(DiaryEntryRepository entries, DiaryTargetRepository targets, DiaryProductService products,
             CatalogueFoodRepository catalogue, RecipeService recipes, ServedPlateRepository plates,
-            CookedDishRepository dishes, HomeDishes homeDishes, DishContents contents) {
+            CookedDishRepository dishes, HomeDishes homeDishes, DishContents contents, Clock clock) {
         this.entries = entries;
         this.targets = targets;
         this.products = products;
@@ -62,12 +65,17 @@ public class DiaryEntryService {
         this.dishes = dishes;
         this.homeDishes = homeDishes;
         this.contents = contents;
+        this.clock = clock;
     }
 
-    /** What the app knows about an entry; the ids name where it came from. */
+    /**
+     * What the app knows about an entry; the ids name where it came from.
+     *
+     * @param keepsCount for an app that can't count: the entry keeps its count as long as the amount stays the same
+     */
     public record Eaten(LocalDate day, DiaryMeal meal, String name, Float amount, DiaryUnit unit,
-            Float count, PortionKind countedAs, NutrientValues nutrients, Long recipeId, Long catalogueFoodId, Long productId,
-            String openFoodFactsBarcode, String plannedMealId, Long dishId) {
+            Float count, PortionKind countedAs, boolean keepsCount, NutrientValues nutrients, Long recipeId, Long catalogueFoodId,
+            Long productId, String openFoodFactsBarcode, String plannedMealId, Long dishId) {
     }
 
     /** @param times how often in the last weeks */
@@ -97,10 +105,12 @@ public class DiaryEntryService {
         entry.setEatenOn(eaten.day());
         entry.setMeal(eaten.meal());
         entry.setName(eaten.name().strip());
+        if (!eaten.keepsCount() || !isSameAmount(entry, eaten)) {
+            entry.setCount(eaten.count());
+            entry.setCountedAs(eaten.countedAs());
+        }
         entry.setAmount(eaten.amount());
         entry.setUnit(eaten.unit());
-        entry.setCount(eaten.count());
-        entry.setCountedAs(eaten.countedAs());
         entry.setNutrients(eaten.nutrients());
         entry.setRecipe(find(eaten.recipeId(), recipeId -> recipes.findRecipeFor(recipeId, user)));
         entry.setCatalogueFood(find(eaten.catalogueFoodId(), catalogue::findById));
@@ -161,10 +171,21 @@ public class DiaryEntryService {
     @Transactional(readOnly = true)
     public LastAmounts lastAmounts(Collection<CatalogueFood> foods, Collection<DiaryProduct> ofProducts,
             Collection<OpenFoodFactsProduct> ofOpenFoodFacts, CookpalUser user) {
-        return new LastAmounts(entries.findEaten(user.getUserId(), foods.stream().map(CatalogueFood::getId).toList(),
+        return new LastAmounts(entries.findEaten(user.getUserId(), LocalDate.now(clock).minus(LAST_AMOUNTS),
+                foods.stream().map(CatalogueFood::getId).toList(),
                 ofProducts.stream().map(DiaryProduct::getId).toList(),
                 ofProducts.stream().map(DiaryProduct::getGtin).filter(Objects::nonNull).toList(),
                 ofOpenFoodFacts.stream().map(OpenFoodFactsProduct::barcode).toList()));
+    }
+
+    @Transactional(readOnly = true)
+    public Float lastAmount(DiaryProduct product, CookpalUser user) {
+        return lastAmounts(List.of(), List.of(product), List.of(), user).of(product);
+    }
+
+    @Transactional(readOnly = true)
+    public Float lastAmount(OpenFoodFactsProduct product, CookpalUser user) {
+        return lastAmounts(List.of(), List.of(), List.of(product), user).of(product);
     }
 
     /**
@@ -188,6 +209,10 @@ public class DiaryEntryService {
         if (!entry.getUserId().equals(user.getUserId())) {
             throw new ElementNotFound();
         }
+    }
+
+    private static boolean isSameAmount(DiaryEntry entry, Eaten eaten) {
+        return Objects.equals(entry.getAmount(), eaten.amount()) && entry.getUnit() == eaten.unit();
     }
 
     private static <T> T find(Long id, LongFunction<Optional<T>> finder) {

@@ -15,6 +15,8 @@ public final class CataloguePaths {
 
     public static final String UNITS = BASE + "/units";
 
+    public static final String COUNT_UNITS = UNITS + "/count";
+
     /** What the kitchen tools read: public when the tools are. Read only. */
     public static final List<String> TOOL_PATHS = List.of(SEARCH, SEASONS, SOAKING);
 

@@ -63,4 +63,12 @@ public class CatalogueController extends BaseController {
         return ResponseEntity.ok().cacheControl(CatalogueResponses.RELEASE_CACHE)
                 .body(new UnitWordsResponse(unitLexicon.wordsIn(lang)));
     }
+
+    @Operation(summary = "Units whose weight depends on the food", description = "A slice or a can, but not a gram or a cup.")
+    @RateLimited(RateLimitTier.CHEAP)
+    @GetMapping(CataloguePaths.COUNT_UNITS)
+    public ResponseEntity<List<CountUnitResponse>> countUnits() {
+        return ResponseEntity.ok().cacheControl(CatalogueResponses.RELEASE_CACHE)
+                .body(unitLexicon.countUnits().stream().map(CountUnitResponse::of).toList());
+    }
 }

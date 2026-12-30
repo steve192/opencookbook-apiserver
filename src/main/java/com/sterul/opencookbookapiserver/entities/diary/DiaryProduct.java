@@ -19,9 +19,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * What the diary knows beyond the catalogue: a scanned product, or a food somebody made themselves. Either linked to
@@ -59,10 +61,12 @@ public class DiaryProduct extends AuditableEntity implements PackagedProduct {
     private String name;
 
     /** In {@link #unit}; null where nobody said. */
+    @Setter(AccessLevel.NONE)
     private Float packageSize;
 
     /** Null where nobody said. */
     @Embedded
+    @Setter(AccessLevel.NONE)
     private PortionSize portion;
 
     /** What the values are for 100 of: GRAM or MILLILITRE. */
@@ -99,13 +103,25 @@ public class DiaryProduct extends AuditableEntity implements PackagedProduct {
                 : food.getNutrients();
     }
 
-    /** Everything but whose it is. */
+    /** The sizes only make sense in the unit they were said in. */
+    public void setUnit(DiaryUnit unit) {
+        if (this.unit != unit) {
+            this.unit = unit;
+            setSizes(null, null);
+        }
+    }
+
+    /** Nobody can have a whole package of unknown size. */
+    public void setSizes(Float packageSize, PortionSize portion) {
+        this.packageSize = packageSize;
+        this.portion = packageSize == null && portion != null && portion.getKind() == PortionKind.PACKAGE ? null : portion;
+    }
+
+    /** Everything but whose it is and its sizes. */
     public void describeLike(DiaryProduct other) {
         brand = other.brand;
         name = other.name;
-        packageSize = other.packageSize;
-        portion = other.portion;
-        unit = other.unit;
+        setUnit(other.unit);
         catalogueFood = other.catalogueFood;
         ownNutrients = other.ownNutrients;
     }

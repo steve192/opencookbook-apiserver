@@ -40,7 +40,7 @@ public final class ApiLevel {
     /** Reading the nutrition table, brand and name on a package. */
     public static final String L10 = "10";
 
-    /** Products of Open Food Facts beside our own; portion sizes of products, and counting pieces of them. */
+    /** Products of Open Food Facts beside our own; portion sizes of products, and counting pieces of them; which units depend on the food. */
     public static final String L11 = "11";
 
     /** Oldest first: the first is the oldest app level served, the last is this server's own. */

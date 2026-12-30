@@ -59,8 +59,11 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
     public record Per100(Float energyKcal, DiaryUnit unit) {
     }
 
-    /** @param index of the recipe's ingredients, from 0 */
-    public record Written(int index, String name, Float amount, String unit) {
+    /**
+     * @param index of the recipe's ingredients, from 0
+     * @param grams what that weighs of the recipe's ingredient; null where nobody knows
+     */
+    public record Written(int index, String name, Float amount, String unit, Double grams) {
     }
 
     public static CookedDishResponse of(CookedDishView cooking) {
@@ -96,6 +99,6 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
 
     private static Written written(CookedDishView.Written written) {
         return written == null ? null : new Written(written.index(), written.need().getIngredient().getName(),
-                written.amount(), written.need().getUnit());
+                written.amount(), written.need().getUnit(), written.grams());
     }
 }

@@ -16,7 +16,7 @@ export type FormValues<V> = {[Field in keyof V]: FormValue};
 interface CommonFieldDefinition<V> {
   name: keyof V & string;
   label: string;
-  required?: boolean;
+  required?: boolean | ((values: V) => boolean);
   helperText?: string;
   section?: string;
   /** Asked only while the other values call for it. */

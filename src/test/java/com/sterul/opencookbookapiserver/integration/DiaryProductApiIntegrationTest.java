@@ -4,6 +4,8 @@ import static com.sterul.opencookbookapiserver.integration.TestAccounts.operator
 import static com.sterul.opencookbookapiserver.integration.TestDiary.BASE;
 import static com.sterul.opencookbookapiserver.integration.TestDiary.send;
 import static org.hamcrest.Matchers.closeTo;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
@@ -160,7 +162,7 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
         var milk = TestCatalogue.food(foodRepository, "milk-" + UUID.randomUUID(), 66, null, TestCatalogue.name("en", "Whole milk " + UUID.randomUUID()));
         milk.setDensityGPerMl(1.03f);
         foodRepository.save(milk);
-        var linked = "{\"name\":\"Fresh whole milk\",\"packageSize\":1000,\"unit\":\"MILLILITRE\",\"catalogueFoodId\":" + milk.getId() + "}";
+        var linked = "{\"name\":\"Fresh whole milk\",\"unit\":\"MILLILITRE\",\"catalogueFoodId\":" + milk.getId() + "}";
         enter(anna, linked).andExpect(jsonPath("$.nutrients.energyKcal").value(closeTo(67.98, 0.01)));
         enter(bert, linked);
         enter(cleo, muesli("Fresh whole milk", 66, 3)).andExpect(jsonPath("$.origin").value("MINE"));
@@ -256,6 +258,25 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void onlyOlderAppsSayThePackageWithTheProduct() throws Exception {
+        var byBarcode = put(FOODS + "/barcode/" + barcode);
+        var id = idOf(send(mockMvc, anna, byBarcode.header(ApiLevel.HEADER, ApiLevel.L10), packed(400, "GRAM")).andExpect(jsonPath("$.packageSize").value(400.0)));
+        enter(anna, packed(300, "GRAM")).andExpect(jsonPath("$.packageSize").value(400.0));
+        resize(anna, id, 200, "PIECE", 12.5);
+        send(mockMvc, anna, byBarcode, packed(250, "GRAM")).andExpect(jsonPath("$.packageSize").value(250.0)).andExpect(jsonPath("$.portion.amount").value(12.5));
+
+        send(mockMvc, anna, put(FOODS + "/" + id + "/sizes"), "{\"packageSize\":200,\"portion\":{\"kind\":\"PACKAGE\"}}").andExpect(status().isOk());
+        send(mockMvc, anna, byBarcode, muesli("Oat cookies", 448, 16)).andExpect(jsonPath("$.packageSize").value(nullValue()))
+                .andExpect(jsonPath("$.portion").value(nullValue()));
+    }
+
+    @Test
+    void sizesAreForgottenWithTheirUnit() throws Exception {
+        resize(anna, idOf(enter(anna, muesli("Oat drink", 448, 16))), 200, "PIECE", 12.5);
+        enter(anna, packed(200, "MILLILITRE")).andExpect(jsonPath("$.packageSize").value(nullValue())).andExpect(jsonPath("$.portion").value(nullValue()));
+    }
+
+    @Test
     void aSizeCountsForTheHousehold_whoeverEnteredTheProduct() throws Exception {
         var id = idOf(enter(anna, muesli("Oat cookies", 448, 16)).andExpect(jsonPath("$.portion").value(nullValue())));
         resize(cleo, id, 200, "PIECE", 12.5).andExpect(status().isNotFound());
@@ -307,6 +328,66 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void anAdministratorCorrectsTheSizesOfASharedProduct() throws Exception {
+        confirmations(1);
+        var id = idOf(enter(anna, muesli("Oat cookies", 448, 16)));
+        resize(anna, id, 200, "PIECE", 125);
+        confirmations(3);
+        resize(bert, id, 200, "PIECE", 12.5).andExpect(jsonPath("$.origin").value("MINE"));
+        resize(cleo, id, 200, "PIECE", 12);
+
+        var sizes = put(ADMIN + "/" + id + "/sizes").with(admin).contentType(MediaType.APPLICATION_JSON);
+        mockMvc.perform(sizes.content("{\"packageSize\":200,\"portion\":{\"kind\":\"PIECE\",\"amount\":12.5}}")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.products[?(@.progress == 'SHARED')].portion.amount").value(12.5));
+        scan(dora).andExpect(jsonPath("$.portion.amount").value(12.5));
+        // Bert said the same, so his entry is no longer needed.
+        scan(bert).andExpect(jsonPath("$.origin").value("EVERYBODY"));
+        scan(cleo).andExpect(jsonPath("$.origin").value("MINE")).andExpect(jsonPath("$.portion.amount").value(12.0));
+
+        mockMvc.perform(sizes.content("{}")).andExpect(status().isOk());
+        scan(dora).andExpect(jsonPath("$.portion").value(nullValue())).andExpect(jsonPath("$.packageSize").value(nullValue()));
+    }
+
+    @Test
+    void aCorrectionLasts_thoughHouseholdsKeptTheOldSizeWithOneOfTheirOwn() throws Exception {
+        for (var keeper : List.of(anna, bert, cleo)) {
+            resize(keeper, idOf(enter(keeper, muesli("Oat cookies", 448, 16))), 200, "PIECE", 125);
+        }
+        var shared = idOf(scan(dora).andExpect(jsonPath("$.portion.amount").value(125.0)));
+        // Each says something else about the package, and nothing about a piece.
+        resize(anna, shared, 201, "PIECE", 125);
+        resize(bert, shared, 202, "PIECE", 125);
+        resize(cleo, shared, 203, "PIECE", 125);
+
+        mockMvc.perform(put(ADMIN + "/" + shared + "/sizes").with(admin).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"packageSize\":200}")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.products[?(@.progress == 'WAITING')].households").value(contains(1, 1, 1)))
+                .andExpect(jsonPath("$.products[?(@.progress == 'WAITING')].packageSize").value(containsInAnyOrder(201.0, 202.0, 203.0)));
+        scan(anna).andExpect(jsonPath("$.packageSize").value(201.0)).andExpect(jsonPath("$.portion").value(nullValue()));
+        enter(bert, muesli("Oat cookies", 448, 16));
+        scan(dora).andExpect(jsonPath("$.packageSize").value(200.0)).andExpect(jsonPath("$.portion").value(nullValue()));
+    }
+
+    @Test
+    void anAdministratorDeletesASharedProduct_butNobodysOwn() throws Exception {
+        confirmations(1);
+        var id = idOf(enter(anna, muesli("Oat cookies", 448, 16)));
+        confirmations(3);
+        eat(anna, "2026-12-27", "\"diaryFoodId\":" + id + ",\"amount\":30,\"unit\":\"GRAM\"").andExpect(status().isOk());
+        var own = idOf(resize(bert, id, 200, "PIECE", 12.5));
+
+        for (var refused : List.of(delete(ADMIN + "/" + own), put(ADMIN + "/" + own + "/sizes").contentType(MediaType.APPLICATION_JSON).content("{}"))) {
+            mockMvc.perform(refused.with(admin)).andExpect(status().isNotFound());
+        }
+        mockMvc.perform(delete(ADMIN + "/" + id).with(user(anna))).andExpect(status().isForbidden());
+        mockMvc.perform(delete(ADMIN + "/" + id).with(admin)).andExpect(status().isOk());
+        scan(dora).andExpect(status().isNotFound());
+        scan(bert).andExpect(jsonPath("$.origin").value("MINE"));
+        mockMvc.perform(get(BASE + "/days").param("from", "2026-12-27").param("to", "2026-12-27").with(user(anna)))
+                .andExpect(jsonPath("$.entries[0].name").value("Cookies")).andExpect(jsonPath("$.entries[0].diaryFoodId").value(nullValue()));
+    }
+
+    @Test
     void sizesThatSayNothingAreRefused() throws Exception {
         var sizes = put(FOODS + "/" + idOf(enter(anna, muesli("Oat cookies", 448, 16))) + "/sizes");
         for (var body : List.of("{\"portion\":{\"kind\":\"PIECE\"}}", "{\"portion\":{\"kind\":\"PIECE\",\"amount\":0}}",
@@ -333,6 +414,25 @@ class DiaryProductApiIntegrationTest extends IntegrationTestBase {
         scan(anna).andExpect(jsonPath("$.lastAmount").value(nullValue()));
         eat(anna, "2026-12-28", "\"count\":3").andExpect(status().isBadRequest());
         eat(anna, "2026-12-28", "\"amount\":3,\"unit\":\"GRAM\",\"count\":3,\"countedAs\":\"WEIGHED\"").andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void olderAppsKeepTheCount_asLongAsTheAmountStays() throws Exception {
+        var entry = put(BASE + "/entries/" + UUID.randomUUID());
+        var count = "\"unit\":\"GRAM\",\"count\":3,\"countedAs\":\"PIECE\"";
+        send(mockMvc, anna, entry, TestDiary.entry("2026-12-28", "Cookies", 100, "\"amount\":37.5", count)).andExpect(status().isOk());
+        entry.header(ApiLevel.HEADER, ApiLevel.L10);
+        send(mockMvc, anna, entry, TestDiary.entry("2026-12-27", "Cookies", 100, "\"amount\":37.5", count))
+                .andExpect(jsonPath("$.count").value(3.0)).andExpect(jsonPath("$.countedAs").value("PIECE"));
+        // They send the count back even with another amount.
+        for (var changed : List.of(entry, put(BASE + "/entries/" + UUID.randomUUID()).header(ApiLevel.HEADER, ApiLevel.L10))) {
+            send(mockMvc, anna, changed, TestDiary.entry("2026-12-27", "Cookies", 100, "\"amount\":50", count)).andExpect(jsonPath("$.amount").value(50.0))
+                    .andExpect(jsonPath("$.count").value(nullValue())).andExpect(jsonPath("$.countedAs").value(nullValue()));
+        }
+    }
+
+    private static String packed(int packageSize, String unit) {
+        return muesli("Oat cookies", 448, 16).replace("\"unit\":\"GRAM\"", "\"unit\":\"" + unit + "\",\"packageSize\":" + packageSize);
     }
 
     private ResultActions eat(String keeper, String day, String more) throws Exception {

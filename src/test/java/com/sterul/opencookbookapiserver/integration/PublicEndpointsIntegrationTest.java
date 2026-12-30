@@ -118,6 +118,7 @@ class PublicEndpointsIntegrationTest extends IntegrationTestBase {
             "/api/v1/catalogue/seasons",
             "/api/v1/catalogue/soaking",
             "/api/v1/catalogue/units?lang=de",
+            "/api/v1/catalogue/units/count",
     })
     void everythingElseStillRequiresAuthentication(String path) throws Exception {
         mockMvc.perform(get(path)).andExpect(status().isUnauthorized());

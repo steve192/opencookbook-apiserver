@@ -1,5 +1,6 @@
 package com.sterul.opencookbookapiserver.controllers.admin;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sterul.opencookbookapiserver.configurations.audit.Audited;
 import com.sterul.opencookbookapiserver.controllers.admin.requests.AdminProductConfirmationsRequest;
 import com.sterul.opencookbookapiserver.controllers.admin.responses.AdminDiaryProductsResponse;
+import com.sterul.opencookbookapiserver.controllers.diary.requests.ProductSizesRequest;
 import com.sterul.opencookbookapiserver.entities.audit.AuditAction;
 import com.sterul.opencookbookapiserver.services.diary.ProductSharing;
 import com.sterul.opencookbookapiserver.services.instance.InstanceSettingsService;
@@ -44,6 +46,24 @@ public class AdminDiaryProductController {
     @PostMapping("/{id}/share")
     public AdminDiaryProductsResponse shareNow(@PathVariable Long id) {
         sharing.shareNow(id);
+        return getProducts();
+    }
+
+    @Operation(summary = "Change or remove the sizes everybody sees",
+            description = "Whoever set a size of their own keeps it. Enough households that agree on another one change it again.")
+    @Audited(AuditAction.ADMIN_PRODUCT_SIZES_CHANGED)
+    @PutMapping("/{id}/sizes")
+    public AdminDiaryProductsResponse setSizes(@PathVariable Long id, @Valid @RequestBody ProductSizesRequest request) {
+        sharing.setSizes(id, request.packageSize(), request.portionSize());
+        return getProducts();
+    }
+
+    @Operation(summary = "Delete a product everybody sees",
+            description = "Diaries keep what was eaten. It is shared again once enough households enter it again.")
+    @Audited(AuditAction.ADMIN_PRODUCT_DELETED)
+    @DeleteMapping("/{id}")
+    public AdminDiaryProductsResponse delete(@PathVariable Long id) {
+        sharing.deleteShared(id);
         return getProducts();
     }
 

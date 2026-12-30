@@ -326,6 +326,29 @@ class OpenFoodFactsIntegrationTest extends IntegrationTestBase {
         send(mockMvc, anna, put(line), ingredient(16, MUESLI).replace("\"g\"", "\"Stück\"")).andExpect(jsonPath("$.nutrients.energyKcal").value(744.0));
     }
 
+    @Test
+    void aServingItCannotCountIsLeftOut() throws Exception {
+        offer("2026-12-07", MUESLI_LINE.replace("\"piece\"", "\"spoon\""));
+        updater.update();
+        scan(MUESLI).andExpect(jsonPath("$.openFoodFacts.name").isNotEmpty()).andExpect(jsonPath("$.openFoodFacts.portion").value(nullValue()));
+    }
+
+    @Test
+    void aServerWaitsWhileAnotherOneLoads() throws Exception {
+        offer("2026-12-08", DRINK_LINE);
+        DOWNLOADED.clear();
+        var updating = new Thread(updater::update);
+        try (var other = dataSource.getConnection(); var lock = other.createStatement()) {
+            lock.execute("SELECT pg_advisory_lock(hashtext('open_food_facts'))");
+            updating.start();
+            updating.join(Duration.ofSeconds(1));
+            assertThat(DOWNLOADED).isEmpty();
+            lock.execute("SELECT pg_advisory_unlock(hashtext('open_food_facts'))");
+        }
+        updating.join();
+        scan(MUESLI).andExpect(jsonPath("$.openFoodFacts").value(nullValue()));
+    }
+
     private long unfinishedTables() {
         return jdbc.queryForObject("SELECT count(*) FROM pg_tables WHERE tablename = 'open_food_facts_product_next'", Long.class);
     }
