@@ -7,18 +7,16 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonSyntaxException;
 import com.sterul.opencookbookapiserver.configurations.ml.ConditionalOnMlConfigured;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.account.CookpalUser;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
-import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.repositories.CatalogueFoodRepository;
 import com.sterul.opencookbookapiserver.repositories.IngredientRepository;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.LinkSuggester;
 import com.sterul.opencookbookapiserver.services.catalogue.linking.NameRuleService;
+import com.sterul.opencookbookapiserver.services.ml.MlResults;
 import com.sterul.opencookbookapiserver.services.ml.MlSubsystemException;
 
 /** Finds the cook's own ingredients among the foods the subsystem saw in a photograph. */
@@ -28,7 +26,6 @@ public class IngredientScanService {
 
     private static final String SEEN_LANGUAGE = "en";
 
-    private final Gson gson = new Gson();
     private final IngredientRepository ingredientRepository;
     private final CatalogueFoodRepository foodRepository;
     private final LinkSuggester suggester;
@@ -65,21 +62,10 @@ public class IngredientScanService {
         return List.copyOf(recognised.values());
     }
 
-    private IngredientScanResult read(String resultJson) {
-        try {
-            var result = gson.fromJson(resultJson, IngredientScanResult.class);
-            if (result != null && result.ingredients() != null) {
-                return result;
-            }
-        } catch (JsonSyntaxException e) {
-            throw unreadable(e);
-        }
-        throw unreadable(null);
-    }
-
-    private static MlSubsystemException unreadable(JsonSyntaxException cause) {
-        return new MlSubsystemException(ApiErrorCode.SCAN_FAILED,
-                "The subsystem's ingredients could not be read", cause);
+    private static IngredientScanResult read(String resultJson) {
+        return MlResults.read(resultJson, IngredientScanResult.class)
+                .filter(result -> result.ingredients() != null)
+                .orElseThrow(MlResults::incomplete);
     }
 
     private static Optional<Ingredient> named(String name, List<Ingredient> own) {

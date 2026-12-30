@@ -46,7 +46,8 @@ public record InstanceOverview(
     }
 
     public record Features(boolean sharing, boolean households, boolean apiKeys, boolean scanningConfigured,
-            boolean recipeScanEnabled, boolean ingredientScanEnabled, boolean publicTools) {
+            boolean recipeScanEnabled, boolean ingredientScanEnabled, boolean packageScanEnabled,
+            boolean publicTools) {
     }
 
     /** @param scanServiceUrl null when no subsystem is configured */

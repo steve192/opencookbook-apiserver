@@ -10,6 +10,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import org.springframework.http.MediaType;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -56,6 +58,14 @@ class MlConfiguredIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     private MlErasedAccountRepository erasedAccounts;
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/v1/ml/nutrition-label", "/api/v1/ml/package-front"})
+    @WithMockUser("test@test.com")
+    void packagesAreOnlyScannedWhereThatIsTurnedOn(String path) throws Exception {
+        mockMvc.perform(multipart(path).file(photograph()))
+                .andExpect(status().isNotFound());
+    }
 
     @Test
     @WithMockUser("test@test.com")
@@ -158,7 +168,9 @@ class MlConfiguredIntegrationTest extends IntegrationTestBase {
         mockMvc.perform(get("/api/v1/instance"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ocrImportEnabled").value(false))
-                .andExpect(jsonPath("$.ingredientScanEnabled").value(false));
+                .andExpect(jsonPath("$.ingredientScanEnabled").value(false))
+                .andExpect(jsonPath("$.nutritionLabelScanEnabled").value(false))
+                .andExpect(jsonPath("$.packageFrontScanEnabled").value(false));
     }
 
     @Test
@@ -173,7 +185,7 @@ class MlConfiguredIntegrationTest extends IntegrationTestBase {
     void anOperatorCanSeeWhoHasUsedTodaysScanAllowance() throws Exception {
         mockMvc.perform(get("/api/v1/admin/ml/quota").with(TestAccounts.operator("operator@example.com")))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.dailyLimit").exists())
+                .andExpect(jsonPath("$.dailyLimits.SCANS").exists())
                 .andExpect(jsonPath("$.users").isArray());
     }
 

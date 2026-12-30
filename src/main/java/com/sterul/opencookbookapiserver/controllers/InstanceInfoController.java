@@ -57,6 +57,8 @@ public class InstanceInfoController extends BaseController {
                 .apiKeysEnabled(opencookbookConfiguration.getApiKeys().isEnabled())
                 .ocrImportEnabled(offers(MlAvailabilityService::isRecipeOcrAvailable))
                 .ingredientScanEnabled(offers(MlAvailabilityService::isIngredientScanAvailable))
+                .nutritionLabelScanEnabled(offers(MlAvailabilityService::isNutritionLabelScanAvailable))
+                .packageFrontScanEnabled(offers(MlAvailabilityService::isPackageFrontScanAvailable))
                 .setupRequired(!administrators.isSetUp())
                 .signupMode(settings.getSignupMode())
                 .mailEnabled(mail.isEnabled())

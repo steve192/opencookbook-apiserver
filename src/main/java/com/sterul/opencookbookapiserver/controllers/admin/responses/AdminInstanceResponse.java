@@ -35,7 +35,7 @@ public record AdminInstanceResponse(
     }
 
     public record Features(boolean sharing, boolean households, boolean apiKeys, Scan recipeScan,
-            Scan ingredientScan, boolean publicTools) {
+            Scan ingredientScan, Scan packageScan, boolean publicTools) {
     }
 
     public record Scan(boolean configured, boolean enabled) {
@@ -85,6 +85,7 @@ public record AdminInstanceResponse(
                 new Features(features.sharing(), features.households(), features.apiKeys(),
                         new Scan(features.scanningConfigured(), features.recipeScanEnabled()),
                         new Scan(features.scanningConfigured(), features.ingredientScanEnabled()),
+                        new Scan(features.scanningConfigured(), features.packageScanEnabled()),
                         features.publicTools()),
                 new Services(overview.services().recipeImportUrl(), overview.services().scanServiceUrl()),
                 new Legal(overview.legal().directory(), overview.legal().documents().stream()

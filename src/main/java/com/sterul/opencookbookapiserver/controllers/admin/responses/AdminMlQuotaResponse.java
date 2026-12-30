@@ -1,27 +1,23 @@
 package com.sterul.opencookbookapiserver.controllers.admin.responses;
 
 import java.util.List;
+import java.util.Map;
 
-import lombok.Builder;
-import lombok.Data;
+import com.sterul.opencookbookapiserver.services.ml.ScanAllowance;
 
-/** How much of today's scan allowance each person has used. */
-@Data
-@Builder
-public class AdminMlQuotaResponse {
+/**
+ * How much of today's scan allowances each person has used.
+ *
+ * @param dailyLimits per person, or 0 when there is no limit
+ * @param users       only people who have run a scan today; everyone else has used nothing
+ */
+public record AdminMlQuotaResponse(Map<ScanAllowance, Integer> dailyLimits, List<Usage> users) {
 
-    /** Scans allowed per person per day, or 0 when there is no limit. */
-    private int dailyLimit;
+    /** @param used without the allowances they used nothing of */
+    public record Usage(Long userId, String emailAddress, Map<ScanAllowance, Long> used) {
 
-    /** Only people who have run a scan today; everyone else has used nothing. */
-    private List<Usage> users;
-
-    @Data
-    @Builder
-    public static class Usage {
-        private Long userId;
-        private String emailAddress;
-        private long used;
-        private boolean exhausted;
+        public long total() {
+            return used.values().stream().mapToLong(Long::longValue).sum();
+        }
     }
 }

@@ -203,7 +203,7 @@ public class OpencookbookConfiguration {
         private int jobRetentionHours = 24;
 
         /**
-         * How many scans of any kind one user may start per day. The instance's own allowance with
+         * How many recipe and ingredient scans one user may start per day. The instance's own allowance with
          * the subsystem is finite and shared, so one user must not be able to spend it.
          */
         private int jobsPerUserPerDay = 20;
@@ -217,6 +217,11 @@ public class OpencookbookConfiguration {
          * Settings for recognising ingredients in a photograph.
          */
         private IngredientScan ingredientScan = new IngredientScan();
+
+        /**
+         * Settings for reading packages: the nutrition table, brand and name.
+         */
+        private PackageScan packageScan = new PackageScan();
 
         /**
          * Whether this instance has a subsystem at all. The url is the switch, so that there
@@ -249,6 +254,22 @@ public class OpencookbookConfiguration {
              * Whether ingredients may be recognised in photographs. Off takes the endpoint away.
              */
             private boolean enabled = true;
+        }
+
+        @Getter
+        @Setter
+        public static class PackageScan {
+
+            /**
+             * Whether packages may be read from photographs. Off, the default as it still misreads
+             * too much, takes the endpoints away and hides it in the app.
+             */
+            private boolean enabled = false;
+
+            /**
+             * How many of them one user may start per day, apart from their other scans.
+             */
+            private int jobsPerUserPerDay = 50;
         }
     }
 

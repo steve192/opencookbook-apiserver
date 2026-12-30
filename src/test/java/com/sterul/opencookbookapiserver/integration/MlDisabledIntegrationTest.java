@@ -35,6 +35,8 @@ class MlDisabledIntegrationTest extends IntegrationTestBase {
     @CsvSource({
             "POST,   /api/v1/ml/recipe-ocr",
             "POST,   /api/v1/ml/ingredient-scan",
+            "POST,   /api/v1/ml/nutrition-label",
+            "POST,   /api/v1/ml/package-front",
             "GET,    /api/v1/ml/jobs/any-job",
             "DELETE, /api/v1/ml/jobs/any-job",
             "GET,    /api/v1/ml/training-data",
@@ -57,7 +59,9 @@ class MlDisabledIntegrationTest extends IntegrationTestBase {
         mockMvc.perform(get("/api/v1/instance"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ocrImportEnabled").value(false))
-                .andExpect(jsonPath("$.ingredientScanEnabled").value(false));
+                .andExpect(jsonPath("$.ingredientScanEnabled").value(false))
+                .andExpect(jsonPath("$.nutritionLabelScanEnabled").value(false))
+                .andExpect(jsonPath("$.packageFrontScanEnabled").value(false));
     }
 
     @Test

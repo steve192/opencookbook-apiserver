@@ -2,6 +2,9 @@ package com.sterul.opencookbookapiserver.controllers.admin;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,6 +26,7 @@ import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.services.UserService;
 import com.sterul.opencookbookapiserver.services.ml.MlAvailabilityService;
 import com.sterul.opencookbookapiserver.services.ml.MlJobService;
+import com.sterul.opencookbookapiserver.services.ml.ScanAllowance;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -97,28 +101,21 @@ public class AdminMlController {
         mlJobService.deleteJob(id);
     }
 
-    @Operation(summary = "How much of today's scan allowance each person has used",
+    @Operation(summary = "How much of today's scan allowances each person has used",
             description = "Only people who have run a scan today are listed; everyone else has "
                     + "used nothing. A daily limit of 0 means there is no limit.")
     @GetMapping("/quota")
     public AdminMlQuotaResponse getQuotaUsage() {
-        var limit = mlJobService.dailyQuota();
-        return AdminMlQuotaResponse.builder()
-                .dailyLimit(limit)
-                .users(mlJobService.usageToday().stream()
-                        .map(usage -> AdminMlQuotaResponse.Usage.builder()
-                                .userId(usage.userId())
-                                .emailAddress(usage.emailAddress())
-                                .used(usage.used())
-                                .exhausted(limit > 0 && usage.used() >= limit)
-                                .build())
-                        .sorted(Comparator.comparingLong(AdminMlQuotaResponse.Usage::getUsed)
-                                .reversed())
-                        .toList())
-                .build();
+        var limits = Stream.of(ScanAllowance.values())
+                .collect(Collectors.toMap(Function.identity(), mlJobService::dailyQuota));
+        var users = mlJobService.usageToday().stream()
+                .map(usage -> new AdminMlQuotaResponse.Usage(usage.userId(), usage.emailAddress(), usage.used()))
+                .sorted(Comparator.comparingLong(AdminMlQuotaResponse.Usage::total).reversed())
+                .toList();
+        return new AdminMlQuotaResponse(limits, users);
     }
 
-    @Operation(summary = "Give somebody their scan allowance back for the rest of today",
+    @Operation(summary = "Give somebody their scan allowances back for the rest of today",
             description = "The scans themselves are kept and stop counting, so the record of "
                     + "what was run survives the exception being granted.")
     @Audited(AuditAction.ADMIN_SCAN_ALLOWANCE_RESET)

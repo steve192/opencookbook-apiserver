@@ -20,6 +20,7 @@ import com.sterul.opencookbookapiserver.entities.ml.MlJob;
 import com.sterul.opencookbookapiserver.entities.ml.MlJobStatus;
 import com.sterul.opencookbookapiserver.repositories.MlJobRepository;
 import com.sterul.opencookbookapiserver.repositories.UserRepository;
+import com.sterul.opencookbookapiserver.services.ml.ScanAllowance;
 
 /**
  * The ml_job table, on a database that has only ever seen the migrations.
@@ -107,7 +108,7 @@ class MlJobMigrationIntegrationTest extends IntegrationTestBase {
         var saved = mlJobRepository.save(job(MlJobStatus.QUEUED, builder -> builder));
 
         assertTrue(mlJobRepository.countUsageSince(
-                saved.getOwner(), Instant.now().minus(1, ChronoUnit.HOURS)) >= 1);
+                saved.getOwner(), ScanAllowance.SCANS.jobTypes(), Instant.now().minus(1, ChronoUnit.HOURS)) >= 1);
     }
 
     @Test

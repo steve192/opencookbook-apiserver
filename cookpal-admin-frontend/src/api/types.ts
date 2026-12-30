@@ -430,13 +430,15 @@ export interface MlStatistics {
   }[];
 }
 
+export type ScanAllowance = 'SCANS' | 'PACKAGES';
+
 export interface MlQuota {
-  dailyLimit: number;
+  /** Per person; 0 means no limit. */
+  dailyLimits: Record<ScanAllowance, number>;
   users: {
     userId: number;
     emailAddress: string;
-    used: number;
-    exhausted: boolean;
+    used: Partial<Record<ScanAllowance, number>>;
   }[];
 }
 
@@ -480,6 +482,7 @@ export interface InstanceOverview {
     apiKeys: boolean;
     recipeScan: {configured: boolean, enabled: boolean};
     ingredientScan: {configured: boolean, enabled: boolean};
+    packageScan: {configured: boolean, enabled: boolean};
     /** Kitchen tools work without an account (TOOLS_PUBLIC). */
     publicTools: boolean;
   };
@@ -572,7 +575,7 @@ export const AUDIT_ACTIONS = [
   'RECIPE_COOKED_ADDED', 'RECIPE_COOKED_REMOVED', 'RECIPE_COLLECTION_CREATED', 'RECIPE_COLLECTION_UPDATED',
   'RECIPE_COLLECTION_RECIPES_CHANGED', 'RECIPE_COLLECTION_DELETED', 'RECIPE_IMAGE_UPLOADED', 'RECIPE_IMAGE_DELETED', 'INGREDIENT_CREATED', 'INGREDIENT_LINKED',
   'INGREDIENT_PORTION_SET', 'INGREDIENT_PORTION_REMOVED', 'RECIPE_SCAN_STARTED', 'RECIPE_SCAN_REFINED', 'RECIPE_SCAN_OUTCOME_REPORTED',
-  'INGREDIENT_SCAN_STARTED', 'SCAN_CANCELLED', 'SCAN_TRAINING_DATA_DELETED', 'WEEKPLAN_DAY_SAVED', 'PLANNING_PROFILE_CREATED',
+  'INGREDIENT_SCAN_STARTED', 'NUTRITION_LABEL_SCAN_STARTED', 'PACKAGE_FRONT_SCAN_STARTED', 'SCAN_CANCELLED', 'SCAN_TRAINING_DATA_DELETED', 'WEEKPLAN_DAY_SAVED', 'PLANNING_PROFILE_CREATED',
   'PLANNING_PROFILE_UPDATED', 'PLANNING_PROFILE_DELETED', 'PLAN_DRAFT_GENERATED', 'PLAN_DRAFT_SLOT_REROLLED',
   'PLAN_DRAFT_SLOT_LOCKED', 'PLAN_DRAFT_GAP_TOGGLED', 'PLAN_DRAFT_REROLLED', 'PLAN_DRAFT_ACCEPTED',
   'PLAN_DRAFT_DISCARDED', 'SHOPPING_LIST_CREATED', 'SHOPPING_LIST_RENAMED', 'SHOPPING_LIST_DELETED',

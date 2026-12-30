@@ -54,13 +54,29 @@ public class MlAvailabilityService {
         return configuration.getMl().getRecipeOcr().isEnabled() && isAvailable();
     }
 
-    /** An older subsystem is reachable without knowing this kind of scan. */
     public boolean isIngredientScanAvailable() {
-        if (!configuration.getMl().getIngredientScan().isEnabled() || !isAvailable()) {
+        return configuration.getMl().getIngredientScan().isEnabled() && canRun(MlJobTypes.INGREDIENT_SCAN);
+    }
+
+    public boolean isNutritionLabelScanAvailable() {
+        return canReadPackages(MlJobTypes.NUTRITION_LABEL);
+    }
+
+    public boolean isPackageFrontScanAvailable() {
+        return canReadPackages(MlJobTypes.PACKAGE_FRONT);
+    }
+
+    private boolean canReadPackages(String jobType) {
+        return configuration.getMl().getPackageScan().isEnabled() && canRun(jobType);
+    }
+
+    /** An older subsystem is reachable without knowing every kind of scan. */
+    private boolean canRun(String jobType) {
+        if (!isAvailable()) {
             return false;
         }
         var offered = jobTypes.get();
-        return offered != null && offered.contains(MlJobTypes.INGREDIENT_SCAN);
+        return offered != null && offered.contains(jobType);
     }
 
     public boolean isAvailable() {
