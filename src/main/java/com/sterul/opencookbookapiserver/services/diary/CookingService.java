@@ -21,6 +21,7 @@ import com.sterul.opencookbookapiserver.entities.diary.CookedDish;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DishIngredient;
 import com.sterul.opencookbookapiserver.entities.diary.DishState;
+import com.sterul.opencookbookapiserver.entities.diary.UsedOpenFoodFactsProduct;
 import com.sterul.opencookbookapiserver.entities.recipe.Recipe;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
@@ -30,6 +31,9 @@ import com.sterul.opencookbookapiserver.services.IngredientService;
 import com.sterul.opencookbookapiserver.services.RecipeService;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.catalogue.IngredientNames;
+import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsProduct;
+import com.sterul.opencookbookapiserver.services.openfoodfacts.OpenFoodFactsService;
+import com.sterul.opencookbookapiserver.services.nutrition.calculation.GramsResolver;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.NutrientAmounts;
@@ -51,10 +55,12 @@ public class CookingService {
     private final IngredientService ingredients;
     private final RecipeService recipes;
     private final UnbrandedFoods unbranded;
+    private final OpenFoodFactsService openFoodFacts;
+    private final GramsResolver grams;
 
     public CookingService(CookedDishRepository dishes, DishIngredientRepository dishIngredients, HomeDishes homeDishes,
             DishContents contents, KitchenPots pots, DiaryProductService products, IngredientService ingredients,
-            RecipeService recipes, UnbrandedFoods unbranded) {
+            RecipeService recipes, UnbrandedFoods unbranded, OpenFoodFactsService openFoodFacts, GramsResolver grams) {
         this.dishes = dishes;
         this.dishIngredients = dishIngredients;
         this.homeDishes = homeDishes;
@@ -64,6 +70,8 @@ public class CookingService {
         this.ingredients = ingredients;
         this.recipes = recipes;
         this.unbranded = unbranded;
+        this.openFoodFacts = openFoodFacts;
+        this.grams = grams;
     }
 
     /**
@@ -90,10 +98,13 @@ public class CookingService {
     }
 
     /**
-     * @param productId the product that is used; null for the ingredient's average values
-     * @param step      where it was added; only counts for a new ingredient
+     * @param productId            the product that is used; null for the ingredient's average values
+     * @param openFoodFactsBarcode or the one of Open Food Facts
+     * @param keepsOpenFoodFacts   for an app that can't say one: the same ingredient keeps the one it has
+     * @param step                 where it was added; only counts for a new ingredient
      */
-    public record IngredientChange(String name, Float amount, String unit, Long productId, Integer step, boolean leftOut) {
+    public record IngredientChange(String name, Float amount, String unit, Long productId,
+            String openFoodFactsBarcode, boolean keepsOpenFoodFacts, Integer step, boolean leftOut) {
     }
 
     /** @param plans every plan the person can see, their own first */
@@ -144,10 +155,12 @@ public class CookingService {
             List<PlanScope> plans) {
         var dish = homeDishes.getForUpdate(dishId, user, plans);
         var line = lineOf(dish, lineId).orElseGet(() -> newLine(dish, lineId, change.step()));
+        var openFoodFactsProduct = openFoodFactsProductOf(line, change);
         line.setIngredient(ingredientOf(line, change.name(), user));
         line.setAmount(change.amount());
         line.setUnit(change.unit());
         line.setProduct(productOf(line, change.productId(), user));
+        line.setOpenFoodFactsProduct(openFoodFactsProduct);
         line.setLeftOut(change.leftOut());
         noteFromRecipe(line, WrittenLines.of(dish).needOf(line));
         if (line.getDish() == null) {
@@ -284,6 +297,18 @@ public class CookingService {
                 : products.findUsable(productId, cook).orElseThrow(ElementNotFound::new);
     }
 
+    /** One that is there already keeps its values, as it was bought back then. */
+    private UsedOpenFoodFactsProduct openFoodFactsProductOf(DishIngredient line, IngredientChange change) {
+        var known = line.getOpenFoodFactsProduct();
+        if (change.openFoodFactsBarcode() == null) {
+            var isSame = known != null && change.productId() == null
+                    && line.getIngredient().getName().equals(IngredientNames.tidy(change.name()));
+            return isSame && change.keepsOpenFoodFacts() ? known : null;
+        }
+        return known != null && known.getBarcode().equals(change.openFoodFactsBarcode()) ? known
+                : openFoodFacts.find(change.openFoodFactsBarcode()).map(OpenFoodFactsProduct::asUsed).orElseThrow(ElementNotFound::new);
+    }
+
     /** The recipe's note is about its own ingredient, and what it says about sizes about the recipe's unit. */
     private static void noteFromRecipe(DishIngredient line, IngredientNeed written) {
         var isWritten = written != null && written.getIngredient().getId().equals(line.getIngredient().getId());
@@ -311,17 +336,21 @@ public class CookingService {
     }
 
     private static boolean isWorthScanning(DishIngredient line, LineNutrition counted, Set<Long> unbrandedIds) {
-        if (line.getProduct() != null || counted.status() == LineStatus.EXCLUDED) {
+        if (line.usedProduct() != null || counted.status() == LineStatus.EXCLUDED) {
             return false;
         }
         return counted.food() == null || NutritionCalculator.isUncertainLink(line.getIngredient())
                 || !unbrandedIds.contains(counted.food().base().getId());
     }
 
-    private static CookedDishView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
+    private CookedDishView.Written writtenOf(CookedDish dish, DishIngredient line, WrittenLines written) {
         var need = written.needOf(line);
-        return need == null ? null : new CookedDishView.Written(written.indexOf(line), need,
-                need.getAmount() == null ? null : (float) (need.getAmount() * dish.timesTheRecipe()));
+        if (need == null) {
+            return null;
+        }
+        var times = dish.timesTheRecipe();
+        return new CookedDishView.Written(written.indexOf(line), need, need.getAmount() == null ? null : (float) (need.getAmount() * times),
+                grams.gramsOf(need.getAmount(), need.getUnit(), need.getNote(), need.getIngredient()).map(weight -> weight * times).orElse(null));
     }
 
     private static ApiException invalid(String message) {

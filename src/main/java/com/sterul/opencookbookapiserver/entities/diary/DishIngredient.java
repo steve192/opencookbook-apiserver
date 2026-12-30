@@ -8,6 +8,7 @@ import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
@@ -62,6 +63,10 @@ public class DishIngredient extends AuditableEntity {
     @JoinColumn(name = "diary_food_id")
     private DiaryProduct product;
 
+    /** Or the one of Open Food Facts; never both. */
+    @Embedded
+    private UsedOpenFoodFactsProduct openFoodFactsProduct;
+
     /** The recipe's ingredient it stands for, whatever was used instead; null for an added one. */
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
@@ -72,6 +77,11 @@ public class DishIngredient extends AuditableEntity {
 
     private boolean leftOut;
 
+    /** Null where the ingredient's average values count. */
+    public PackagedProduct usedProduct() {
+        return product == null ? openFoodFactsProduct : product;
+    }
+
     /** The same, in another dish cooked for more or fewer. */
     public DishIngredient scaledBy(double factor) {
         var copy = new DishIngredient();
@@ -81,6 +91,7 @@ public class DishIngredient extends AuditableEntity {
         copy.note = note;
         copy.noteAmount = noteAmount;
         copy.product = product;
+        copy.openFoodFactsProduct = openFoodFactsProduct;
         copy.recipeIngredient = recipeIngredient;
         copy.step = step;
         copy.leftOut = leftOut;

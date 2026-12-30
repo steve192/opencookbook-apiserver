@@ -57,6 +57,14 @@ public class DiaryEntry extends AuditableEntity {
     @Column(length = 16)
     private DiaryUnit unit;
 
+    /** Three slices, of which the amount says what they weigh. Null, like what they are, for something weighed. */
+    @Column(name = "piece_count")
+    private Float count;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 16)
+    private PortionKind countedAs;
+
     /** Of the whole amount; all but the energy may be unknown. */
     @Embedded
     private NutrientValues nutrients;
@@ -79,6 +87,10 @@ public class DiaryEntry extends AuditableEntity {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     @JoinColumn(name = "diary_food_id")
     private DiaryProduct product;
+
+    /** Of the Open Food Facts product it was, which may be gone from there by now. */
+    @Column(length = 13)
+    private String openFoodFactsBarcode;
 
     /** The meal of the week plan it was, so the app no longer offers that one. */
     private String plannedMealId;

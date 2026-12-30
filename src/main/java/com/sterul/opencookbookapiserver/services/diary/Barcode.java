@@ -10,6 +10,8 @@ public final class Barcode {
 
     /** EAN-8, UPC-A, EAN-13. */
     private static final Pattern DIGITS = Pattern.compile("\\d{8}|\\d{12}|\\d{13}");
+    /** As {@link #gtin} gives it back. */
+    public static final String STORED = "\\d{8}|\\d{13}";
     private static final int UPC_LENGTH = 12;
     private static final int EAN_13_LENGTH = 13;
     /** Printed by the shop itself: holds the weight or price of what is in the bag, so it names no product. */

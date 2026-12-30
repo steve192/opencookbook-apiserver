@@ -540,6 +540,31 @@ export interface StorageReport {
   lastMeasurement: StorageUsage | null;
 }
 
+/** Bytes of a download, else entries. The total is null when unknown. */
+export interface UpdateProgress {
+  step: 'CHECKING' | 'DOWNLOADING' | 'STORING';
+  file: string | null;
+  done: number;
+  total: number | null;
+}
+
+export interface UpdateStatus {
+  running: UpdateProgress | null;
+  /** Null until the first one since the server started; its failure is null when everything is up to date. */
+  lastCheck: {at: string, failure: string | null} | null;
+}
+
+export interface Downloads {
+  /** Day and count are null while there is no data. */
+  openFoodFacts: {enabled: boolean, exported: string | null, products: number | null, update: UpdateStatus};
+  /** A model without a size is not downloaded. */
+  voiceModels: {
+    enabled: boolean;
+    models: {language: string, name: string, bytes: number | null}[];
+    update: UpdateStatus;
+  };
+}
+
 export interface Invitation {
   id: string;
   link: string;
@@ -583,7 +608,8 @@ export const AUDIT_ACTIONS = [
   'SHOPPING_STAPLE_FORGOTTEN', 'BRING_EXPORT_CREATED', 'BRING_LINES_EXPORT_CREATED', 'HOUSEHOLD_CREATED',
   'HOUSEHOLD_RENAMED', 'HOUSEHOLD_SHARING_SET', 'HOUSEHOLD_MEMBER_REMOVED', 'HOUSEHOLD_INVITE_CREATED',
   'HOUSEHOLD_INVITE_REVOKED', 'HOUSEHOLD_INVITE_ACCEPTED', 'ADMIN_SETTINGS_CHANGED', 'ADMIN_TEST_MAIL_SENT',
-  'ADMIN_STORAGE_MEASURED', 'ADMIN_BACKUP_SETTINGS_CHANGED', 'ADMIN_BACKUP_TAKEN', 'ADMIN_USER_DATA_EXPORTED',
+  'ADMIN_STORAGE_MEASURED', 'ADMIN_OPEN_FOOD_FACTS_UPDATE_STARTED', 'ADMIN_VOICE_MODEL_DOWNLOAD_STARTED',
+  'ADMIN_BACKUP_SETTINGS_CHANGED', 'ADMIN_BACKUP_TAKEN', 'ADMIN_USER_DATA_EXPORTED',
   'ADMIN_BACKUP_DOWNLOADED', 'ADMIN_BACKUP_DELETED', 'ADMIN_BACKUP_UPLOADED', 'ADMIN_BACKUP_RESTORED',
   'ADMIN_INVITATION_CREATED', 'ADMIN_INVITATION_REVOKED', 'ADMIN_USER_UPDATED',
   'ADMIN_USER_DELETED', 'ADMIN_USER_ACTIVATED', 'ADMIN_USER_DEACTIVATED', 'ADMIN_PASSWORD_RESET_CREATED',
@@ -886,13 +912,23 @@ export interface ScannedProducts {
 
 export type ProductProgress = 'WAITING' | 'DIFFERENT_NAMES' | 'SHARED';
 
-export interface ScannedProduct {
+export type PortionKind = 'PIECE' | 'SLICE' | 'BAR' | 'PORTION' | 'PACKAGE' | 'WEIGHED';
+
+/** In the unit of the product. */
+export interface ProductSizes {
+  packageSize: number | null;
+  /** How people usually have it, and how much one is; no amount for PACKAGE and WEIGHED. */
+  portion: {kind: PortionKind, amount: number | null} | null;
+}
+
+export interface ScannedProduct extends ProductSizes {
   id: number;
   barcode: string;
   name: string;
   /** Null for one with values of its own. */
   linkedFood: FoodReference | null;
   nutrients: Nutrients;
+  unit: 'GRAM' | 'MILLILITRE';
   progress: ProductProgress;
   /** How many entered the same; 0 once it is shared. */
   households: number;

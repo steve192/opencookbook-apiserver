@@ -159,7 +159,7 @@ class NutritionCalculatorTest {
     @Test
     void aCanOfAProductIsAsBigAsItsLabelSays() {
         var coconutMilk = product(DiaryUnit.MILLILITRE, 75);
-        coconutMilk.setPackageSize(200f);
+        coconutMilk.setSizes(200f, null);
 
         var nutrition = calculator.calculate(List.of(
                 new FoodLine(line(2f, "Dose", unlinked("Kokosmilch")), 2f, coconutMilk)), 1);

@@ -20,7 +20,8 @@ import tools.jackson.databind.json.JsonMapper;
 class LanguageFilesTest {
 
     private static final Path LANGUAGES = Path.of("src", "main", "resources", "languages");
-    private static final Set<String> FILES = Set.of("text-analysis.json", "recipe-text.json", "voice-model.json");
+    private static final Set<String> FILES = Set.of("text-analysis.json", "recipe-text.json", "voice-model.json",
+            "product-countries.json");
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
     @Test

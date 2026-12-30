@@ -141,6 +141,9 @@ public class OpencookbookConfiguration {
     /** Voice models for spoken commands, which the app downloads from this server. */
     private VoiceModels voiceModels = new VoiceModels();
 
+    /** Packaged foods from Open Food Facts, for the food diary. */
+    private OpenFoodFacts openFoodFacts = new OpenFoodFacts();
+
     /** The budgets of the rate limit tiers. */
     private RateLimits rateLimits = new RateLimits();
 
@@ -306,6 +309,20 @@ public class OpencookbookConfiguration {
         private String directory;
 
         /** Where the server gets them from; empty turns the download off. */
+        private String sourceUrl;
+    }
+
+    @Getter
+    @Setter
+    public static class OpenFoodFacts {
+
+        /**
+         * Downloads the data and offers it beside the products people entered. Off removes it. Takes about 1.3 GB of
+         * database while it loads.
+         */
+        private boolean enabled;
+
+        /** The folder with products.json and the file it names. */
         private String sourceUrl;
     }
 

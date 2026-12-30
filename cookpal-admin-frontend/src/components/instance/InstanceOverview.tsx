@@ -1,25 +1,15 @@
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
-import {Alert, Box, Chip, LinearProgress, Stack, Typography} from '@mui/material';
+import {Alert, Chip, LinearProgress, Stack} from '@mui/material';
 import {ReactNode} from 'react';
 import {InstanceOverview as Overview} from '../../api';
 import {Panel} from './Panel';
+import {Row} from './Row';
 
 const Section = (props: {title: string, children: ReactNode}) => (
   <Panel title={props.title}>
     <Stack spacing={0.75} sx={{mt: 0.5}}>{props.children}</Stack>
   </Panel>
-);
-
-const Row = (props: {label: string, children: ReactNode}) => (
-  <Box sx={{display: 'flex', flexWrap: 'wrap', columnGap: 2, alignItems: 'center'}}>
-    <Typography variant="body2" color="text.secondary" sx={{width: 170, flexShrink: 0}}>
-      {props.label}
-    </Typography>
-    <Typography variant="body2" component="div" sx={{minWidth: 0, overflowWrap: 'anywhere'}}>
-      {props.children}
-    </Typography>
-  </Box>
 );
 
 const Flag = (props: {label: string, on: boolean, note?: string}) => (

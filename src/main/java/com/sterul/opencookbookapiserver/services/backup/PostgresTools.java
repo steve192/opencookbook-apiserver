@@ -58,7 +58,9 @@ class PostgresTools {
     }
 
     private void dump(OutputStream target, List<String> options) throws IOException {
-        var command = new ArrayList<>(List.of("pg_dump", "--format=custom", "--no-owner", "--no-privileges"));
+        var command = new ArrayList<>(List.of("pg_dump", "--format=custom", "--no-owner", "--no-privileges",
+                // Large, and downloaded again when it is missing
+                "--exclude-table-data=open_food_facts_*"));
         command.addAll(options);
         run(command, Redirect.PIPE, Redirect.PIPE, process -> {
             process.getOutputStream().close();

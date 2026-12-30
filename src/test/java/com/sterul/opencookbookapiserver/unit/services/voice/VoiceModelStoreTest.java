@@ -1,6 +1,7 @@
 package com.sterul.opencookbookapiserver.unit.services.voice;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
@@ -9,7 +10,10 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Clock;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -18,10 +22,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import org.springframework.core.task.SyncTaskExecutor;
+
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
+import com.sterul.opencookbookapiserver.services.VerifiedDownloads;
 import com.sterul.opencookbookapiserver.services.voice.VoiceModel;
 import com.sterul.opencookbookapiserver.services.voice.VoiceModelStore;
 import com.sun.net.httpserver.HttpServer;
@@ -60,7 +67,8 @@ class VoiceModelStoreTest {
         var configuration = new OpencookbookConfiguration();
         configuration.getVoiceModels().setDirectory(folder.resolve("voice-models").toString());
         configuration.getVoiceModels().setSourceUrl("http://localhost:" + source.getAddress().getPort());
-        store = new VoiceModelStore(configuration, Map.of("de", GERMAN, "en", ENGLISH));
+        store = new VoiceModelStore(configuration, new TreeMap<>(Map.of("de", GERMAN, "en", ENGLISH)), new VerifiedDownloads(),
+                new SyncTaskExecutor(), Clock.systemUTC());
     }
 
     @AfterEach
@@ -103,6 +111,21 @@ class VoiceModelStoreTest {
         try (var files = Files.list(folder.resolve("voice-models"))) {
             assertEquals(0, files.count());
         }
+    }
+
+    @Test
+    void saysWhatItHasAndWhatWentWrong() {
+        offered.put("/model-en.zip", "hello");
+        store.downloadMissingInBackground();
+
+        assertEquals(List.of(new VoiceModelStore.StoredModel("de", "model-de", null),
+                new VoiceModelStore.StoredModel("en", "model-en", 5L)), store.models());
+        assertEquals("Answered with status 503", store.status().lastCheck().failure());
+        assertNull(store.status().running());
+
+        offered.put("/model-de.zip", "hello");
+        store.downloadMissingInBackground();
+        assertNull(store.status().lastCheck().failure());
     }
 
     @Test

@@ -43,6 +43,9 @@ opencookbook:
   voiceModels:
     directory: voice-models
     sourceUrl: https://alphacephei.com/vosk/models
+  openFoodFacts:
+    enabled: false
+    sourceUrl: https://github.com/steve192/cookpal-open-food-facts/releases/download/data
   # 10MB
   maxImageSize: 10485760 
   jwtDuration: 10m

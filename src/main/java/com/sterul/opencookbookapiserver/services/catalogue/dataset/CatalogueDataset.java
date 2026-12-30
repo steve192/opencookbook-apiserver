@@ -79,6 +79,11 @@ public final class CatalogueDataset {
         public boolean isContainer() {
             return typicalGrams != null || typicalMillilitres != null;
         }
+
+        /** One of it is as big as the package of the product. */
+        public boolean isPackage() {
+            return isContainer() || packaging;
+        }
     }
 
     public enum UnitKind {

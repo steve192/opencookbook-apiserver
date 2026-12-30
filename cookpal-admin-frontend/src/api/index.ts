@@ -14,6 +14,7 @@ import {
   CatalogueFoodSummary,
   Coverage,
   CustomFoodDraft,
+  Downloads,
   Ingredient,
   MlJob,
   MlQuota,
@@ -25,6 +26,7 @@ import {
   NameRuleKind,
   NutritionDataset,
   PagedModel,
+  ProductSizes,
   Recipe,
   RecipeCollection,
   RecipeCollectionStatistics,
@@ -190,6 +192,12 @@ export const MlApi = {
   deleteJob: (id: string) => http.delete<void>(`/admin/ml/jobs/${id}`),
 };
 
+export const DownloadsApi = {
+  overview: () => http.get<Downloads>('/admin/downloads'),
+  updateOpenFoodFacts: () => http.post<void>('/admin/downloads/open-food-facts'),
+  downloadVoiceModels: () => http.post<void>('/admin/downloads/voice-models'),
+};
+
 export const InstanceApi = {
   info: () => http.get<InstanceInfo>('/instance'),
   setup: (emailAddress: string, password: string) => http.post<void>('/setup', {emailAddress, password}),
@@ -282,6 +290,8 @@ export const FeaturesApi = {
 export const ScannedProductsApi = {
   getAll: () => http.get<ScannedProducts>('/admin/diary-foods'),
   shareNow: (id: number) => http.post<ScannedProducts>(`/admin/diary-foods/${id}/share`),
+  setSizes: (id: number, sizes: ProductSizes) => http.put<ScannedProducts>(`/admin/diary-foods/${id}/sizes`, sizes),
+  delete: (id: number) => http.delete<ScannedProducts>(`/admin/diary-foods/${id}`),
   setConfirmations: (households: number) =>
     http.put<ScannedProducts>('/admin/diary-foods/confirmations', {households}),
 };

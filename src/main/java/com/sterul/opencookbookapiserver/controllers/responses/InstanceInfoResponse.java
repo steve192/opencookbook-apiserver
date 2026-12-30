@@ -32,6 +32,9 @@ public class InstanceInfoResponse {
     /** Whether it can read brand and name off the front of one, under the same conditions. */
     private boolean packageFrontScanEnabled;
 
+    /** Null when this server has no data of Open Food Facts to offer. */
+    private OpenFoodFactsInfo openFoodFacts;
+
     /** No activated administrator yet: the app stays closed until the setup in the admin panel is done. */
     private boolean setupRequired;
 

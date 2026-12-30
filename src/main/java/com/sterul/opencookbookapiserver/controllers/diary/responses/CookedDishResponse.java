@@ -4,9 +4,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
+import com.sterul.opencookbookapiserver.entities.diary.DishIngredient;
 import com.sterul.opencookbookapiserver.entities.diary.DishState;
+import com.sterul.opencookbookapiserver.entities.diary.PackagedProduct;
 import com.sterul.opencookbookapiserver.services.diary.CookedDishView;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineNutrition;
 import com.sterul.opencookbookapiserver.services.nutrition.calculation.LineStatus;
@@ -37,19 +38,32 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
             Product product, Per100 per100, Double energyKcal, boolean worthScanning, LineStatus status, boolean warns, Written written) {
     }
 
-    public record Product(Long id, String name, Float packageSize, DiaryUnit unit) {
+    /** @param id null for one of Open Food Facts, which has its barcode instead */
+    public record Product(Long id, String openFoodFactsBarcode, String name, Float packageSize, UsualPortion portion, DiaryUnit unit) {
 
-        private static Product of(DiaryProduct product) {
-            return product == null ? null
-                    : new Product(product.getId(), product.fullName(), product.getPackageSize(), product.getUnit());
+        private static Product of(DishIngredient line) {
+            var own = line.getProduct();
+            if (own != null) {
+                return of(own.getId(), null, own);
+            }
+            var openFoodFacts = line.getOpenFoodFactsProduct();
+            return openFoodFacts == null ? null : of(null, openFoodFacts.getBarcode(), openFoodFacts);
+        }
+
+        private static Product of(Long id, String openFoodFactsBarcode, PackagedProduct product) {
+            return new Product(id, openFoodFactsBarcode, product.fullName(), product.getPackageSize(),
+                    UsualPortion.of(product.getPortion()), product.getUnit());
         }
     }
 
     public record Per100(Float energyKcal, DiaryUnit unit) {
     }
 
-    /** @param index of the recipe's ingredients, from 0 */
-    public record Written(int index, String name, Float amount, String unit) {
+    /**
+     * @param index of the recipe's ingredients, from 0
+     * @param grams what that weighs of the recipe's ingredient; null where nobody knows
+     */
+    public record Written(int index, String name, Float amount, String unit, Double grams) {
     }
 
     public static CookedDishResponse of(CookedDishView cooking) {
@@ -63,14 +77,14 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
     private static Ingredient ingredient(CookedDishView.Line line) {
         var used = line.ingredient();
         var counted = line.counted();
-        var per100 = per100(used.getProduct(), counted);
+        var per100 = per100(used.usedProduct(), counted);
         return new Ingredient(used.getId(), used.getIngredient().getName(), used.getAmount(), used.getUnit(), used.getNote(),
-                used.isLeftOut(), used.getStep(), Product.of(used.getProduct()), per100,
+                used.isLeftOut(), used.getStep(), Product.of(used), per100,
                 energyKcal(per100, counted), line.worthScanning(), counted == null ? null : counted.status(),
                 counted != null && counted.warns(), written(line.written()));
     }
 
-    private static Per100 per100(DiaryProduct product, LineNutrition counted) {
+    private static Per100 per100(PackagedProduct product, LineNutrition counted) {
         if (product != null) {
             return new Per100(product.nutrients().getEnergyKcal(), product.getUnit());
         }
@@ -85,6 +99,6 @@ public record CookedDishResponse(Long id, Long recipeId, String title, LocalDate
 
     private static Written written(CookedDishView.Written written) {
         return written == null ? null : new Written(written.index(), written.need().getIngredient().getName(),
-                written.amount(), written.need().getUnit());
+                written.amount(), written.need().getUnit(), written.grams());
     }
 }

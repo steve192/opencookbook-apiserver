@@ -7,6 +7,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.sterul.opencookbookapiserver.entities.AuditableEntity;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
@@ -142,6 +144,15 @@ public class CatalogueFood extends AuditableEntity {
     /** Its own, else its base's. */
     public Float densityOrOfBase() {
         return densityGPerMl != null || variantOf == null ? densityGPerMl : variantOf.getDensityGPerMl();
+    }
+
+    /** Its own, and its base's for units it has none for. */
+    public List<CatalogueFoodPortion> portionsWithBase() {
+        if (variantOf == null) {
+            return portions;
+        }
+        var units = portions.stream().map(CatalogueFoodPortion::getUnitKey).collect(Collectors.toSet());
+        return Stream.concat(portions.stream(), variantOf.getPortions().stream().filter(portion -> !units.contains(portion.getUnitKey()))).toList();
     }
 
     /** Variants are shown with their base's icon. */

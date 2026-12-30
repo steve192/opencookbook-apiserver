@@ -85,9 +85,9 @@ public class DiaryController extends DiaryControllerBase {
                     + "gone by the time it arrives; the entry is kept all the same.")
     @Audited(AuditAction.DIARY_ENTRY_SAVED)
     @PutMapping("/entries/{id}")
-    public DiaryEntryResponse saveEntry(@PathVariable @UUID String id, @Valid @RequestBody DiaryEntryRequest request) {
+    public DiaryEntryResponse saveEntry(@PathVariable @UUID String id, @Valid @RequestBody DiaryEntryRequest request, Version client) {
         var user = getDiaryKeeper();
-        return response(entries.save(id, request.toEaten(), user, planScopes.allVisibleTo(user)));
+        return response(entries.save(id, request.toEaten(client), user, planScopes.allVisibleTo(user)));
     }
 
     @Operation(summary = "Take an entry out of the diary")

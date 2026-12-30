@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 import com.sterul.opencookbookapiserver.entities.Ingredient;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFoodPortion;
+import com.sterul.opencookbookapiserver.entities.diary.PackagedProduct;
+import com.sterul.opencookbookapiserver.entities.diary.PortionKind;
 import com.sterul.opencookbookapiserver.services.catalogue.UnitLexicon;
 import com.sterul.opencookbookapiserver.services.catalogue.dataset.CatalogueDataset;
 import com.sterul.opencookbookapiserver.services.ingredients.StatedSizes;
@@ -48,9 +50,15 @@ public class GramsResolver {
         };
     }
 
-    /** Cans, packs and the like. */
-    boolean countsPackages(String unitWord) {
-        return unitLexicon.resolveLineUnit(unitWord).filter(unit -> unit.isContainer() || unit.packaging()).isPresent();
+    /** What a slice of a product holds, or a can or pack of it, as far as the product says. */
+    Optional<Float> sizeOfOne(String unitWord, PackagedProduct product) {
+        return unitLexicon.resolveLineUnit(unitWord).flatMap(unit -> {
+            var portion = product.getPortion();
+            if (portion != null && PortionKind.ofUnitKey(unit.key()).filter(portion.getKind()::equals).isPresent()) {
+                return Optional.of(portion.getAmount());
+            }
+            return Optional.ofNullable(unit.isPackage() ? product.getPackageSize() : null);
+        });
     }
 
     /** An amount of an ingredient in grams, through its food where it is linked; empty where it cannot be weighed. */
@@ -151,8 +159,7 @@ public class GramsResolver {
     }
 
     private static Optional<CatalogueFoodPortion> portion(CatalogueFood food, String unitKey) {
-        var own = food.getPortions().stream().filter(portion -> portion.getUnitKey().equals(unitKey)).findFirst();
-        return own.isPresent() || food.getVariantOf() == null ? own : portion(food.getVariantOf(), unitKey);
+        return food.portionsWithBase().stream().filter(portion -> portion.getUnitKey().equals(unitKey)).findFirst();
     }
 
     private static EnumSet<LineFlag> portionFlags(CatalogueFoodPortion portion) {

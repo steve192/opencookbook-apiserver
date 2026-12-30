@@ -124,6 +124,8 @@ public enum AuditAction {
     ADMIN_SETTINGS_CHANGED(null),
     ADMIN_TEST_MAIL_SENT(null),
     ADMIN_STORAGE_MEASURED(null),
+    ADMIN_OPEN_FOOD_FACTS_UPDATE_STARTED(null),
+    ADMIN_VOICE_MODEL_DOWNLOAD_STARTED(null),
     ADMIN_BACKUP_SETTINGS_CHANGED(null),
     ADMIN_BACKUP_TAKEN(null),
     ADMIN_USER_DATA_EXPORTED(USER),
@@ -172,6 +174,8 @@ public enum AuditAction {
     FEATURE_TESTER_ADDED(USER, "userId"),
     FEATURE_TESTER_REMOVED(USER, "userId"),
     ADMIN_PRODUCT_SHARED(DIARY_FOOD, "id"),
+    ADMIN_PRODUCT_SIZES_CHANGED(DIARY_FOOD, "id"),
+    ADMIN_PRODUCT_DELETED(DIARY_FOOD, "id"),
     ADMIN_PRODUCT_CONFIRMATIONS_CHANGED(null);
 
     /** Null where the action has no single entity it acts on. */

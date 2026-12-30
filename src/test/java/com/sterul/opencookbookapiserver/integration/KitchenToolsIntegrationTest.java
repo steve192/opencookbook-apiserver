@@ -171,6 +171,18 @@ class KitchenToolsIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void theAppLearnsWhichUnitsDependOnTheFood() throws Exception {
+        mockMvc.perform(from("10.0.0.9", get("/api/v1/catalogue/units/count"))).andExpect(status().isUnauthorized());
+        mockMvc.perform(from("10.0.0.9", get("/api/v1/catalogue/units/count").with(user("tools-editor@example.invalid"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.key == 'can')].isPackage").value(true))
+                .andExpect(jsonPath("$[?(@.key == 'can')].words[*]").value(hasItems("Dose", "can", "boîte")))
+                .andExpect(jsonPath("$[?(@.key == 'can-small')].sizeOf").value("can"))
+                .andExpect(jsonPath("$[?(@.key == 'slice')].isPackage").value(false))
+                .andExpect(jsonPath("$[*].key").value(not(hasItem("gram"))));
+    }
+
+    @Test
     void anAnonymousSearchShowsWhatTheBreadToolNeeds() throws Exception {
         mockMvc.perform(from("10.0.0.2", get("/api/v1/catalogue/search").param("q", "Spargel").param("lang", "de")))
                 .andExpect(status().isOk())

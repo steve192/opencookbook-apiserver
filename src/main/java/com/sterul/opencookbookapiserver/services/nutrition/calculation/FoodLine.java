@@ -2,7 +2,7 @@ package com.sterul.opencookbookapiserver.services.nutrition.calculation;
 
 import com.sterul.opencookbookapiserver.entities.IngredientNeed;
 import com.sterul.opencookbookapiserver.entities.catalogue.CatalogueFood;
-import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
+import com.sterul.opencookbookapiserver.entities.diary.PackagedProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
 
@@ -12,7 +12,7 @@ import com.sterul.opencookbookapiserver.entities.nutrition.NutrientValues;
  * @param noteAmount what the note was written for: "about 1 kg" beside two pieces is of two
  * @param product    what was used, whose values then count; null for the ingredient's own
  */
-public record FoodLine(IngredientNeed need, Float noteAmount, DiaryProduct product) {
+public record FoodLine(IngredientNeed need, Float noteAmount, PackagedProduct product) {
 
     static FoodLine of(IngredientNeed need) {
         return new FoodLine(need, need.getAmount(), null);
@@ -24,15 +24,11 @@ public record FoodLine(IngredientNeed need, Float noteAmount, DiaryProduct produ
                 ? need.getIngredient().getCatalogueFood() : product.getCatalogueFood();
     }
 
-    /** What is in the packages, as a can of a product is as big as its label says. */
-    FoodLine inPackages() {
-        var contents = IngredientNeed.builder().ingredient(need.getIngredient()).amount(need.getAmount() * product.getPackageSize())
-                .unit(product.getUnit() == DiaryUnit.MILLILITRE ? "ml" : "g").build();
+    /** What is in all of them, where its product says how much one holds. */
+    FoodLine holding(float size) {
+        var contents = IngredientNeed.builder().ingredient(need.getIngredient()).amount(need.getAmount() * size)
+                .unit(product.getUnit().getSymbol()).build();
         return new FoodLine(contents, null, product);
-    }
-
-    boolean hasKnownPackage() {
-        return product != null && product.getPackageSize() != null && need.getAmount() != null;
     }
 
     NutrientValues valuesPer100g() {

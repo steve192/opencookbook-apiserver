@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryEntry;
 
 /** What entries have in common that are about the same thing; the name only counts where nothing else says it. */
-record DiarySource(Long recipeId, Long catalogueFoodId, Long productId, Long dishId, String name) {
+record DiarySource(Long recipeId, Long catalogueFoodId, Long productId, String openFoodFactsBarcode, Long dishId, String name) {
 
     /** @return the entries about each thing, in their order */
     static Collection<List<DiaryEntry>> group(List<DiaryEntry> entries) {
@@ -23,7 +23,9 @@ record DiarySource(Long recipeId, Long catalogueFoodId, Long productId, Long dis
         var productId = entry.getProduct() == null ? null : entry.getProduct().getId();
         // A recipe is the same however it was cooked.
         var dishId = entry.getDish() == null || recipeId != null ? null : entry.getDish().getId();
-        var known = recipeId != null || catalogueFoodId != null || productId != null || dishId != null;
-        return new DiarySource(recipeId, catalogueFoodId, productId, dishId, known ? null : entry.getName().toLowerCase(Locale.ROOT));
+        var known = recipeId != null || catalogueFoodId != null || productId != null
+                || entry.getOpenFoodFactsBarcode() != null || dishId != null;
+        return new DiarySource(recipeId, catalogueFoodId, productId, entry.getOpenFoodFactsBarcode(), dishId,
+                known ? null : entry.getName().toLowerCase(Locale.ROOT));
     }
 }

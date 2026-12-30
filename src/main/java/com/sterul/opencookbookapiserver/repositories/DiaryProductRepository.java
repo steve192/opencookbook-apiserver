@@ -21,8 +21,6 @@ public interface DiaryProductRepository extends JpaRepository<DiaryProduct, Long
     @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
     List<DiaryProduct> findAllByOwnerOrderByName(CookpalUser owner);
 
-    Optional<DiaryProduct> findByIdAndOwner(Long id, CookpalUser owner);
-
     Optional<DiaryProduct> findByGtinAndOwner(String gtin, CookpalUser owner);
 
     @EntityGraph(attributePaths = {"catalogueFood.variantOf"})
@@ -44,6 +42,19 @@ public interface DiaryProductRepository extends JpaRepository<DiaryProduct, Long
     /** Until the transaction ends nobody else decides about sharing this barcode. */
     @Query(value = "select 1 from (select pg_advisory_xact_lock(hashtext('diary_food ' || :gtin))) locked", nativeQuery = true)
     int lockBarcode(String gtin);
+
+    @Query("select product.gtin from DiaryProduct product where product.id = :id")
+    Optional<String> findGtin(Long id);
+
+    /** To change it: read only once nobody else can change what is known for its barcode. */
+    default Optional<DiaryProduct> findLocked(Long id) {
+        findGtin(id).ifPresent(this::lockBarcode);
+        return findById(id);
+    }
+
+    @Query("select product.gtin from DiaryProduct product where product.gtin is not null and product.owner is not null "
+            + "group by product.gtin having count(product) >= :people order by product.gtin")
+    List<String> findGtinsEnteredBy(int people);
 
     @Modifying
     @Query("update DiaryProduct product set product.catalogueFood = :target where product.catalogueFood = :source")

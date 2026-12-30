@@ -3,11 +3,14 @@ package com.sterul.opencookbookapiserver.controllers.diary.requests;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import org.springframework.web.accept.SemanticApiVersionParser.Version;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sterul.opencookbookapiserver.controllers.responses.Nutrients;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryProduct;
 import com.sterul.opencookbookapiserver.entities.diary.DiaryUnit;
 import com.sterul.opencookbookapiserver.services.diary.DiaryProductService;
+import com.sterul.opencookbookapiserver.services.instance.ApiLevel;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
@@ -20,8 +23,9 @@ import jakarta.validation.constraints.Size;
 /**
  * Either linked to a plain food, whose values it then has, or with the values on its label.
  *
- * @param brand     left out where nobody said
- * @param nutrients per 100 of the unit; fibre is the only one a label may leave out
+ * @param brand       left out where nobody said
+ * @param packageSize read from apps up to level 10; newer ones send it with the portion size
+ * @param nutrients   per 100 of the unit; fibre is the only one a label may leave out
  */
 public record DiaryProductRequest(
         @Size(max = DiaryProduct.MAX_BRAND_LENGTH) String brand,
@@ -68,8 +72,9 @@ public record DiaryProductRequest(
                 + (nutrients.fibre() == null ? 0 : nutrients.fibre());
     }
 
-    public DiaryProductService.Description toDescription(boolean keepsBrand) {
-        return new DiaryProductService.Description(brand, keepsBrand, name, packageSize, unit, catalogueFoodId,
+    public DiaryProductService.Description toDescription(Version client) {
+        return new DiaryProductService.Description(brand, ApiLevel.atMost(client, ApiLevel.L8), name, packageSize,
+                !ApiLevel.atMost(client, ApiLevel.L10), unit, catalogueFoodId,
                 nutrients == null ? null : nutrients.toValues());
     }
 }

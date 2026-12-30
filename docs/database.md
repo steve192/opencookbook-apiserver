@@ -423,7 +423,7 @@ each release's; nothing else writes them. Their rows go with their food.
 |---|---|---|
 | `catalogue_food_id` | bigint → `catalogue_food` | The primary key: a food that is the same whoever sells it, so the food diary does not suggest scanning it |
 
-## Food diary (`V58`-`V63`)
+## Food diary (`V58`-`V67`)
 
 Values are copied into an entry when it is made, so changing a recipe or a product later leaves the past alone.
 `cookpal_user.food_diary` says whether somebody keeps one (null: not asked yet), `cookpal_user.hidden_diary_meals`
@@ -435,12 +435,15 @@ which meals it leaves out.
 |---|---|---|
 | `diary_entry.id` | varchar(36) | Chosen by the device, so an entry made offline can be sent twice |
 | `diary_entry.recipe_id`, `catalogue_food_id`, `diary_food_id`, `dish_id` | bigint | Where it came from; set null when that is deleted |
+| `diary_entry.open_food_facts_barcode` | varchar(13) | Or the Open Food Facts product it was. No foreign key: the product may be gone from there |
+| `diary_entry.piece_count`, `counted_as` | real, varchar(16) | "3 slices", where somebody counted; `amount` then holds the weight of all of them |
 | `diary_target.valid_from` | date | The day a target starts on; days before keep theirs |
 | `diary_target.breakfast_percent` and the other meals | integer | All four add up to 100, or all are null where the day isn't divided |
 | `diary_target.weekend_extra_percent` | integer | How much more Saturday and Sunday get; the other days get less, so the week stays the same |
 | `diary_food.owner_user_id` | bigint → `cookpal_user` | Null for a product shared with everybody, once `instance_settings.product_confirmations` households entered the same |
 | `diary_food.brand` | varchar(60) | Null where nobody said, or where it is still part of the name |
 | `diary_food.catalogue_food_id` | bigint → `catalogue_food` | The food whose values it takes; exactly this or values of its own |
+| `diary_food.portion_kind`, `portion_amount` | varchar(16), real | How people usually have it and what one holds; no amount for `PACKAGE`, the whole package, and `WEIGHED`, always different |
 
 ### `cooked_dish` and `cooked_dish_ingredient`
 
@@ -454,10 +457,28 @@ which meals it leaves out.
 | `pot_id` | bigint → `kitchen_pot` | What it is weighed in; the pot's own weight is taken off |
 | `cooked_dish_ingredient.recipe_ingredient_id` | bigint → `ingredient` | The recipe's ingredient it stands for; null for an added one |
 | `cooked_dish_ingredient.diary_food_id` | bigint → `diary_food` | The product that was used; null: the ingredient's average values count |
+| `cooked_dish_ingredient.open_food_facts_barcode` and the columns after it | | The Open Food Facts product that was used, with its values as they were then; never set together with `diary_food_id` |
 
 A dish has no ingredients of its own when it was cooked as its recipe says. `cooked_dish_part` holds its pots where
 more than one was weighed, the first with whatever has no pot of its own; `served_plate` what somebody put on another
 member's plate, until that member adds it.
+
+### `open_food_facts_product` and `open_food_facts_release`
+
+Products from [Open Food Facts](https://world.openfoodfacts.org), under the Open Database License (ODbL). The licence
+covers a database derived from theirs as a whole, so these stay apart from what people enter here:
+
+- No foreign key, view, index or table holds both, and nothing is copied from here to `diary_food`: no prefilled
+  form, no brand suggestions, no check of one against the other.
+- What somebody ate or cooked keeps the name and the values of the product they chose. A new ingredient of a dish is
+  called like its product, and then is one of that person's ingredients, without any values from here.
+- People see two lists and choose. Each list of these products says where they are from.
+- Only `OpenFoodFactsStore` reads and writes both tables.
+
+`OpenFoodFactsUpdater` downloads the data and swaps in a new table when its source has a newer file, and empties both
+tables when `opencookbook.open-food-facts.enabled` is false, the default. All 3.1 million products take about 660 MB,
+and twice that while a newer file is loaded. Both tables are unlogged and left out of backups, since they are
+downloaded again.
 
 ---
 

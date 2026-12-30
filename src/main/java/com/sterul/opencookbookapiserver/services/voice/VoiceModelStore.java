@@ -3,27 +3,20 @@ package com.sterul.opencookbookapiserver.services.voice;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.security.DigestOutputStream;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
+import java.time.Clock;
+import java.util.List;
 import java.util.Map;
 
-import org.apache.hc.client5.http.classic.methods.HttpGet;
-import org.apache.hc.client5.http.config.ConnectionConfig;
-import org.apache.hc.client5.http.config.RequestConfig;
-import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
-import org.apache.hc.client5.http.impl.classic.HttpClients;
-import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
-import org.apache.hc.core5.http.HttpStatus;
-import org.apache.hc.core5.util.Timeout;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Service;
 
 import com.sterul.opencookbookapiserver.configurations.OpencookbookConfiguration;
 import com.sterul.opencookbookapiserver.errors.ApiErrorCode;
 import com.sterul.opencookbookapiserver.errors.ApiException;
+import com.sterul.opencookbookapiserver.services.BackgroundUpdate;
+import com.sterul.opencookbookapiserver.services.VerifiedDownloads;
 import com.sterul.opencookbookapiserver.services.exceptions.ElementNotFound;
 import com.sterul.opencookbookapiserver.services.languages.LanguageFiles;
 
@@ -34,21 +27,31 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class VoiceModelStore {
 
-    private static final Timeout TIMEOUT = Timeout.ofSeconds(30);
+    /** @param bytes null while it is not downloaded */
+    public record StoredModel(String language, String name, Long bytes) {
+    }
 
     private final Path folder;
     private final String sourceUrl;
     private final Map<String, VoiceModel> modelsByLanguage;
+    private final VerifiedDownloads downloads;
+    private final TaskExecutor taskExecutor;
+    private final BackgroundUpdate update;
 
     @Autowired
-    public VoiceModelStore(OpencookbookConfiguration configuration) {
-        this(configuration, LanguageFiles.ofEveryLanguage("voice-model.json", VoiceModel.class));
+    public VoiceModelStore(OpencookbookConfiguration configuration, VerifiedDownloads downloads,
+            @Qualifier("applicationTaskExecutor") TaskExecutor taskExecutor, Clock clock) {
+        this(configuration, LanguageFiles.ofEveryLanguage("voice-model.json", VoiceModel.class), downloads, taskExecutor, clock);
     }
 
-    public VoiceModelStore(OpencookbookConfiguration configuration, Map<String, VoiceModel> modelsByLanguage) {
+    public VoiceModelStore(OpencookbookConfiguration configuration, Map<String, VoiceModel> modelsByLanguage,
+            VerifiedDownloads downloads, TaskExecutor taskExecutor, Clock clock) {
         this.folder = Path.of(configuration.getVoiceModels().getDirectory()).toAbsolutePath().normalize();
         this.sourceUrl = configuration.getVoiceModels().getSourceUrl();
         this.modelsByLanguage = modelsByLanguage;
+        this.downloads = downloads;
+        this.taskExecutor = taskExecutor;
+        this.update = new BackgroundUpdate(clock);
     }
 
     public Path archive(String language) {
@@ -63,65 +66,65 @@ public class VoiceModelStore {
         return archive;
     }
 
+    public boolean isDownloadEnabled() {
+        return !sourceUrl.isBlank();
+    }
+
+    public List<StoredModel> models() {
+        return modelsByLanguage.entrySet().stream()
+                .map(entry -> new StoredModel(entry.getKey(), entry.getValue().name(), bytesOf(archiveOf(entry.getValue()))))
+                .toList();
+    }
+
+    public BackgroundUpdate.Status status() {
+        return update.status();
+    }
+
+    public void downloadMissingInBackground() {
+        if (isDownloadEnabled() && update.begin()) {
+            taskExecutor.execute(this::downloadMissing);
+        }
+    }
+
     public synchronized void downloadMissing() {
-        var missing = modelsByLanguage.values().stream().filter(model -> !Files.exists(archiveOf(model))).toList();
-        if (missing.isEmpty()) {
-            return;
-        }
-        try (var client = HttpClients.custom()
-                .setConnectionManager(PoolingHttpClientConnectionManagerBuilder.create()
-                        .setDefaultConnectionConfig(ConnectionConfig.custom().setConnectTimeout(TIMEOUT).build())
-                        .build())
-                .setDefaultRequestConfig(RequestConfig.custom().setResponseTimeout(TIMEOUT).build())
-                .build()) {
+        update.begin();
+        try {
             Files.createDirectories(folder);
-            missing.forEach(model -> download(model, client));
+            var complete = true;
+            for (var model : modelsByLanguage.values()) {
+                complete &= Files.exists(archiveOf(model)) || download(model);
+            }
+            if (complete) {
+                update.succeeded();
+            }
         } catch (IOException e) {
+            update.failed(e);
             log.warn("Could not store voice models in {}", folder, e);
+        } finally {
+            update.end();
         }
+    }
+
+    private static Long bytesOf(Path archive) {
+        var bytes = archive.toFile().length();
+        return bytes == 0 ? null : bytes;
     }
 
     private Path archiveOf(VoiceModel model) {
         return folder.resolve(model.name() + ".zip");
     }
 
-    private void download(VoiceModel model, CloseableHttpClient client) {
-        // Only a complete, verified download gets the archive's name.
-        var unfinished = folder.resolve(model.name() + ".part");
+    private boolean download(VoiceModel model) {
+        var archive = archiveOf(model);
+        var file = archive.getFileName().toString();
         try {
-            var sha256 = client.execute(new HttpGet(sourceUrl + "/" + model.name() + ".zip"), response -> {
-                if (response.getCode() != HttpStatus.SC_OK) {
-                    throw new IOException("Answered with status " + response.getCode());
-                }
-                try (var file = new DigestOutputStream(Files.newOutputStream(unfinished), sha256())) {
-                    response.getEntity().writeTo(file);
-                    return HexFormat.of().formatHex(file.getMessageDigest().digest());
-                }
-            });
-            if (!sha256.equals(model.sha256())) {
-                throw new IOException("Unexpected checksum " + sha256);
-            }
-            Files.move(unfinished, archiveOf(model), StandardCopyOption.ATOMIC_MOVE);
+            downloads.file(sourceUrl + "/" + file, model.sha256(), archive, update.downloading(file));
             log.info("Downloaded voice model {}", model.name());
+            return true;
         } catch (IOException e) {
+            update.failed(e);
             log.warn("Could not download voice model {}, trying again later: {}", model.name(), e.toString());
-            deleteQuietly(unfinished);
-        }
-    }
-
-    private static void deleteQuietly(Path file) {
-        try {
-            Files.deleteIfExists(file);
-        } catch (IOException e) {
-            log.warn("Could not delete {}", file, e);
-        }
-    }
-
-    private static MessageDigest sha256() {
-        try {
-            return MessageDigest.getInstance("SHA-256");
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
+            return false;
         }
     }
 }

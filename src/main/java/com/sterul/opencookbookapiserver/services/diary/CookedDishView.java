@@ -23,7 +23,10 @@ public record CookedDishView(CookedDish dish, NutrientAmounts nutrients, List<Li
     public record Line(DishIngredient ingredient, Written written, LineNutrition counted, boolean worthScanning) {
     }
 
-    /** @param index of the recipe's lines, from 0 */
-    public record Written(int index, IngredientNeed need, Float amount) {
+    /**
+     * @param index of the recipe's lines, from 0
+     * @param grams what the amount weighs of the recipe's food; null where nobody knows
+     */
+    public record Written(int index, IngredientNeed need, Float amount, Double grams) {
     }
 }
